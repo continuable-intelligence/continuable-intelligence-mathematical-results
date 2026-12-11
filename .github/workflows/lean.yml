@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: lean-${{ github.workflow }}-${{ github.ref }}
+  group: lean-lake-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -86,6 +86,7 @@ jobs:
       - name: Reserve swap for memory-intensive proof projects
         if: >-
           contains(matrix.projects, 'problems/circulant-copositive-six-parrilo/lean') ||
+          contains(matrix.projects, 'problems/exact-query-unbalance-seven/lean') ||
           contains(matrix.projects, 'problems/exact-query-unbalance-eight/lean')
         run: |
           # ArcMaster peaked at 23.4 GiB in the standalone Lake build.
@@ -119,6 +120,10 @@ jobs:
           first = projects[0]
           manifest = json.loads((first / "lake-manifest.json").read_text())
           packages = first / manifest["packagesDir"]
+          largest_modules = {
+              "exact-query-unbalance-seven": "ExactUnbalanceSeven.Base25",
+              "exact-query-unbalance-eight": "ExactUnbalanceEight.Base32",
+          }
 
           def lake(project, *args, env=None):
               subprocess.run(["lake", *args], cwd=project, env=env, check=True)
@@ -135,9 +140,10 @@ jobs:
                   local_packages.parent.mkdir(parents=True, exist_ok=True)
                   local_packages.symlink_to(packages, target_is_directory=True)
               build_env = None
-              if project.parent.name == "exact-query-unbalance-eight":
+              largest_module = largest_modules.get(project.parent.name)
+              if largest_module:
                   build_env = dict(os.environ, LEAN_NUM_THREADS="2")
                   # Build the largest module before the other independent cases.
-                  lake(project, "build", "+ExactUnbalanceEight.Base32", env=build_env)
+                  lake(project, "build", f"+{largest_module}", env=build_env)
               lake(project, "build", env=build_env)
               print("::endgroup::", flush=True)
