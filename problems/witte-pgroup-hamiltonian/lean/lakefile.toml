@@ -1,0 +1,28 @@
+name = "WittePGroupHamiltonian"
+defaultTargets = ["WittePGroupHamiltonian"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "WittePGroupHamiltonian"
+
+[[lean_lib]]
+name = "CayleyPGroupTimesTwo"
+roots = ["CayleyPGroupTimesTwo.Statement", "CayleyPGroupTimesTwo.Sanity",
+  "CayleyPGroupTimesTwo.Words", "CayleyPGroupTimesTwo.FactorGroup",
+  "CayleyPGroupTimesTwo.Parity", "CayleyPGroupTimesTwo.Witte"]
+
+[[lean_lib]]
+name = "BurnsideBasis"
+roots = ["BurnsideBasis.Maximal", "BurnsideBasis.Frattini"]

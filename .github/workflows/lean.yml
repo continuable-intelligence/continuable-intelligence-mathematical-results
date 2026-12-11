@@ -83,6 +83,17 @@ jobs:
           persist-credentials: false
       - name: Reserve disk for the toolchain and Mathlib
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+      - name: Reserve swap for the circulant copositivity proof
+        if: contains(matrix.projects, 'problems/circulant-copositive-six-parrilo/lean')
+        run: |
+          # ArcMaster peaked at 23.4 GiB in the standalone Lake build.
+          swap_file="$RUNNER_TEMP/lean-build.swap"
+          df -h "$RUNNER_TEMP"
+          sudo install -m 600 /dev/null "$swap_file"
+          sudo dd if=/dev/zero of="$swap_file" bs=1M count=16384 status=progress
+          sudo mkswap "$swap_file"
+          sudo swapon "$swap_file"
+          swapon --show
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
         with:
           lake-package-directory: ${{ matrix.projects[0] }}

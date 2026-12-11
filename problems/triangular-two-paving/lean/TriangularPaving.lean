@@ -1,0 +1,5 @@
+import TriangularPaving.Coloring
+import TriangularPaving.Main
+import TriangularPaving.Sanity
+import TriangularPaving.Signs
+import TriangularPaving.Statement

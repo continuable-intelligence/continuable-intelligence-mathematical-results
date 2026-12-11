@@ -1,0 +1,10 @@
+import BCMPK3.Games
+import BCMPK3.Statement
+import BCMPK3.Sanity
+import BCMPK3.Plays
+import BCMPK3.Basic
+import BCMPK3.LexLimit
+import BCMPK3.Konig
+import BCMPK3.Drift
+import BCMPK3.Main
+import BCMPK3.Consequences

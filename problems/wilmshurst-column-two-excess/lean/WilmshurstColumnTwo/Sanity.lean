@@ -1,0 +1,74 @@
+import WilmshurstColumnTwo.Statement
+
+set_option autoImplicit false
+
+/-!
+# Sanity of the statement
+
+* `wilmshurst_two`: Wilmshurst's value `3n − 2 + m(m − 1)` is `3n` in the column `m = 2`, so the
+  statement asks for `3n + 2` points.
+* `hyp_witness`: the hypotheses `3 ≤ n` and `n % 4 = 2` are satisfiable (`n = 6`, target `20`).
+* `bound_by_square`: the target `3n + 2` stays below the Bezout-type ceiling `n²` of the source
+  whenever `n ≥ 4`, so that ceiling does not exclude the statement at any `n ≡ 2 (mod 4)`,
+  `n ≥ 6`.
+* `valenceAtLeast_one_zero_one`, `not_valenceAtLeast_one_zero_two`: the predicate counts points
+  honestly: a polynomial of degree one plus a constant has one zero, never two.
+* `zeroSet_X_neg_X_infinite`: the degenerate object `z + conj(−z)` (equal degrees) vanishes on the
+  whole real line, so the finiteness clause of `ValenceAtLeast` is not void.
+-/
+
+namespace WilmshurstColumnTwo
+
+open Polynomial ComplexConjugate
+
+theorem wilmshurst_two (n : ℕ) (hn : 1 ≤ n) : wilmshurst n 2 = 3 * n := by
+  unfold wilmshurst; omega
+
+theorem hyp_witness : (3 : ℕ) ≤ 6 ∧ 6 % 4 = 2 ∧ wilmshurst 6 2 + 2 = 20 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  unfold wilmshurst; norm_num
+
+theorem bound_by_square (n : ℕ) (hn : 4 ≤ n) : wilmshurst n 2 + 2 ≤ n ^ 2 := by
+  rw [wilmshurst_two n (by omega)]
+  nlinarith
+
+theorem zeroSet_X_zero : zeroSet X 0 = {0} := by
+  ext z; simp [zeroSet]
+
+theorem valenceAtLeast_one_zero_one : ValenceAtLeast 1 0 1 := by
+  refine ⟨X, 0, natDegree_X, natDegree_zero, ?_, ?_⟩
+  · rw [zeroSet_X_zero]; exact Set.finite_singleton 0
+  · rw [zeroSet_X_zero, Set.ncard_singleton]
+
+theorem not_valenceAtLeast_one_zero_two : ¬ ValenceAtLeast 1 0 2 := by
+  rintro ⟨p, q, hp, hq, -, hk⟩
+  set r : ℂ[X] := p + C (conj (q.coeff 0)) with hr
+  have hrdeg : r.natDegree = 1 := by
+    rw [hr, natDegree_add_C, hp]
+  have hr0 : r ≠ 0 := by
+    intro h; rw [h, natDegree_zero] at hrdeg; exact absurd hrdeg (by norm_num)
+  have hsub : zeroSet p q ⊆ (r.roots.toFinset : Set ℂ) := by
+    intro z hz
+    have hqC : q = C (q.coeff 0) := eq_C_of_natDegree_eq_zero hq
+    simp only [zeroSet, Set.mem_ofPred_eq] at hz
+    rw [hqC, eval_C] at hz
+    simp only [Finset.mem_coe, Multiset.mem_toFinset]
+    rw [mem_roots hr0, IsRoot, hr, eval_add, eval_C]
+    exact hz
+  have hle : (zeroSet p q).ncard ≤ 1 := by
+    calc (zeroSet p q).ncard ≤ (r.roots.toFinset : Set ℂ).ncard :=
+          Set.ncard_le_ncard hsub (Finset.finite_toSet _)
+      _ = r.roots.toFinset.card := Set.ncard_coe_finset _
+      _ ≤ Multiset.card r.roots := Multiset.toFinset_card_le _
+      _ ≤ r.natDegree := card_roots' r
+      _ = 1 := hrdeg
+  omega
+
+theorem zeroSet_X_neg_X_infinite : (zeroSet X (-X)).Infinite := by
+  have hsub : Set.range ((↑) : ℝ → ℂ) ⊆ zeroSet X (-X) := by
+    rintro _ ⟨x, rfl⟩
+    simp [zeroSet, Complex.conj_ofReal]
+  exact Set.infinite_of_injective_forall_mem Complex.ofReal_injective
+    (fun x => hsub ⟨x, rfl⟩)
+
+end WilmshurstColumnTwo

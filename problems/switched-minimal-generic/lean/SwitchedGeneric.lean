@@ -1,0 +1,13 @@
+import SwitchedGeneric.Statement
+import SwitchedGeneric.Basic
+import SwitchedGeneric.Algebra
+import SwitchedGeneric.Block
+import SwitchedGeneric.Dynamics
+import SwitchedGeneric.Lower
+import SwitchedGeneric.Upper
+import SwitchedGeneric.Uniform
+import SwitchedGeneric.Analytic
+import SwitchedGeneric.Rank
+import SwitchedGeneric.Family
+import SwitchedGeneric.Main
+import SwitchedGeneric.Sanity
