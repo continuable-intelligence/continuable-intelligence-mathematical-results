@@ -83,8 +83,10 @@ jobs:
           persist-credentials: false
       - name: Reserve disk for the toolchain and Mathlib
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
-      - name: Reserve swap for the circulant copositivity proof
-        if: contains(matrix.projects, 'problems/circulant-copositive-six-parrilo/lean')
+      - name: Reserve swap for memory-intensive proof projects
+        if: >-
+          contains(matrix.projects, 'problems/circulant-copositive-six-parrilo/lean') ||
+          contains(matrix.projects, 'problems/exact-query-unbalance-eight/lean')
         run: |
           # ArcMaster peaked at 23.4 GiB in the standalone Lake build.
           swap_file="$RUNNER_TEMP/lean-build.swap"
@@ -118,8 +120,8 @@ jobs:
           manifest = json.loads((first / "lake-manifest.json").read_text())
           packages = first / manifest["packagesDir"]
 
-          def lake(project, *args):
-              subprocess.run(["lake", *args], cwd=project, check=True)
+          def lake(project, *args, env=None):
+              subprocess.run(["lake", *args], cwd=project, env=env, check=True)
 
           if any(dep["name"] == "mathlib" for dep in manifest["packages"]):
               lake(first, "exe", "cache", "get")
@@ -132,5 +134,10 @@ jobs:
                   local_packages = project / lock["packagesDir"]
                   local_packages.parent.mkdir(parents=True, exist_ok=True)
                   local_packages.symlink_to(packages, target_is_directory=True)
-              lake(project, "build")
+              build_env = None
+              if project.parent.name == "exact-query-unbalance-eight":
+                  build_env = dict(os.environ, LEAN_NUM_THREADS="2")
+                  # Build the largest module before the other independent cases.
+                  lake(project, "build", "+ExactUnbalanceEight.Base32", env=build_env)
+              lake(project, "build", env=build_env)
               print("::endgroup::", flush=True)

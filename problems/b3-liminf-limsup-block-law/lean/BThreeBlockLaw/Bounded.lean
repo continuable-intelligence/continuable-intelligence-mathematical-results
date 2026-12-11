@@ -10,7 +10,7 @@ open Finset Filter
 
 `sec`, `mem_sec`, `IsBThree.triple`, `IsBThree.unique`, `card_pow_le` and `ncard_eq` are copied
 from the published note on the lower limit of a B3 set (library BThreeLowerLimit), with the
-same definition of a `B₃` set; `isBoundedUnder_le` follows `isBoundedUnder` of the same published note. -/
+same definition of a `B₃` set; `isBoundedUnder_le` follows `isBoundedUnder` in that note. -/
 
 open Classical in
 /-- The elements of `A` between `1` and `N`. -/
