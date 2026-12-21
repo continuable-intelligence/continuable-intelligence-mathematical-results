@@ -1,0 +1,32 @@
+name = "CasasAlveroSupportF1"
+defaultTargets = ["CasasAlveroSupportF1", "CasasAlveroThreeTerm"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "CasasAlveroSupportF1"
+
+# byte-identical copies of the modules CasasAlveroThreeTerm.* (closure of ArchE)
+[[lean_lib]]
+name = "CasasAlveroThreeTerm"
+roots = ["CasasAlveroThreeTerm.Statement", "CasasAlveroThreeTerm.Sanity",
+  "CasasAlveroThreeTerm.Reduction", "CasasAlveroThreeTerm.Lines",
+  "CasasAlveroThreeTerm.NormalForm", "CasasAlveroThreeTerm.PrimeNormalForm",
+  "CasasAlveroThreeTerm.StrongPrime", "CasasAlveroThreeTerm.ResiduePlaces",
+  "CasasAlveroThreeTerm.Cover", "CasasAlveroThreeTerm.Classes", "CasasAlveroThreeTerm.GcdBound",
+  "CasasAlveroThreeTerm.CommonPrime", "CasasAlveroThreeTerm.CoverGap",
+  "CasasAlveroThreeTerm.SilentSupports", "CasasAlveroThreeTerm.SecondApprox",
+  "CasasAlveroThreeTerm.Last", "CasasAlveroThreeTerm.Arch", "CasasAlveroThreeTerm.Trans",
+  "CasasAlveroThreeTerm.LastProduct", "CasasAlveroThreeTerm.ArchTwo",
+  "CasasAlveroThreeTerm.ArchE"]
