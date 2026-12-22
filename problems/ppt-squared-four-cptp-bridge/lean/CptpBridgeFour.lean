@@ -1,8 +1,0 @@
-import CptpBridgeFour.Statement
-import CptpBridgeFour.ChoiTranspose
-import CptpBridgeFour.Psd
-import CptpBridgeFour.Sanity
-import CptpBridgeFour.Support
-import CptpBridgeFour.Congr
-import CptpBridgeFour.Normalize
-import CptpBridgeFour.Main
