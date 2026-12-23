@@ -5,14 +5,14 @@ import TridiscTetrablockParrott.SizeTwoAssembly
 /-!
 # `main_exact`: the least matrix size of a failure of rational dilation on `Ē` is `3`
 
-`3 ∈ S₀` is proved in `Main` (`three_mem_tetrablockFailureSizes`); no `m ≤ 2` lies in `S₀`, because a
+`Main` proves `3 ∈ S₀` (`three_mem_tetrablockFailureSizes`). No `m ≤ 2` lies in `S₀` because a
 commuting triple of `m × m` matrices with `m ≤ 2` that has `Ē` as a spectral set has `Ē` as a
 complete spectral set (`SizeTwo.isComplete_matrixTriple`). So `d₀(Ē) = 3`. `Statement` is
 unchanged; this theorem stands beside `main`.
 
 For the closed symmetrized tridisc `Γ₃` the same two facts give a bracket: every matrix size of a
 failure on `Γ₃` is at least `3` (`SizeTwo.isCompleteRationalSpectralSet_of_finrank_le_two` at
-`X = Γ₃ ∋ 0`), and `4` is such a size (the `4 × 4` triple of `Statement`). The least size for `Γ₃` is `3`
+`X = Γ₃ ∋ 0`), and size `4` works by the `4 × 4` triple of `Statement`. The minimum for `Γ₃` is `3`
 (`RowThree.isLeast_tridiscFailureSizes`).
 -/
 
@@ -49,7 +49,7 @@ theorem three_le_of_mem_tridiscFailureSizes : ∀ m ∈ tridiscFailureSizes, 3 �
     (by rw [finrank_euclideanSpace]; omega) (matrixTriple M) hc
     ⟨0, zero_mem_closedSymmetrizedTridisc⟩ hspec)
 
-/-- `4` is a matrix size of a failure on `Γ₃`: the triple `[[0, A_j], [0, 0]]` of `Statement`, written as
+/-- Failure on `Γ₃` in size `4` via the triple `[[0, A_j], [0, 0]]` of `Statement`, written as
 `4 × 4` block matrices indexed by `Fin 2 ⊕ Fin 2`. -/
 theorem four_mem_tridiscFailureSizes : 4 ∈ tridiscFailureSizes := by
   obtain ⟨hc, hs, hn, -, -⟩ := isFailureWitness_tridiscMatrices.{0, 0}

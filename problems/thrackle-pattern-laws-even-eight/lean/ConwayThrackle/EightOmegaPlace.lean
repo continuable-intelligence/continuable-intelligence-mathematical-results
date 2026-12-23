@@ -186,7 +186,7 @@ theorem omg_Pi_lt {hm : 3 ≤ m} {hn : 3 ≤ n} (P : Pattern (eight hm hn))
     · rfl
     · exact absurd ⟨t, hh⟩ h
 
-/-- **The place law** : one (K2) instance on a block cut, the places written as bits: `(1 - Π(k-1,x))
+/-- The place law : one (K2) instance on a block cut, the places written as bits: `(1 - Π(k-1,x))
  G(A_{k-1}) + Π(k,x) G(A_k) = bet(A_{k-1}) - bet(A_k)`, with the factor `1` at the neighbours
  `A_{x+1}` (`k = x+2`) and `A_{x-1}` (`k = x-1`) of the cut. -/
 theorem omg_place (hm : 3 ≤ m) (hn : 3 ≤ n) (P : Pattern (eight hm hn)) (hK : CondK2 P)

@@ -204,8 +204,8 @@ noncomputable def tN {k : ℕ} (P Q : MvPolynomial (Fin k) ℂ) (j : Fin k) : �
 noncomputable def bN {m : ℕ} (P Q : MvPolynomial (Fin (m + 2)) ℂ) : ℂ :=
   (coeff (Finsupp.single 0 2) P - tN P Q 0 * coeff (Finsupp.single 0 1) Q) / coeff 0 Q
 
-/-- **The order-two Schur condition of a weighted slice.** If `P(0) = 0 ≠ Q(0)` and the slice of `P / Q` through `s` is defined and bounded
-by one on the open disc, then `|t₂ s₂ + b s₁²| ≤ 1 − |t₁ s₁|²`. -/
+/-- Order-two Schur bound. If `P(0) = 0 ≠ Q(0)` and the weighted slice of `P / Q` through `s`
+is defined and bounded by one on the open disc, then `|t₂ s₂ + b s₁²| ≤ 1 − |t₁ s₁|²`. -/
 theorem slice_schur2 {m : ℕ} {P Q : MvPolynomial (Fin (m + 2)) ℂ} (hP0 : coeff 0 P = 0)
     (hQ0 : coeff 0 Q ≠ 0) {s : Fin (m + 2) → ℂ}
     (hQ : ∀ ζ ∈ ball (0 : ℂ) 1, eval (wactN ζ s) Q ≠ 0)

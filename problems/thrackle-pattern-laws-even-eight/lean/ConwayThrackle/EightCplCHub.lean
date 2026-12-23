@@ -3,7 +3,7 @@ import ConwayThrackle.EightCplCMirror
 set_option autoImplicit false
 
 /-!
-# The double-corner law: the double-corner instance at the hub, the first (K2) equation reading the hub rotation
+# Double-corner law at the hub: the first (K2) equation reading the hub rotation
 
 * `cplc_term_sub_F`, `cplc_term_sub_2`: one term at the hub cut when the second edge, or both edges,
   share an end with the cut (the mirrors of `term_hub_sub`).
@@ -108,7 +108,7 @@ def cplc_tau (P : Pattern (eight hm hn)) : ℤ :=
   if P.rot ((eight hm hn).tl (xfAlt_A0 hm n)) (xfAlt_A0 hm n) (xfAlt_B m hn (n - 1))
       (xfAlt_B m hn 0) = true then 1 else 0
 
-/-- The right side of the double-corner law along the cut `A_i`: the invariant of `ι_DC` and its three
+/-- The right side of the double-corner law along cut `A_i`: the invariant of `ι_DC` and its three
  hub terms. -/
 def cplc_IDC (P : Pattern (eight hm hn)) (i : Fin m) : ℤ :=
   selfInv P (.inl i) ((eight hm hn).tl (xfAlt_B m hn 1)) ((eight hm hn).tl (xfAlt_B m hn (n - 1)))
@@ -126,7 +126,7 @@ def cplc_IDC (P : Pattern (eight hm hn)) (i : Fin m) : ℤ :=
         (epsIn (eight hm hn) (xfAlt_B m hn 0) ((eight hm hn).tl (xfAlt_B m hn 1)))
         (epsOut (eight hm hn) (xfAlt_B m hn (n - 1)) ((eight hm hn).tl (xfAlt_B m hn (n - 1)))))
 
-/-- **The double-corner reading.** Along `A₀`, for every pattern on the eight with `n ≥ 5`: `k2Rhs P A₀
+/-- The double-corner reading. Along `A₀`, for every pattern on the eight with `n ≥ 5`: `k2Rhs P A₀
  ι_DC = ρ(B_{n-2}, b_{n-1}) - [τ]`. -/
 theorem cplc_dc_read (P : Pattern (eight hm hn)) (h5 : 5 ≤ n) :
     k2Rhs P (xfAlt_A0 hm n) ((eight hm hn).tl (xfAlt_B m hn 1))
@@ -145,7 +145,7 @@ theorem cplc_dc_read (P : Pattern (eight hm hn)) (h5 : 5 ≤ n) :
       ((eight hm hn).tl (xfAlt_B m hn (n - 1))) <;>
     simp [a, b, between, prec, block]
 
-/-- **The double-corner law.** Under `CondK2` and `Block P S T` (`S` the edges of `B`, `T` the edges of
+/-- The double-corner law. Under `CondK2` and `Block P S T` (`S` the edges of `B`, `T` the edges of
  `A`), `n ≥ 5`, an interior cut `A_i`: `ρ(B_{n-2}, b_{n-1}) - [τ] = cplc_IDC P i`. -/
 theorem cplc_dc (P : Pattern (eight hm hn)) {S T : Fin m ⊕ Fin n → Prop} (hK : CondK2 P)
     (hB : Block P S T) (hS : ∀ t, S (.inr t)) (hT : ∀ i, T (.inl i)) {i : Fin m}

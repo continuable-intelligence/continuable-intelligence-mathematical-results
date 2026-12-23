@@ -17,13 +17,13 @@ open Mat
   and the condition `SideK` at one name.
 * `side_of_reach` (the side condition from `SideK`): if `s star = 1` and `SideK` holds at every
   reachable name with the side condition, every reachable name has the side condition.
-* `depth_of_reach` (the cofactor bound from `SideK`, `B = 144`): under the same hypothesis every reachable
+* `depth_of_reach` (cofactor bound from `SideK`): under the same hypothesis every reachable
   name has `s U ≤ 144`.
 
 Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`); the case split
 `k = 1 ∨ k = 2 ∨ k = 3` in `side_child_prime` is on the fixed range of the even square law. -/
 
-/-- (the cofactor bound from the side condition, bound) At a name with the side condition both odd halves have cofactors at
+/-- Cofactor bound: at a name satisfying the side condition both odd halves have cofactors at
 most `144`. -/
 theorem side_child_le {ι : Type*} (N₀ : ℕ) (s ε : ι → ℤ) (x : ℕ → ι → ℤ)
     (X Y : ℕ → ι → ι) (Λ : Set (ι × ι × ℤ × ℤ)) (W : ℕ → ι → Mat) (U : ι)
@@ -216,7 +216,7 @@ theorem side_of_reach {ι : Type*} (N₀ : ℕ) (s ε : ι → ℤ) (x : ℕ →
     exact side_step_right N₀ s ε x X Y Λ W V hW hq hdet hs hε h7 hx hends hlam hprod hlink ih.1
       ih.2 fun r hr => (hK V hV ih r hr).2
 
-/-- (the cofactor bound from `SideK`, `B = 144`) Under the hypothesis of `side_of_reach` every name reached
+/-- (Cofactor bound from `SideK`) Under the hypothesis of `side_of_reach` every name reached
 from `star` by odd moves has `s U ≤ 144`. -/
 theorem depth_of_reach {ι : Type*} (N₀ : ℕ) (s ε : ι → ℤ) (x : ℕ → ι → ℤ)
     (X Y : ℕ → ι → ι) (Λ : Set (ι × ι × ℤ × ℤ)) (W : ℕ → ι → Mat) (star : ι)

@@ -141,7 +141,7 @@ theorem odd_of_isCoprime_two {a : ℤ} (h : IsCoprime a 2) : Odd a := by
     rcases Int.isUnit_iff.mp hu with h2 | h2 <;> norm_num at h2
   · exact ho
 
-/-- Arithmetic core of pure_three_half: the halves' even rows of a production with a pure half and a half
+/-- Arithmetic of pure_three_half: the halves' even rows of a production with a pure half and a half
 q divisible by three, linked by hlam (x_Q u = q x_P w), with 3 | w, violate the window. -/
 theorem three_core (q xP u xQ w : ℤ) (hq : 0 < q) (hxP : 0 < xP) (hu : 0 < u) (hxQ : 0 < xQ)
     (hw : 0 < w) (hP : 2 * (xP * u) < 5 * 1) (hQ : 2 * (xQ * w) < 5 * q) (h3 : (3 : ℤ) ∣ w)
@@ -160,7 +160,7 @@ theorem three_core (q xP u xQ w : ℤ) (hq : 0 < q) (hxP : 0 < xP) (hu : 0 < u) 
   have e4c : q * xP * (w * w) = q * (w * w) * xP := by ring
   linarith
 
-/-- Arithmetic core of twohalf_cascade: the halves' even rows of a production with halves 1 (P) and 2 (Q),
+/-- Arithmetic of twohalf_cascade: even rows of a production with halves 1 (P) and 2 (Q),
 linked by hlam (x_Q u = 2 x_P w) and by an odd link of denominator two. -/
 theorem two_core (xP u xQ w aP aQ c R : ℤ) (hxP : 0 < xP) (hu : 0 < u) (hxQ : 0 < xQ)
     (hw : 0 < w) (hP : 2 * (xP * u) < 5 * 1) (hQ : 2 * (xQ * w) < 5 * 2)

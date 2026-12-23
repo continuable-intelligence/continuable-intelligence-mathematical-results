@@ -209,7 +209,7 @@ def omg_esR {hm : 3 ≤ m} {hn : 3 ≤ n} (P : Pattern (eight hm hn)) (x : Fin m
   if P.sgn (.inr (prv l)) (.inl x) = P.sgn (.inr l) (.inl x)
     then -P.sgn (.inr l) (.inl x) else 0
 
-/-- **The edge-sum law** : on a pattern with (K2) whose A-edges see the B-edges as one block, for every
+/-- The edge-sum law : on a pattern with (K2) whose A-edges see the B-edges as one block, for every
  cut `A_x` off the hub and every vertex `b_l` off the hub, `Σ_{A_x <_{B_{l-1}} A_y} σ_{l-1}(y) +
  Σ_{A_y <_{B_l} A_x} σ_l(y) = -σ_l(x) [σ_{l-1}(x) = σ_l(x)]`, `σ_t(y) = sgn(B_t, A_y)`. -/
 theorem omg_edgeSum (hm : 3 ≤ m) (hn : 3 ≤ n) (P : Pattern (eight hm hn)) (hK : CondK2 P)
@@ -444,7 +444,7 @@ theorem omg_split {hm : 3 ≤ m} {hn : 3 ≤ n} (P : Pattern (eight hm hn)) (t :
       if_neg (fun h => hy (P.lt_dom _ _ _ h).2)]
     ring
 
-/-- **The segment law** : along the B-cycle the lower end of the segment of an A-edge off the hub drops
+/-- The segment law : along the B-cycle the lower end of the segment of an A-edge off the hub drops
  by the row sum, `low_l(x) = low_{l-1}(x) - S_{l-1}` for `l ≠ 0`; so `h(x) = low_t(x) + S_0 + ... +
  S_{t-1}` is one height for all `t`. -/
 theorem omg_segment (hm : 3 ≤ m) (hn : 3 ≤ n) (P : Pattern (eight hm hn)) (hK : CondK2 P)
@@ -479,7 +479,7 @@ theorem omg_malNo_blockAB : Block MalNo.T xfc_T xfc_S := by
   revert i t s j
   decide
 
-/-- **The edge-sum law separates the vertex sums from (K2)**: the table `MalNo.T` (`GenMalNo`), which
+/-- The edge-sum law separates the vertex sums from (K2): the table `MalNo.T` (`GenMalNo`), which
  meets every per-vertex instance (`malNo_vertex`, `malNo_vertex'`) and whose A-edges see the B-edges
  as one block (`omg_malNo_blockAB`, the block hypothesis of `omg_edgeSum`), breaks the edge-sum law
  at the cut `A_1` and the vertex `b_1`. -/

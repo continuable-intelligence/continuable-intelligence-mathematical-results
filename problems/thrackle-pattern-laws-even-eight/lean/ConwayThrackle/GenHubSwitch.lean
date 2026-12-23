@@ -100,7 +100,7 @@ theorem hub_path' (A : GCycle G n) (hA : Directed A) (B : GCycle G m) (hB : Dire
 
 variable (P : Pattern G) (A : GCycle G n) (B : GCycle G m) {i₀ : Fin n} {j₀ : Fin m} {r : E}
 
-/-- **The adjacent-pair law at the hub switch, `c = B_{j₀}` first on `r`** (path `A_{i₀-2} → A_{i₀-1} →
+/-- The adjacent-pair law at the hub switch, `c = B_{j₀}` first on `r` (path `A_{i₀-2} → A_{i₀-1} →
  B_{j₀}`). -/
 theorem hub_switch_first (hK : CondK2 P) (hA : Directed A) (hB : Directed B)
     (hAB : ∀ k t, A.a k ≠ B.a t) (hh : A.v i₀ = B.v j₀)
@@ -116,7 +116,7 @@ theorem hub_switch_first (hK : CondK2 P) (hA : Directed A) (hB : Directed B)
   obtain ⟨h1, h2, h3, h4⟩ := hub_path A hA B hB hh
   exact apl_first P hK h1 h2 h3 h4 ia ib ic (hAB _ _) hca hcb
 
-/-- **The adjacent-pair law at the hub switch, `c = B_{j₀}` last on `r`** (path `A_{i₀-2} → A_{i₀-1} →
+/-- The adjacent-pair law at the hub switch, `c = B_{j₀}` last on `r` (path `A_{i₀-2} → A_{i₀-1} →
  B_{j₀}`). -/
 theorem hub_switch_last (hK : CondK2 P) (hA : Directed A) (hB : Directed B)
     (hAB : ∀ k t, A.a k ≠ B.a t) (hh : A.v i₀ = B.v j₀)
@@ -132,7 +132,7 @@ theorem hub_switch_last (hK : CondK2 P) (hA : Directed A) (hB : Directed B)
   obtain ⟨h1, h2, h3, h4⟩ := hub_path A hA B hB hh
   exact apl_last P hK h1 h2 h3 h4 ia ib ic (hAB _ _) hac hbc
 
-/-- **The adjacent-pair law at the hub switch, `c = B_{j₀+1}` first on `r`** (path `A_{i₀-1} → B_{j₀} →
+/-- The adjacent-pair law at the hub switch, `c = B_{j₀+1}` first on `r` (path `A_{i₀-1} → B_{j₀} →
  B_{j₀+1}`). -/
 theorem hub_switch_first' (hK : CondK2 P) (hA : Directed A) (hB : Directed B)
     (hAB : ∀ k t, A.a k ≠ B.a t) (hh : A.v i₀ = B.v j₀)
@@ -148,7 +148,7 @@ theorem hub_switch_first' (hK : CondK2 P) (hA : Directed A) (hB : Directed B)
   obtain ⟨h1, h2, h3, h4⟩ := hub_path' A hA B hB hh
   exact apl_first P hK h1 h2 h3 h4 ia ib ic (hAB _ _) hca hcb
 
-/-- **The adjacent-pair law at the hub switch, `c = B_{j₀+1}` last on `r`** (path `A_{i₀-1} → B_{j₀} →
+/-- The adjacent-pair law at the hub switch, `c = B_{j₀+1}` last on `r` (path `A_{i₀-1} → B_{j₀} →
  B_{j₀+1}`). -/
 theorem hub_switch_last' (hK : CondK2 P) (hA : Directed A) (hB : Directed B)
     (hAB : ∀ k t, A.a k ≠ B.a t) (hh : A.v i₀ = B.v j₀)

@@ -193,7 +193,7 @@ theorem pinchHept_not_condK2 : ¬ Gen.CondK2 pinchHept := by
   revert k
   decide
 
-/-- It changes two ingredients. The leg of `A₅` at `a₅` meets every edge (`A₅` is adjacent to the cut
+/-- Two terms change. The leg of `A₅` at `a₅` meets every edge (`A₅` is adjacent to the cut
  edge `A₀`), so the term of `(A₁, A₅)` becomes `sgn(e₁, e₅) = -1` where it was `0` (`e₁` comes after
  `e₀` along `e₅`). The end of `A₅` moves from the right side to the corner `x`; both lie inside the
  arc from `E(A₁, a₂)` (corner `y`) to `E(A₂, a₂)` (left side), so the right-hand side does not

@@ -10,15 +10,15 @@ open Mat
 
 * `size_lo`, `size_hi`: the two integer cores of a size law (`K ≥ 7`, `ε = ± 1`).
 * `fold_b_equal`: the reversed end of a production whose halves have equal cofactors.
-* `y_half_a_window` (the risk of `N0Block`): at a production with equal cofactors of the name and its
+* `y_half_a_window` (risk of `N0Block`): at a production with equal cofactors of the name and its
   halves, the end window of the name at the level `2 n + β` gives the same window of the lower left
   entry of the Y-half at the level `n`, for every `n ≥ 1`: the recursion
   `b V (2 n + β) = 7 ^ (β + n) a (Y β V) (n) - ε` is level-free (the growth `7 ^ n` cancels).
 * `y_half_a_window_one`: the same below a name of cofactor `3` with halves of cofactor `1`.
-* `Win`, `N0Block`: the block `N0Block` of exact level equations of the 3-block of the tuple C_C below a
+* `Win`, `N0Block`: exact level equations `N0Block` for the 3-block of the tuple C_C below a
   gap half `P` (q-laws, reversed ends, a determinant, end windows of every entry named), at every
   level `n ≥ N`.
-* `n0Block_of_sys`: `N0Block` is necessary: every system with that 3-block satisfies `N0Block (N₀ + 1)`.
+* `n0Block_of_sys`: every system with that 3-block satisfies `N0Block (N₀ + 1)`.
 
 Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
 
@@ -63,7 +63,7 @@ theorem fold_b_equal {ι : Type*} (N₀ : ℕ) (s ε : ι → ℤ) (x : ℕ → 
   rw [hdet n hn, hX, hY, ← hF] at hb
   linear_combination hb
 
-/-- (Risk of `N0Block`, equal cofactors) The recursion `b V (2 n + β) = 7 ^ (β + n) a (Y β V) (n) - ε`
+/-- (Equal cofactors in `N0Block`) The recursion `b V (2 n + β) = 7 ^ (β + n) a (Y β V) (n) - ε`
 carries the end window of `V` at the level `2 n + β` to the same window of the lower left entry
 of the Y-half at the level `n`: the growth `7 ^ n` cancels (level-free). -/
 theorem y_half_a_window {ι : Type*} (N₀ : ℕ) (s ε : ι → ℤ) (x : ℕ → ι → ℤ)
@@ -104,7 +104,7 @@ theorem y_half_a_window {ι : Type*} (N₀ : ℕ) (s ε : ι → ℤ) (x : ℕ �
   · have := size_hi K (a - 6 * s V * 7 ^ m) (ε (Y β V)) hK (hε _) (by rw [hsucc] at e2; nlinarith)
     rw [hsucc]; linarith
 
-/-- (Risk of `N0Block`, halves of cofactor one below a parent of cofactor three) The same transfer at a
+/-- (Risk of `N0Block`, unit cofactors below a parent of cofactor three) The same transfer at a
 production `β` of a name `V` with `s V = 3` and halves of cofactor `1`: the lower left entry of
 the Y-half lies in the end window of cofactor `1` at every level `n ≥ 1`. -/
 theorem y_half_a_window_one {ι : Type*} (N₀ : ℕ) (s ε : ι → ℤ) (x : ℕ → ι → ℤ)

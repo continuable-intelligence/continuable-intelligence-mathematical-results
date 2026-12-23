@@ -129,7 +129,7 @@ theorem malNo_rho0 :
       T.rot (cB.v 0) (cA.a (prv 0)) (cB.a (prv 0)) (cB.a 0) = true := by
   decide
 
-/-- **The alternating sum along B on `T`** for every cut `B_j` off the hub (the conclusion of `mal`). -/
+/-- The alternating sum along B on `T` for every cut `B_j` off the hub (the conclusion of `mal`). -/
 theorem malNo_mal : ∀ j : Fin 6, j ≠ 0 → nxt j ≠ 0 →
     ∑ t : Fin 6, (if t = j then 0 else Gen.lamB T (cB.a j) cA.a (cB.a t)) =
       ∑ t : Fin 6, (if nxt t = j ∨ t = j ∨ t = nxt j then 0 else
@@ -159,7 +159,7 @@ theorem malNo_vertex' : ∀ i x : Fin 6, i ≠ 0 → nxt i ≠ 0 → x ≠ i →
         + Gen.sideAlt T (cA.a i) cB.a (Gen.legEnd T (cA.a i) (cA.a x) (cA.v x)) := by
   decide
 
-/-- **The regime law is never contradicted on `T`**: for every cut off the hub neither the regime "cut
+/-- The regime law is never contradicted on `T`: for every cut off the hub neither the regime "cut
  last on every edge" nor "cut first on every edge" holds, on either cycle. -/
 theorem malNo_regimes : ∀ j : Fin 6, j ≠ 0 → nxt j ≠ 0 →
     ¬ (∀ k l : Fin 6, G8.Indep (cA.a k) (cA.a l) → T.lt (cA.a k) (cA.a l) (cB.a j) = true) ∧
@@ -189,7 +189,7 @@ instance (a b c r : Fin 6 ⊕ Fin 6) : Decidable (F2Inst a b c r) := by
 theorem malNo_apl_inst : ∀ a b c r : Fin 6 ⊕ Fin 6, F2Inst a b c r → aplL a c r = aplR a b c r := by
   decide
 
-/-- **The adjacent-pair law on `T` off the two hub-switch paths**: at every directed path `a → b → c`
+/-- The adjacent-pair law on `T` off the two hub-switch paths: at every directed path `a → b → c`
  with all three edges independent of `r`, except `(A₄, A₅, B₀; A₁)` and `(B₄, B₅, A₀; B₁)`. -/
 theorem malNo_apl (a b c r : Fin 6 ⊕ Fin 6) (h1 : G8.hd a = G8.tl b) (h2 : G8.hd b = G8.tl c)
     (ia : G8.Indep a r) (ib : G8.Indep b r) (ic : G8.Indep c r) (hac : a ≠ c)
@@ -198,13 +198,13 @@ theorem malNo_apl (a b c r : Fin 6 ⊕ Fin 6) (h1 : G8.hd a = G8.tl b) (h2 : G8.
     aplL a c r = aplR a b c r :=
   malNo_apl_inst a b c r ⟨h1, h2, ia, ib, ic, hac, n1, n2⟩
 
-/-- **The adjacent-pair law fails on `T` at the two hub-switch paths**: left side `0`, right side `-1`. -/
+/-- On `T` both hub-switch paths violate the adjacent-pair law: left side `0`, right side `-1`. -/
 theorem malNo_apl_fail :
     aplL (.inl 4) (.inr 0) (.inl 1) = 0 ∧ aplR (.inl 4) (.inl 5) (.inr 0) (.inl 1) = -1 ∧
       aplL (.inr 4) (.inl 0) (.inr 1) = 0 ∧ aplR (.inr 4) (.inr 5) (.inl 0) (.inr 1) = -1 := by
   decide
 
-/-- `T` is not a (K)-pattern: the adjacent-pair law (`adjacent_pair_law`) fails at `(A₄, A₅, B₀; A₁)`. -/
+/-- `T` fails (K): the adjacent-pair law (`adjacent_pair_law`) fails at `(A₄, A₅, B₀; A₁)`. -/
 theorem malNo_not_condK2 : ¬ Gen.CondK2 T := by
   intro hK
   have k := Gen.adjacent_pair_law T hK (a := .inl 4) (b := .inl 5) (c := .inr 0) (r := .inl 1)

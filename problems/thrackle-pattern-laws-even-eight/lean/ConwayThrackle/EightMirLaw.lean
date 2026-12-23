@@ -186,7 +186,7 @@ theorem jmir_condK (P : Pattern G) (hK : CondK P) : CondK (jmir_pat P) := by
 
 end Dec
 
-/-- **The mirror exclusion from the touching exclusion on F**: the mirror sends a (K)-pattern with `β₁
+/-- The mirror exclusion from the touching exclusion on F: the mirror sends a (K)-pattern with `β₁
  = β₂ = true` on an F-eight to a (K)-pattern with `ρ₀` on the same eight. -/
 theorem jmir_of_O10F (h : xfc_O10F) : xfc_MIR := by
   intro p q hp hq hF P hK h1 h2

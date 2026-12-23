@@ -5,7 +5,7 @@ import ConwayThrackle.GenEight
 set_option autoImplicit false
 
 /-!
-# The figure-eight question: the block exclusion at the touching rotation, the block property, the hub parity, EightQuestion
+# Figure-eights: block exclusion at the touching rotation, block property, hub parity, EightQuestion
 
 Setting: the figure-eight `Glue.eight hm hn` (the cycle `A` = the `inl` edges, the cycle `B` = the
 `inr` edges, hub `a₀ = b₀`), `S` the edges of `B`, `T` the edges of `A`, the family `F = {(p, q) : 3
@@ -13,7 +13,7 @@ Setting: the figure-eight `Glue.eight hm hn` (the cycle `A` = the `inl` edges, t
 A₀)` and `β₂ = rot(h; A_{m-1}, B₀, A₀)`; `ρ₀` is `β₁ = false ∧ β₂ = false` (the form of
 `Glue.glue_rot_rho0`).
 
-* `xfc_CPLC` : the block exclusion at the touching rotation with the hypothesis `CondK` (the stronger form of the block exclusion at the touching rotation, with `CondK2`, (c) and the span of the
+* `xfc_CPLC`: block exclusion at touching under `CondK` (the form with `CondK2`, (c) and the span of
   cross per-vertex family, implies it: all three are consequences of `CondK`).
 * `xfc_BLK` : a (K)-pattern on an F-eight with `ρ₀` is a block table.
 * `xfc_MIR` : no (K)-pattern on an F-eight has both hub bits `true`.
@@ -71,7 +71,7 @@ rotation from `A_{m-1}` to `A₀`. -/
 def xfc_rho0 (hm : 3 ≤ m) (hn : 3 ≤ n) (P : Pattern (eight hm hn)) : Prop :=
   xfc_b1 hm hn P = false ∧ xfc_b2 hm hn P = false
 
-/-- **The hub parity on an even-even eight.** For every (K)-pattern on `Glue.eight (2p) (2q)` the two
+/-- The hub parity on an even-even eight. For every (K)-pattern on `Glue.eight (2p) (2q)` the two
  hub bits agree: either `ρ₀` or both hub edges of `B` on the arc (the figure-eight law, `(2p)(2q) -
  4` even). -/
 theorem xfc_hub_par {p q : ℕ} (hp : 3 ≤ 2 * p) (hq : 3 ≤ 2 * q) (P : Pattern (eight hp hq))
@@ -104,26 +104,26 @@ theorem xfc_hub_par {p q : ℕ} (hp : 3 ≤ 2 * p) (hq : 3 ≤ 2 * q) (P : Patte
 
 end Eight
 
-/-- **The block exclusion at the touching rotation**: no (K)-pattern on an F-eight with `ρ₀` is a block
+/-- The block exclusion at the touching rotation: no (K)-pattern on an F-eight with `ρ₀` is a block
  table. -/
 def xfc_CPLC : Prop :=
   ∀ (p q : ℕ) (hp : 3 ≤ 2 * p) (hq : 3 ≤ 2 * q), xfc_F p q →
     ∀ P : Pattern (eight hp hq), CondK P → BlockTable P xfc_S xfc_T → xfc_rho0 hp hq P → False
 
-/-- **The block property**: every (K)-pattern on an F-eight with `ρ₀` is a block table (`S` the edges
+/-- The block property: every (K)-pattern on an F-eight with `ρ₀` is a block table (`S` the edges
  of `B`, `T` the edges of `A`). -/
 def xfc_BLK : Prop :=
   ∀ (p q : ℕ) (hp : 3 ≤ 2 * p) (hq : 3 ≤ 2 * q), xfc_F p q →
     ∀ P : Pattern (eight hp hq), CondK P → xfc_rho0 hp hq P → BlockTable P xfc_S xfc_T
 
-/-- **The mirror exclusion**: no (K)-pattern on an F-eight has both hub edges of `B` on the arc of the
+/-- The mirror exclusion: no (K)-pattern on an F-eight has both hub edges of `B` on the arc of the
  rotation from `A_{m-1}` to `A₀`. -/
 def xfc_MIR : Prop :=
   ∀ (p q : ℕ) (hp : 3 ≤ 2 * p) (hq : 3 ≤ 2 * q), xfc_F p q →
     ∀ P : Pattern (eight hp hq), CondK P → xfc_b1 hp hq P = true → xfc_b2 hp hq P = true →
       False
 
-/-- **The touching exclusion on F**, read on `Glue.eight`: no (K)-pattern on an F-eight with `ρ₀`. -/
+/-- The touching exclusion on F, read on `Glue.eight`: no (K)-pattern on an F-eight with `ρ₀`. -/
 def xfc_O10F : Prop :=
   ∀ (p q : ℕ) (hp : 3 ≤ 2 * p) (hq : 3 ≤ 2 * q), xfc_F p q →
     ∀ P : Pattern (eight hp hq), CondK P → xfc_rho0 hp hq P → False
@@ -138,7 +138,7 @@ theorem xfc_O10F_iff : xfc_O10F ↔ xfc_CPLC ∧ xfc_BLK := by
   · rintro ⟨hC, hB⟩ p q hp hq hF P hK hρ
     exact hC p q hp hq hF P hK (hB p q hp hq hF P hK hρ) hρ
 
-/-- **The consumer half of the figure-eight question.** the block exclusion at the touching rotation,
+/-- The consumer half of the figure-eight question. the block exclusion at the touching rotation,
  the block property and the mirror exclusion give `EightQuestion p q` for every `(p, q) ∈ F`. -/
 theorem xfc_eightQuestion_of_cplC (hC : xfc_CPLC) (hB : xfc_BLK) (hM : xfc_MIR) :
     ∀ (p q : ℕ) (h1 : 3 ≤ p) (h2 : 3 ≤ q), 9 ≤ p + q →

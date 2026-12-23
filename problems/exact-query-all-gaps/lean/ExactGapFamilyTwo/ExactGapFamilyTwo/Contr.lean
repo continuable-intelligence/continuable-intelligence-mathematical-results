@@ -5,7 +5,7 @@ import Mathlib
 
 For `m = 2k + 2` let `M(s) = (s + m) ∏_{j=1}^{k} (s² - 4 j²)` (the polynomial `L(s) / s`, `L` with
 the roots `-m, -m + 2, …, m - 2`), `P = ∏_{j=1}^{k} (1 + 4 j²)` and
-`W(s) = (-1)^k P (s - m) ((m² - 1) s - 2 m) / (1 + m²)` (the remainder term of the row: `W(i) = -L(i)`, `W(m) = 0`). The closed row is
+`W(s) = (-1)^k P (s - m) ((m² - 1) s - 2 m) / (1 + m²)`. Here `W(i) = -L(i)` and `W(m) = 0`.
 `ρ₂(s) = κ (s M(s) + W(s)) / (1 + s²)`, `ρ₁(s) = κ M(s) - s ρ₂(s)`, `κ = (1 + m²) / (m M(m))`.
 
 Main results:

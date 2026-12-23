@@ -25,7 +25,7 @@ namespace ConwayThrackle.Gen.EightHub
 
 open ConwayThrackle.Gen ConwayThrackle.Glue
 
-/-- **Telescoping.** The alternating sum of the differences `a(y-1) - b(y)`: every interior index `t`
+/-- Telescoping. The alternating sum of the differences `a(y-1) - b(y)`: every interior index `t`
  enters with its `a`-term (from `y = t+1`) and its `b`-term (from `y = t`) under one coefficient
  `(-1)^{t+1}`. -/
 theorem xfAlt_telescope (a b : ℕ → ℤ) {M : ℕ} (hM : 3 ≤ M) :
@@ -216,7 +216,7 @@ theorem xfAlt_sum_of_hub {m n : ℕ} {hm : 3 ≤ m} {hn : 3 ≤ n} (P : Pattern 
     show n - 2 - 1 = n - 3 by omega]
   ring
 
-/-- **The alternating hub sum.** The alternating sum of the hub equations `(b₁, b_y)`, `3 ≤ y ≤ n - 2`,
+/-- The alternating hub sum. The alternating sum of the hub equations `(b₁, b_y)`, `3 ≤ y ≤ n - 2`,
  on the eight with `n` even, under `CondK2` and `Block P S T`: `Σ (-1)^y (I + H)(b₁, b_y) = -ρ(B₂,
  b₃) - ρ(B_{n-2}, b_{n-2}) + Σ_{t=3}^{n-3} (-1)^{t+1} π(t)`. -/
 theorem xfAlt_sum {m n : ℕ} {hm : 3 ≤ m} {hn : 3 ≤ n} (P : Pattern (eight hm hn))

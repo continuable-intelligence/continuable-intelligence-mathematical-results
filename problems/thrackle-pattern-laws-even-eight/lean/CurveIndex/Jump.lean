@@ -354,7 +354,7 @@ theorem exists_bridge (hγ : ContinuousOn γ (Icc 0 1)) {t₀ : ℝ} {v w : ℂ}
       _ = |cross v w| / 2 * |h| := by ring
   nlinarith [mul_pos hhpos hc]
 
-/-- If `γ` has derivative `v` at `t₀` and `σ` has derivative `w` at `s₀`, with `cross v w ≠ 0` (`v, w`
+/-- If `γ'(t₀) = v` and `σ'(s₀) = w` exist and `cross v w ≠ 0` (`v, w`
  linearly independent), then the index about the end of `σ` exceeds the index about its start by
  `sign (cross v w)`. -/
 theorem ind_jump (hγ : ContinuousOn γ (Icc 0 1)) (hcl : γ 0 = γ 1) {t₀ : ℝ}

@@ -191,7 +191,7 @@ theorem cycInd_corner_y_arrive {s₁ s ε ε₁ p₂ : ℝ} (hs₁ : s₁ ∈ Io
       (try split_ifs) <;>
       first | (norm_num; done) | (exfalso; linarith)
 
-/-- Then for every position `p₂` in the gap `(1, 2)` of `y`, `ind Â (ρ s + ε h i ρ'(s)) = W h - [kpos s
+/-- For every position `p₂` in the gap `(1, 2)` of `y`, `ind Â (ρ s + ε h i ρ'(s)) = W h - [kpos s
  ε ∈ (kpos s₁ ε₁, p₂)]` at every interior `s ≠ s₁`. -/
 theorem hat_ind_sides_corner_arrive {ℓ₁ ℓ₂ ρ : ℝ → ℂ} {s₁ : ℝ}
     (hℓ₁ : ContinuousOn ℓ₁ (Icc 0 1)) (hℓ₂ : ContinuousOn ℓ₂ (Icc 0 1))

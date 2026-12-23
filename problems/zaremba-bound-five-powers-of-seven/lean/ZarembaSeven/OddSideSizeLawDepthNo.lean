@@ -11,7 +11,7 @@ three `3`, at `A'`, `β = 0` the forced `(1, 1)`); `n1Block_of_sys` (OddSideSize
 `N1Block` necessary.
 
 What it refutes: the approach "`SideK` through `N1Block`" (the necessary block of depth three does
-not exclude C_C). What it does not refute: `SideK`, the cofactor bound, or the question. Companion of `n0Block_sat`
+not exclude C_C). It leaves `SideK`, the cofactor bound and the question intact. As in `n0Block_sat`
 (OddSideSizeLawNo) one depth further.
 
 decide sites: none (no `decide`, no `interval_cases`, no `native_decide`).

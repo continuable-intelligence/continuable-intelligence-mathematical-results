@@ -4,11 +4,11 @@ import ExactGapFamilyTwo.Assembly
 # Assembly around `d = 6`: `Statement` from the base `GS(6)` and the three D-rows for `d ≥ 7`
 
 The split of `GS(d)` into the three degree-two rows `ESD_2(d)`, `ESD_1(d - 2)`, `ESD_0(d - 4)` on
-one weight (ESplit.lean) is not available at `d = 6`. Here `d = 6` enters as one base `GS(6)`, like `G(5)`, and the split is
+one weight (ESplit.lean) is unavailable at `d = 6`. Use `GS(6)` as a base like `G(5)`. The split is
 used for `d ≥ 7` only.
 
-The hypotheses of `statement_of_GS6_ESD_q` are the subjects of the implication, not premises of `Statement`; `esd7_hyp_witness_q` is a
-regression guard on one fixed degenerate instance (`f` constant), with `gs_hyp_witness` for `GS(6)`.
+The premises of `statement_of_GS6_ESD_q` belong to the implication, not to `Statement`.
+`esd7_hyp_witness_q` checks one fixed constant `f`, with `gs_hyp_witness` for `GS(6)`.
 -/
 
 set_option autoImplicit false

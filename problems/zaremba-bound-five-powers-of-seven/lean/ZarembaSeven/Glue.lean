@@ -173,7 +173,7 @@ theorem middle_word_wall (w m w₂ : List ℕ) (c c₂ : ℕ) (hc : 1 ≤ c) (hc
       · exact n1 h'
     · exact n2 h
 
-/-- The middle-word wall in the form of the bound: no middle word with letters between one and five glues two pure
+/-- The middle-word bound: no middle word with letters from one to five glues two pure
 powers of seven `7 ^ c`, `7 ^ c₂` into `7 ^ (c + c₂ + 1)`. -/
 theorem middle_word_wall_letters (w m w₂ : List ℕ) (c c₂ : ℕ) (hc : 1 ≤ c) (hc₂ : 1 ≤ c₂)
     (hw : Pos w) (hm : Letters m) (hw₂ : Pos w₂) (hm0 : m ≠ [])

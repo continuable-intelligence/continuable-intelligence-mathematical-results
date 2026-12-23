@@ -18,7 +18,7 @@ open Mat
   forward end of the name at the level `2 n + β` gives the same window of the forward end of the
   X-half at the level `n` (the Y-halves are `y_half_a_window`).
 
-* `HalfData`, `halfOf`, `DigitA`, `DigitB`, `N1Block`: the block `N1Block` = `N0Block` + the digit laws
+* `HalfData`, `halfOf`, `DigitA`, `DigitB`, `N1Block`: `N1Block` = `N0Block` + the digit laws
   of the productions of `X0A`, `Y0A`, `Y1A`, `A`, `A'` + the determinants of `A`, `A'` + the
   window of the forward end of `A`; `digitA_of_sys`, `digitB_of_sys`, `n1Block_of_sys`: `N1Block`
   is necessary in every system carrying the 3-block of C_C.
@@ -248,7 +248,7 @@ theorem n1Block_of_sys {ι : Type*} (N₀ : ℕ) (s ε : ι → ℤ) (x : ℕ �
     rw [hP] at hw
     exact hw
 
-/-- (Construction side: `N1Block` is strictly stronger than `N0Block`) The uniform solution `blkA` of
+/-- (`N1Block` is strictly stronger than `N0Block`) The uniform solution `blkA` of
 `N0Block` (`n0Block_sat`) meets no digit law DigitA, for any half cofactors and signs: its
 digit at the place `n` of the level `2 n` is `0`. -/
 theorem not_digitA_blkA (N : ℕ) (d : HalfData) (f : ℕ → ℕ → ℤ) : ¬ DigitA N 3 d blkA f := by

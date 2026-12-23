@@ -58,7 +58,7 @@ def sideA : Fin 6 ⊕ Fin 10 → Bool
   | .inl _ => true
   | .inr _ => false
 
-/-- The block of a crossing `f` along `e`: on an edge of even index the self crossings (block `0`) come
+/-- The block of crossing `f` on `e`: on an edge of even index the self crossings (block `0`) come
  before the cross crossings (block `1`), on an edge of odd index after. -/
 def cls (e f : Fin 6 ⊕ Fin 10) : ℕ :=
   if sideA f = sideA e then (if par e = 0 then 0 else 1) else (if par e = 0 then 1 else 0)
@@ -230,7 +230,7 @@ theorem sys_families : Families TN := by
   unfold Families F2Ok
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
-/-- **The alternating sum along B on `TN`** at every cut `B_j` off the hub (the conclusion of `mal`). -/
+/-- The alternating sum along B on `TN` at every cut `B_j` off the hub (the conclusion of `mal`). -/
 theorem sys_mal : ∀ j : Fin 10, j ≠ 0 → nxt j ≠ 0 →
     ∑ t : Fin 10, (if t = j then 0 else Gen.lamB TN (cB.a j) cA.a (cB.a t)) =
       ∑ t : Fin 10, (if nxt t = j ∨ t = j ∨ t = nxt j then 0 else

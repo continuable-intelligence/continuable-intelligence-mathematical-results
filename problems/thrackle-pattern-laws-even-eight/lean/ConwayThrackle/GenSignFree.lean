@@ -28,7 +28,7 @@ open ConwayThrackle.MalNo
 def flp (e f : Fin 6 ⊕ Fin 6) : Bool :=
   (e == .inl 0 && f == .inr 4) || (e == .inr 4 && f == .inl 0)
 
-/-- **The table `T'`**: `T` with the pair `(A_0, B_4)` of cross signs negated; orders and rotations are
+/-- The table `T'`: `T` with the pair `(A_0, B_4)` of cross signs negated; orders and rotations are
  those of `T`. -/
 def T' : Gen.Pattern G8 :=
   { T with

@@ -6,7 +6,7 @@ import ExactGapFamilyTwo.Fast
 `H(4) = E_1(4)` (`Virtual.lean`): on the six signs of `{p, q} ∪ C` (`|C| = 4`) against a
 reference `r`, with the promise that `x_p`, `x_q` do not both differ from `x_r`, decide whether
 exactly one sign differs from `x_r`, with `4` queries. The certificate `H4Fast` (4 steps, 7
-queried indices, 48 patterns) is an exact certificate (exact facial reduction and a rational point of
+queried indices, 48 patterns) is exact (exact facial reduction and a rational point of
 the reduced problem), packed into integer rows (common
 denominator per step, zigzag codes in base `2 ^ W`). Its checks are `decide +kernel` on this one
 fixed certificate; `chainOK_of_fast` (`Fast.lean`) turns the fast check into `chainOK`, and

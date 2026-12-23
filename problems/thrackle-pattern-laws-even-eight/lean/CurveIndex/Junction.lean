@@ -141,7 +141,7 @@ theorem exists_normal_cone {ρ : ℝ → ℂ} (hρ : ContDiff ℝ 1 ρ) {s₀ : 
   rw [hddef] at h9
   linarith
 
-/-- **The junction at an interior end `P = ρ s_P` of the piece.** Let `γ` be a closed curve, `ρ` a `C¹`
+/-- The junction at an interior end `P = ρ s_P` of the piece. Let `γ` be a closed curve, `ρ` a `C¹`
  arc injective on `[0, 1]` with nowhere vanishing derivative, `s_P ∈ (0, 1)`, and `ε, σ ∈ {1, -1}`.
  Suppose that near `P` every point of `γ` is a point `ρ s` with `σ (s - s_P) ≥ 0` (the piece) or
  lies in the cone `θ ‖z - P‖ ≤ ε · cross ρ'(s_P) (z - P)` (the leg). Then for every small `δ > 0`

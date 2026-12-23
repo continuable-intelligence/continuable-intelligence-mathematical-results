@@ -430,7 +430,7 @@ theorem cnd_mem {r z w e f : Fin n} (her : RankParity.Indep e r) (hfr : RankPari
     lpar T hn r e z f ∈ Ioo (0 : ℝ) 1 ∧ lpar T hn r f w e ∈ Ioo (0 : ℝ) 1 :=
   ⟨lpar_mem T hn hT her c.1 hfr hz c.2.1, lpar_mem T hn hT hfr (indep_swap c.1) her hw c.2.2⟩
 
-/-- **Meeting of the two paths**: every common point of `pth r f₁ f₂ w` and `pth r e₁ e₂ z` is one of
+/-- Meeting of the two paths: every common point of `pth r f₁ f₂ w` and `pth r e₁ e₂ z` is one of
  the four crossings counted by `term`. -/
 theorem pth_meet {r z w e₁ e₂ f₁ f₂ : Fin n} (H : SideCase r z w e₁ e₂ f₁ f₂) {s t : ℝ}
     (hs : s ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc (0 : ℝ) 1)

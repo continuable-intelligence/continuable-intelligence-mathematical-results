@@ -69,7 +69,7 @@ theorem not_condTK_of_not_condK [DecidableEq V] [DecidableEq E] (h : ¬ ∃ P : 
     ¬ ∃ P : Pattern G, CondT P ∧ CondK P :=
   fun ⟨P, _, hK⟩ => h ⟨P, hK⟩
 
-/-- **Sec. 5 item 2, figure-eight case** (arXiv:2612.01414v1): no abstract pattern with (T) and (K) on
+/-- Sec. 5 item 2, figure-eight case (arXiv:2612.01414v1): no abstract pattern with (T) and (K) on
  the even-even figure-eight `C_{2p} ∨ C_{2q}`. -/
 def EightQuestion (p q : ℕ) (hp : 3 ≤ 2 * p) (hq : 3 ≤ 2 * q) : Prop :=
   ¬ ∃ P : Pattern (Glue.eight hp hq), CondT P ∧ CondK P

@@ -157,7 +157,7 @@ theorem exists_rotate (a : ℂ) : ∃ u : ℂ, ‖u‖ = 1 ∧ u * a = (‖a‖ 
     · rw [div_mul_eq_mul_div, Complex.conj_mul', div_eq_iff hn]
       ring
 
-/-- **Schwarz-Pick bounds at the origin.** The derivatives at the origin of a rational function bounded by `C` on the closed
+/-- Schwarz–Pick. At zero, derivatives of a rational function bounded by `C` on the closed
 tetrablock lie in `(C² - |f(0)|²) / C` times the ball of `ℓ¹₂ ⊕∞ ℂ`. -/
 theorem derivative_bounds {p q : MvPolynomial (Fin 3) ℂ} {C : ℝ}
     (hq : ∀ z ∈ closure tetrablock, MvPolynomial.eval z q ≠ 0)

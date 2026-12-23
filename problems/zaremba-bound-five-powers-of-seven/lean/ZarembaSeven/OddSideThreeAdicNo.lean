@@ -10,7 +10,7 @@ namespace ZarembaSeven
 * `dsThree_gap_three`: the tuple of `depthOne_gap_three` (class `C_C` at `r = 3`,
   `(a, b, c) = (1, 1, 1)`) with the numerators `(5, 4, 2, 4)` at the level `7` solves `DSThree`.
 * `not_dsThreeFree`: `¬ DSThreeFree`. The approach "`SideK` through the arithmetic system
-  `DSThree` alone" is refuted in the kernel; `SideK` itself is not refuted (`DSThree` is a necessary system of
+  `DSThree` alone" fails, but `SideK` is not refuted (`DSThree` is a necessary system of
   a side name, not a realization of one). `ThreeAdicNum` keeps only the residue modulo `3` of
   the convolution identity `fold_prime_adic_identity`; the fixed numerators are a certificate for
   `DSThree` as defined, not numerators of a fold.

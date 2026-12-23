@@ -8,7 +8,7 @@ import TridiscTetrablockParrott.Tetra.YesMain
   `A = (5/6) witnessCore` of the proof modules in `Tridisc`, entry by entry, with
   `cA = √6/3`, `cB = √3/3`: `(5/6) · 3cA = 5√6/6`, `(5/6) · (3/2)cB = 5√3/12`, `(5/6) cA = 5√6/18`.
 * (`isFailureWitness_tridiscMatrices`): the five clauses for the Parrott triple of the
-  explicit matrices, by `tridiscMatrices_eq_witnessA` from the theorems of the proof modules in `Tridisc`.
+  explicit matrices, by `tridiscMatrices_eq_witnessA` and the theorems in `Tridisc`.
 * (`three_mem_tetrablockFailureSizes`): `3 ∈ S₀`, witnessed on `ℂ¹ ⊕ ℂ²` by
   `M_j = [[0, a_j], [0, 0]]` with the rows `a = Tetra.witnessRow`; `matrixTriple M` is the row
   Parrott triple `Tetra.rowParrottTriple a` by definition, and the three clauses of `S₀` are the
@@ -57,11 +57,11 @@ theorem main : Statement.{v, w} :=
   ⟨isFailureWitness_tridiscMatrices, three_mem_tetrablockFailureSizes,
     not_isLeast_four_of_three_mem three_mem_tetrablockFailureSizes⟩
 
-/-- The satisfiability telescope of `main`: the telescope of the hypotheses of `Statement` runs through the
-first clauses of `IsFailureWitness` (the indices of the commuting clause, then a rational function `p / q` of the
+/-- In `main`, the satisfiability telescope for `Statement` runs through the
+first clauses of `IsFailureWitness` (commuting indices, then a rational function `p / q` of the
 spectral clause with its two Prop hypotheses) and stops at the negations and at the existential of
 `tetrablockFailureSizes`; `p = 0`, `q = 1`, `C = 0` satisfy the hypotheses
-(`denominator_one_tridisc`, `bound_zero_tridisc`). The hypotheses under the existential of `tetrablockFailureSizes`
+(`denominator_one_tridisc`, `bound_zero_tridisc`). The hypotheses under that existential
 are satisfiable by `denominator_one_tetrablock` and `bound_zero_tetrablock` (`Sanity.lean`). -/
 theorem main_telescope :
     (∃ _ _ : Fin 3, True) ∧

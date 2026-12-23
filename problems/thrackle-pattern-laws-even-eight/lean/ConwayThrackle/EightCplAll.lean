@@ -79,7 +79,7 @@ theorem cplc_read (P : Pattern (eight hm hn)) {k l : ℕ} (hk : 1 ≤ k) (hkl : 
     (piR_B_ne (by omega) (by omega) (by omega)) (piR_B_ne (by omega) (by omega) (by omega))
     (piR_B_ne (by omega) (by omega) (by omega))
 
-/-- **The vertex-chord law.** Under `CondK2` and `Block P S T` (`S` the edges of `B`, `T` the edges of
+/-- The vertex-chord law. Under `CondK2` and `Block P S T` (`S` the edges of `B`, `T` the edges of
  `A`), for `1 ≤ k`, `k + 2 ≤ l`, `l + 3 ≤ n`: the self invariant of `ι(k, l)` along any cut `A_i`
  equals `Φ(k, l)`, the reading of the vertex chords at `b_{k+1}` and `b_{l+1}` along `A₀`. -/
 theorem cplc_all (P : Pattern (eight hm hn)) {S T : Fin m ⊕ Fin n → Prop} (hK : CondK2 P)
@@ -127,10 +127,10 @@ theorem cplc_Phi_congr (P P' : Pattern (eight hm hn)) (k l : ℕ)
   rw [r (k + 1) l (by omega) (by omega), r k l (by omega) (by omega),
     r (k + 1) (l + 1) (by omega) (by omega), r k (l + 1) (by omega) (by omega)]
 
-/-- **Free bits.** If two patterns on the eight have equal sides of `B₁, ..., B_{n-2}` against `A₀` and
+/-- Free bits. If two patterns on the eight have equal sides of `B₁, ..., B_{n-2}` against `A₀` and
  equal order of `A₀` on every pair of these edges except `{B₁, B₂}` and `{B_{n-3}, B_{n-2}}`, then
  every vertex-chord law reading `Φ(k, l)` (`1 ≤ k`, `k + 2 ≤ l`, `l + 3 ≤ n`) is the same for
- both: the bits `[B₁ <_{A₀} B₂]` and `[B_{n-3} <_{A₀} B_{n-2}]` are read by no equation of the vertex-chord law. -/
+ both: the vertex-chord law ignores `[B₁ <_{A₀} B₂]` and `[B_{n-3} <_{A₀} B_{n-2}]`. -/
 theorem cplc_free (P P' : Pattern (eight hm hn))
     (hs : ∀ a, 1 ≤ a → a + 2 ≤ n →
       P.sgn (xfAlt_B m hn a) (xfAlt_A0 hm n) = P'.sgn (xfAlt_B m hn a) (xfAlt_A0 hm n))

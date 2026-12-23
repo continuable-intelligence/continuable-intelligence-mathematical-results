@@ -208,7 +208,7 @@ theorem geoY_endArc_meet_arc {y : V} {e r : G.edgeSet} (her : e ≠ r) (he : y �
   fun t ht s hs h =>
     (o5g_endArc_meet T her he hr t ht s hs (h.trans (geoY_ca_eq_endArc T hy1 s))).1
 
-/-- **The hat-curve data, the A side.** For the cut edge `r` drawn with `arc r 1` at `y`, an edge `e₁ ≠
+/-- The hat-curve data, the A side. For the cut edge `r` drawn with `arc r 1` at `y`, an edge `e₁ ≠
  r` from `z ≠ y` to `y` and an edge `e₂` at `z` independent of `r`, the curves `ℓ₁ = geoY_leg r e₂
  (geoY_vpar e₂ z)`, `ℓ₂ = o5g_endArc y e₁`, `ρ = geoY_ca r` and `s₁ = crossParam r e₂`, `p₁ = kpos
  s₁ (geoY_side r e₂ (geoY_vpar e₂ z))` satisfy every hypothesis of `k2_corner_arrive_y` that does

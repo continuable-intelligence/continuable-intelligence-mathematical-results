@@ -201,7 +201,7 @@ theorem fold_two_exponent (b c m : ℕ) (o z : ℤ) (ho : Odd o) (hz : z = 2 ∨
     · have : (2 * n + 1) ^ 2 * 7 = 4 * (7 * n ^ 2 + 7 * n + 1) + 3 := by ring
       omega
 
-/-- The linkage obstruction for fold words: no word of `7 ^ (2 c + j)` is a word of `7 ^ c`, one letter
+/-- Linkage obstruction for folds: no word of `7 ^ (2 c + j)` is a word of `7 ^ c`, one letter
 `1 ≤ x ≤ 5` and a classical fold word `v` of `2 ^ b 7 ^ c` (read forward, or backward when
 `backward` holds) whose fold has the denominator `q₀ = 2 ^ m o`, `o` odd, and
 `2 x₀ - k ∈ {2, 7}` (two fold shapes), once `4 c < b` and `m ≥ 8`. -/

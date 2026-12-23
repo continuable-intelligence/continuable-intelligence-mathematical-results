@@ -25,8 +25,8 @@ The tetrablock.
   every size, in particular at the size `3` of the row shape `ℂ¹ ⊕ ℂ²` (`card_rowShape`).
 * The sizes with a five-clause witness on `Ē` (`tetrablockWitnessSizes`) lie in
   `tetrablockFailureSizes` (`tetrablockWitnessSizes_subset`).
-* The clause `¬ IsLeast S₀ 4` follows from `3 ∈ S₀` (`not_isLeast_four_of_three_mem`), and `¬ IsLeast S 4` alone would also hold for a set `S`
-  without `4`, which is why the first conjunct is stated.
+* `3 ∈ S₀` gives `¬ IsLeast S₀ 4` (`not_isLeast_four_of_three_mem`). But `¬ IsLeast S 4` holds
+  for any set `S` without `4`, which is why the first conjunct is stated.
 
 Both halves.
 * The two hypotheses inside `IsRationalSpectralSet` (no zero of the denominator on the set, an
@@ -556,7 +556,7 @@ theorem tridiscMatrices_ne_zero : tridiscMatrices ≠ 0 := by
   have h00 := congrFun (congrFun (congrFun h 0) 0) 0
   simp [tridiscMatrices] at h00
 
-/-- `A = 0` is no witness of `IsFailureWitness`: for the zero triple `Γ₃` is a complete spectral set. -/
+/-- `A = 0` fails `IsFailureWitness` because `Γ₃` is a complete spectral set for the zero triple. -/
 theorem not_isFailureWitness_parrottTriple_zero :
     ¬ IsFailureWitness.{0, v, w} closedSymmetrizedTridisc
       (distinguishedBoundary symmetrizedTridisc) (parrottTriple 0) :=

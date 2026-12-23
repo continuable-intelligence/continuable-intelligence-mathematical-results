@@ -166,7 +166,7 @@ theorem varN_symmetrizeN {m : ℕ} (z : Fin (m + 2) → ℂ) :
   field_simp
   ring
 
-/-- **The variance row on `Γ_n`.** For odd `n = m + 2` and `s ∈ Γ_n`: `|V(s)|² ≤ (n² − 1)(1 − |s₁/n|²)`. -/
+/-- For odd `n = m + 2` and `s ∈ Γ_n`, the variance obeys `|V(s)|² ≤ (n² − 1)(1 − |s₁/n|²)`. -/
 theorem rowgN {m : ℕ} (hodd : Odd (m + 2)) {s : Fin (m + 2) → ℂ}
     (hs : s ∈ closedSymmetrizedPolydisc (m + 2)) :
     ‖varN m s‖ ^ 2 ≤ (((m + 2 : ℕ) : ℝ) ^ 2 - 1) * (1 - ‖s 0 / ((m + 2 : ℕ) : ℂ)‖ ^ 2) := by

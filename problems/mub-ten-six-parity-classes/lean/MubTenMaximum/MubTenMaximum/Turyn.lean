@@ -240,7 +240,7 @@ theorem norm_pairK {m : ℕ} (hm : 0 < m) {H : Matrix (Fin (2 * m)) (Fin (2 * m)
     exact mul_inv_cancel₀ (by exact_mod_cast (by omega : 2 * m ≠ 0))
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 h2
 
-/-- Check case `d = 2` (`m = 1`) of `turyn_not_anticomm`: for every unbiased pair and every balance, the
+/-- Case `d = 2` (`m = 1`) of `turyn_not_anticomm`: for any unbiased pair and any balance, the
 involutions anticommute (the four blocks are `1 × 1`). -/
 theorem anticomm_of_order_two {H : Matrix (Fin (2 * 1)) (Fin (2 * 1)) ℂ}
     (hH : H ∈ unitaryGroup (Fin (2 * 1)) ℂ) (hu : Unbiased 1 H) (e₀ e₁ : Fin (2 * 1) → ℂ)

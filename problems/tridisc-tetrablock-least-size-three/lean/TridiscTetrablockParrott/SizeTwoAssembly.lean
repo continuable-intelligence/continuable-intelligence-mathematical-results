@@ -6,13 +6,13 @@ import TridiscTetrablockParrott.SizeTwoRank
 # Size at most two: a spectral set of a commuting tuple on a space of dimension at most two is a
 complete spectral set
 
-Assembly from the operator Möbius identity (`SizeTwoMobius`), the rank-one line (`SizeTwoRank`),
-the joint eigenvector (`SizeTwoEig`), the matrix Möbius calculus (`SizeTwoCalc`) and the positivity of `P ⊗ 1` (`SizeTwoNorm`).
+We use the Möbius identity (`SizeTwoMobius`), the rank-one line (`SizeTwoRank`), a joint
+eigenvector, matrix Möbius calculus and `P ⊗ 1 ≥ 0` (`SizeTwoEig`, `SizeTwoCalc`, `SizeTwoNorm`).
 Write `F(z) = (p i j (z) / q i j (z))`, `x₀` the joint eigenvalue of the adjoint tuple and
 `A = F(x₀)`. After scaling, `‖F‖ ≤ r < 1` on `X`; then `‖A‖ ≤ r`, the matrix Möbius map
 `G = (F − A)(1 − Aᴴ F)⁻¹` vanishes at `x₀`, its values at `T` lie on one rank-one line
-`ℂ (x ↦ ⟪s, x⟫ r)` (`SizeTwoRank`), the scalar spectral clause bounds the coefficient matrix of this line
-through the forward Möbius identity at the points of `X`, and the backward Möbius identity on `Hᵏ` gives `‖F(T)‖ ≤ 1`.
+`ℂ (x ↦ ⟪s, x⟫ r)` (`SizeTwoRank`). The scalar spectral bound controls its coefficient matrix
+via the forward Möbius identity on `X`. The inverse identity on `Hᵏ` gives `‖F(T)‖ ≤ 1`.
 -/
 
 set_option autoImplicit false
@@ -467,7 +467,7 @@ theorem blockOp_smul {k : ℕ} (c : ℂ) (M : Matrix (Fin k) (Fin k) (E →L[ℂ
   rw [blockOp_apply, blockOp_apply, Finset.smul_sum]
   rfl
 
-/-- **Dimension at most two.** On a complex Hilbert space of dimension at most two, a nonempty spectral set of a
+/-- On a complex Hilbert space of dimension at most two, a nonempty spectral set of a
 commuting tuple is a complete spectral set. -/
 theorem isCompleteRationalSpectralSet_of_finrank_le_two (hE : Module.finrank ℂ E ≤ 2)
     (T : Fin d → (E →L[ℂ] E)) (hT : ∀ i j, Commute (T i) (T j)) {X : Set (Fin d → ℂ)}
@@ -503,7 +503,7 @@ theorem isCompleteRationalSpectralSet_of_finrank_le_two (hE : Module.finrank ℂ
 
 end Scaling
 
-/-- **Dimension at most two on the closed tetrablock.** A commuting triple of `m × m` matrices with `m ≤ 2`
+/-- On the closed tetrablock, a commuting triple of `m × m` matrices with `m ≤ 2`
 that has `Ē` as a spectral set has `Ē` as a complete spectral set. -/
 theorem isComplete_matrixTriple {ι : Type} [Fintype ι] [DecidableEq ι] (hι : Fintype.card ι ≤ 2)
     (M : Fin 3 → Matrix ι ι ℂ) (hc : ∀ i j, Commute (matrixTriple M i) (matrixTriple M j))

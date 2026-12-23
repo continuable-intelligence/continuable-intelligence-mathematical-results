@@ -21,7 +21,7 @@ namespace ConwayThrackle.Gen.EightHub
 
 open ConwayThrackle.Gen ConwayThrackle.Glue
 
-/-- **The no-block law**: no (K)-pattern on an F-eight is a block table of the edges of `B` and `A`. -/
+/-- The no-block law: no (K)-pattern on an F-eight is a block table of the edges of `B` and `A`. -/
 def cplc_NoBlock : Prop :=
   ∀ (p q : ℕ) (hp : 3 ≤ 2 * p) (hq : 3 ≤ 2 * q), xfc_F p q →
     ∀ P : Pattern (eight hp hq), CondK P → BlockTable P xfc_S xfc_T → False

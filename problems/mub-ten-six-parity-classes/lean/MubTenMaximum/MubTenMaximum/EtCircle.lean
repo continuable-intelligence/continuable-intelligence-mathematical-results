@@ -84,7 +84,7 @@ theorem circMinus_one : circVec circAMinus circBMinus 1 = fun x => (vMinus x : �
   funext x
   fin_cases x <;> norm_num [circVec, circAMinus, circBMinus, vMinus]
 
-/-- `flat_turyn_of_eigen` on a circle of eigenvectors: unimodular entries give a point of `FlatPair`. -/
+/-- `flat_turyn_of_eigen` on an eigenvector circle: unimodular entries give a `FlatPair`. -/
 theorem flatPair_of_circle {a b : Fin 10 → ℤ} {l : ℤ} (hl : (l : ℝ) ^ 2 = ((10 : ℕ) : ℝ) - 1)
     (ha : paley9 *ᵥ a = l • a) (hb : paley9 *ᵥ b = l • b) {ω : ℂ}
     (hu : ∀ x, ‖circVec a b ω x‖ = 1) : FlatPair (circVec a b ω) := by

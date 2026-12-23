@@ -203,7 +203,7 @@ theorem ettriple_hyps_witness : (1 : ℂ) ^ 5 = 1 ∧ conj (1 : ℂ) * 1 = 1 ∧
   ⟨one_pow 5, by simp, map_one normSq, etRec_A (one_pow 5), zero_mul 1⟩
 
 /-- On the MU triple `(1, turynTen, K)` of `et_exists` relation (a) fails for every balance of signs
-(`not_aRel_turyn_zero_one` at `m = 5`): an MU triple through the Paley-Turyn pair exists, so a sign law
+(`not_aRel_turyn_zero_one` at `m = 5`). The Paley-Turyn pair admits an MU triple, so a sign law
 for MU quadruples through that pair must use the fourth basis. -/
 theorem et_not_aRel : ∃ K : Matrix (Fin 10) (Fin 10) ℂ,
     K ∈ unitaryGroup (Fin 10) ℂ ∧ Unbiased 1 K ∧ Unbiased turynTen K ∧

@@ -23,7 +23,7 @@ open ConwayThrackle.RankParity
 def SelfWin {n : ℕ} (P : Pattern n) (e f t : Fin n) : Prop :=
   P.lt e t f = true ∧ P.lt f e t = true
 
-/-- **The self-window law**: every (K)-pattern on `C_{2q}`, `q ≥ 3`, has a self window of `(a_{2q-2},
+/-- The self-window law: every (K)-pattern on `C_{2q}`, `q ≥ 3`, has a self window of `(a_{2q-2},
  a_0)` at some `t ∈ [2, 2q-4]`. -/
 def PinSStatement : Prop :=
   ∀ q : ℕ, ∀ hq : 3 ≤ q, ∀ P : Pattern (2 * q), CondK P →
@@ -62,7 +62,7 @@ theorem p6_selfWin (t : Fin (2 * 3)) (h : SelfWin MalNo.P6 ⟨4, by norm_num⟩ 
   rw [this]
   rfl
 
-/-- **The self-window law fails at `q = 3`**: `P6` is a (K)-pattern on `C_6` (`P6_condK`) with no self
+/-- The self-window law fails at `q = 3`: `P6` is a (K)-pattern on `C_6` (`P6_condK`) with no self
  window of `(a_4, a_0)` at `t = 2`, the only index of `[2, 2]`. -/
 theorem not_pinS : ¬ PinSStatement := by
   intro hS
@@ -70,7 +70,7 @@ theorem not_pinS : ¬ PinSStatement := by
   have := p6_selfWin t hw
   omega
 
-/-- **One fixed object**: on `dbl pentagram` (`C_10`, hub `v_0`, `e = a_8`, `f = a_0`) the self windows
+/-- One fixed object: on `dbl pentagram` (`C_10`, hub `v_0`, `e = a_8`, `f = a_0`) the self windows
  at `t ∈ [2, 6]` are exactly `t = 3`. `decide` on this one pattern. -/
 theorem dblPentagram_selfWin (t : Fin (2 * 5)) :
     (2 ≤ t.val ∧ t.val ≤ 6 ∧

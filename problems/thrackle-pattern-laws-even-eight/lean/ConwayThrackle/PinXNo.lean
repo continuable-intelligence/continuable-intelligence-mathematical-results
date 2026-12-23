@@ -85,7 +85,7 @@ theorem nk_fail :
       Gen.aplVal TNK (.inl 1) (.inr 5) (.inr 0) (.inr 1) = 0 := by
   decide
 
-/-- `TNK` is not a (K)-pattern: the adjacent-pair law (`aplVal_eq`) fails at `(A_5, A_0, A_1; B_1)`. -/
+/-- `TNK` fails (K): the adjacent-pair law (`aplVal_eq`) fails at `(A_5, A_0, A_1; B_1)`. -/
 theorem nk_not_condK2 : ¬ Gen.CondK2 TNK := by
   intro hK
   have k := Gen.aplVal_eq TNK hK (a := .inl 5) (b := .inl 0) (c := .inl 1) (r := .inr 1)

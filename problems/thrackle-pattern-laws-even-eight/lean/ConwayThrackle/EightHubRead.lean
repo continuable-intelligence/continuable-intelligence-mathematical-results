@@ -3,7 +3,7 @@ import ConwayThrackle.EightHubInv
 set_option autoImplicit false
 
 /-!
-# The hub reading of class (b): the right side of (K2) along a cut with a corner end (the hub reading)
+# The hub reading of class (b): the right side of (K2) along a cut with a corner end
 
 * `hubR_Left`: the leg end `E(f, w)` of an edge independent of `r` lies on the left side of `r` (`w
   = tl f` exactly when `sgn(f, r) = 1`); `hubR_legEnd` is the reading of `legEnd`.
@@ -105,7 +105,7 @@ theorem hubR_readY {r e₁ e₂ f₁ f₂ : E} {z w : V} (n₁ : ¬ G.Indep e₁
   by_cases a : hubR_Left P r e₂ z <;> by_cases b : hubR_Left P r f₁ w <;>
     by_cases c : hubR_Left P r f₂ w <;> simp [a, b, c, between, prec, block]
 
-/-- **Hub freeness.** Along a cut adjacent to `e` the leg of `e` meets every edge, so the term of `(e,
+/-- Hub freeness. Along a cut adjacent to `e` the leg of `e` meets every edge, so the term of `(e,
  f)` reads only the order along `f`, not the order along `e`. -/
 theorem hubR_term_hub {r₀ e f : E} {z w : V} (εe εf : ℤ) (ne : ¬ G.Indep e r₀) :
     term P r₀ z w e f εe εf =

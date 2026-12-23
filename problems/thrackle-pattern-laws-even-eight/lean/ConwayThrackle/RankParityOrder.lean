@@ -237,7 +237,7 @@ theorem between_bz (P : Pattern n) (r : Fin n) {X P₁ P₂ : LegEnd n} (hX : Va
     (fun h1 h2 => prec_trans P r h1 h2) (fun h1 h2 => prec_trans P r h1 h2)
     (fun h1 h2 => prec_trans P r h1 h2) (fun h1 h2 => prec_trans P r h1 h2)
 
-/-- **Arc additivity.** For pairwise different valid leg ends `X, P, Q, R`, the sum `[X ∈ (P,Q)] + [X ∈
+/-- Arc additivity. For pairwise different valid leg ends `X, P, Q, R`, the sum `[X ∈ (P,Q)] + [X ∈
  (Q,R)] + [X ∈ (P,R)]` in `ZMod 2` equals `[Q ≺ P] + [R ≺ Q] + [R ≺ P]`; in particular it does not
  depend on `X`. -/
 theorem arc_add (P : Pattern n) (r : Fin n) {X A B C : LegEnd n} (hX : Valid r X)

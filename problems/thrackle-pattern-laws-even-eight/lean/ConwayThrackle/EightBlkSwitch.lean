@@ -21,7 +21,7 @@ section Eight
 
 variable {m n : ℕ}
 
-/-- **No switch along the edges of B.** Along an edge `B_t`, two consecutive `A`-edges in `I(B_t)` lie
+/-- No switch along the edges of B. Along an edge `B_t`, two consecutive `A`-edges in `I(B_t)` lie
  on the same side of every `B`-edge `B_s` in `I(B_t)`. -/
 def jblk_noSwitchA (hm : 3 ≤ m) (hn : 3 ≤ n) (P : Pattern (eight hm hn)) : Prop :=
   ∀ (t s : Fin n) (x : ℕ) (hx : x + 1 < m),
@@ -30,7 +30,7 @@ def jblk_noSwitchA (hm : 3 ≤ m) (hn : 3 ≤ n) (P : Pattern (eight hm hn)) : P
     (eight hm hn).Indep (.inr t) (.inr s) →
     P.lt (.inr t) (.inl ⟨x, by omega⟩) (.inr s) = P.lt (.inr t) (.inl ⟨x + 1, hx⟩) (.inr s)
 
-/-- **No switch along the edges of A.** Along an edge `A_i`, two consecutive `B`-edges in `I(A_i)` lie
+/-- No switch along the edges of A. Along an edge `A_i`, two consecutive `B`-edges in `I(A_i)` lie
  on the same side of every `A`-edge `A_k` in `I(A_i)`. -/
 def jblk_noSwitchB (hm : 3 ≤ m) (hn : 3 ≤ n) (P : Pattern (eight hm hn)) : Prop :=
   ∀ (i k : Fin m) (y : ℕ) (hy : y + 1 < n),
@@ -158,7 +158,7 @@ theorem jblk_block_iff' (P : Pattern (eight hm hn)) :
 
 end Eight
 
-/-- **The switch law.** `xfc_BLK` holds iff every (K)-pattern on an F-eight with `ρ₀` has no switch at
+/-- The switch law. `xfc_BLK` holds iff every (K)-pattern on an F-eight with `ρ₀` has no switch at
  two consecutive edges of either cycle (no switch along the edges of B and no switch along the edges
  of A). -/
 theorem jblk_blk_iff : xfc_BLK ↔

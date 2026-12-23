@@ -53,7 +53,7 @@ theorem hub_rhs (P : Pattern G) (hK1 : CondK1 P) {r : E} {z : V} (hz : Off G r z
   rw [k1_between P hK1 hz he₁ hf₁ he₂ h1f₁ (Ne.symm h2f₁) h12,
     k1_between P hK1 hz he₁ hf₂ he₂ h1f₂ (Ne.symm h2f₂) h12]
 
-/-- **The hub instance under `ρ₀`.** If `e₁, e₂, f₁, f₂` occur in this cyclic order in `rot(z)` (`rot z
+/-- The hub instance under `ρ₀`. If `e₁, e₂, f₁, f₂` occur in this cyclic order in `rot(z)` (`rot z
  e₁ e₂ f₁` and `rot z e₁ f₁ f₂`), the formal hub instance of (K2) holds: both sides are `0`. -/
 theorem hub_formal_rho0 (P : Pattern G) (hK1 : CondK1 P) {r : E} {z : V} (hz : Off G r z)
     {e₁ e₂ f₁ f₂ : E} (he₁ : G.Incident e₁ z) (he₂ : G.Incident e₂ z) (hf₁ : G.Incident f₁ z)
@@ -84,7 +84,7 @@ theorem hub_formal_rho0 (P : Pattern G) (hK1 : CondK1 P) {r : E} {z : V} (hz : O
   rw [a1, a2]
   norm_num
 
-/-- **The hub instance under `ρ₁`.** If `e₁, f₁, e₂, f₂` occur in this cyclic order in `rot(z)` (`rot z
+/-- The hub instance under `ρ₁`. If `e₁, f₁, e₂, f₂` occur in this cyclic order in `rot(z)` (`rot z
  e₁ f₁ e₂` and `rot z e₁ e₂ f₂`), the right-hand side of the formal hub instance is `1` and its
  left-hand side `0`. -/
 theorem hub_formal_rho1 (P : Pattern G) (hK1 : CondK1 P) {r : E} {z : V} (hz : Off G r z)

@@ -188,7 +188,7 @@ theorem xy_gt (m : ℕ) : 1 < xN m ^ 2 + yN m ^ 2 := by
   unfold xN yN
   nlinarith [hid, h2]
 
-/-- **Not completely spectral**: for odd `n = m + 2`, `Γ_n` is not a complete spectral set for the row Parrott
+/-- For odd `n = m + 2`, `Γ_n` is not a complete spectral set for the row Parrott
 tuple of `rowAN`. -/
 theorem ncompN (m : ℕ) (hodd : Odd (m + 2)) :
     ¬ IsCompleteRationalSpectralSet (closedSymmetrizedPolydisc (m + 2))

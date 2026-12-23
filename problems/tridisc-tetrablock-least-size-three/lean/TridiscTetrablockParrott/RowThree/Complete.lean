@@ -117,7 +117,7 @@ theorem blockOp_testVec3_one :
     ((-72 : ℂ) • EuclideanSpace.single (Sum.inr 1) (1 : ℂ))]
   simp [blockOp, testVec3, Fin.sum_univ_two]
 
-/-- **No complete spectral set**: `Γ₃` is not a complete spectral set for the row Parrott triple of `rowA`:
+/-- `Γ₃` is not a complete spectral set for the row Parrott triple of `rowA`:
 `‖F(T)‖² ≥ (1557/17)² / 7785 = 7785/7225 > 1 ≥ sup_{Γ₃} ‖F‖²`. -/
 theorem ncomp3 :
     ¬ IsCompleteRationalSpectralSet closedSymmetrizedTridisc (Tetra.rowParrottTriple rowA) := by

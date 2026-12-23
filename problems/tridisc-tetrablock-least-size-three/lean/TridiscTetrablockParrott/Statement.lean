@@ -245,7 +245,7 @@ the least matrix size of a failure on `Ē`.**
 * Some commuting triple of `3 × 3` matrices has the closed tetrablock `Ē` as a spectral set
   and not as a complete spectral set (`3 ∈ tetrablockFailureSizes`), so `4` is not the least
   matrix size of a failure of rational dilation on `Ē`.
-The dilation spaces and the spaces of the normal extensions of the first clause range over two independent
+In the first clause, dilation spaces and normal extension spaces range over two independent
 universes. -/
 def Statement : Prop :=
   IsFailureWitness.{0, v, w} closedSymmetrizedTridisc (distinguishedBoundary symmetrizedTridisc)

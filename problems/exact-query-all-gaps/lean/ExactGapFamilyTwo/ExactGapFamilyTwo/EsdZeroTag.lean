@@ -227,7 +227,7 @@ theorem acChain (m : ℕ) (hm : 6 ≤ m) : ∃ sts : List (TStep (Fin 3)), sts.l
     rw [hα]
     exact RowOdd.rowOdd K (by omega)
 
-/-- **Tagged certificates of `ESD_0(m)`.** For every `m ≥ 6`, a chain of `m - 1` valid tagged queries from
+/-- For `m ≥ 6`, a chain of `m - 1` valid tagged queries from
 `startE m 1 (alE0 m)` decides `ESD_0(m)`: the chain of `AC(m)` and the step `pqStep`. -/
 theorem esd0Tag (m : ℕ) (hm : 6 ≤ m) : ∃ sts : List (TStep (Fin 3)), sts.length = m - 1 ∧
     (∀ st ∈ sts, st.Valid) ∧ ChainOK m cp3 cq3 [startE m 1 (alE0 m)] sts ∧
@@ -261,7 +261,7 @@ theorem esd0Tag_exists : ∀ m, 6 ≤ m → ∃ α : ℝ, ∃ sts : List (TStep 
   exact ⟨alE0 m, sts, alE0_nonneg m, alE0_le_one m, hl, hV, hC, hE⟩
 
 /-- **Consumer: `ESD_1(m + 2)` from the first query and the column alone** (`baseESDAll_diag_lam`
-at `k = 0` with the moved certificate `esd0Tag m`). The first query and the column are the subject of the implication. -/
+at `k = 0` with `esd0Tag m`). Its inputs are the first query and the column. -/
 theorem esd1_of_col (m : ℕ) (hm : 6 ≤ m) (α lam : ℝ) (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
     (hlam : 0 ≤ lam) (st0 : TStep (Fin 3)) (hV0 : st0.Valid)
     (h0 : AgreeOn (m + 2) [startE (m + 2) 1 α] (preS (m + 2) st0))

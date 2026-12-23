@@ -76,7 +76,7 @@ theorem circ_inj {y q : ℂ} (hq : q - y ≠ 0) {φ φ' : ℝ} (h1 : φ' - 2 * �
   rw [hn0, Int.cast_zero, zero_mul] at hφ
   linarith
 
-/-- Let the closed curve `γ` have near `y` (radius `R`) only points of `ρ` and of `α`. Then for every
+/-- Let the closed path `γ` have near `y` (radius `R`) only points of `ρ` and of `α`. Then for every
  small `r` the circle of radius `r` about `y` meets the arc once, at `ρ s_r`, and the leg once, at
  `α t_r = circ y (ρ s_r) ψ` with `ψ ∈ (-2π, 0)`, and for all small `h`: on the angles `φ ∈ (ψ, 0)`
  (clockwise from the arc to the leg) the index of `γ` equals the index on the left of the arc, `ind

@@ -59,7 +59,7 @@ theorem aplVal_last_eq (hac : P.lt r a c = true) (hbc : P.lt r b c = true)
   rw [aplVal_last P hac hbc, aplVal_last P hac' hbc']
 
 omit [DecidableEq V] [DecidableEq E] in
-/-- **Same gap, same sign.** If along `r` the exits `c`, `c'` compare alike with `a` and `b` and have
+/-- Same gap, same sign. If along `r` the exits `c`, `c'` compare alike with `a` and `b` and have
  the same sign against `r`, the right sides of the adjacent-pair law agree (this covers the middle
  gap). -/
 theorem aplVal_congr (ia : G.Indep a r) (ib : G.Indep b r) (ic : G.Indep c r)
@@ -113,7 +113,7 @@ section Eight
 variable (P : Pattern G) {n m : ℕ} (A : GCycle G n) (B : GCycle G m) {i₀ : Fin n} {j₀ : Fin m}
   {r : E}
 
-/-- **(EXT) on a figure-eight.** The hub `A.v i₀ = B.v j₀` is left by `A_{i₀}` and `B_{j₀}`; at a cut
+/-- (EXT) on a figure-eight. The hub `A.v i₀ = B.v j₀` is left by `A_{i₀}` and `B_{j₀}`; at a cut
  `r` independent of `B_{j₀-2}`, `B_{j₀-1}` and both exits, the window of `σ' = sgn(B_{j₀-2},
  A_{i₀})` minus the self window of `(B_{j₀-2}, B_{j₀})` is the difference of the two right sides of
  the adjacent-pair law. -/
@@ -127,7 +127,7 @@ theorem pin_exit_eight (hK : CondK2 P) (hA : Directed A) (hB : Directed B)
   obtain ⟨h1, h2, h3, h4⟩ := hub_path B hB A hA hh.symm
   exact exit_transfer P hK h1 h2 h3 h4 ((hB j₀).1.trans hh.symm) ia ib ic ic' hac hac'
 
-/-- **PIN from the self window.** Where `A_{i₀}` and `B_{j₀}` share the gap of `{B_{j₀-2}, B_{j₀-1}}`
+/-- PIN from the self window. Where `A_{i₀}` and `B_{j₀}` share the gap of `{B_{j₀-2}, B_{j₀-1}}`
  along the cut `r` (equal right sides of the adjacent-pair law) and the self window of `(B_{j₀-2},
  B_{j₀})` is active at `r`, the window of `σ'` is active at `r` and `σ' = sgn(B_{j₀-2}, A_{i₀}) =
  sgn(B_{j₀-2}, B_{j₀})`. -/

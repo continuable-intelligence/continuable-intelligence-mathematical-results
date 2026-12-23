@@ -34,7 +34,7 @@ section Read
 
 variable (P : Pattern G) {a b c r r₀ : E} {u v : V}
 
-/-- **Two readings at one cut.** On a block table (`Block P S T`), for a directed path `a → b → c` with
+/-- Two readings at one cut. On a block table (`Block P S T`), for a directed path `a → b → c` with
  `a, c ∈ S` and a cut `r ∈ T`, the right side of the adjacent-pair law is the window read with the
  side of `a` along `c` taken at any other `T`-edge `r₀` independent of `c`. -/
 theorem two_read (hK : CondK2 P) {S T : E → Prop} (hB : Block P S T)

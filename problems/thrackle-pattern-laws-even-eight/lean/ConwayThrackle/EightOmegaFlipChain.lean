@@ -52,7 +52,7 @@ def omg_g {hm : 3 ≤ m} {hn : 3 ≤ n} (P : Pattern (eight hm hn)) (x : Fin m) 
     (k : Fin m) : ℤ :=
   omg_G P (.inl x) (.inr l) (.inr (prv l)) (.inr l) (.inl k)
 
-/-- **The flip chain**: at a sign flip of `A_x` at `b_l`, the place bit of `κ_i` times its term is the
+/-- The flip chain: at a sign flip of `A_x` at `b_l`, the place bit of `κ_i` times its term is the
  negative partial sum of the terms before it; at `i = m-2` (`κ_i = A_{x-1}`) the factor is `1`. -/
 theorem omg_flipChain (hm : 3 ≤ m) (hn : 3 ≤ n) (P : Pattern (eight hm hn)) (hK : CondK2 P)
     (hB : Block P xfc_T xfc_S) (x : Fin m) (hx0 : x.val ≠ 0) (hx1 : (nxt x).val ≠ 0)

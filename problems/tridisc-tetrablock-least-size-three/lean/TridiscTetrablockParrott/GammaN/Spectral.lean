@@ -179,7 +179,7 @@ theorem outer_elimN (m : ℕ) {t0 t1 b : ℂ}
   have h4 := mul_le_mul_of_nonneg_left hQ (sq_nonneg ((m : ℝ) + 2))
   linarith
 
-/-- **The Schwarz estimate at the origin** for the gradient of the normal form, with `n²|t₁|² ≤ 1`. -/
+/-- Schwarz estimate at the origin for the normal form gradient, with `n²|t₁|² ≤ 1`. -/
 theorem outer2N {m : ℕ} {p q : MvPolynomial (Fin (m + 2)) ℂ} {C : ℝ}
     (hq : ∀ z ∈ closedSymmetrizedPolydisc (m + 2), eval z q ≠ 0)
     (hC : ∀ z ∈ closedSymmetrizedPolydisc (m + 2), ‖eval z p / eval z q‖ < C) :
@@ -290,7 +290,7 @@ theorem norm_rowMap_rowAN_le (m : ℕ) {c : Fin (m + 2) → ℂ} {D : ℝ} (hD :
   rw [e0, e1] at hcs
   exact hcs.trans (mul_le_mul_of_nonneg_right h (by positivity))
 
-/-- **The spectral clause**: `Γ_n`, `n = m + 2`, is a spectral set for the row Parrott tuple of `rowAN`. -/
+/-- For `n = m + 2`, `Γ_n` is a spectral set for the row Parrott tuple of `rowAN`. -/
 theorem specN (m : ℕ) :
     IsRationalSpectralSet (closedSymmetrizedPolydisc (m + 2)) (rowParrottN (rowAN m)) := by
   intro p q hq

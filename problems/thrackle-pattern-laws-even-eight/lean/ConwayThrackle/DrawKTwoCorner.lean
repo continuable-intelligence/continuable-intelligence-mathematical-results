@@ -193,7 +193,7 @@ theorem ggcrossSet_ne_half {r z w e₁ e₂ f₁ f₂ : Fin n} (H : GGCase r z w
   · unfold gpR; linarith [(ggcnd_mem T hn hT H.ha₁ H.hb₂ c).2.2]
   · unfold gpR; linarith [(ggcnd_mem T hn hT H.ha₂ H.hb₂ c).2.2]
 
-/-- **(K2) for the drawing, `B` ending at the corner `x`**: the first leg of `B` on a side, the second
+/-- (K2) for the drawing, `B` ending at the corner `x`: the first leg of `B` on a side, the second
  at the corner `x = tl r`, no leg of `A` at `x`. -/
 theorem k2_cornerB_x {r z w e₁ e₂ f₁ f₂ : Fin n} (H : GGCase r z w e₁ e₂ f₁ f₂)
     (hA₁ : RankParity.Indep e₁ r ∨ RankParity.Incident e₁ (RankParity.hd r))

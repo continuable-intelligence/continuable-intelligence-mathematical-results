@@ -26,7 +26,7 @@ namespace MubTenMaximum
 
 open Matrix Complex ComplexConjugate
 
-/-- The permutation `(0 1 6 4 9)(2 5 8 3 7)` of the indices of `paley9` (the map `x ↦ -1/(x + 1 + t)`, index `0` the point at infinity). -/
+/-- On `paley9`, `x ↦ -1/(x + 1 + t)` acts by `(0 1 6 4 9)(2 5 8 3 7)` with index `0` at ∞. -/
 def etPerm : Fin 10 → Fin 10 := ![1, 6, 5, 7, 9, 8, 4, 2, 3, 0]
 
 /-- The inverse permutation. -/

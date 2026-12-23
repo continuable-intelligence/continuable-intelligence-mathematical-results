@@ -96,7 +96,7 @@ theorem pairA_int (P : Pattern n) (i j e f : Fin n) :
   rw [miZ_eq]
   ring
 
-/-- **`total_eq_edges_int`**: the integer double sum over legs at `S` and `S'` is the sum over pairs of
+/-- `total_eq_edges_int`: the integer double sum over legs at `S` and `S'` is the sum over pairs of
  edges `Σ_{e,f} [e ∥ f] sgn(e, f) mSZ(e, f) mTZ(f, e)`. -/
 theorem total_eq_edges_int (P : Pattern n) (i j : Fin n) :
     totalZ P i j =

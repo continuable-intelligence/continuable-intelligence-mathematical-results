@@ -4,7 +4,7 @@ import ConwayThrackle.EightXFCons
 set_option autoImplicit false
 
 /-!
-# The cross form of the touching rotation: the touching rotation at the hub as cross data along an interior cut of `A`
+# The touching rotation at the hub as cross data along an interior cut of `A`
 
 * `cplc_b1_eq_between`, `cplc_b2_eq_between` (laws in every size, under (K1) only): on `Glue.eight
   hm hn`, for a cut `A_i` with `2 ≤ i ≤ m - 3`, the hub bits `β₁ = rot(a₀; A_{m-1}, B_{n-1}, A₀)`
@@ -103,7 +103,7 @@ theorem cplc_b2_eq_between (P : Pattern (eight hm hn)) (hK1 : CondK1 P) (i : Fin
     simp only [cplc_Al, xfAlt_A0, ne_eq, Sum.inl.injEq, Fin.ext_iff]
     omega
 
-/-- **The cross form of the touching rotation.** Under (K1) and `ρ₀`, for `2 ≤ i ≤ m - 3`: neither hub
+/-- The cross form of the touching rotation. Under (K1) and `ρ₀`, for `2 ≤ i ≤ m - 3`: neither hub
  end of `B` lies on the arc from `E(A_{m-1}, a₀)` to `E(A₀, a₀)` along `A_i`. -/
 theorem cplc_rho0X (P : Pattern (eight hm hn)) (hK1 : CondK1 P) (hρ : xfc_rho0 hm hn P)
     (i : Fin m) (hi : 2 ≤ i.val) (hi3 : i.val + 3 ≤ m) :

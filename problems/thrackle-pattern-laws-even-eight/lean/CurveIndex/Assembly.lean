@@ -526,7 +526,7 @@ theorem cycInd_side_gt {s₁ s₂ s ε ε₁ ε₂ : ℝ} (hs₁ : s₁ ∈ Ioo 
       split_ifs <;>
       first | (norm_num; done) | (exfalso; linarith)
 
-/-- The legs meet the arc only at their ends (C2), transversally , `ℓ₁` leaving `P₁` to the side `ε₁`
+/-- The legs meet the arc only at their ends (C2), transversely, `ℓ₁` leaving `P₁` to the side `ε₁`
  and `ℓ₂` arriving at `P₂` from the side `ε₂`; the leg ends are interior points of the arc and
  distinct . Then there is one value `W h` for each normal distance `h` such that at every other
  interior point `ρ s` and on either side `ε`, for all small `h`, `ind Â (ρ s + ε h i ρ'(s)) = W h -

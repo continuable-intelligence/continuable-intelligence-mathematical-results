@@ -341,9 +341,9 @@ theorem dirSet_directed {n m : ℕ} (hn : 3 ≤ n) (hm : 3 ≤ m) (A : GCycle G 
     simp
 
 open ConwayThrackle.RankParity (nxt prv) in
-/-- **The alternating sums on every orientation.** For any (K)-pattern and two cycles without a common
+/-- The alternating sums on every orientation. For any (K)-pattern and two cycles without a common
  edge, `A` of even length, with `ρ₀` at every common vertex and a cut `r = B_j` independent of every
- edge of `A`: after the reversal `F = dirSet A B` (which keeps (K) and the rotations), `mal` holds. -/
+ edge of `A`: after the reversal `F = dirSet A B` (keeping (K) and the rotations), `mal` holds. -/
 theorem mal_any (P : Pattern G) (hK : CondK P) {n m : ℕ} (hn : Even n) (h3 : 3 ≤ n) (hm : 3 ≤ m)
     (A : GCycle G n) (B : GCycle G m) (j : Fin m) (hAr : ∀ k, G.Indep (B.a j) (A.a k))
     (hAB : ∀ k t, A.a k ≠ B.a t)

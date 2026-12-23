@@ -309,7 +309,7 @@ theorem bicyclic_of_card [Finite V] [Finite E] (h : Nat.card V < Nat.card E) :
 
 variable [DecidableEq V] [DecidableEq E]
 
-/-- **The parity-admissible configurations of a (K)-pattern on a graph with `|E| > |V|`**: such a graph
+/-- The parity-admissible configurations of a (K)-pattern on a graph with `|E| > |V|`: such a graph
  contains two vertex-disjoint cycles of lengths `p, q` with `pq` even, or two cycles with exactly
  one common vertex `h` obeying the figure-eight law `(pq - 4) + [ρ = ρ₁] ≡ 0`, or a theta graph (at
  most one of its paths a single edge) obeying the theta law `ab + bc + ca + [ρ = ρ₀] ≡ 0`; and it

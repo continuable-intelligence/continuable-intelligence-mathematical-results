@@ -193,7 +193,7 @@ theorem cpl_K (P : Pattern (eight hm hn)) {S T : Fin m ⊕ Fin n → Prop} (hK :
     (xfAlt_indep_B (by omega) (by omega) i) i1 (xfAlt_indep_B (by omega) (by omega) i) i2
     (xfAlt_indep_B (by omega) (by omega) i) it (xfAlt_indep_B (by omega) (by omega) i) it'
 
-/-- **The coupling identity.** Under `CondK2` and `Block P S T`, `n` even, `n ≥ 6`, `A_i` an interior
+/-- The coupling identity. Under `CondK2` and `Block P S T`, `n` even, `n ≥ 6`, `A_i` an interior
  cut: the alternating functional of `<_{A₀}` against `B₂` is fixed by the self data of `B` (the
  invariants `I` and `L`) and six boundary readings along `A₀`. -/
 theorem cpl_sum (P : Pattern (eight hm hn)) {S T : Fin m ⊕ Fin n → Prop} (hK : CondK2 P)

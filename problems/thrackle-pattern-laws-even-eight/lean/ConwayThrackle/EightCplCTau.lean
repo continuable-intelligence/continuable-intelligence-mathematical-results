@@ -4,7 +4,7 @@ import ConwayThrackle.O6TieSym
 set_option autoImplicit false
 
 /-!
-# The twist law and the double-corner law without the rotation: the hub twist read by (K1), and the double-corner law without the rotation
+# The hub twist read by (K1) and the double-corner law without the rotation
 
 * `cplc_rot_eq_between` (the rotation-arc law, every graph): under (K1), for a cut `r`, a vertex `z`
   off `r` and three different edges `a, b, c` at `z` independent of `r`, `rot z a b c = [E(b, z) ∈
@@ -28,7 +28,7 @@ section Law
 
 variable {V E : Type} [DecidableEq V] [DecidableEq E] {G : DGraph V E}
 
-/-- **The rotation-arc law.** Under (K1): for a cut `r`, a vertex `z` off `r` and three different edges
+/-- The rotation-arc law. Under (K1): for a cut `r`, a vertex `z` off `r` and three different edges
  `a, b, c` at `z`, all independent of `r`, the rotation bit `rot z a b c` is the arc bit `[E(b, z) ∈
  (E(a, z), E(c, z))]` along `r`. -/
 theorem cplc_rot_eq_between (P : Pattern G) (hK1 : CondK1 P) {r a b c : E} {z : V}
@@ -110,7 +110,7 @@ theorem cplc_tau_eq (P : Pattern (eight hm hn)) (hK1 : CondK1 P) (i : Fin m) (hi
   case hbc => exact piR_B_ne (by omega) (by omega) (by omega)
   case hac => simp [xfAlt_B, xfAlt_A0]
 
-/-- **The double-corner law without the rotation.** Under `CondK` and `Block P S T` (`S` the edges of
+/-- The double-corner law without the rotation. Under `CondK` and `Block P S T` (`S` the edges of
  `B`, `T` the edges of `A`), `n ≥ 5`, `2 ≤ i ≤ m - 2`: `ρ(B_{n-2}, b_{n-1}) = cplc_IDC P i +
  cplc_tauX P i`. -/
 theorem cplc_dc_tau (P : Pattern (eight hm hn)) {S T : Fin m ⊕ Fin n → Prop} (hK : CondK P)

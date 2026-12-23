@@ -19,7 +19,7 @@ open Mat
 * `DSFree`, `sideK_of_dsFree`, `depth_of_reach_ds`: the condition `SideK` as arithmetic: if no
   solution of `DepthOne` has a gap at `r ∈ {2, 3}`, SideK holds at every side name and every
   odd-reachable name has `s U ≤ 144`.
-* `OddRow.swap`, `DepthOne.swap`, `dsFree_of_left`: `DepthOne` is symmetric under `P ↔ Q`, so `DSFree`
+* `OddRow.swap`, `DepthOne.swap`, `dsFree_of_left`: `P ↔ Q` preserves `DepthOne`, so `DSFree`
   follows from its left half (no gap `r ∣ p`, `r ∣ L₁`).
 * `DepthOne.x_product_left`, `DepthOne.x_pair`: `169 e₁ e₂ ≤ 1764 p` and `e₁ g₁ ≤ 108`.
 * `DepthOne.part_dvd_k` (SL-k): `L₁ f₂ = k q`, `L₂ f₁ = k p` (`2 ≤ k ≤ 22`), and every divisor of
@@ -241,7 +241,7 @@ theorem sideK_of_dsFree (hDS : DSFree) {ι : Type*} (N₀ : ℕ) (s ε : ι → 
   hDS _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (depth_one_sys N₀ s ε x X Y Λ W hW hq hdet hs hε h7 hx hends hlam hprod hlink U hU)
 
-/-- (the cofactor bound from `DepthOne`, `B = 144`) If the depth-one system has no gap solution, every name reached from
+/-- If `DepthOne` has no gap solution, every name reached from
 `star` by odd moves in a lettered binary carried system with `s star = 1` has `s U ≤ 144`. -/
 theorem depth_of_reach_ds (hDS : DSFree) {ι : Type*} (N₀ : ℕ) (s ε : ι → ℤ) (x : ℕ → ι → ℤ)
     (X Y : ℕ → ι → ι) (Λ : Set (ι × ι × ℤ × ℤ)) (W : ℕ → ι → Mat)

@@ -13,7 +13,7 @@ step, since the diagonal is invariant under queries of signs.
 * `Solv.pqLast`: the query of `{p, q}` appended at the end.
 * `BaseAC`, `BaseACAll`: the row `k = 0` on the variables of `C` alone, `m - 2` queries.
 * `esd0_of_AC`: `BaseACAll m a → BaseESDAll 0 m a` for `m ≥ 2`.
-* `esd0_one_of_AC`: the first lemma of `statement_of_ESD_ge_seven` (`ESD0_1`) from the base `ESD_0(3)` and `AC(m)`,
+* `esd0_one_of_AC`: `ESD0_1` in `statement_of_ESD_ge_seven` from `ESD_0(3)` and `AC(m)`,
   `m ≥ 4`.
 
 `BaseAC` is the subject of the implications here, not a premise of `Statement`;
@@ -202,7 +202,7 @@ theorem esd0_of_AC {m : ℕ} (hm : 2 ≤ m) {a : ℝ} (h : BaseACAll m a) : Base
   · exact pq_zero_of_fC hχ hC hprom hf gx gy hfx hfy h'
   · exact absurd rfl hxy
 
-/-- **`ESD0_1` from the base `ESD_0(3)` and `AC(m)` for `m ≥ 4`** (the first lemma of `statement_of_ESD_ge_seven`). -/
+/-- `ESD0_1` in `statement_of_ESD_ge_seven` follows from `ESD_0(3)` and `AC(m)` for `m ≥ 4`. -/
 theorem esd0_one_of_AC (h3 : BaseESDAll 0 3 1) (h : ∀ m, 4 ≤ m → BaseACAll m 1) :
     ∀ m, 3 ≤ m → BaseESDAll 0 m 1 := by
   intro m hm

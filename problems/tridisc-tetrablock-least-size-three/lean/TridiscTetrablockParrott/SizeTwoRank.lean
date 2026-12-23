@@ -5,7 +5,7 @@ import Mathlib
 
 On a complex inner product space of dimension at most two, a commuting family of operators `Y`
 with `Y⋆ e = 0` for a fixed `e ≠ 0` consists of multiples of one operator of rank at most one,
-`x ↦ ⟪s, x⟫ r`. This is the only place where the size bound enters the proof that a spectral set is a complete spectral set in dimension at most two.
+`x ↦ ⟪s, x⟫ r`. Only this step uses the dimension bound to prove complete spectrality.
 -/
 
 set_option autoImplicit false

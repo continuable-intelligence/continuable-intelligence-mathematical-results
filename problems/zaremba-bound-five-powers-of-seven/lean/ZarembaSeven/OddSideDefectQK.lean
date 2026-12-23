@@ -9,7 +9,7 @@ open Mat
 /-! The growth law of the gcd defect.
 
 The gcd defect of a name is `g U = gcd (s (X 1 U) * s (Y 1 U)) (s U)` (`gDefect`). A bound on the
-defect is `QK C`: `g U ≤ C` along every odd word. This module proves the law that ties the defect of a
+defect is `QK C`: `g U ≤ C` along every odd word. The law below ties the defect of a
 child to its parent, for every base `r > 0` at once (in particular the primes `r = 2` and
 `r = 3`).
 
@@ -22,7 +22,7 @@ child to its parent, for every base `r > 0` at once (in particular the primes `r
   child and not the defect of the parent `U`, then `13 r ^ j ≤ 294 o` with `o` the `r`-free part of
   `s U`, and the child's cofactor obeys `13 s_child r ^ a ≤ 294 s_U`. So a growth of the `r`-part
   of the defect is paid by the `r`-free part of the parent's cofactor.
-* `gDefect_le`, `qk_of_bound`: `g U ≤ s U`, so a bound on the cofactors (the cofactor bound) bounds the defect
+* `gDefect_le`, `qk_of_bound`: `g U ≤ s U`, so a cofactor bound bounds the defect
   (`QK`).
 
 Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
@@ -175,7 +175,7 @@ theorem gDefect_le {ι : Type*} (s : ι → ℤ) (X Y : ℕ → ι → ι) (U : 
   Int.le_of_dvd hU (dvd_of_dvd_gDefect s X Y U dvd_rfl)
 
 /-- (QK from a size bound) On any set of names where the cofactors are bounded by `B`, the defect
-is bounded by `B`: the cofactor bound (`Reach = OddReach X Y star`) gives QK B. The converse holds at the
+is at most `B`: for `Reach = OddReach X Y star` this gives `QK B`. The converse holds at the
 level of the rows, so `QK C` and the cofactor bound have the same row-level obstruction objects. -/
 theorem qk_of_bound {ι : Type*} (s : ι → ℤ) (X Y : ℕ → ι → ι) (Reach : ι → Prop) (B : ℤ)
     (hs : ∀ U, 0 < s U) (hB : ∀ U, Reach U → s U ≤ B) :

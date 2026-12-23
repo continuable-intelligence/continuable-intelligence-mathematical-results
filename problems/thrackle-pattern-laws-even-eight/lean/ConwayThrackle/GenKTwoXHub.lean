@@ -28,7 +28,7 @@ section Hub
 
 variable (P : Pattern G) {r e₁ e₂ f₁ f₂ : E} {z w : V}
 
-/-- The right side of the cross instance at the hub family, as a function of the two signs against the
+/-- The right side of the cross instance at the hub family, in terms of the two signs against the
  cut and the order along the cut. -/
 def k2xRhs (P : Pattern G) (r e₂ f₂ : E) : ℤ :=
   (if P.sgn e₂ r = 1 then 1 else 0) -
@@ -128,7 +128,7 @@ theorem k2x_hub_range (r e₂ f₂ : E) :
   unfold k2xRhs
   split_ifs <;> simp
 
-/-- **The cross instance at the hub family on a block table.** With `e₂, r ∈ S` and `f₁, f₂ ∈ T` for a
+/-- The cross instance at the hub family on a block table. With `e₂, r ∈ S` and `f₁, f₂ ∈ T` for a
  block `Block P S T`, BT1 merges the two windows along `e₂`: `sgn(e₁, f₁) + [e₁ <_{f₂} r] sgn(e₁,
  f₂) + [f₂ <_{e₂} r] (sgn(e₂, f₁) + [e₂ <_{f₂} r] sgn(e₂, f₂))` equals the right side `k2xRhs`. -/
 theorem k2x_hub_block (hK : CondK2 P) {S T : E → Prop} (hB : Block P S T) (se₂ : S e₂)

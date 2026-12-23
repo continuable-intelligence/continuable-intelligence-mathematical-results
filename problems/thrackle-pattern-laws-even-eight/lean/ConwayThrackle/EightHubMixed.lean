@@ -341,7 +341,7 @@ theorem meetsLeg_hubOut (hm : 3 ≤ m) (hn : 3 ≤ n) (P : Pattern (eight hm hn)
       · exact Or.inr (Or.inl ⟨htl, by rw [omg_Pi_lt P hB t hi hjt, h]⟩)
       · exact Or.inl hi
 
-/-- **The mixed hub law at `b_1`, the edge into the hub.** If `A_{m-1} <_{B_1} A_x` (with a sign flip
+/-- The mixed hub law at `b_1`, the edge into the hub. If `A_{m-1} <_{B_1} A_x` (with a sign flip
  of `A_x` at `b_1`), then `A_{m-1}` is independent of `A_x` and some B-edge comes before `A_x` along
  `A_{m-1}`. -/
 theorem hubMixed_succ_last (hm : 3 ≤ m) (hn : 3 ≤ n) (P : Pattern (eight hm hn))
@@ -361,8 +361,8 @@ theorem hubMixed_succ_last (hm : 3 ≤ m) (hn : 3 ≤ n) (P : Pattern (eight hm 
   · exact (h ⟨Or.inr hP, hlt⟩).elim
   · rfl
 
-/-- **The mixed hub law at `b_1`, the edge out of the hub.** If `A_0 <_{B_1} A_x` (with a sign flip of
- `A_x` at `b_1`), then `A_0` is independent of `A_x` and no B-edge comes before `A_x` along `A_0`. -/
+/-- The mixed hub law at `b_1`, the edge out of the hub. If `A_0 <_{B_1} A_x` (with a sign flip of
+ `A_x` at `b_1`), then `A_0` is independent of `A_x` and no B-edge precedes `A_x` along `A_0`. -/
 theorem hubMixed_succ_first (hm : 3 ≤ m) (hn : 3 ≤ n) (P : Pattern (eight hm hn))
     (hK : CondK2 P) (hB : Block P xfc_T xfc_S) (x : Fin m) (hx0 : x.val ≠ 0)
     (hx1 : (nxt x).val ≠ 0) (l : Fin n) (hl : l.val ≠ 0) (hl1 : (prv l).val = 0) (j : Fin m)
@@ -401,7 +401,7 @@ theorem hubMixed_pred_last (hm : 3 ≤ m) (hn : 3 ≤ n) (P : Pattern (eight hm 
   · exact (h ⟨Or.inr hP, hlt⟩).elim
   · rfl
 
-/-- **The mixed hub law at `b_{n-1}`, the edge out of the hub.** If `A_x <_{B_{n-2}} A_0` (with a sign
+/-- The mixed hub law at `b_{n-1}`, the edge out of the hub. If `A_x <_{B_{n-2}} A_0` (with a sign
  flip of `A_x` at `b_{n-1}`), then `A_0` is independent of `A_x` and no B-edge comes before `A_x`
  along `A_0`. -/
 theorem hubMixed_pred_first (hm : 3 ≤ m) (hn : 3 ≤ n) (P : Pattern (eight hm hn))

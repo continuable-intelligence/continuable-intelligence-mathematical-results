@@ -19,7 +19,7 @@ re-signed pattern meets it exactly when
 * `W ≠ 0 → φ(a, c) = φ(b, r)` (an active window).
 
 Every clause is an the adjacent-pair law-linear equation in `φ`; which clauses are present is read
-off the orders and the window of `P`. So the re-signings that keep every instance of the adjacent-pair law
+off the orders and window of `P`. Thus the re-signings that keep every adjacent-pair law
 instance of a fixed pattern form a linear subspace. `stab_of_condK2` is the necessity direction for
 two patterns with (K2); its corollaries are `win_zero_of_condK2` (an active window pins `φ(a, c) =
 φ(b, r)`: the oddness law as a law) and `pair_of_condK2` (an extreme `b` pins `φ` on itself and the
@@ -177,7 +177,7 @@ theorem stab_iff {r a b c : E} (ia : G.Indep a r) (ib : G.Indep b r) (ic : G.Ind
     rw [core (P.sgn a r) (P.sgn b r) (beta P r b a c) _ sa sb hβ (φ a r) (φ b r) (φ a c) hW]
     simp [h1]
 
-/-- **Necessity for two (K2)-patterns.** If `P` and its re-signing both meet (K2), every instance of the adjacent-pair law instance `(a, b, c; r)` gives the three clauses of the stabilizer law. -/
+/-- If `P` and its re-signing meet (K2), each adjacent pair yields all three stabilizer clauses. -/
 theorem stab_of_condK2 (hK : CondK2 P) (hK' : CondK2 (reSign P φ hφ)) {r a b c : E} {u v : V}
     (ha : G.hd a = u) (hb : G.tl b = u) (hb' : G.hd b = v) (hc : G.tl c = v)
     (ia : G.Indep a r) (ib : G.Indep b r) (ic : G.Indep c r) (hac : a ≠ c) :

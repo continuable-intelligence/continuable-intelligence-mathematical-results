@@ -231,7 +231,7 @@ theorem gleg_glpar {r e z : Fin n} (H : Adm r e z) (f : Fin n) :
   unfold gleg
   rw [subarc, glpar_spec T hn H]
 
-/-- **J4c.** The leg of `e` at `z` (side or corner) and the side leg of `f` at `w` (`e` not at `w`, `f`
+/-- J4c. The leg of `e` at `z` (side or corner) and the side leg of `f` at `w` (`e` not at `w`, `f`
  not at `z`) meet only when the pair is counted by `term`, and then at the parameters `glpar` and
  `lpar`. -/
 theorem glegs_pair (hT : NoTriple T) {r e f z w : Fin n} (H : Adm r e z)

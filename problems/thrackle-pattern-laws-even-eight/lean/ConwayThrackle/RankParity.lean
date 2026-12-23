@@ -145,7 +145,7 @@ def CondK (P : Pattern n) : Prop :=
       = (if between P r (legEnd P r f₁ w) (legEnd P r e₁ z) (legEnd P r e₂ z) then 1 else 0)
         - (if between P r (legEnd P r f₂ w) (legEnd P r e₁ z) (legEnd P r e₂ z) then 1 else 0)
 
-/-- For independent `aᵢ, aⱼ` with `i < j` and `d = j - i`: `rank_{aᵢ}(aⱼ) + rank_{aⱼ}(aᵢ) = (d - 1)(n -
+/-- Independent `aᵢ, aⱼ` with `i < j`, `d = j - i`: `rank_{aᵢ}(aⱼ) + rank_{aⱼ}(aᵢ) = (d - 1)(n -
  d - 1) + n` in `ZMod 2`. -/
 def RankParityStatement : Prop :=
   ∀ n : ℕ, 5 ≤ n → ∀ P : Pattern n, CondK P →

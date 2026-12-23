@@ -69,7 +69,7 @@ theorem omg_legEnd_out {hm : 3 ≤ m} {hn : 3 ≤ n} (P : Pattern (eight hm hn))
   rw [if_pos i2, decide_eq_true htl.symm]
   by_cases hs : P.sgn (.inr l) (.inl y) = 1 <;> simp [hs]
 
-/-- **The odd transversal law**: if `A_y` (off the hub) changes its sign at `b_l` and at `b_k` and the
+/-- The odd transversal law: if `A_y` (off the hub) changes its sign at `b_l` and at `b_k` and the
  legs at `b_l` and at `b_k` lie on opposite sides of `A_y`, the left side of the B-cycle instance of
  (K2) vanishes. -/
 theorem omg_tvOdd (hm : 3 ≤ m) (hn : 3 ≤ n) (P : Pattern (eight hm hn)) (hK : CondK2 P)

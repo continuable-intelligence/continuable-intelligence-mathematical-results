@@ -127,7 +127,7 @@ theorem natDegree_qP_le (k : ℕ) : (qP k).natDegree ≤ 2 * k := by
   · rw [(qP_monic k hpos).2]
     omega
 
-/-- **Polynomial row.** For `m = 2k + 2`, `k ≥ 1`: `ρ₂` is a polynomial of degree exactly `m - 2 = 2k`
+/-- For `m = 2k + 2`, `k ≥ 1`, `ρ₂` is a polynomial of degree exactly `m - 2 = 2k`
 and `ρ₁` a polynomial of degree at most `m - 2`. -/
 theorem poly (k : ℕ) (hk : 1 ≤ k) :
     (∀ s, rho2 k s = (rho2P k).eval s) ∧ (rho2P k).natDegree = 2 * k ∧

@@ -152,7 +152,7 @@ theorem ratio_of_rhoSet_finite {ι : Type*} (s ε : ι → ℤ) (X Y : ℕ → �
   · have : (s (Y 1 U) : ℚ) ≤ ((max 1 ⌈M⌉ : ℤ) : ℚ) * s (X 1 U) := by linarith
     exact_mod_cast this
 
-/-- (The ratio law ⇔ the cofactor bound) In a system with `s star = 1`, the ratio of the odd halves takes finitely many
+/-- (Ratio law ⇔ cofactor bound) For `s star = 1`, the ratio of the odd halves takes finitely many
 values on the odd reach if and only if the cofactors are bounded on the odd reach. -/
 theorem rhoSet_finite_iff {ι : Type*} (N₀ : ℕ) (s ε : ι → ℤ) (x : ℕ → ι → ℤ)
     (X Y : ℕ → ι → ι) (W : ℕ → ι → Mat) (star : ι)

@@ -7,11 +7,11 @@ set_option autoImplicit false
 
 Placed beside `not_dsFree` (OddSideDepthNo) and `not_dsThreeFree` (OddSideThreeAdicNo).
 
-**What it refutes:** the approach "`SideK` through `N0Block`": the block `N0Block` of the 3-block of the
+What it refutes: the approach "`SideK` through `N0Block`": the block `N0Block` of the 3-block of the
 tuple C_C (necessary in every system carrying it, `n0Block_of_sys`) has a solution at every level
 `n ≥ N` for every `N ≥ 4`, by closed forms (connectors `x = 2`, `x0 = 1`, all signs `1`), so
 no law that uses only the equations of `N0Block` excludes C_C.
-**What it does not refute:** `SideK` itself, the cofactor bound, and the question: a solution of the necessary block is
+**Still possible:** `SideK`, the cofactor bound and the question. A necessary block solution is
 not a system (no names below the block, no window law to every level).
 
 decide sites: none (no `decide`, no `interval_cases`, no `native_decide`); the closed forms are

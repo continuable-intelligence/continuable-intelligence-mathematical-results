@@ -381,7 +381,7 @@ theorem indep_of_far (B : GCycle G n) (hB : Directed B) {m m' : Fin n} (h : FarI
   · rw [h1, t2]; exact fun e => h.2.2 (B.v_inj e)
   · rw [h1, h2]; exact fun e => h.1 (nxt_inj (B.v_inj e))
 
-/-- **Last-regime law.** For a pattern with (K2), an edge `r` and a directed cycle `B` of length `n ≥
+/-- Last-regime law. For a pattern with (K2), an edge `r` and a directed cycle `B` of length `n ≥
  5` whose edges are all independent of `r`, it is impossible that on every edge of `B` the crossing
  with `r` comes after all its crossings with other edges of `B`, whatever the signs `sgn(B_k, r)`
  and the orders. -/
@@ -408,7 +408,7 @@ theorem last_regime_false (hK : CondK2 P) (hn : 5 ≤ n) (B : GCycle G n) (hB : 
       (by rw [a2, b2]; norm_num) ?_ (indep_of_far B hB hf) hK
     rintro e g (rfl | rfl | rfl | rfl) (rfl | rfl | rfl | rfl) hi <;> exact last _ _ hi
 
-/-- **First-regime law.** Under the hypotheses of `last_regime_false`, it is impossible that on every
+/-- First-regime law. Under the hypotheses of `last_regime_false`, it is impossible that on every
  edge of `B` the crossing with `r` comes before all its crossings with other edges of `B`. -/
 theorem first_regime_false (hK : CondK2 P) (hn : 5 ≤ n) (B : GCycle G n) (hB : Directed B)
     (r : E) (hr : ∀ k, G.Indep (B.a k) r)

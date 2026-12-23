@@ -35,7 +35,7 @@ theorem outer_elim {t0 t1 b : ℂ}
   rw [norm_mul, norm_mul, Complex.norm_ofNat, Complex.norm_ofNat] at hn
   nlinarith
 
-/-- **Schwarz estimate at the origin**: `|t 1| ≤ 5/6 − (3/2) |t 0|²` for the gradient of the normal form. -/
+/-- Schwarz bound at the origin for the normal form gradient: `|t 1| ≤ 5/6 − (3/2) |t 0|²`. -/
 theorem outer2 {p q : MvPolynomial (Fin 3) ℂ} {C : ℝ}
     (hq : ∀ z ∈ closedSymmetrizedTridisc, MvPolynomial.eval z q ≠ 0)
     (hC : ∀ z ∈ closedSymmetrizedTridisc,

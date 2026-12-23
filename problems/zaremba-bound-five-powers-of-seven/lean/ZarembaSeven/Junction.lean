@@ -504,7 +504,7 @@ theorem translation_cluster_law (X Y : Mat) (q m k l : ℤ) (hX : det X = 1 ∨ 
     · exact ⟨c, by linear_combination hc⟩
     · exact ⟨-c, by linear_combination -hc⟩
 
-/-- The translation-cluster law read at the powers of seven: if `q ≥ 3` is prime to `m` and `k l` is prime to `m`, the
+/-- Translation-cluster law at powers of seven: if both `q ≥ 3` and `k l` are prime to `m`, the
 translation is trivial, `m = ± 1`. For `q = s 7 ^ a` with `s` prime to `m` there is no pair of
 matrices of that form with a translation by a proper fraction `k / m`. -/
 theorem translation_trivial (X Y : Mat) (q m k l : ℤ) (hX : det X = 1 ∨ det X = -1)

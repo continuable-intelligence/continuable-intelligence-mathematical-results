@@ -21,7 +21,7 @@ open ConwayThrackle.RankParity (nxt prv nxt_val nxt_prv)
 
 variable {V E : Type} [DecidableEq V] [DecidableEq E] {G : DGraph V E}
 
-/-- **The per-vertex mixed alternating law.** Under (K), for an even directed cycle `A` independent of
+/-- The per-vertex mixed alternating law. Under (K), for an even directed cycle `A` independent of
  `r`, a vertex `w` off `r` and edges `f₁ ≠ f₂` at `w` off `A`, with the rotation `ρ₀` at every
  vertex of `A` equal to `w`: `Σ_x (-1)^x (ε_w(f₁) legW(A_x, f₁) + ε'_w(f₂) legW(A_x, f₂)) =
  -sideAlt(E(f₁, w)) + sideAlt(E(f₂, w))`. -/

@@ -3,7 +3,7 @@ import ConwayThrackle.GenHubSwitch
 set_option autoImplicit false
 
 /-!
-# Block tables: side constancy, cut transfer of the adjacent-pair law, the sign law at the hub-switch paths
+# Block tables: side constancy, cut transfer of the adjacent-pair law, signs at hub-switch paths
 
 * (BT1) `block_side`, `block_side'`: on `e ∈ S` every `T`-edge lies on the same side of a given
   `S`-edge `k` of `I(e)`.
@@ -73,7 +73,7 @@ section Transfer
 
 variable (P : Pattern G) {a b c r r' : E} {u v : V}
 
-/-- **(BT2) Cut transfer of the adjacent-pair law.** Two cuts on the same sides of `c` along `a` and of
+/-- (BT2) Cut transfer of the adjacent-pair law. Two cuts on the same sides of `c` along `a` and of
  `a` along `c` give the same right side of the adjacent-pair law. -/
 theorem apl_cut_transfer (hK : CondK2 P) (ha : G.hd a = u) (hb : G.tl b = u)
     (hb' : G.hd b = v) (hc : G.tl c = v) (ia : G.Indep a r) (ib : G.Indep b r)
@@ -86,7 +86,7 @@ theorem apl_cut_transfer (hK : CondK2 P) (ha : G.hd a = u) (hb : G.tl b = u)
   rw [← adjacent_pair_law P hK ha hb hb' hc ia ib ic hac,
     ← adjacent_pair_law P hK ha hb hb' hc ia' ib' ic' hac, h1, h2]
 
-/-- **(BT2) on a block table.** For a directed path `a → b → c` with `a, c ∈ S` and two cuts `r, r' ∈
+/-- (BT2) on a block table. For a directed path `a → b → c` with `a, c ∈ S` and two cuts `r, r' ∈
  T`, the right sides of the adjacent-pair law are equal. -/
 theorem block_apl_transfer (hK : CondK2 P) {S T : E → Prop} (hB : Block P S T)
     (ha : G.hd a = u) (hb : G.tl b = u) (hb' : G.hd b = v) (hc : G.tl c = v)
@@ -210,7 +210,7 @@ section Hub
 variable (P : Pattern G) {n m : ℕ} (A : GCycle G n) (B : GCycle G m) {i₀ : Fin n} {j₀ : Fin m}
   {r : E}
 
-/-- **(BT3) at the hub-switch path `A_{i₀-2} → A_{i₀-1} → B_{j₀}`**, cut `r` an edge of `B`: on a block
+/-- (BT3) at the hub-switch path `A_{i₀-2} → A_{i₀-1} → B_{j₀}`, cut `r` an edge of `B`: on a block
  table the adjacent-pair law there has the closed form for every such cut. -/
 theorem block_hub_c (hK : CondK2 P)
     (hBA : Block P (fun e => ∃ t, B.a t = e) (fun e => ∃ k, A.a k = e))
@@ -232,7 +232,7 @@ theorem block_hub_c (hK : CondK2 P)
   exact apl_block_c P hK hBA hr ⟨j₀, rfl⟩ ⟨_, rfl⟩ ⟨_, rfl⟩ h1 h2 h3 h4 ia ib ic (hAB _ _)
     (hAB _ _)
 
-/-- **(BT3) at the hub-switch path `A_{i₀-1} → B_{j₀} → B_{j₀+1}`**, cut `r` an edge of `A`: on a block
+/-- (BT3) at the hub-switch path `A_{i₀-1} → B_{j₀} → B_{j₀+1}`, cut `r` an edge of `A`: on a block
  table the adjacent-pair law there has the closed form for every such cut. -/
 theorem block_hub_a (hK : CondK2 P)
     (hAB' : Block P (fun e => ∃ k, A.a k = e) (fun e => ∃ t, B.a t = e))

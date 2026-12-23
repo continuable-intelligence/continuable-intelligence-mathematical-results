@@ -20,7 +20,7 @@ open Mat
 * `fold_den_even_iff`: the even companion of `fold_den_level_iff`.
 * `selfFold_resonance`: two self-fold halves with cofactor leaves feed a junction of a
   pure power of seven only when their cofactors resonate modulo `7 ^ m`.
-* `selfFold_gap_level_one`, `exists_word_off_selfFold_residue`: two fixed objects: the level-one gap of `selfFold_junction_barrier` is realized, and a word of `2 · 7 ^ 2`
+* `selfFold_gap_level_one`, `exists_word_off_selfFold_residue`: a level-one gap, and a word of `98`
   carries a numerator that is not `± 1` modulo `49`. -/
 
 /-- The lower left entry (the numerator) of a junction is `e X.a Y.b` modulo `Y.q`. -/

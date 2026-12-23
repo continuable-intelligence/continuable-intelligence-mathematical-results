@@ -181,7 +181,7 @@ theorem nxt_mk {k i : ℕ} (h : i + 1 < k) : nxt (⟨i, by omega⟩ : Fin k) = �
   apply Fin.ext
   rw [nxt_val, if_neg (by simp only; omega)]
 
-/-- Every pattern in which `B_1, …, B_4` have one sign `s = ±1` against `A_i` and, on each of them, the
+/-- Every pattern where `B_1, …, B_4` have one sign `s = ±1` against `A_i` and, on each of them, the
  crossings with the others of the four come before the crossing with `A_i`, violates (K2), whatever
  the order of the edges of `B` along `A_i`. -/
 theorem eight_not_condK2_of_path_last {m n : ℕ} {hm : 3 ≤ m} {hn : 3 ≤ n} (hn6 : 6 ≤ n)
@@ -282,7 +282,7 @@ theorem nxt_mk' {n i : ℕ} (h : i + 1 < n) : nxt (⟨i, by omega⟩ : Fin n) = 
   apply Fin.ext
   rw [nxt_val, if_neg (by simp only; omega)]
 
-/-- **No sign-compatible order exists**: for every `n ≥ 4`, every cycle pattern `PB` on `Cₙ` and every
+/-- No sign-compatible order exists: for every `n ≥ 4`, every cycle pattern `PB` on `Cₙ` and every
  `L`, `L` is not sign-compatible with `PB`. The adjacent vertex pairs `(1, 2)`, `(2, 3)` force `L`
  to compare consecutive edges in one direction, and then the pair `(1, 3)` reads `0 = sgn(1, 3) =
  ±1`. -/

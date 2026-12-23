@@ -38,7 +38,7 @@ theorem omg_consist_bit (hm : 3 ≤ m) (hn : 3 ≤ n) (P : Pattern (eight hm hn)
   · simp
   · simpa using hg
 
-/-- **The consistency law**: one place bit for all flipping rows. Where two flipping rows `l, l'` both
+/-- The consistency law: one place bit for all flipping rows. Where two flipping rows `l, l'` both
  have a nonzero term at `κ_i`, their partial sums before `κ_i` vanish together. -/
 theorem omg_consist (hm : 3 ≤ m) (hn : 3 ≤ n) (P : Pattern (eight hm hn)) (hK : CondK2 P)
     (hB : Block P xfc_T xfc_S) (x : Fin m) (hx0 : x.val ≠ 0) (hx1 : (nxt x).val ≠ 0)

@@ -27,7 +27,7 @@ theorem sum_neg_one_pow_of_even {n : ℕ} (hn : Even n) :
     ∑ k : Fin n, (-1 : ℤ) ^ (k : ℕ) = 0 := by
   rw [Fin.sum_univ_eq_sum_range (fun i => (-1 : ℤ) ^ i) n, neg_one_geom_sum, if_pos hn]
 
-/-- **Alternating end sum, left end**: against a left end of `f` the right copy of every leg end never
+/-- Alternating end sum, left end: against a left end of `f` the right copy of every leg end never
  precedes, the left copy precedes iff `a k <ᵣ f`. Holds for every `n`. -/
 theorem alt_end_sum_left (P : Pattern G) (r f : E) {n : ℕ} (a : Fin n → E) :
     ∑ k : Fin n, (-1 : ℤ) ^ (k : ℕ) *
@@ -66,7 +66,7 @@ theorem end_right_term (P : Pattern G) {r a f : E} (ha : G.Indep r a) (hf : G.In
         exact absurd this Bool.false_ne_true
     simp [h, h']
 
-/-- **Alternating end sum, right end**: for even `n`, a family `a` of edges independent of `r` and an
+/-- Alternating end sum, right end: for even `n`, a family `a` of edges independent of `r` and an
  edge `f` independent of `r` and different from every `a k`, the alternating sum against the right
  end of `f` is `-α_A(f)`. -/
 theorem alt_end_sum_right (P : Pattern G) (r f : E) {n : ℕ} (hn : Even n) (a : Fin n → E)

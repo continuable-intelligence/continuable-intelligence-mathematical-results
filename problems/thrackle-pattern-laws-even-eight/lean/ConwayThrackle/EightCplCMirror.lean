@@ -8,7 +8,7 @@ set_option autoImplicit false
 * `cplc_telescope` (telescoping from index 2, algebra).
 * `cplc_hubM`: under `CondK2` and `Block P S T`, `(I + H)'(b_{n-1}, b_y)` along `A_i` equals
   `ρ'(B_{y-1}, b_y) - ρ'(B_y, b_y)`, `ρ'(B_t, w) = hubR_rho P A₀ b_{n-1} w B_{n-2} B_t`. At `y = n -
-  3` its last term reads the bit `[B_{n-3} <_{A₀} B_{n-2}]`, which no equation of the vertex-chord law
+  3` its last term reads `[B_{n-3} <_{A₀} B_{n-2}]`, which no equation of the vertex-chord law
   reads (`cplc_free`): the bit is coupled to the self data of `B` by (K2) at this hub instance.
 * `cplc_sumM_of_hub`, `cplc_sumM` (the mirrored alternating sum): for `n` even, `n ≥ 6`,
   `Σ_{y=2}^{n-3} (-1)^y (I + H)'(b_{n-1}, b_y) = ρ'(B₁, b₂) + ρ'(B_{n-3}, b_{n-3}) + Σ_{t=2}^{n-4}
@@ -145,7 +145,7 @@ theorem cplc_hubM (P : Pattern (eight hm hn)) {S T : Fin m ⊕ Fin n → Prop} (
   case j₁₀ => exact xfAlt_indep_B (by omega) (by omega) _
   case j₂₀ => exact xfAlt_indep_B (by omega) (by omega) _
 
-/-- **The mirrored alternating sum from the mirror hub equations alone** (no (K) hypothesis), `n` even,
+/-- The mirrored alternating sum from the mirror hub equations alone (no (K) hypothesis), `n` even,
  `n ≥ 6`. -/
 theorem cplc_sumM_of_hub (P : Pattern (eight hm hn)) (i : Fin m)
     (hH : ∀ y, 2 ≤ y → y + 3 ≤ n → cplc_IHM P i y =

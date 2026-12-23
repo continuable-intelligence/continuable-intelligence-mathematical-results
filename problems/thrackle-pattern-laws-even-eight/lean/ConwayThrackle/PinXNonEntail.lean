@@ -23,7 +23,7 @@ namespace ConwayThrackle.PinXNonEntail
 open ConwayThrackle.RankParity (nxt prv)
 open ConwayThrackle.MalNo
 
-/-- The place of a crossing along an edge in `TNL`: as `PinXNo.keyNK`, except on `B_1` (`B_4, B_3`, the
+/-- A crossing’s place on an edge in `TNL`: as `PinXNo.keyNK`, except on `B_1` (`B_4, B_3`, the
  A-block, `B_5`) and on `A_5` (`A_2, A_1`, the B-block, `A_3`). -/
 def keyNL : Fin 6 ⊕ Fin 6 → Fin 6 ⊕ Fin 6 → ℕ
   | .inl k, .inl l =>
