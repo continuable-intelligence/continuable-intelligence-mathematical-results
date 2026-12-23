@@ -99,16 +99,24 @@ jobs:
                           raise ValueError(f"Missing lock file or toolchain in {project}")
                       yield project, tuple(sorted(inputs.items()))
 
-          def finished_projects(sha):
-              # On a repair push, recover only whole successful groups from the preceding
-              # push on this branch. A missing run, log or group simply causes a rebuild.
+          def finished_projects(base, parent):
+              # Recover successful groups from failed pushes on this branch since the
+              # verified base. Missing runs, logs or groups simply cause a rebuild.
               def api(path):
-                  return subprocess.check_output(
-                      ["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/{path}"],
-                      text=True, timeout=30)
-              runs = json.loads(api(f"workflows/lean.yml/runs?event=push&head_sha={sha}"))["workflow_runs"]
+                  cmd = ["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/{path}"]
+                  try:
+                      return subprocess.check_output(cmd, text=True, stderr=subprocess.PIPE, timeout=30)
+                  except subprocess.CalledProcessError as exc:
+                      if not path.endswith("/logs") or "--allow-escape-sequences" not in exc.stderr:
+                          raise
+                      # Capture the raw log in a pipe, never send control characters to a terminal.
+                      return subprocess.check_output(cmd + ["--allow-escape-sequences"], text=True, timeout=30)
+              history = set(subprocess.check_output(
+                  ["git", "rev-list", "--first-parent", f"{base}..{parent}"], text=True).splitlines())
+              runs = json.loads(api("workflows/lean.yml/runs?event=push&status=failure"))["workflow_runs"]
               for run in runs:
-                  if (run["head_sha"] != sha or run["head_branch"] != os.environ["GITHUB_REF_NAME"]
+                  sha = run["head_sha"]
+                  if (sha not in history or run["head_branch"] != os.environ["GITHUB_REF_NAME"]
                           or run["event"] != "push" or run["conclusion"] != "failure"):
                       continue
                   jobs = json.loads(api(f"runs/{run['id']}/attempts/{run['run_attempt']}/jobs?per_page=100"))["jobs"]
@@ -124,8 +132,8 @@ jobs:
                       if job:
                           for path in paths.split(", "):
                               done[Path(path)] = job
-                  return done
-              return {}
+                  if done:
+                      yield sha, done
 
           base = os.environ.get("BASE", "")
           verified = {}
@@ -138,15 +146,13 @@ jobs:
               if (parent and parent != base and re.fullmatch("[a-f0-9]{40}", parent)
                       and subprocess.run(["git", "merge-base", "--is-ancestor", parent, "HEAD"]).returncode == 0):
                   try:
-                      done = finished_projects(parent)
+                      for sha, done in finished_projects(base, parent):
+                          for project, inputs in inventory(sha):
+                              if project in done:
+                                  print(f"Verified at {sha} in job {done[project]}: {project}")
+                                  verified[inputs] = project
                   except (subprocess.SubprocessError, KeyError, ValueError, TypeError):
-                      print("Prior group evidence unavailable. Using the verified ancestor alone.")
-                      done = {}
-                  if done:
-                      for project, inputs in inventory(parent):
-                          if project in done:
-                              print(f"Verified at {parent} in job {done[project]}: {project}")
-                              verified[inputs] = project
+                      print("Could not recover further groups. Building all remaining projects.")
 
           by_pins = defaultdict(list)
           current = dict(inventory("HEAD"))
