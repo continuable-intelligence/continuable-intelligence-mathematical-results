@@ -11,11 +11,11 @@
 | 27 November 2026 | 45 | 45 |
 | 4 December 2026 | 50 | 95 |
 | 11 December 2026 | 89 | 184 |
-| 23 December 2026 | 10 | 194 |
+| 23 December 2026 | 18 | 202 |
 
 Continuable Intelligence autonomously produces mathematical proofs. The collection brings together new results on questions from the research literature and independent Lean proofs of previously stated results. Each entry includes a guide, a research note and one or more standalone Lean projects. We aim to publish new results weekly.
 
-[Browse the catalogue](#catalogue) · [Verify a result in Lean](#verify-a-result) · [Cite a result](#citing-a-result)
+[Research website](https://sotaresearch-org.web.app/catalogue.html) · [Browse the catalogue](#catalogue) · [Verify a result in Lean](#verify-a-result) · [Cite a result](#citing-a-result)
 
 ## Catalogue
 
@@ -158,6 +158,10 @@ Each entry describes what the investigation established. Open any result for the
 
 ### Control, realization and filtering
 
+- **[Exact stability margins and Zames–Falb multipliers for G₁](problems/g1-stability-and-zames-falb/)**\
+  The absolute-stability margin of $`G_1`$ is $`73/34`$. The window test has this same supremum for every length $`N\ge5`$. For odd nonlinearities, robust stability and the odd O’Shea–Zames–Falb test have the same threshold $`37/17`$.
+- **[Rational parameters for mortality of a pair of matrices](problems/pair-mortality-rational-parameters/)**\
+  For a fixed rational $`2\times2`$ matrix $`H`$ with all entries nonzero, only finitely many rational $`\rho`$ make the pair $`\mathrm{diag}(1,1,\rho),B_H`$ mortal. A $`p`$-adic invariant and explicit bounds on the modulus and denominator give a computable finite set of candidates.
 - **[A lower bound on the second-order gap of Witsenhausen's problem at cheap control](problems/witsenhausen-cheap-control-rate/)**\
   In Witsenhausen's counterexample with prior $`\mathcal N(0,\sigma^2)`$, $`\sigma>1/2`$, the cheap-control gap $`\sigma^2-J^\star(k)/k^2`$ is at least $`k^{\theta_3(\sigma)+\varepsilon}`$ for all small $`k`$, with $`\theta_3(\sigma)=32\sigma^2/(4\sigma^2-1)^2`$, so its exponent is at most $`\min(2,\theta_3(\sigma))`$, below the affine exponent $`2`$ exactly when $`\sigma>(1+\sqrt2)/2`$. A three-level quantizer with levels at a scale $`\sqrt{\ln(1/k)}`$ and a threshold decoder gives the bound, one side of the rate asked for by Zhu.
 - **[A period-three orbit at the slope 73/34 for a discrete-time Lur'e system](problems/kalman-discrete-period-three/)**\
@@ -315,6 +319,8 @@ Each entry describes what the investigation established. Open any result for the
 
 ### Quantum information and computation
 
+- **[From PPT maps to trace-preserving PPT maps in dimension four](problems/ppt-squared-four-cptp-bridge/)**\
+  Every PPT map on $`M_4(\mathbb C)`$ factors through a trace-preserving PPT map in the same dimension, even for a singular marginal. The PPT squared question for pairs of arbitrary PPT maps is therefore equivalent to its channel formulation.
 - **[Limits of zero-capacity certificates for the qubit depolarizing channel](problems/depolarizing-threshold-bracket/)**\
   The kappa and Bloch conditions derived from the symmetrized Schwarz test each require noise $`p\ge 3(2-\sqrt2)/8`$. For $`p<1/4`$, no positive trace-preserving map can recover the depolarizing channel from its complementary channel.
 - **[Finite reductions for exact quantum queries at even Hamming-weight gaps](problems/exact-query-all-gaps/)**\
@@ -358,6 +364,8 @@ Each entry describes what the investigation established. Open any result for the
 
 ### Number theory and additive combinatorics
 
+- **[Harmonic intervals completed to two and the convergents of coth(1)](problems/harmonic-interval-value-two-count/)**\
+  At most $`B+3\log\log X+6`$ intervals $`[a,b]`$ with $`b\le X`$ satisfy $`\sum_{m=a}^b 1/m+1/k=2`$ for some positive integer $`k`$, for every integer $`X\ge3`$ and an explicit $`B`$. The estimate has no restriction on $`\gcd(2a-1,2b+1)`$.
 - **[Folding continued fractions for Zaremba's conjecture on powers of seven](problems/zaremba-bound-five-powers-of-seven/)**\
   When a fold of two continued-fraction words with partial quotients at most five and denominators $`s_u7^a`$ and $`s_v7^a`$ yields denominator $`7^{2a+1}`$, with $`a\ge1`$ and $`s_u,s_v\ge2`$ coprime to seven, the connector must be one and $`s_us_v\in\{6,10,12,15,18,20,22\}`$.
 - **[A block law for the lower and upper densities of a B₃ set](problems/b3-liminf-limsup-block-law/)**\
@@ -428,6 +436,14 @@ Each entry describes what the investigation established. Open any result for the
 
 ### Polynomials, potential theory and Mahler measure
 
+- **[Harmonic valence with a quadratic term in two polynomial families](problems/harmonic-valence-quadratic-pencils/)**\
+  For $`n\ge3`$, Lundberg’s quadratic family has at most $`3n`$ distinct zeros, or $`3n+2`$ when $`n\equiv2\pmod4`$, and the bounds are attained. A separate construction with $`q(z)=iz^2/2`$ gives at least $`4n-3`$ zeros for odd $`n`$ and $`4n-4`$ for even $`n`$.
+- **[Borcea's mean deviation conjecture in degree four](problems/borcea-one-variance-degree-four/)**\
+  For each root of a complex quartic, some critical point lies within the mean deviation of its roots. Our independent proof uses exact rational sum-of-squares certificates. The same estimate follows for the $`p`$-deviation with $`p\ge1`$.
+- **[The Casas–Alvero conjecture for support {2, q, 2q − 1} in degree 2q for q ≥ 15](problems/casas-alvero-support-f1/)**\
+  For $`q\ge15`$ and $`abc\ne0`$ over an algebraically closed field of characteristic zero, $`X^{2q}+aX^{2q-2}+bX^q+cX`$ has no root in common with at least one of its nonconstant derivatives. Our independent proof uses a uniform estimate on four equations.
+- **[Ten inequalities for copositive bordered Horn matrices](problems/bordered-horn-copositive-six-parrilo/)**\
+  For the Horn matrix $`H`$ and a real border $`b`$, the matrix $`\begin{pmatrix}H&b\\ b^{\mathsf T}&1\end{pmatrix}`$ is copositive exactly when $`b_j\ge-1`$ and $`b_j+b_{j+2}\ge0`$ for every $`j`$ modulo five. The same inequalities characterize membership in Parrilo’s first cone on this family.
 - **[A rational Mahler-measure bound for odd-coefficient polynomials](problems/odd-coefficient-lehmer-constant/)**\
   For every degree-$`n`$ integer polynomial with all coefficients odd and no cyclotomic factor, $`\log M(f)\ge(2649/6180)\,n/(n+1)`$. A degree-$`1545`$ auxiliary polynomial and exact interval estimates supply the resultant bound.
 - **[At least 3n + 2 zeros in Wilmshurst’s quadratic column](problems/wilmshurst-column-two-excess/)**\
@@ -462,4 +478,4 @@ Cite the research note by SOTA PROJECT under its title and include the Git commi
 
 These results answer or advance questions posed in the work of the mathematicians listed below. If your question is here, please write to us. We will gladly support your research: explain any proof in detail, adapt a statement to the form you need, formalize your results in Lean, and work with you on the next questions. Open an issue in this repository to reach us.
 
-A. Ambainis, I. Balla, F. Barioli, E. Bene, S. Bhojanapalli, M. Bojańczyk, S. Borgwardt, S. Bravyi, F. Cadet, J. Cardinal, E. Carlos, J. Carrasco, D. Carter, A. Casares, L. Chua, A. Constantin, S. Dahlberg, R. Dahya, K. De Silva, S. Designolle, P. Diviánszky, V. Dubinin, E. Dubno, Z. Dvořák, M. Engelaar, S. Fallat, M. Farkas, I. Filković, S. Foucart, B. Frederickson, W. Gasarch, C. Ge, G. Ge, M. Gerhold, B. Ghazi, F. Glineur, C. Goel, A. Granville, R. Gribonval, A. Gulati, S. Gunasekar, H. Gupta, K. G. Hare, J. Harrington, S. Hess, D. A. Hoang, Md. S. Hossain, T. B. Hughes, J. Iraids, N. Iwanojko, C.-F. Kam, G. Kamath, P. Kamath, J. Kaniewski, R. Keller, A. Kharitenko, J. Klein, Y. Kobayashi, S. Kuhlmann, R. Kumar, M. Laurent, J. Lavaei, C. J. Lebeda, S. Lepsveridze, G. Lerman, G. Li, Q. Li, Z. Li, C. Liao, E. H. Lieb, S. Liu, J. Lowrance, R. Mahara, A. Mahasinghe, K. Mann, S. Manthe, P. Manurangsi, I. Marton, D. McNulty, L. Mitchell, R. Moriarty, D. W. Morris, I. D. Morris, D. Nagaj, S. Narayan, I. Nechita, B. Neyshabur, M. Nielsen, A. Nix, K. O'Bryant, S. Pal, S.-J. Park, P. Parys, P. Pollack, C. Pomerance, M. Putinar, M. Regehr, L. Robertson, I. Safran, D. Scaramuzza, C. W. Scherer, M. Scherer, T. Schwarcz, P. Seiler, O. M. Shalit, A. She, J. Shen, Y. Shmalo, S. Singh, A. Sinha, G. Smith, J. A. Smolin, S. Sojoudi, O. Sönnerborn, N. Srebro, T. Steinke, M. Stessin, R. Struik, T. Sugawa, A. Suzuki, T. Suzuki, C. Táfula, Y. Tamura, T. Tao, L. Thompson, V. Tkachev, N. Tomar, S. Trenn, O. Trifonov, G. Tsikalas, N. Tumma, L. F. Vargas, P. Vernimmen, T. Vértesi, J. Wang, Y. Wang, S. Weigert, G. Weiss, T. Williams, S. van Willigenburg, B. Woodworth, B. Yalcin, R. Yang, L. Yao, Y. Yoo, V. Zarikian, C. Zhang, H. Zhang, S. Zhang, T. Zhang, H. Zhong, X. Zhou, Q. Zhu, N. Zubić
+A. Ambainis, I. Balla, F. Barioli, E. Bene, S. Bhojanapalli, M. Bojańczyk, S. Borgwardt, O. Bournez, M. Branicky, S. Bravyi, F. Cadet, J. Cardinal, E. Carlos, J. Carrasco, D. Carter, A. Casares, W. Castryck, M. Christandl, L. Chua, A. Constantin, S. Dahlberg, R. Dahya, M. Kennedy, D. Khavinson, R. Laterveer, E. Lundberg, N. A. Manor, A. Müller-Hermes, M. Ounaïes, V. I. Paulsen, R. Pereira, E. B. Saff, K. De Silva, S. Designolle, P. Diviánszky, V. Dubinin, E. Dubno, Z. Dvořák, M. Engelaar, S. Fallat, M. Farkas, I. Filković, S. Foucart, B. Frederickson, W. Gasarch, C. Ge, G. Ge, M. Gerhold, B. Ghazi, F. Glineur, C. Goel, A. Granville, R. Gribonval, A. Gulati, S. Gunasekar, H. Gupta, K. G. Hare, J. Harrington, S. Hess, D. A. Hoang, Md. S. Hossain, T. B. Hughes, J. Iraids, N. Iwanojko, C.-F. Kam, G. Kamath, P. Kamath, J. Kaniewski, R. Keller, A. Kharitenko, J. Klein, Y. Kobayashi, S. Kuhlmann, R. Kumar, M. Laurent, J. Lavaei, C. J. Lebeda, S. Lepsveridze, G. Lerman, G. Li, Q. Li, Z. Li, C. Liao, E. H. Lieb, S. Liu, J. Lowrance, R. Mahara, A. Mahasinghe, K. Mann, S. Manthe, P. Manurangsi, I. Marton, D. McNulty, L. Mitchell, R. Moriarty, D. W. Morris, I. D. Morris, D. Nagaj, S. Narayan, I. Nechita, B. Neyshabur, M. Nielsen, A. Nix, K. O'Bryant, S. Pal, S.-J. Park, P. Parys, P. Pollack, C. Pomerance, M. Putinar, M. Regehr, L. Robertson, I. Safran, D. Scaramuzza, C. W. Scherer, M. Scherer, T. Schwarcz, P. Seiler, O. M. Shalit, A. She, J. Shen, Y. Shmalo, S. Singh, A. Sinha, G. Smith, J. A. Smolin, S. Sojoudi, O. Sönnerborn, N. Srebro, T. Steinke, M. Stessin, R. Struik, T. Sugawa, A. Suzuki, T. Suzuki, C. Táfula, Y. Tamura, T. Tao, L. Thompson, V. Tkachev, N. Tomar, S. Trenn, O. Trifonov, G. Tsikalas, N. Tumma, L. F. Vargas, P. Vernimmen, T. Vértesi, J. Wang, Y. Wang, S. Weigert, G. Weiss, T. Williams, S. van Willigenburg, M. M. Wolf, B. Woodworth, B. Yalcin, R. Yang, L. Yao, Y. Yoo, V. Zarikian, C. Zhang, H. Zhang, S. Zhang, T. Zhang, H. Zhong, X. Zhou, Q. Zhu, N. Zubić

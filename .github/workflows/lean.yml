@@ -17,7 +17,8 @@ permissions:
 
 concurrency:
   group: lean-lake-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # A follow-up release can reuse a completed run. Let an active proof finish.
+  cancel-in-progress: false
 
 jobs:
   plan:
@@ -42,20 +43,30 @@ jobs:
           candidates="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow lean.yml --branch "$BRANCH" \
             --status success --limit 100 --json headSha,event \
             --jq '.[] | select(.event == "push" or .event == "workflow_dispatch") | .headSha')"
+          base=""
+          history=""
           for sha in $candidates; do
             if git merge-base --is-ancestor "$sha" HEAD; then
-              echo "sha=$sha" >> "$GITHUB_OUTPUT"
-              echo "last verified ancestor on $BRANCH: $sha"
-              exit 0
+              if [[ -z "$base" ]]; then
+                base=$sha
+              else
+                history="$history $sha"
+              fi
             fi
           done
-          echo "::error::No verified ancestor found. Check the run history or explicitly request scope=all."
-          exit 1
+          if [[ -z "$base" ]]; then
+            echo "::error::No verified ancestor found. Check the run history or explicitly request scope=all."
+            exit 1
+          fi
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+          echo "history=$history" >> "$GITHUB_OUTPUT"
+          echo "last verified ancestor on $BRANCH: $base"
       - name: Group packages with identical pinned dependencies
         id: projects
         shell: python
         env:
           BASE: ${{ steps.base.outputs.sha }}
+          HISTORY: ${{ steps.base.outputs.history }}
           SCOPE: ${{ github.event.inputs.scope || 'changed' }}
           PREVIOUS_PUSH: ${{ github.event_name == 'push' && github.ref_name == github.event.repository.default_branch && github.event.before || '' }}
           GH_TOKEN: ${{ github.token }}
@@ -142,6 +153,11 @@ jobs:
                   raise ValueError("No verified ancestor for incremental build")
               verified = {inputs: project for project, inputs in inventory(base)}
               print(f"Comparing complete Lake projects against {base}")
+              # A withdrawn project can return in a combined package at a new path.
+              # Require an exact match of every build input at a successful ancestor.
+              for sha in os.environ.get("HISTORY", "").split():
+                  for project, inputs in inventory(sha):
+                      verified.setdefault(inputs, f"{project} at {sha}")
               parent = os.environ.get("PREVIOUS_PUSH", "")
               if (parent and parent != base and re.fullmatch("[a-f0-9]{40}", parent)
                       and subprocess.run(["git", "merge-base", "--is-ancestor", parent, "HEAD"]).returncode == 0):
@@ -221,6 +237,7 @@ jobs:
           contains(matrix.projects, 'problems/exact-query-all-gaps/lean/ExactUnbalanceEight') ||
           contains(matrix.projects, 'problems/binary-rota-basis-ranks-four-five/lean') ||
           contains(matrix.projects, 'problems/borcea-one-variance-degree-four/lean') ||
+          contains(matrix.projects, 'problems/g1-stability-and-zames-falb/lean/G1Window') ||
           contains(matrix.projects, 'problems/g1-absolute-stability-exact/lean') ||
           contains(matrix.projects, 'problems/g1-window-hierarchy-reaches-margin/lean')
         run: |
@@ -261,6 +278,7 @@ jobs:
               "exact-query-unbalance-seven": ["ExactUnbalanceSeven.Base25"],
               "exact-query-unbalance-eight": ["ExactUnbalanceEight.Base32"],
               "ExactUnbalanceEight": ["ExactUnbalanceEight.Base32"],
+              "G1Window": [f"G1AbsExact.Family.Cones{i}" for i in range(6)],
               # Independent large certificates must not run concurrently. Build prerequisites first.
               "ExactGapFamilyTwo": [f"ExactGapFamilyTwo.{name}" for name in (
                   "BasePackG5", "BaseH4", "BaseESD03", "BaseAC4", "BaseAC5", "BaseESD15",
