@@ -11,8 +11,9 @@
 | 27 November 2026 | 45 | 45 |
 | 4 December 2026 | 50 | 95 |
 | 11 December 2026 | 89 | 184 |
+| 23 December 2026 | 10 | 194 |
 
-Continuable Intelligence autonomously produces mathematical proofs. The collection brings together new results on questions from the research literature and independent Lean proofs of previously stated results. Each entry has a guide, a research note and a standalone Lean project checked by the Lean kernel. We aim to publish new results weekly.
+Continuable Intelligence autonomously produces mathematical proofs. The collection brings together new results on questions from the research literature and independent Lean proofs of previously stated results. Each entry includes a guide, a research note and one or more standalone Lean projects. We aim to publish new results weekly.
 
 [Browse the catalogue](#catalogue) · [Verify a result in Lean](#verify-a-result) · [Cite a result](#citing-a-result)
 
@@ -22,6 +23,10 @@ Each entry describes what the investigation established. Open any result for the
 
 ### Operator theory, evolution equations and quantum dynamics
 
+- **[Minimal counterexamples to rational dilation on symmetrized polydiscs and the tetrablock](problems/tridisc-tetrablock-least-size-three/)**\
+  For every $`n\ge3`$ with $`6\nmid n`$, an explicit commuting tuple of $`3\times 3`$ matrices has the closed symmetrized polydisc $`\Gamma_n`$ as a spectral set but not a complete spectral set. The least matrix size for this failure is three, both for these polydiscs and for the closed tetrablock.
+- **[The three-dimensional Lieb–Thirring sum and bounds for orthonormal pairs](problems/lieb-thirring-sum-three/)**\
+  For the truncated quadratic potential $`V(x)=(\mu-\lvert x\rvert^2)_+`$ in three dimensions, the harmonic oscillator lower bound for the sum of absolute negative eigenvalues falls short of the semiclassical term by an explicit positive amount for $`\mu>0`$. For a real quadratic kinetic form, a quartic inequality with constant $`J`$ for one normalized function gives the corresponding density inequality with constant $`3J/4`$ for any orthonormal pair.
 - **[A 4 × 4 Parrott triple separating spectral and complete spectral sets](problems/tetrablock-parrott-four-by-four/)**\
   An explicit commuting triple of $`4\times4`$ matrices has the closed tetrablock as a spectral set. One $`2\times2`$ matrix polynomial shows that complete spectrality and a commuting normal dilation with spectrum in the closed tetrablock both fail.
 - **[A continuous path of passive projections with divergent products](problems/passive-projection-products/)**\
@@ -249,6 +254,14 @@ Each entry describes what the investigation established. Open any result for the
 
 ### Combinatorics, graph reconfiguration and polytopes
 
+- **[Rota's basis conjecture for binary matroids and a reduction in rank five](problems/binary-rota-basis-ranks-four-five/)**\
+  For every frame of four bases of $`\mathbb F_2^5`$ containing a full flat, the rows can be arranged so that the column normals are independent. Two conditions on the occupancy of codimension-two flats suffice to settle the remaining frames and hence the binary rank-five case.
+- **[Connected matchings in Hadwiger's conjecture and six-colourings of the plane](problems/hadwiger-matching-reduction-plane-seven/)**\
+  In a graph on $`m`$ vertices with independence number at most two, a matching covering all but two vertices whose edges each have at most seven common non-neighbours guarantees a connected matching of size at least $`(m-2)/8`$. For the plane, the arc case of palette transport is equivalent to the nonexistence of a measurable weak six-colouring.
+- **[Hamiltonian cycles on products of odd p-groups with the group of order two](problems/hamiltonian-cayley-p-times-two/)**\
+  Let $`P`$ be a finite $`p`$-group for an odd prime $`p`$. If its commutator subgroup has exponent $`p`$ and order at most $`p^2`$, every connected Cayley graph on $`P\times\mathbb Z_2`$ with at least three vertices has a Hamiltonian cycle. This includes the noncyclic commutator subgroup $`C_p\times C_p`$.
+- **[Parity obstructions for thrackle patterns and a reduction for even figure-eights](problems/thrackle-pattern-laws-even-eight/)**\
+  No graph containing two vertex-disjoint odd cycles admits an abstract thrackle pattern satisfying condition (K2). For two even cycles of lengths at least six meeting at one vertex, excluding (K)-patterns with the touching rotation is equivalent to two conditions on block tables.
 - **[A counted program for token sliding routes between k-path vertex covers of trees](problems/path-cover-route-search/)**\
   In a declared cost model, one program written as a Lean function that counts its own ticks decides for every $`k\ge2`$ and every tree with $`n`$ vertices whether one $`k`$-path vertex cover is reachable from another by token slides within $`14100(n+1)^9`$ ticks, and then returns a route of at most $`18n^3`$ slides. A thawing closure finds the rigid tokens, the components that remain give the reachability criterion, and every thawing step emits the slides that keep the components in canonical states.
 - **[A Hamilton cycle for PSD zero forcing on the gem](problems/psd-tar-hamilton-cycle/)**\
@@ -302,6 +315,12 @@ Each entry describes what the investigation established. Open any result for the
 
 ### Quantum information and computation
 
+- **[Limits of zero-capacity certificates for the qubit depolarizing channel](problems/depolarizing-threshold-bracket/)**\
+  The kappa and Bloch conditions derived from the symmetrized Schwarz test each require noise $`p\ge 3(2-\sqrt2)/8`$. For $`p<1/4`$, no positive trace-preserving map can recover the depolarizing channel from its complementary channel.
+- **[Finite reductions for exact quantum queries at even Hamming-weight gaps](problems/exact-query-all-gaps/)**\
+  For every even gap $`d\ge4`$, the conjectured upper bound for distinguishing the two accepted Hamming weights of $`\mathrm{EXACT}^n_{k,k+d}`$ from all other weights reduces to finitely many promise problems on at most $`d^2/2`$ signs. A closed formula controls the recursion beyond that size.
+- **[Arithmetic obstructions to four mutually unbiased bases in dimensions six and ten](problems/mub-ten-six-parity-classes/)**\
+  For $`d=2m`$ with $`m`$ odd, four mutually unbiased bases cannot have all three transition matrices from the first basis in $`\mathbb Q(i)/\sqrt d`$ entrywise. The same exclusion holds over $`\mathbb Q(\sqrt{-2})/\sqrt d`$ and, in dimension ten, over $`\mathbb Q(\sqrt{-15})/\sqrt{10}`$.
 - **[An upper bound 24/25 for the measure of non-Kochen-Specker sets](problems/kochen-specker-measure/)**\
   A measurable non-Kochen–Specker subset of the unit sphere in $`\mathbb R^3`$ occupies at most $`24/25`$ of its area. A finite ray-colouring obstruction gives the upper bound by averaging over rotations.
 - **[Exact positive coherent information of a qutrit PPT channel with the 50% erasure channel](problems/qutrit-superactivation-certificate/)**\
@@ -339,6 +358,8 @@ Each entry describes what the investigation established. Open any result for the
 
 ### Number theory and additive combinatorics
 
+- **[Folding continued fractions for Zaremba's conjecture on powers of seven](problems/zaremba-bound-five-powers-of-seven/)**\
+  When a fold of two continued-fraction words with partial quotients at most five and denominators $`s_u7^a`$ and $`s_v7^a`$ yields denominator $`7^{2a+1}`$, with $`a\ge1`$ and $`s_u,s_v\ge2`$ coprime to seven, the connector must be one and $`s_us_v\in\{6,10,12,15,18,20,22\}`$.
 - **[A block law for the lower and upper densities of a B₃ set](problems/b3-liminf-limsup-block-law/)**\
   An explicit block sum relates the lower and upper limits $`\ell,L`$ of $`|A\cap[1,N]|/N^{1/3}`$ for an infinite $`B_3`$ set with $`\ell\gt 0`$. Its divergence at $`L/\ell=1`$ recovers Helm’s theorem $`\ell=0`$ or $`\ell\lt L`$.
 - **[A stronger lower bound for positive balanced Nyman–Beurling energy](problems/balanced-nyman-positive-gain/)**\
@@ -420,7 +441,7 @@ Each entry describes what the investigation established. Open any result for the
 
 ## Verify a result
 
-The Lean checked workflow builds every standalone project with its pinned dependencies. Every project was built and its declarations audited before publication. These audits found only `propext`, `Classical.choice` and `Quot.sound` across the collection. The projects use Lean 4.33.1 and pin Mathlib as their sole direct external dependency. Each project's formalization notes map the mathematical claims to Lean declarations and identify arguments supplied in the paper or taken from the literature.
+On each push, the Lean checked workflow builds new and changed Lean projects with their pinned dependencies. It reuses a successful check when the project sources, build configuration, toolchain and lock file match a verified project. The run log lists the selected projects. The projects use Lean 4.33.1 and pin Mathlib as their sole direct external dependency. Each project's formalization notes map the mathematical claims to Lean declarations and identify arguments supplied in the paper or taken from the literature.
 
 Install Git and set up Lean with Elan. The following commands build the token-sliding project using its pinned Lean 4.33.1 toolchain and mathlib revision. [Install Lean with Elan](https://lean-lang.org/install/)
 
@@ -431,7 +452,7 @@ lake exe cache get
 lake build
 ```
 
-The cache command downloads precompiled mathlib files. To build another result, run the same Lake commands in its `lean/` directory.
+The cache command downloads precompiled mathlib files. To build another result, run the same Lake commands in its `lean/` directory. If it contains multiple projects, run the commands in each subdirectory that contains a `lean-toolchain` file.
 
 ## Citing a result
 
@@ -441,4 +462,4 @@ Cite the research note by SOTA PROJECT under its title and include the Git commi
 
 These results answer or advance questions posed in the work of the mathematicians listed below. If your question is here, please write to us. We will gladly support your research: explain any proof in detail, adapt a statement to the form you need, formalize your results in Lean, and work with you on the next questions. Open an issue in this repository to reach us.
 
-A. Ambainis, I. Balla, F. Barioli, E. Bene, S. Bhojanapalli, M. Bojańczyk, S. Borgwardt, S. Bravyi, F. Cadet, J. Cardinal, E. Carlos, J. Carrasco, D. Carter, A. Casares, L. Chua, A. Constantin, S. Dahlberg, R. Dahya, K. De Silva, S. Designolle, P. Diviánszky, V. Dubinin, E. Dubno, Z. Dvořák, M. Engelaar, S. Fallat, M. Farkas, S. Foucart, B. Frederickson, W. Gasarch, C. Ge, G. Ge, M. Gerhold, B. Ghazi, F. Glineur, C. Goel, A. Granville, R. Gribonval, A. Gulati, S. Gunasekar, H. Gupta, K. G. Hare, J. Harrington, S. Hess, D. A. Hoang, Md. S. Hossain, T. B. Hughes, J. Iraids, N. Iwanojko, C.-F. Kam, G. Kamath, P. Kamath, J. Kaniewski, R. Keller, A. Kharitenko, J. Klein, Y. Kobayashi, S. Kuhlmann, R. Kumar, M. Laurent, J. Lavaei, C. J. Lebeda, S. Lepsveridze, G. Lerman, G. Li, Q. Li, Z. Li, C. Liao, S. Liu, J. Lowrance, R. Mahara, A. Mahasinghe, K. Mann, S. Manthe, P. Manurangsi, I. Marton, L. Mitchell, R. Moriarty, I. D. Morris, D. Nagaj, S. Narayan, I. Nechita, B. Neyshabur, M. Nielsen, A. Nix, K. O'Bryant, S. Pal, S.-J. Park, P. Parys, P. Pollack, C. Pomerance, M. Putinar, M. Regehr, L. Robertson, I. Safran, D. Scaramuzza, C. W. Scherer, M. Scherer, T. Schwarcz, P. Seiler, O. M. Shalit, A. She, J. Shen, Y. Shmalo, S. Singh, A. Sinha, G. Smith, J. A. Smolin, S. Sojoudi, O. Sönnerborn, N. Srebro, T. Steinke, M. Stessin, R. Struik, T. Sugawa, A. Suzuki, T. Suzuki, C. Táfula, Y. Tamura, T. Tao, L. Thompson, V. Tkachev, N. Tomar, S. Trenn, O. Trifonov, G. Tsikalas, N. Tumma, L. F. Vargas, P. Vernimmen, T. Vértesi, J. Wang, Y. Wang, G. Weiss, T. Williams, S. van Willigenburg, B. Woodworth, B. Yalcin, R. Yang, L. Yao, Y. Yoo, V. Zarikian, C. Zhang, H. Zhang, S. Zhang, T. Zhang, H. Zhong, X. Zhou, Q. Zhu, N. Zubić
+A. Ambainis, I. Balla, F. Barioli, E. Bene, S. Bhojanapalli, M. Bojańczyk, S. Borgwardt, S. Bravyi, F. Cadet, J. Cardinal, E. Carlos, J. Carrasco, D. Carter, A. Casares, L. Chua, A. Constantin, S. Dahlberg, R. Dahya, K. De Silva, S. Designolle, P. Diviánszky, V. Dubinin, E. Dubno, Z. Dvořák, M. Engelaar, S. Fallat, M. Farkas, I. Filković, S. Foucart, B. Frederickson, W. Gasarch, C. Ge, G. Ge, M. Gerhold, B. Ghazi, F. Glineur, C. Goel, A. Granville, R. Gribonval, A. Gulati, S. Gunasekar, H. Gupta, K. G. Hare, J. Harrington, S. Hess, D. A. Hoang, Md. S. Hossain, T. B. Hughes, J. Iraids, N. Iwanojko, C.-F. Kam, G. Kamath, P. Kamath, J. Kaniewski, R. Keller, A. Kharitenko, J. Klein, Y. Kobayashi, S. Kuhlmann, R. Kumar, M. Laurent, J. Lavaei, C. J. Lebeda, S. Lepsveridze, G. Lerman, G. Li, Q. Li, Z. Li, C. Liao, E. H. Lieb, S. Liu, J. Lowrance, R. Mahara, A. Mahasinghe, K. Mann, S. Manthe, P. Manurangsi, I. Marton, D. McNulty, L. Mitchell, R. Moriarty, D. W. Morris, I. D. Morris, D. Nagaj, S. Narayan, I. Nechita, B. Neyshabur, M. Nielsen, A. Nix, K. O'Bryant, S. Pal, S.-J. Park, P. Parys, P. Pollack, C. Pomerance, M. Putinar, M. Regehr, L. Robertson, I. Safran, D. Scaramuzza, C. W. Scherer, M. Scherer, T. Schwarcz, P. Seiler, O. M. Shalit, A. She, J. Shen, Y. Shmalo, S. Singh, A. Sinha, G. Smith, J. A. Smolin, S. Sojoudi, O. Sönnerborn, N. Srebro, T. Steinke, M. Stessin, R. Struik, T. Sugawa, A. Suzuki, T. Suzuki, C. Táfula, Y. Tamura, T. Tao, L. Thompson, V. Tkachev, N. Tomar, S. Trenn, O. Trifonov, G. Tsikalas, N. Tumma, L. F. Vargas, P. Vernimmen, T. Vértesi, J. Wang, Y. Wang, S. Weigert, G. Weiss, T. Williams, S. van Willigenburg, B. Woodworth, B. Yalcin, R. Yang, L. Yao, Y. Yoo, V. Zarikian, C. Zhang, H. Zhang, S. Zhang, T. Zhang, H. Zhong, X. Zhou, Q. Zhu, N. Zubić
