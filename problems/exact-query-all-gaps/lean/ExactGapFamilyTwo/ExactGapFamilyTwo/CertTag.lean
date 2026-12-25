@@ -447,4 +447,80 @@ theorem baseGSAll_of_dataCert (d J : ℕ) (a : ℚ) (ha : 0 ≤ a) (Ds : List DS
   obtain ⟨D, hD, rfl⟩ := List.mem_map.1 hst
   exact valid_of_validQ d D (List.all_eq_true.1 hV D hD)
 
+/-! ### The checks split by level and by tags -/
+
+/-- The points of `ptsAll` at the level `j` and the tags `θ`, `θ'`. -/
+def ptsAt (n : ℕ) (p : ℕ → Fin 3 → Fin 3 → ℚ → ℚ → Bool) (j : ℕ) (θ θ' : Fin 3) : Bool :=
+  (List.range (n - 2 * j + 1)).all fun k => (List.range (n - 2 * j + 1)).all fun k' =>
+    p j θ θ' (2 * (k : ℚ) - ((n - 2 * j : ℕ) : ℚ)) (2 * (k' : ℚ) - ((n - 2 * j : ℕ) : ℚ))
+
+/-- The points of `ptsAll` at the level `j` and the first tag `θ`. -/
+def ptsRow (n : ℕ) (p : ℕ → Fin 3 → Fin 3 → ℚ → ℚ → Bool) (j : ℕ) (θ : Fin 3) : Bool :=
+  (List.finRange 3).all fun θ' => ptsAt n p j θ θ'
+
+/-- The points of `ptsAll` at the level `j`. -/
+def ptsLev (n : ℕ) (p : ℕ → Fin 3 → Fin 3 → ℚ → ℚ → Bool) (j : ℕ) : Bool :=
+  (List.finRange 3).all fun θ => ptsRow n p j θ
+
+/-- A test on the three tags from its three values. -/
+theorem finRange_three_all {f : Fin 3 → Bool} (h0 : f 0 = true) (h1 : f 1 = true)
+    (h2 : f 2 = true) : (List.finRange 3).all f = true := by
+  rw [List.all_eq_true]
+  intro θ _
+  fin_cases θ
+  · exact h0
+  · exact h1
+  · exact h2
+
+/-- A level and a first tag from the three second tags. -/
+theorem ptsRow_of_tags {n : ℕ} {p : ℕ → Fin 3 → Fin 3 → ℚ → ℚ → Bool} {j : ℕ} {θ : Fin 3}
+    (h0 : ptsAt n p j θ 0 = true) (h1 : ptsAt n p j θ 1 = true) (h2 : ptsAt n p j θ 2 = true) :
+    ptsRow n p j θ = true :=
+  finRange_three_all h0 h1 h2
+
+/-- A level from its three first tags. -/
+theorem ptsLev_of_rows {n : ℕ} {p : ℕ → Fin 3 → Fin 3 → ℚ → ℚ → Bool} {j : ℕ}
+    (h0 : ptsRow n p j 0 = true) (h1 : ptsRow n p j 1 = true) (h2 : ptsRow n p j 2 = true) :
+    ptsLev n p j = true :=
+  finRange_three_all h0 h1 h2
+
+/-- A test on a range from the tests on its two consecutive parts. -/
+theorem range'_all_join (f : ℕ → Bool) (s m n : ℕ) (h1 : (List.range' s m).all f = true)
+    (h2 : (List.range' (s + m) n).all f = true) : (List.range' s (m + n)).all f = true := by
+  rw [← List.range'_append_1, List.all_append, h1, h2, Bool.and_self]
+
+/-- A test on a range of one element. -/
+theorem range'_all_one {f : ℕ → Bool} {j : ℕ} (h : f j = true) :
+    (List.range' j 1).all f = true := by
+  simp only [List.range'_one, List.all_cons, h, List.all_nil, Bool.and_self]
+
+/-- **`ptsAll` from its levels.** -/
+theorem ptsAll_of_levels {n J : ℕ} {p : ℕ → Fin 3 → Fin 3 → ℚ → ℚ → Bool}
+    (h : (List.range' 0 J).all (ptsLev n p) = true) : ptsAll n J p = true := by
+  rw [← List.range_eq_range'] at h
+  exact h
+
+/-- The test of `agreeQ` at one point. -/
+def agreeP (Ps Qs : List QFun) (j : ℕ) (θ θ' : Fin 3) (s s' : ℚ) : Bool :=
+  Ps.getD j qzero θ θ' s s' == Qs.getD j qzero θ θ' s s'
+
+/-- **`agreeQ` from the lengths and the levels.** -/
+theorem agreeQ_of_levels {n J : ℕ} {Ps Qs : List QFun}
+    (hl : (decide (Ps.length ≤ J) && decide (Qs.length ≤ J)) = true)
+    (h : (List.range' 0 J).all (ptsLev n (agreeP Ps Qs)) = true) : agreeQ n J Ps Qs = true := by
+  unfold agreeQ
+  rw [hl, Bool.true_and]
+  exact ptsAll_of_levels h
+
+/-- The test of `endQ` at one point. -/
+def endP (n : ℕ) (Ps : List QFun) (j : ℕ) (θ θ' : Fin 3) (s s' : ℚ) : Bool :=
+  accQ n θ s == accQ n θ' s' || Ps.getD j qzero θ θ' s s' == 0
+
+/-- **`endQ` from the length and the levels.** -/
+theorem endQ_of_levels {n J : ℕ} {Ps : List QFun} (hl : decide (Ps.length ≤ J) = true)
+    (h : (List.range' 0 J).all (ptsLev n (endP n Ps)) = true) : endQ n J Ps = true := by
+  unfold endQ
+  rw [hl, Bool.true_and]
+  exact ptsAll_of_levels h
+
 end ExactGapFamilyTwo

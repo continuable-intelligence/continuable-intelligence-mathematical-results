@@ -17,8 +17,13 @@ program as guides, an exact completion over `ℚ` with the free entries rounded 
 exact `LDL` of every block.
 
 Decide sites (each `decide +kernel` on the fixed certificate `COLS0 :: COLData` or its steps):
-`colLam_valid`, `colLam_link0`, `colLam_link1`, `colLam_link2`, `colLam_link3`, `colLam_endS`: 6
-sites. The chain and end checks of the column follow from them by `simp`.
+`colLam_valid`, `colLam_link0_len` and 22 parts `colLam_link0_*`, `colLam_link1_len` and 22 parts
+`colLam_link1_*`, `colLam_link2_len` and 22 parts `colLam_link2_*`, `colLam_link3_len` and 22 parts
+`colLam_link3_*`, `colLam_endS_len` and 22 parts `colLam_endS_*`: 116 sites. A part `X_j_t_u` checks
+the points of the level `j` with the tags `t`, `u` (`ptsAt`), `X_j_t` the level `j` with the first
+tag `t` (`ptsRow`), `X_j` the level `j` (`ptsLev`) or, as the last part, the levels from `j` on;
+each check follows from its parts by `agreeQ_of_levels`, `endQE_of_levels` or `endQ_of_levels`. The
+chain and end checks of the column follow from them by `simp`.
 
 No `fin_cases`, no `omega`.
 
@@ -26,6 +31,10 @@ Main results: `colLam_witness`, `baseESDAll_two_seven_diagLam`.
 -/
 
 set_option autoImplicit false
+
+-- Check one declaration at a time: with asynchronous elaboration the finished kernel checks of
+-- this file are kept in memory together.
+set_option Elab.async false
 
 namespace ExactGapFamilyTwo
 
@@ -416,44 +425,980 @@ set_option maxRecDepth 100000 in
 theorem colLam_valid : (COLS0 :: COLData).all validQ = true := by decide +kernel
 
 -- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+theorem colLam_link0_len :
+    (decide ([startQE 7 1 colLamAlpha].length ≤ 5) &&
+      decide ((preSQ 7 COLS0).length ≤ 5)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
--- one kernel check of a fixed link of a fixed certificate; finite, measured by the
--- pre-check of this module
-theorem colLam_link0 : agreeQ 7 5 [startQE 7 1 colLamAlpha] (preSQ 7 COLS0) = true := by
+-- one kernel check of the level 0 with the tags 0, 0 of a fixed link of a fixed certificate
+theorem colLam_link0_0_0_0 :
+    ptsAt 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 0 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 1 of a fixed link of a fixed certificate
+theorem colLam_link0_0_0_1 :
+    ptsAt 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 0 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 2 of a fixed link of a fixed certificate
+theorem colLam_link0_0_0_2 :
+    ptsAt 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 0 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 0 of a fixed link of a fixed certificate
+theorem colLam_link0_0_1_0 :
+    ptsAt 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 0 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 1 of a fixed link of a fixed certificate
+theorem colLam_link0_0_1_1 :
+    ptsAt 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 0 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 2 of a fixed link of a fixed certificate
+theorem colLam_link0_0_1_2 :
+    ptsAt 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 0 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 0 of a fixed link of a fixed certificate
+theorem colLam_link0_0_2_0 :
+    ptsAt 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 0 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 1 of a fixed link of a fixed certificate
+theorem colLam_link0_0_2_1 :
+    ptsAt 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 0 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 2 of a fixed link of a fixed certificate
+theorem colLam_link0_0_2_2 :
+    ptsAt 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 0 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 0 of a fixed link of a fixed certificate
+theorem colLam_link0_1_0_0 :
+    ptsAt 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 1 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 1 of a fixed link of a fixed certificate
+theorem colLam_link0_1_0_1 :
+    ptsAt 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 1 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 2 of a fixed link of a fixed certificate
+theorem colLam_link0_1_0_2 :
+    ptsAt 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 1 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 0 of a fixed link of a fixed certificate
+theorem colLam_link0_1_1_0 :
+    ptsAt 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 1 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 1 of a fixed link of a fixed certificate
+theorem colLam_link0_1_1_1 :
+    ptsAt 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 1 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 2 of a fixed link of a fixed certificate
+theorem colLam_link0_1_1_2 :
+    ptsAt 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 1 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 0 of a fixed link of a fixed certificate
+theorem colLam_link0_1_2_0 :
+    ptsAt 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 1 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 1 of a fixed link of a fixed certificate
+theorem colLam_link0_1_2_1 :
+    ptsAt 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 1 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 2 of a fixed link of a fixed certificate
+theorem colLam_link0_1_2_2 :
+    ptsAt 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 1 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 0 of a fixed link of a fixed certificate
+theorem colLam_link0_2_0 :
+    ptsRow 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 1 of a fixed link of a fixed certificate
+theorem colLam_link0_2_1 :
+    ptsRow 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 2 of a fixed link of a fixed certificate
+theorem colLam_link0_2_2 :
+    ptsRow 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0)) 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the levels 3 to 4 of a fixed link of a fixed certificate
+theorem colLam_link0_3 :
+    (List.range' 3 2).all (ptsLev 7 (agreeP [startQE 7 1 colLamAlpha] (preSQ 7 COLS0))) = true := by
+  decide +kernel
+
+theorem colLam_link0 : agreeQ 7 5 [startQE 7 1 colLamAlpha] (preSQ 7 COLS0) = true :=
+  agreeQ_of_levels colLam_link0_len
+    (range'_all_join _ 0 1 4 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags colLam_link0_0_0_0 colLam_link0_0_0_1 colLam_link0_0_0_2)
+      (ptsRow_of_tags colLam_link0_0_1_0 colLam_link0_0_1_1 colLam_link0_0_1_2)
+      (ptsRow_of_tags colLam_link0_0_2_0 colLam_link0_0_2_1 colLam_link0_0_2_2)))
+    (range'_all_join _ 1 1 3 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags colLam_link0_1_0_0 colLam_link0_1_0_1 colLam_link0_1_0_2)
+      (ptsRow_of_tags colLam_link0_1_1_0 colLam_link0_1_1_1 colLam_link0_1_1_2)
+      (ptsRow_of_tags colLam_link0_1_2_0 colLam_link0_1_2_1 colLam_link0_1_2_2)))
+    (range'_all_join _ 2 1 2 (range'_all_one (ptsLev_of_rows
+      colLam_link0_2_0 colLam_link0_2_1 colLam_link0_2_2))
+    colLam_link0_3)))
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+theorem colLam_link1_len :
+    (decide (colG1Q.length ≤ 5) && decide ((preSQ 7 COLS1).length ≤ 5)) = true := by
   decide +kernel
 
 -- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
--- one kernel check of a fixed link of a fixed certificate; finite, measured by the
--- pre-check of this module
-theorem colLam_link1 : agreeQ 7 5 colG1Q (preSQ 7 COLS1) = true := by
+-- one kernel check of the level 0 with the tags 0, 0 of a fixed link of a fixed certificate
+theorem colLam_link1_0_0_0 :
+    ptsAt 7 (agreeP colG1Q (preSQ 7 COLS1)) 0 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 1 of a fixed link of a fixed certificate
+theorem colLam_link1_0_0_1 :
+    ptsAt 7 (agreeP colG1Q (preSQ 7 COLS1)) 0 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 2 of a fixed link of a fixed certificate
+theorem colLam_link1_0_0_2 :
+    ptsAt 7 (agreeP colG1Q (preSQ 7 COLS1)) 0 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 0 of a fixed link of a fixed certificate
+theorem colLam_link1_0_1_0 :
+    ptsAt 7 (agreeP colG1Q (preSQ 7 COLS1)) 0 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 1 of a fixed link of a fixed certificate
+theorem colLam_link1_0_1_1 :
+    ptsAt 7 (agreeP colG1Q (preSQ 7 COLS1)) 0 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 2 of a fixed link of a fixed certificate
+theorem colLam_link1_0_1_2 :
+    ptsAt 7 (agreeP colG1Q (preSQ 7 COLS1)) 0 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 0 of a fixed link of a fixed certificate
+theorem colLam_link1_0_2_0 :
+    ptsAt 7 (agreeP colG1Q (preSQ 7 COLS1)) 0 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 1 of a fixed link of a fixed certificate
+theorem colLam_link1_0_2_1 :
+    ptsAt 7 (agreeP colG1Q (preSQ 7 COLS1)) 0 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 2 of a fixed link of a fixed certificate
+theorem colLam_link1_0_2_2 :
+    ptsAt 7 (agreeP colG1Q (preSQ 7 COLS1)) 0 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 0 of a fixed link of a fixed certificate
+theorem colLam_link1_1_0_0 :
+    ptsAt 7 (agreeP colG1Q (preSQ 7 COLS1)) 1 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 1 of a fixed link of a fixed certificate
+theorem colLam_link1_1_0_1 :
+    ptsAt 7 (agreeP colG1Q (preSQ 7 COLS1)) 1 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 2 of a fixed link of a fixed certificate
+theorem colLam_link1_1_0_2 :
+    ptsAt 7 (agreeP colG1Q (preSQ 7 COLS1)) 1 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 0 of a fixed link of a fixed certificate
+theorem colLam_link1_1_1_0 :
+    ptsAt 7 (agreeP colG1Q (preSQ 7 COLS1)) 1 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 1 of a fixed link of a fixed certificate
+theorem colLam_link1_1_1_1 :
+    ptsAt 7 (agreeP colG1Q (preSQ 7 COLS1)) 1 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 2 of a fixed link of a fixed certificate
+theorem colLam_link1_1_1_2 :
+    ptsAt 7 (agreeP colG1Q (preSQ 7 COLS1)) 1 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 0 of a fixed link of a fixed certificate
+theorem colLam_link1_1_2_0 :
+    ptsAt 7 (agreeP colG1Q (preSQ 7 COLS1)) 1 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 1 of a fixed link of a fixed certificate
+theorem colLam_link1_1_2_1 :
+    ptsAt 7 (agreeP colG1Q (preSQ 7 COLS1)) 1 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 2 of a fixed link of a fixed certificate
+theorem colLam_link1_1_2_2 :
+    ptsAt 7 (agreeP colG1Q (preSQ 7 COLS1)) 1 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 0 of a fixed link of a fixed certificate
+theorem colLam_link1_2_0 :
+    ptsRow 7 (agreeP colG1Q (preSQ 7 COLS1)) 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 1 of a fixed link of a fixed certificate
+theorem colLam_link1_2_1 :
+    ptsRow 7 (agreeP colG1Q (preSQ 7 COLS1)) 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 2 of a fixed link of a fixed certificate
+theorem colLam_link1_2_2 :
+    ptsRow 7 (agreeP colG1Q (preSQ 7 COLS1)) 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the levels 3 to 4 of a fixed link of a fixed certificate
+theorem colLam_link1_3 :
+    (List.range' 3 2).all (ptsLev 7 (agreeP colG1Q (preSQ 7 COLS1))) = true := by
+  decide +kernel
+
+theorem colLam_link1 : agreeQ 7 5 colG1Q (preSQ 7 COLS1) = true :=
+  agreeQ_of_levels colLam_link1_len
+    (range'_all_join _ 0 1 4 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags colLam_link1_0_0_0 colLam_link1_0_0_1 colLam_link1_0_0_2)
+      (ptsRow_of_tags colLam_link1_0_1_0 colLam_link1_0_1_1 colLam_link1_0_1_2)
+      (ptsRow_of_tags colLam_link1_0_2_0 colLam_link1_0_2_1 colLam_link1_0_2_2)))
+    (range'_all_join _ 1 1 3 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags colLam_link1_1_0_0 colLam_link1_1_0_1 colLam_link1_1_0_2)
+      (ptsRow_of_tags colLam_link1_1_1_0 colLam_link1_1_1_1 colLam_link1_1_1_2)
+      (ptsRow_of_tags colLam_link1_1_2_0 colLam_link1_1_2_1 colLam_link1_1_2_2)))
+    (range'_all_join _ 2 1 2 (range'_all_one (ptsLev_of_rows
+      colLam_link1_2_0 colLam_link1_2_1 colLam_link1_2_2))
+    colLam_link1_3)))
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+theorem colLam_link2_len :
+    (decide ((postSQ 7 COLS1).length ≤ 5) && decide ((preSQ 7 COLS2).length ≤ 5)) = true := by
   decide +kernel
 
 -- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
--- one kernel check of a fixed link of a fixed certificate; finite, measured by the
--- pre-check of this module
-theorem colLam_link2 : agreeQ 7 5 (postSQ 7 COLS1) (preSQ 7 COLS2) = true := by
+-- one kernel check of the level 0 with the tags 0, 0 of a fixed link of a fixed certificate
+theorem colLam_link2_0_0_0 :
+    ptsAt 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 0 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 1 of a fixed link of a fixed certificate
+theorem colLam_link2_0_0_1 :
+    ptsAt 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 0 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 2 of a fixed link of a fixed certificate
+theorem colLam_link2_0_0_2 :
+    ptsAt 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 0 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 0 of a fixed link of a fixed certificate
+theorem colLam_link2_0_1_0 :
+    ptsAt 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 0 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 1 of a fixed link of a fixed certificate
+theorem colLam_link2_0_1_1 :
+    ptsAt 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 0 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 2 of a fixed link of a fixed certificate
+theorem colLam_link2_0_1_2 :
+    ptsAt 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 0 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 0 of a fixed link of a fixed certificate
+theorem colLam_link2_0_2_0 :
+    ptsAt 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 0 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 1 of a fixed link of a fixed certificate
+theorem colLam_link2_0_2_1 :
+    ptsAt 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 0 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 2 of a fixed link of a fixed certificate
+theorem colLam_link2_0_2_2 :
+    ptsAt 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 0 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 0 of a fixed link of a fixed certificate
+theorem colLam_link2_1_0_0 :
+    ptsAt 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 1 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 1 of a fixed link of a fixed certificate
+theorem colLam_link2_1_0_1 :
+    ptsAt 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 1 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 2 of a fixed link of a fixed certificate
+theorem colLam_link2_1_0_2 :
+    ptsAt 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 1 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 0 of a fixed link of a fixed certificate
+theorem colLam_link2_1_1_0 :
+    ptsAt 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 1 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 1 of a fixed link of a fixed certificate
+theorem colLam_link2_1_1_1 :
+    ptsAt 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 1 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 2 of a fixed link of a fixed certificate
+theorem colLam_link2_1_1_2 :
+    ptsAt 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 1 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 0 of a fixed link of a fixed certificate
+theorem colLam_link2_1_2_0 :
+    ptsAt 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 1 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 1 of a fixed link of a fixed certificate
+theorem colLam_link2_1_2_1 :
+    ptsAt 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 1 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 2 of a fixed link of a fixed certificate
+theorem colLam_link2_1_2_2 :
+    ptsAt 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 1 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 0 of a fixed link of a fixed certificate
+theorem colLam_link2_2_0 :
+    ptsRow 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 1 of a fixed link of a fixed certificate
+theorem colLam_link2_2_1 :
+    ptsRow 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 2 of a fixed link of a fixed certificate
+theorem colLam_link2_2_2 :
+    ptsRow 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2)) 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the levels 3 to 4 of a fixed link of a fixed certificate
+theorem colLam_link2_3 :
+    (List.range' 3 2).all (ptsLev 7 (agreeP (postSQ 7 COLS1) (preSQ 7 COLS2))) = true := by
+  decide +kernel
+
+theorem colLam_link2 : agreeQ 7 5 (postSQ 7 COLS1) (preSQ 7 COLS2) = true :=
+  agreeQ_of_levels colLam_link2_len
+    (range'_all_join _ 0 1 4 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags colLam_link2_0_0_0 colLam_link2_0_0_1 colLam_link2_0_0_2)
+      (ptsRow_of_tags colLam_link2_0_1_0 colLam_link2_0_1_1 colLam_link2_0_1_2)
+      (ptsRow_of_tags colLam_link2_0_2_0 colLam_link2_0_2_1 colLam_link2_0_2_2)))
+    (range'_all_join _ 1 1 3 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags colLam_link2_1_0_0 colLam_link2_1_0_1 colLam_link2_1_0_2)
+      (ptsRow_of_tags colLam_link2_1_1_0 colLam_link2_1_1_1 colLam_link2_1_1_2)
+      (ptsRow_of_tags colLam_link2_1_2_0 colLam_link2_1_2_1 colLam_link2_1_2_2)))
+    (range'_all_join _ 2 1 2 (range'_all_one (ptsLev_of_rows
+      colLam_link2_2_0 colLam_link2_2_1 colLam_link2_2_2))
+    colLam_link2_3)))
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+theorem colLam_link3_len :
+    (decide ((postSQ 7 COLS2).length ≤ 5) && decide ((preSQ 7 COLS3).length ≤ 5)) = true := by
   decide +kernel
 
 -- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
--- one kernel check of a fixed link of a fixed certificate; finite, measured by the
--- pre-check of this module
-theorem colLam_link3 : agreeQ 7 5 (postSQ 7 COLS2) (preSQ 7 COLS3) = true := by
+-- one kernel check of the level 0 with the tags 0, 0 of a fixed link of a fixed certificate
+theorem colLam_link3_0_0_0 :
+    ptsAt 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 0 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 1 of a fixed link of a fixed certificate
+theorem colLam_link3_0_0_1 :
+    ptsAt 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 0 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 2 of a fixed link of a fixed certificate
+theorem colLam_link3_0_0_2 :
+    ptsAt 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 0 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 0 of a fixed link of a fixed certificate
+theorem colLam_link3_0_1_0 :
+    ptsAt 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 0 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 1 of a fixed link of a fixed certificate
+theorem colLam_link3_0_1_1 :
+    ptsAt 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 0 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 2 of a fixed link of a fixed certificate
+theorem colLam_link3_0_1_2 :
+    ptsAt 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 0 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 0 of a fixed link of a fixed certificate
+theorem colLam_link3_0_2_0 :
+    ptsAt 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 0 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 1 of a fixed link of a fixed certificate
+theorem colLam_link3_0_2_1 :
+    ptsAt 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 0 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 2 of a fixed link of a fixed certificate
+theorem colLam_link3_0_2_2 :
+    ptsAt 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 0 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 0 of a fixed link of a fixed certificate
+theorem colLam_link3_1_0_0 :
+    ptsAt 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 1 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 1 of a fixed link of a fixed certificate
+theorem colLam_link3_1_0_1 :
+    ptsAt 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 1 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 2 of a fixed link of a fixed certificate
+theorem colLam_link3_1_0_2 :
+    ptsAt 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 1 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 0 of a fixed link of a fixed certificate
+theorem colLam_link3_1_1_0 :
+    ptsAt 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 1 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 1 of a fixed link of a fixed certificate
+theorem colLam_link3_1_1_1 :
+    ptsAt 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 1 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 2 of a fixed link of a fixed certificate
+theorem colLam_link3_1_1_2 :
+    ptsAt 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 1 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 0 of a fixed link of a fixed certificate
+theorem colLam_link3_1_2_0 :
+    ptsAt 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 1 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 1 of a fixed link of a fixed certificate
+theorem colLam_link3_1_2_1 :
+    ptsAt 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 1 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 2 of a fixed link of a fixed certificate
+theorem colLam_link3_1_2_2 :
+    ptsAt 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 1 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 0 of a fixed link of a fixed certificate
+theorem colLam_link3_2_0 :
+    ptsRow 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 1 of a fixed link of a fixed certificate
+theorem colLam_link3_2_1 :
+    ptsRow 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 2 of a fixed link of a fixed certificate
+theorem colLam_link3_2_2 :
+    ptsRow 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3)) 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the levels 3 to 4 of a fixed link of a fixed certificate
+theorem colLam_link3_3 :
+    (List.range' 3 2).all (ptsLev 7 (agreeP (postSQ 7 COLS2) (preSQ 7 COLS3))) = true := by
+  decide +kernel
+
+theorem colLam_link3 : agreeQ 7 5 (postSQ 7 COLS2) (preSQ 7 COLS3) = true :=
+  agreeQ_of_levels colLam_link3_len
+    (range'_all_join _ 0 1 4 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags colLam_link3_0_0_0 colLam_link3_0_0_1 colLam_link3_0_0_2)
+      (ptsRow_of_tags colLam_link3_0_1_0 colLam_link3_0_1_1 colLam_link3_0_1_2)
+      (ptsRow_of_tags colLam_link3_0_2_0 colLam_link3_0_2_1 colLam_link3_0_2_2)))
+    (range'_all_join _ 1 1 3 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags colLam_link3_1_0_0 colLam_link3_1_0_1 colLam_link3_1_0_2)
+      (ptsRow_of_tags colLam_link3_1_1_0 colLam_link3_1_1_1 colLam_link3_1_1_2)
+      (ptsRow_of_tags colLam_link3_1_2_0 colLam_link3_1_2_1 colLam_link3_1_2_2)))
+    (range'_all_join _ 2 1 2 (range'_all_one (ptsLev_of_rows
+      colLam_link3_2_0 colLam_link3_2_1 colLam_link3_2_2))
+    colLam_link3_3)))
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+theorem colLam_endS_len :
+    decide ((postSQ 7 COLS3).length ≤ 5) = true := by
   decide +kernel
 
 -- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
--- one kernel check of the end of a fixed certificate; finite, measured by the pre-check of this
--- module
-theorem colLam_endS : endQE 2 7 5 (postSQ 7 COLS3) = true := by
+-- one kernel check of the level 0 with the tags 0, 0 of a fixed end of a fixed certificate
+theorem colLam_endS_0_0_0 :
+    ptsAt 7 (endPE 2 7 (postSQ 7 COLS3)) 0 0 0 = true := by
   decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 1 of a fixed end of a fixed certificate
+theorem colLam_endS_0_0_1 :
+    ptsAt 7 (endPE 2 7 (postSQ 7 COLS3)) 0 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 2 of a fixed end of a fixed certificate
+theorem colLam_endS_0_0_2 :
+    ptsAt 7 (endPE 2 7 (postSQ 7 COLS3)) 0 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 0 of a fixed end of a fixed certificate
+theorem colLam_endS_0_1_0 :
+    ptsAt 7 (endPE 2 7 (postSQ 7 COLS3)) 0 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 1 of a fixed end of a fixed certificate
+theorem colLam_endS_0_1_1 :
+    ptsAt 7 (endPE 2 7 (postSQ 7 COLS3)) 0 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 2 of a fixed end of a fixed certificate
+theorem colLam_endS_0_1_2 :
+    ptsAt 7 (endPE 2 7 (postSQ 7 COLS3)) 0 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 0 of a fixed end of a fixed certificate
+theorem colLam_endS_0_2_0 :
+    ptsAt 7 (endPE 2 7 (postSQ 7 COLS3)) 0 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 1 of a fixed end of a fixed certificate
+theorem colLam_endS_0_2_1 :
+    ptsAt 7 (endPE 2 7 (postSQ 7 COLS3)) 0 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 2 of a fixed end of a fixed certificate
+theorem colLam_endS_0_2_2 :
+    ptsAt 7 (endPE 2 7 (postSQ 7 COLS3)) 0 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 0 of a fixed end of a fixed certificate
+theorem colLam_endS_1_0_0 :
+    ptsAt 7 (endPE 2 7 (postSQ 7 COLS3)) 1 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 1 of a fixed end of a fixed certificate
+theorem colLam_endS_1_0_1 :
+    ptsAt 7 (endPE 2 7 (postSQ 7 COLS3)) 1 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 2 of a fixed end of a fixed certificate
+theorem colLam_endS_1_0_2 :
+    ptsAt 7 (endPE 2 7 (postSQ 7 COLS3)) 1 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 0 of a fixed end of a fixed certificate
+theorem colLam_endS_1_1_0 :
+    ptsAt 7 (endPE 2 7 (postSQ 7 COLS3)) 1 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 1 of a fixed end of a fixed certificate
+theorem colLam_endS_1_1_1 :
+    ptsAt 7 (endPE 2 7 (postSQ 7 COLS3)) 1 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 2 of a fixed end of a fixed certificate
+theorem colLam_endS_1_1_2 :
+    ptsAt 7 (endPE 2 7 (postSQ 7 COLS3)) 1 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 0 of a fixed end of a fixed certificate
+theorem colLam_endS_1_2_0 :
+    ptsAt 7 (endPE 2 7 (postSQ 7 COLS3)) 1 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 1 of a fixed end of a fixed certificate
+theorem colLam_endS_1_2_1 :
+    ptsAt 7 (endPE 2 7 (postSQ 7 COLS3)) 1 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 2 of a fixed end of a fixed certificate
+theorem colLam_endS_1_2_2 :
+    ptsAt 7 (endPE 2 7 (postSQ 7 COLS3)) 1 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 0 of a fixed end of a fixed certificate
+theorem colLam_endS_2_0 :
+    ptsRow 7 (endPE 2 7 (postSQ 7 COLS3)) 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 1 of a fixed end of a fixed certificate
+theorem colLam_endS_2_1 :
+    ptsRow 7 (endPE 2 7 (postSQ 7 COLS3)) 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 2 of a fixed end of a fixed certificate
+theorem colLam_endS_2_2 :
+    ptsRow 7 (endPE 2 7 (postSQ 7 COLS3)) 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `COLS3`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the levels 3 to 4 of a fixed end of a fixed certificate
+theorem colLam_endS_3 :
+    (List.range' 3 2).all (ptsLev 7 (endPE 2 7 (postSQ 7 COLS3))) = true := by
+  decide +kernel
+
+theorem colLam_endS : endQE 2 7 5 (postSQ 7 COLS3) = true :=
+  endQE_of_levels colLam_endS_len
+    (range'_all_join _ 0 1 4 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags colLam_endS_0_0_0 colLam_endS_0_0_1 colLam_endS_0_0_2)
+      (ptsRow_of_tags colLam_endS_0_1_0 colLam_endS_0_1_1 colLam_endS_0_1_2)
+      (ptsRow_of_tags colLam_endS_0_2_0 colLam_endS_0_2_1 colLam_endS_0_2_2)))
+    (range'_all_join _ 1 1 3 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags colLam_endS_1_0_0 colLam_endS_1_0_1 colLam_endS_1_0_2)
+      (ptsRow_of_tags colLam_endS_1_1_0 colLam_endS_1_1_1 colLam_endS_1_1_2)
+      (ptsRow_of_tags colLam_endS_1_2_0 colLam_endS_1_2_1 colLam_endS_1_2_2)))
+    (range'_all_join _ 2 1 2 (range'_all_one (ptsLev_of_rows
+      colLam_endS_2_0 colLam_endS_2_1 colLam_endS_2_2))
+    colLam_endS_3)))
 
 /-- The chain check of the column from its links. -/
 theorem colLam_chain : chainQ 7 5 colG1Q COLData = true := by

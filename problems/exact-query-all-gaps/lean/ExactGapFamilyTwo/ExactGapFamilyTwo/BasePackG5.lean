@@ -9,12 +9,19 @@ Data generated from an exact rational certificate:
 actions (by rows, `actAllB_of_rows`) and the identity, one for the end.
 
 Decide sites (each on one fixed certificate): `g5pack_fT_J` (`T < 4`, `J < 8`: 32 forming
-blocks), `g5pack_aT` (`T < 4`, inside `actAllB_of_rows`), `g5pack_i0`, `g5pack_i1`, `g5pack_i2`,
-`g5pack_e`, `g5pack_start`, `g5pack_nn`: 42 sites, each `decide +kernel` on one fixed packed
-object.
+blocks), `g5pack_aT` (`T < 3`, inside `actAllB_of_rows`), `g5pack_a3_I` (`I < 8`: the action
+check of step 3 on the queried index `I`), `g5pack_i0`, `g5pack_i1`, `g5pack_i2`, `g5pack_e_I`
+(`I < 7`: the end check by vectors on seven ranges of patterns, three accepting patterns each,
+two in the last), `g5pack_e_len`, `g5pack_e_lenT`, `g5pack_start`, `g5pack_nn`: 57 sites, each
+`decide +kernel` on one fixed packed object. The end check `g5pack_e` on the pushed-forward matrix
+of step 3 follows from the action check of step 3 and the end check by vectors (`endB_of_vecS`),
+so that no kernel fact builds that matrix.
 -/
 
 set_option autoImplicit false
+-- Check one declaration at a time: with asynchronous elaboration the finished kernel checks of
+-- this file are kept in memory together.
+set_option Elab.async false
 
 namespace ExactGapFamilyTwo.Coef
 
@@ -284,6 +291,193 @@ set_option linter.style.longLine false in
 /-- The monomial table of the last degree over the patterns. -/
 def G5PackTabT : List (List ℤ) := ([(2, 83, 62357403192785191176690552862561408838653121833642), (2, 83, 31270408271742697794799683949037471069762698767018), (2, 83, 31545528036455897388395213241303391496010174470826), (2, 83, 61898870251596525187364670708784874794907328993962), (2, 83, 32646003175252090376261934895408490586069760911018), (2, 83, 60798395635474546251033335123340920053505118070442), (2, 83, 60523277961458202863579350105719577021887144433322), (2, 83, 33104532631945996022018576591444062305433050306218), (2, 83, 37047661209601542415310523666123684825669411711402), (2, 83, 56396748054609375242692431911387051371389304334762), (2, 83, 56121661741045874947361502210006840907830550501802), (2, 83, 37506138398874042907528739835090702264934001433002), (2, 83, 55021320406848479152553151718587699580680023745962), (2, 83, 38606479210397224650801707884629616855139929712042), (2, 83, 38881563433263868739991107818488920370920289637802), (2, 83, 54562846702070739003904151828822193721046090536362), (2, 83, 54593056836081072699459955657330865880577572711018), (2, 83, 38852054902273530221943648816274770466832369937002), (2, 83, 38579076011141085716814551559580355685779881171562), (2, 83, 55048021654635146874675117751821557182331720653418), (2, 83, 37487164366667913082811817192920825560461330720362), (2, 83, 56139932776434105457142698163798670107798083823210), (2, 83, 56412909576869693756131179601763416089441823463018), (2, 83, 37032203032608599251164348129646248924388431320682), (2, 83, 33119760309610542459111476685858510140178738555242), (2, 83, 60507326380007195050139995391674202946445878061418), (2, 83, 60780271819989940257019348352121445287567842187626), (2, 83, 32664851242972633780979221751779772904975465011562), (2, 83, 61872049659864315698023132734649167740816659424618), (2, 83, 31573073925772472391510587697153550039891853010282), (2, 83, 31300130576486583390771836048312306051430709826922), (2, 83, 62326955242007464032587718816051241054918564730218), (2, 83, 62326955271044892676454982281768985906005219650202), (2, 83, 31300130548141184732178015671107052315704291912346), (2, 83, 31573073899502665227763426590562439478867743382170), (2, 83, 61872049685442425183812630749343340634066133867162), (2, 83, 32664851224997715682013641003587547139795469379226), (2, 83, 60780271837274157599974606904957758438701885187738), (2, 83, 60507326395219808586037958260060473137792342988442), (2, 83, 33119760295088297371908055411749689307978039711386), (2, 83, 37032203047350665627757236795480769180959924201882), (2, 83, 56412909561456865062474858300248296460176381602202), (2, 83, 56139932759009488273269752576942541375716708489626), (2, 83, 37487164384762960276432413000990360988392712722842), (2, 83, 55048021629170852644540786149320962600264403428762), (2, 83, 38579076037274813034749185233198414222193499465114), (2, 83, 38852054930415058342305514174850067140047099303322), (2, 83, 54593056807270443798613571246568207737175070365082), (2, 83, 54562846730881367904697743204620918267532408367706), (2, 83, 38881563405122340619676703225318692068989409520218), (2, 83, 38606479184263497332898765748025573467055293307482), (2, 83, 55021320432312773382660972333442782604089268722266), (2, 83, 37506138380778995713880185955169576567222423889498), (2, 83, 56121661758470492131267129444123249169534992082522), (2, 83, 56396748070022203936395376192714246433920524064346), (2, 83, 37047661194859476038666441374184581126579870586458), (2, 83, 33104532646468241109170829324659056698671076059482), (2, 83, 60523277946245589327727996616729911599228241930586), (2, 83, 60798395618190328908110773631569086518516118821210), (2, 83, 32646003193227008475199534299927098499857947908442), (2, 83, 61898870226018415701548684373804308117296808043866), (2, 83, 31545528062725704552174049866641407311526701131098), (2, 83, 31270408300088096453440978087600354034036594021722), (2, 83, 62357403163747762532770470672206063579780319892826), (2, 83, 62357403163747790225020382807581530611015872785062), (2, 83, 31270408300088069421164332175138127645519971183270), (2, 83, 31545528062725679499341715324331564236038525524646), (2, 83, 61898870226018440094724744225592469626818282216102), (2, 83, 32646003193226991333012142559617959598384111527590), (2, 83, 60798395618190345391592864371837721064436513728166), (2, 83, 60523277946245603835569670748770871673773229446822), (2, 83, 33104532646468227259717465264729375249489585329830), (2, 83, 37047661194859490097808704481546819969983540996518), (2, 83, 56396748070022189237567214266148545875597965486502), (2, 83, 56121661758470475513856754731760502002210408339878), (2, 83, 37506138380779012970659470372193559758962802907558), (2, 83, 55021320432312749098053994754890676888250480174502), (2, 83, 38606479184263522255923686594305738155644024350118), (2, 83, 38881563405122367457479971109663195159916754605478), (2, 83, 54562846730881340428793520562628248547795929748902), (2, 83, 54593056807270471274570586873177449523587105335910), (2, 83, 38852054930415031504454785570362608681631882832486), (2, 83, 38579076037274788111692572880127639282980052441702), (2, 83, 55048021629170876929174274690235731854673489320550), (2, 83, 37487164384762943019681086629155073005330358511206), (2, 83, 56139932759009504890647445673212656623395499566694), (2, 83, 56412909561456879761256397291465059986336595220070), (2, 83, 37032203047350651568666167265401067400428532422246), (2, 83, 33119760295088311221412587963775073937697025993062), (2, 83, 60507326395219794078149674793073076328736398928230), (2, 83, 60780271837274141116459819134806991635797457410406), (2, 83, 32664851224997732824229014060885215092595261856102), (2, 83, 61872049685442400790663059192580342167029309678950), (2, 83, 31573073899502690280564085644333505987631727142246), (2, 83, 31300130548141211764407187867486156385643938878822), (2, 83, 62326955271044864984257888820659258170342290117990)] : List PVec).map decV
 
+/-! ### The end check in the degree of the last step -/
+
+/-- The dot product of two integer lists, cut to the shorter one. -/
+def dotZ : List ℤ → List ℤ → ℤ
+  | x :: xs, y :: ys => x * y + dotZ xs ys
+  | _, _ => 0
+
+theorem dotZ_eq_sum : ∀ (d : ℕ) (xs ys : List ℤ), xs.length ≤ d →
+    dotZ xs ys = ∑ u ∈ Finset.range d, xs.getD u 0 * ys.getD u 0
+  | _, [], ys, _ => by simp [dotZ]
+  | d, x :: xs, [], _ => by simp [dotZ]
+  | 0, x :: xs, y :: ys, h => by simp at h
+  | d + 1, x :: xs, y :: ys, h => by
+    rw [dotZ, Finset.sum_range_succ', dotZ_eq_sum d xs ys (by simpa using h)]
+    simp [add_comm]
+
+theorem dotZ_comm : ∀ xs ys : List ℤ, dotZ xs ys = dotZ ys xs
+  | [], [] => rfl
+  | [], _ :: _ => rfl
+  | _ :: _, [] => rfl
+  | x :: xs, y :: ys => by rw [dotZ, dotZ, dotZ_comm xs ys, mul_comm]
+
+theorem pushE_eqZ (Q : List (List ℤ)) (AT : List (List (ℕ × ℤ))) (d : ℕ)
+    (hb : ∀ r ∈ AT, ∀ e ∈ r, e.1 < d) (x y : ℕ) :
+    pushE Q (AT.getD x []) (AT.getD y []) = ∑ u ∈ Finset.range d, ∑ v ∈ Finset.range d,
+      spA AT u x * spA AT v y * ent Q u v := by
+  have h := pushE_eq Q AT d hb x y
+  exact_mod_cast h
+
+theorem sparse_dotZ (d : ℕ) (F : ℕ → ℤ) (r : List (ℕ × ℤ)) (hr : ∀ e ∈ r, e.1 < d) :
+    ∑ u ∈ Finset.range d, (r.map fun e => if e.1 = u then e.2 else 0).sum * F u =
+      (r.map fun e => e.2 * F e.1).sum := by
+  have h := sparse_dot d (fun u => (F u : ℚ)) r hr
+  have h' : ((∑ u ∈ Finset.range d, (r.map fun e => if e.1 = u then e.2 else 0).sum * F u : ℤ) :
+      ℚ) = (((r.map fun e => e.2 * F e.1).sum : ℤ) : ℚ) := by
+    rw [Int.cast_sum, Int.cast_list_sum, List.map_map]
+    simp only [Function.comp_def, Int.cast_mul]
+    exact h
+  exact_mod_cast h'
+
+/-- A row of the pushed-forward matrix against a table row, pulled back through the action. -/
+theorem push_row (dT d n : ℕ) (g : ℕ → ℤ) (A : ℕ → ℕ → ℕ → ℤ) (Q : ℕ → ℕ → ℕ → ℤ) (x : ℕ) :
+    ∑ y ∈ Finset.range dT, (∑ j ∈ Finset.range n, ∑ u ∈ Finset.range d, ∑ v ∈ Finset.range d,
+        A j u x * A j v y * Q j u v) * g y =
+      ∑ j ∈ Finset.range n, ∑ u ∈ Finset.range d, A j u x * ∑ v ∈ Finset.range d,
+        Q j u v * ∑ y ∈ Finset.range dT, A j v y * g y := by
+  calc _ = ∑ y ∈ Finset.range dT, ∑ j ∈ Finset.range n, ∑ u ∈ Finset.range d,
+          ∑ v ∈ Finset.range d, A j u x * (Q j u v * (A j v y * g y)) := by
+        refine Finset.sum_congr rfl fun y _ => ?_
+        rw [Finset.sum_mul]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [Finset.sum_mul]
+        refine Finset.sum_congr rfl fun u _ => ?_
+        rw [Finset.sum_mul]
+        refine Finset.sum_congr rfl fun v _ => ?_
+        ring
+    _ = ∑ j ∈ Finset.range n, ∑ u ∈ Finset.range d, ∑ v ∈ Finset.range d,
+          ∑ y ∈ Finset.range dT, A j u x * (Q j u v * (A j v y * g y)) := by
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [Finset.sum_comm]
+        exact Finset.sum_congr rfl fun u _ => Finset.sum_comm
+    _ = _ := by
+        refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun u _ => ?_
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun v _ => ?_
+        rw [Finset.mul_sum, Finset.mul_sum]
+
+/-- The vector `M Φ(b)` of the last step at the pattern `b`, from the matrices of the blocks, the
+action columns and the table of the step, without the pushed-forward matrix `M`. -/
+def vecS (sgz : ℕ → ℕ → ℤ) (s : DStep) (dT b : ℕ) : List ℤ :=
+  (List.range dT).map fun x => ((List.range s.2.2.2.1.length).map fun j => sgz b j *
+    (((s.2.2.2.2.getD j []).getD x []).map fun e => e.2 *
+      dotZ ((s.2.2.2.1.getD j (0, [], [])).2.2.getD e.1 []) (s.2.1.getD b [])).sum).sum
+
+theorem vecS_eq {sgz : ℕ → ℕ → ℤ} {P : ℕ} {s : DStep} {dT : ℕ} {tabT : List (List ℤ)}
+    (ha : actAllB sgz P s dT tabT = true) (hlen : ∀ c, (s.2.1.getD c []).length ≤ s.1)
+    {b : ℕ} (hbP : b < P) :
+    (List.range dT).map (fun x => dotR dT (fun y => ent (pushAll s) x y) (phiOf tabT b)) =
+      vecS sgz s dT b := by
+  have hA := actAll_spec ha
+  unfold vecS
+  refine List.map_congr_left fun x hx => ?_
+  have hxT := List.mem_range.1 hx
+  rw [dotR, listSum_range, listSum_range]
+  have e1 : ∀ y ∈ Finset.range dT, ent (pushAll s) x y * phiOf tabT b y =
+      (∑ j ∈ Finset.range s.2.2.2.1.length, ∑ u ∈ Finset.range s.1, ∑ v ∈ Finset.range s.1,
+        spA (s.2.2.2.2.getD j []) u x * spA (s.2.2.2.2.getD j []) v y *
+          ent (s.2.2.2.1.getD j (0, [], [])).2.2 u v) * phiOf tabT b y := by
+    intro y hy
+    congr 1
+    rw [pushAll, ent_sumM]
+    refine Finset.sum_congr rfl fun j hj => ?_
+    obtain ⟨hl, hbd, -⟩ := hA j (Finset.mem_range.1 hj)
+    rw [ent_pushM _ _ (by rw [hl]; exact hxT) (by rw [hl]; exact Finset.mem_range.1 hy),
+      pushE_eqZ _ _ s.1 hbd]
+  rw [Finset.sum_congr rfl e1, push_row]
+  refine Finset.sum_congr rfl fun j hj => ?_
+  obtain ⟨-, hbd, hid⟩ := hA j (Finset.mem_range.1 hj)
+  have hcol : ∀ e ∈ (s.2.2.2.2.getD j []).getD x [], e.1 < s.1 := by
+    intro e he
+    by_cases hz : x < (s.2.2.2.2.getD j []).length
+    · rw [List.getD_eq_getElem _ _ hz] at he
+      exact hbd _ (List.getElem_mem hz) e he
+    · rw [List.getD_eq_default _ _ (by omega)] at he
+      simp at he
+  have e2 : ∀ u ∈ Finset.range s.1, spA (s.2.2.2.2.getD j []) u x * ∑ v ∈ Finset.range s.1,
+      ent (s.2.2.2.1.getD j (0, [], [])).2.2 u v * ∑ y ∈ Finset.range dT,
+        spA (s.2.2.2.2.getD j []) v y * phiOf tabT b y =
+      spA (s.2.2.2.2.getD j []) u x * ∑ v ∈ Finset.range s.1,
+        ent (s.2.2.2.1.getD j (0, [], [])).2.2 u v * (sgz b j * phiOf s.2.1 b v) := by
+    intro u _
+    congr 1
+    refine Finset.sum_congr rfl fun v hv => ?_
+    rw [hid b hbP v (Finset.mem_range.1 hv)]
+  have hs := sparse_dotZ s.1 (fun u => dotZ ((s.2.2.2.1.getD j (0, [], [])).2.2.getD u [])
+    (s.2.1.getD b [])) _ hcol
+  rw [Finset.sum_congr rfl e2, ← hs, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun u _ => ?_
+  rw [dotZ_comm, dotZ_eq_sum s.1 _ _ (hlen b)]
+  simp only [spA, phiOf, ent, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun v _ => ?_
+  ring
+
+/-- The end check of a vector `v` against the rejecting patterns, by rows of the table. -/
+def endColZ (P : ℕ) (acc : ℕ → Bool) (tabT : List (List ℤ)) (v : List ℤ) : Bool :=
+  (List.range P).all fun a => acc a || dotZ (tabT.getD a []) v == 0
+
+theorem getD_length_le {tab : List (List ℤ)} {d : ℕ}
+    (hl : (tab.all fun r => decide (r.length ≤ d)) = true) (c : ℕ) :
+    (tab.getD c []).length ≤ d := by
+  by_cases hc : c < tab.length
+  · rw [List.getD_eq_getElem _ _ hc]
+    exact of_decide_eq_true (List.all_eq_true.1 hl _ (List.getElem_mem hc))
+  · rw [List.getD_eq_default _ _ (by omega)]
+    simp
+
+theorem endCol_of_endColZ {P : ℕ} {acc : ℕ → Bool} {dT : ℕ} {tabT : List (List ℤ)} {v : List ℤ}
+    (hl : (tabT.all fun r => decide (r.length ≤ dT)) = true) (h : endColZ P acc tabT v = true) :
+    endCol P acc dT tabT v = true := by
+  unfold endColZ at h
+  unfold endCol
+  rw [List.all_eq_true] at h ⊢
+  intro a ha
+  have h1 := h a ha
+  rw [dotZ_eq_sum dT _ _ (getD_length_le hl a)] at h1
+  rw [dotR, listSum_range]
+  exact h1
+
+/-- **The end check of `chkB` from the vectors `vecS`** of the last step, through its action
+identities. -/
+theorem endB_of_vecS {sgz : ℕ → ℕ → ℤ} {P : ℕ} {acc : ℕ → Bool} {s : DStep} {dT : ℕ}
+    {tabT : List (List ℤ)} (ha : actAllB sgz P s dT tabT = true)
+    (hl : (s.2.1.all fun r => decide (r.length ≤ s.1)) = true)
+    (hlT : (tabT.all fun r => decide (r.length ≤ dT)) = true)
+    (h : (List.range P).all (fun b => !acc b || endColZ P acc tabT (vecS sgz s dT b)) = true) :
+    endB P acc dT tabT (pushAll s) = true := by
+  unfold endB
+  rw [List.all_eq_true] at h ⊢
+  intro b hb
+  rw [vecS_eq ha (getD_length_le hl) (List.mem_range.1 hb)]
+  have hb' := h b hb
+  cases hacc : acc b
+  · rfl
+  simp only [hacc, Bool.not_true, Bool.false_or] at hb' ⊢
+  exact endCol_of_endColZ hlT hb'
+
+/-! ### Splitting by ranges -/
+
+/-- A check on a range from the checks on its two consecutive parts. -/
+theorem all_range'_split (f : ℕ → Bool) (s m n : ℕ) (h1 : (List.range' s m).all f = true)
+    (h2 : (List.range' (s + m) n).all f = true) : (List.range' s (m + n)).all f = true := by
+  rw [← List.range'_append_1, List.all_append, h1, h2, Bool.and_self]
+
+/-- The action check by rows of a data step at the queried index `j`. -/
+def actRBAt (sgz : ℕ → ℕ → ℤ) (P : ℕ) (s : DStep) (d' : ℕ) (tab' : List (List ℤ)) (j : ℕ) :
+    Bool :=
+  actRB (s.2.2.2.2.getD j []) (phiOf s.2.1) (phiOf tab') (fun c => sgz c j) P s.1 d'
+
+theorem actAllRB_of_range' {sgz : ℕ → ℕ → ℤ} {P : ℕ} {s : DStep} {d' : ℕ}
+    {tab' : List (List ℤ)}
+    (h : (List.range' 0 s.2.2.2.1.length).all (actRBAt sgz P s d' tab') = true) :
+    actAllRB sgz P s d' tab' = true := by
+  unfold actAllRB
+  rw [List.range_eq_range']
+  exact h
+
 -- Fixed-certificate check (`decide +kernel` on the one fixed object `G5PackS0B0`).
 theorem g5pack_f0_0 : formB 675000000000 (decB G5PackS0B0) = true := by
   decide +kernel
@@ -492,15 +686,150 @@ theorem g5pack_b3 : blkB (decD G5PackS3) = true :=
 
 theorem g5pack_l3 : (decD G5PackS3).2.2.2.1.length = 5 + 3 := rfl
 
--- Fixed-certificate check (`decide +kernel` on the one fixed object `G5PackS3`).
+-- Fixed-certificate check (`decide +kernel` on the fixed step `G5PackS3` and the table
+-- `G5PackTabT`): the action check by rows on the queried index 0.
+theorem g5pack_a3_0 :
+    (List.range' 0 1).all
+      (actRBAt (sgzE 5) (pats 5).length (decD G5PackS3) 83 G5PackTabT) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed step `G5PackS3` and the table
+-- `G5PackTabT`): the action check by rows on the queried index 1.
+theorem g5pack_a3_1 :
+    (List.range' 1 1).all
+      (actRBAt (sgzE 5) (pats 5).length (decD G5PackS3) 83 G5PackTabT) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed step `G5PackS3` and the table
+-- `G5PackTabT`): the action check by rows on the queried index 2.
+theorem g5pack_a3_2 :
+    (List.range' 2 1).all
+      (actRBAt (sgzE 5) (pats 5).length (decD G5PackS3) 83 G5PackTabT) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed step `G5PackS3` and the table
+-- `G5PackTabT`): the action check by rows on the queried index 3.
+theorem g5pack_a3_3 :
+    (List.range' 3 1).all
+      (actRBAt (sgzE 5) (pats 5).length (decD G5PackS3) 83 G5PackTabT) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed step `G5PackS3` and the table
+-- `G5PackTabT`): the action check by rows on the queried index 4.
+theorem g5pack_a3_4 :
+    (List.range' 4 1).all
+      (actRBAt (sgzE 5) (pats 5).length (decD G5PackS3) 83 G5PackTabT) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed step `G5PackS3` and the table
+-- `G5PackTabT`): the action check by rows on the queried index 5.
+theorem g5pack_a3_5 :
+    (List.range' 5 1).all
+      (actRBAt (sgzE 5) (pats 5).length (decD G5PackS3) 83 G5PackTabT) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed step `G5PackS3` and the table
+-- `G5PackTabT`): the action check by rows on the queried index 6.
+theorem g5pack_a3_6 :
+    (List.range' 6 1).all
+      (actRBAt (sgzE 5) (pats 5).length (decD G5PackS3) 83 G5PackTabT) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed step `G5PackS3` and the table
+-- `G5PackTabT`): the action check by rows on the queried index 7.
+theorem g5pack_a3_7 :
+    (List.range' 7 1).all
+      (actRBAt (sgzE 5) (pats 5).length (decD G5PackS3) 83 G5PackTabT) = true := by
+  decide +kernel
+
 theorem g5pack_a3 :
     actAllB (sgzE 5) (pats 5).length (decD G5PackS3) 83 G5PackTabT = true :=
-  actAllB_of_rows (by decide +kernel)
+  actAllB_of_rows (actAllRB_of_range'
+    (all_range'_split _ 0 1 7 g5pack_a3_0
+      (all_range'_split _ 1 1 6 g5pack_a3_1
+      (all_range'_split _ 2 1 5 g5pack_a3_2
+      (all_range'_split _ 3 1 4 g5pack_a3_3
+      (all_range'_split _ 4 1 3 g5pack_a3_4
+      (all_range'_split _ 5 1 2 g5pack_a3_5
+      (all_range'_split _ 6 1 1 g5pack_a3_6
+      (g5pack_a3_7)))))))))
+
+-- Fixed-certificate check (`decide +kernel` on the fixed step `G5PackS3` and the table
+-- `G5PackTabT`): the end check by vectors on the patterns 0 to 6.
+theorem g5pack_e_0 :
+    (List.range' 0 7).all
+      (fun b => !accE 5 2 b || endColZ (pats 5).length (accE 5 2) G5PackTabT
+        (vecS (sgzE 5) (decD G5PackS3) 83 b)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed step `G5PackS3` and the table
+-- `G5PackTabT`): the end check by vectors on the patterns 7 to 12.
+theorem g5pack_e_1 :
+    (List.range' 7 6).all
+      (fun b => !accE 5 2 b || endColZ (pats 5).length (accE 5 2) G5PackTabT
+        (vecS (sgzE 5) (decD G5PackS3) 83 b)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed step `G5PackS3` and the table
+-- `G5PackTabT`): the end check by vectors on the patterns 13 to 20.
+theorem g5pack_e_2 :
+    (List.range' 13 8).all
+      (fun b => !accE 5 2 b || endColZ (pats 5).length (accE 5 2) G5PackTabT
+        (vecS (sgzE 5) (decD G5PackS3) 83 b)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed step `G5PackS3` and the table
+-- `G5PackTabT`): the end check by vectors on the patterns 21 to 34.
+theorem g5pack_e_3 :
+    (List.range' 21 14).all
+      (fun b => !accE 5 2 b || endColZ (pats 5).length (accE 5 2) G5PackTabT
+        (vecS (sgzE 5) (decD G5PackS3) 83 b)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed step `G5PackS3` and the table
+-- `G5PackTabT`): the end check by vectors on the patterns 35 to 48.
+theorem g5pack_e_4 :
+    (List.range' 35 14).all
+      (fun b => !accE 5 2 b || endColZ (pats 5).length (accE 5 2) G5PackTabT
+        (vecS (sgzE 5) (decD G5PackS3) 83 b)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed step `G5PackS3` and the table
+-- `G5PackTabT`): the end check by vectors on the patterns 49 to 68.
+theorem g5pack_e_5 :
+    (List.range' 49 20).all
+      (fun b => !accE 5 2 b || endColZ (pats 5).length (accE 5 2) G5PackTabT
+        (vecS (sgzE 5) (decD G5PackS3) 83 b)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed step `G5PackS3` and the table
+-- `G5PackTabT`): the end check by vectors on the patterns 69 to 95.
+theorem g5pack_e_6 :
+    (List.range' 69 27).all
+      (fun b => !accE 5 2 b || endColZ (pats 5).length (accE 5 2) G5PackTabT
+        (vecS (sgzE 5) (decD G5PackS3) 83 b)) = true := by
+  decide +kernel
 
 -- Fixed-certificate check (`decide +kernel` on the one fixed object `G5PackS3`).
-theorem g5pack_e :
-    endB (pats 5).length (accE 5 2) 83 G5PackTabT (pushAll (decD G5PackS3)) = true := by
+theorem g5pack_e_len :
+    ((decD G5PackS3).2.1.all fun r => decide (r.length ≤ (decD G5PackS3).1)) = true := by
   decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `G5PackTabT`).
+theorem g5pack_e_lenT : (G5PackTabT.all fun r => decide (r.length ≤ 83)) = true := by
+  decide +kernel
+
+theorem g5pack_e :
+    endB (pats 5).length (accE 5 2) 83 G5PackTabT (pushAll (decD G5PackS3)) = true :=
+  endB_of_vecS g5pack_a3 g5pack_e_len g5pack_e_lenT (by
+    rw [List.range_eq_range']
+    exact all_range'_split _ 0 7 89 g5pack_e_0
+        (all_range'_split _ 7 6 83 g5pack_e_1
+        (all_range'_split _ 13 8 75 g5pack_e_2
+        (all_range'_split _ 21 14 61 g5pack_e_3
+        (all_range'_split _ 35 14 47 g5pack_e_4
+        (all_range'_split _ 49 20 27 g5pack_e_5
+        (g5pack_e_6)))))))
 
 theorem g5pack_chk :
     chkB (sgzE 5) (5 + 3) (pats 5).length (accE 5 2) 83 G5PackTabT G5PackData = true :=

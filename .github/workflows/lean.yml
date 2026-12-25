@@ -111,8 +111,8 @@ jobs:
                       yield project, tuple(sorted(inputs.items()))
 
           def finished_projects(base, parent):
-              # Recover successful groups from failed pushes on this branch since the
-              # verified base. Missing runs, logs or groups simply cause a rebuild.
+              # A timeout can cancel a run after other groups have finished.
+              # Only successful build jobs from the same attempt count.
               def api(path):
                   cmd = ["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/{path}"]
                   try:
@@ -124,15 +124,24 @@ jobs:
                       return subprocess.check_output(cmd + ["--allow-escape-sequences"], text=True, timeout=30)
               history = set(subprocess.check_output(
                   ["git", "rev-list", "--first-parent", f"{base}..{parent}"], text=True).splitlines())
-              runs = json.loads(api("workflows/lean.yml/runs?event=push&status=failure"))["workflow_runs"]
+              runs = json.loads(api("workflows/lean.yml/runs?event=push&per_page=100"))["workflow_runs"]
               for run in runs:
                   sha = run["head_sha"]
                   if (sha not in history or run["head_branch"] != os.environ["GITHUB_REF_NAME"]
-                          or run["event"] != "push" or run["conclusion"] != "failure"):
+                          or run["event"] != "push" or run["status"] != "completed"
+                          or run["conclusion"] not in ("failure", "cancelled")):
                       continue
                   jobs = json.loads(api(f"runs/{run['id']}/attempts/{run['run_attempt']}/jobs?per_page=100"))["jobs"]
-                  good = {j["name"]: j["id"] for j in jobs if j["conclusion"] == "success"
-                          and j["head_sha"] == sha and j["run_id"] == run["id"]}
+                  good = {}
+                  for job in jobs:
+                      if (job["conclusion"] != "success" or job["head_sha"] != sha
+                              or job["run_id"] != run["id"] or job["run_attempt"] != run["run_attempt"]):
+                          continue
+                      if job["name"] == "Discover proof projects" or any(
+                          step["name"] == "Build each project from its own sources and configuration"
+                          and step["conclusion"] == "success" for step in job["steps"]
+                      ):
+                          good[job["name"]] = job["id"]
                   if "Discover proof projects" not in good:
                       continue
                   log = api(f"jobs/{good['Discover proof projects']}/logs")
@@ -168,7 +177,7 @@ jobs:
                                   print(f"Verified at {sha} in job {done[project]}: {project}")
                                   verified[inputs] = project
                   except (subprocess.SubprocessError, KeyError, ValueError, TypeError):
-                      print("Could not recover further groups. Building all remaining projects.")
+                      print("Could not recover further groups. Unverified projects remain in the plan.")
 
           by_pins = defaultdict(list)
           current = dict(inventory("HEAD"))
@@ -209,6 +218,15 @@ jobs:
                 f"reusing {len(current) - selected} verified projects")
           for entry in matrix:
               print(f"group {entry['group']}: " + ", ".join(entry["projects"]))
+          # A repair push can assert its expected project set. Never use the
+          # assertion to skip a build: missing evidence must stop the plan.
+          if os.environ.get("PREVIOUS_PUSH"):
+              expected = subprocess.check_output(
+                  ["git", "log", "-1", "--format=%(trailers:key=Lean-Only,valueonly)"],
+                  text=True).strip().splitlines()
+              planned = [path for entry in matrix for path in entry["projects"]]
+              if expected and sorted(planned) != sorted(expected):
+                  raise ValueError("Lean-Only does not match the projects requiring verification")
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               print("matrix=" + json.dumps({"include": matrix}, separators=(",", ":")), file=output)
               print(f"count={len(matrix)}", file=output)
@@ -218,7 +236,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.count != '0'
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ contains(matrix.projects, 'problems/exact-query-all-gaps/lean/ExactGapFamilyTwo') && 350 || 300 }}
+    timeout-minutes: ${{ contains(matrix.projects, 'problems/exact-query-all-gaps/lean/ExactGapFamilyTwo') && 355 || 300 }}
     strategy:
       fail-fast: false
       max-parallel: 5
@@ -280,8 +298,9 @@ jobs:
               "ExactUnbalanceEight": ["ExactUnbalanceEight.Base32"],
               "G1Window": [f"G1AbsExact.Family.Cones{i}" for i in range(6)],
               # Independent large certificates must not run concurrently. Build prerequisites first.
+              # Build BaseH3 on its own. BaseH4 now checks smaller certificates by row.
               "ExactGapFamilyTwo": [f"ExactGapFamilyTwo.{name}" for name in (
-                  "BasePackG5", "BaseH4", "BaseESD03", "BaseAC4", "BaseAC5", "BaseESD15",
+                  "BasePackG5", "BaseH3", "BaseESD03", "BaseAC4", "BaseAC5", "BaseESD15",
                   "BaseGS6", "BaseESD16", "BaseESD17", "BaseESD27", "BaseESD28", "ColLamW27",
               )],
               "binary-rota-basis-ranks-four-five": ["RotaBinary.MixedPatternCases"],
@@ -308,14 +327,14 @@ jobs:
               build_env = None
               heavy = largest_modules.get(key, [])
               if key == "ExactGapFamilyTwo":
-                  # BaseH4 reached 45.8 GiB RSS. Allocate after caching Mathlib. The local
-                  # build tree used 1.1 GiB, so leave at least 4 GiB for outputs and logs.
+                  # BaseH3 peaked at 14.3 GB in the local replay. Allocate swap after
+                  # caching Mathlib and leave at least 4 GiB for outputs and logs.
                   subprocess.run(["bash", "-e", "-c", """
                       set -o pipefail
                       swap_file="$RUNNER_TEMP/lean-gap.swap"
                       free_mib=$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print int($4 / 1024)}')
                       size=$((free_mib - 4096))
-                      if ((size > 49152)); then size=49152; fi
+                      if ((size > 40960)); then size=40960; fi
                       if ((size < 32768)); then echo "::error::Insufficient disk for certificate swap"; exit 1; fi
                       if ((size > 0)); then
                         sudo install -m 600 /dev/null "$swap_file"

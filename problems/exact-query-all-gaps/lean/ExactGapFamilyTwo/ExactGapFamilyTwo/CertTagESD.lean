@@ -137,4 +137,17 @@ theorem baseESDAll_of_dataCert (k m J : ℕ) (a α : ℚ) (ha : 0 ≤ a) (hα0 :
   obtain ⟨D, hD, rfl⟩ := List.mem_map.1 hst
   exact valid_of_validQ m D (List.all_eq_true.1 hV D hD)
 
+/-! ### The end check split by level and by tags -/
+
+/-- The test of `endQE` at one point. -/
+def endPE (k n : ℕ) (Ps : List QFun) (j : ℕ) (θ θ' : Fin 3) (s s' : ℚ) : Bool :=
+  accQE k n θ s == accQE k n θ' s' || Ps.getD j qzero θ θ' s s' == 0
+
+/-- **`endQE` from the length and the levels.** -/
+theorem endQE_of_levels {k n J : ℕ} {Ps : List QFun} (hl : decide (Ps.length ≤ J) = true)
+    (h : (List.range' 0 J).all (ptsLev n (endPE k n Ps)) = true) : endQE k n J Ps = true := by
+  unfold endQE
+  rw [hl, Bool.true_and]
+  exact ptsAll_of_levels h
+
 end ExactGapFamilyTwo

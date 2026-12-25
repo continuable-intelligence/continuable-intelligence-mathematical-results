@@ -12,17 +12,26 @@ parts as pivots (law of low heights), the free entries rounded to `2^-61` by a c
 bound, and the exact `LDL` of every block.
 
 Decide sites (each `decide +kernel` on the fixed certificate `ESD17Data` or its steps):
-`esd17_valid`, `esd17_link0`, `esd17_link1`, `esd17_link2`, `esd17_link3`, `esd17_link4`,
-`esd17_endS`, `esd17_length`: 8 sites. The chain and end checks follow from them by `simp`.
-`maxHeartbeats 20000000` (finite) on 6 of them: the 5 links and `esd17_endS`, where one kernel check
-of a step exceeds the default. No
-`fin_cases`, no `omega`. `maxHeartbeats 2000000` (finite) on the data definitions of the steps
-`ESD17S4` (bodies above 500000 bytes, whose elaboration exceeds the default).
+`esd17_valid`, `esd17_link0_len` and 22 parts `esd17_link0_*`, `esd17_link1_len` and 22 parts
+`esd17_link1_*`, `esd17_link2_len` and 22 parts `esd17_link2_*`, `esd17_link3_len` and 22 parts
+`esd17_link3_*`, `esd17_link4_len` and 22 parts `esd17_link4_*`, `esd17_endS_len` and 22 parts
+`esd17_endS_*`, `esd17_length`: 140 sites. A part `X_j_t_u` checks the points of the level `j` with
+the tags `t`, `u` (`ptsAt`), `X_j_t` the level `j` with the first tag `t` (`ptsRow`), `X_j` the
+level `j` (`ptsLev`) or, as the last part, the levels from `j` on; each check follows from its parts
+by `agreeQ_of_levels`, `endQE_of_levels` or `endQ_of_levels`. The chain and end checks follow from
+them by `simp`. `maxHeartbeats 20000000` (finite) on 6 of them: the 5 links and `esd17_endS`, where
+one kernel check of a step exceeds the default. No `fin_cases`, no `omega`. `maxHeartbeats 2000000`
+(finite) on the data definitions of the steps `ESD17S4` (bodies above 500000 bytes, whose
+elaboration exceeds the default).
 
 Main results: `baseESDAll_one_seven : BaseESDAll 1 7 1`.
 -/
 
 set_option autoImplicit false
+
+-- Check one declaration at a time: with asynchronous elaboration the finished kernel checks of
+-- this file are kept in memory together.
+set_option Elab.async false
 
 namespace ExactGapFamilyTwo
 
@@ -680,52 +689,1176 @@ set_option maxRecDepth 100000 in
 theorem esd17_valid : ESD17Data.all validQ = true := by decide +kernel
 
 -- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+theorem esd17_link0_len :
+    (decide ([startQE 7 1 esd17Alpha].length ≤ 5) &&
+      decide ((preSQ 7 ESD17S0).length ≤ 5)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
--- one kernel check of a fixed link of a fixed certificate; finite, measured by the
--- pre-check of this module
-theorem esd17_link0 : agreeQ 7 5 [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0) = true := by
+-- one kernel check of the level 0 with the tags 0, 0 of a fixed link of a fixed certificate
+theorem esd17_link0_0_0_0 :
+    ptsAt 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 0 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 1 of a fixed link of a fixed certificate
+theorem esd17_link0_0_0_1 :
+    ptsAt 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 0 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 2 of a fixed link of a fixed certificate
+theorem esd17_link0_0_0_2 :
+    ptsAt 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 0 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 0 of a fixed link of a fixed certificate
+theorem esd17_link0_0_1_0 :
+    ptsAt 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 0 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 1 of a fixed link of a fixed certificate
+theorem esd17_link0_0_1_1 :
+    ptsAt 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 0 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 2 of a fixed link of a fixed certificate
+theorem esd17_link0_0_1_2 :
+    ptsAt 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 0 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 0 of a fixed link of a fixed certificate
+theorem esd17_link0_0_2_0 :
+    ptsAt 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 0 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 1 of a fixed link of a fixed certificate
+theorem esd17_link0_0_2_1 :
+    ptsAt 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 0 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 2 of a fixed link of a fixed certificate
+theorem esd17_link0_0_2_2 :
+    ptsAt 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 0 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 0 of a fixed link of a fixed certificate
+theorem esd17_link0_1_0_0 :
+    ptsAt 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 1 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 1 of a fixed link of a fixed certificate
+theorem esd17_link0_1_0_1 :
+    ptsAt 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 1 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 2 of a fixed link of a fixed certificate
+theorem esd17_link0_1_0_2 :
+    ptsAt 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 1 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 0 of a fixed link of a fixed certificate
+theorem esd17_link0_1_1_0 :
+    ptsAt 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 1 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 1 of a fixed link of a fixed certificate
+theorem esd17_link0_1_1_1 :
+    ptsAt 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 1 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 2 of a fixed link of a fixed certificate
+theorem esd17_link0_1_1_2 :
+    ptsAt 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 1 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 0 of a fixed link of a fixed certificate
+theorem esd17_link0_1_2_0 :
+    ptsAt 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 1 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 1 of a fixed link of a fixed certificate
+theorem esd17_link0_1_2_1 :
+    ptsAt 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 1 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 2 of a fixed link of a fixed certificate
+theorem esd17_link0_1_2_2 :
+    ptsAt 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 1 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 0 of a fixed link of a fixed certificate
+theorem esd17_link0_2_0 :
+    ptsRow 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 1 of a fixed link of a fixed certificate
+theorem esd17_link0_2_1 :
+    ptsRow 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 2 of a fixed link of a fixed certificate
+theorem esd17_link0_2_2 :
+    ptsRow 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0)) 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 0).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the levels 3 to 4 of a fixed link of a fixed certificate
+theorem esd17_link0_3 :
+    (List.range' 3 2).all
+      (ptsLev 7 (agreeP [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0))) = true := by
+  decide +kernel
+
+theorem esd17_link0 : agreeQ 7 5 [startQE 7 1 esd17Alpha] (preSQ 7 ESD17S0) = true :=
+  agreeQ_of_levels esd17_link0_len
+    (range'_all_join _ 0 1 4 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags esd17_link0_0_0_0 esd17_link0_0_0_1 esd17_link0_0_0_2)
+      (ptsRow_of_tags esd17_link0_0_1_0 esd17_link0_0_1_1 esd17_link0_0_1_2)
+      (ptsRow_of_tags esd17_link0_0_2_0 esd17_link0_0_2_1 esd17_link0_0_2_2)))
+    (range'_all_join _ 1 1 3 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags esd17_link0_1_0_0 esd17_link0_1_0_1 esd17_link0_1_0_2)
+      (ptsRow_of_tags esd17_link0_1_1_0 esd17_link0_1_1_1 esd17_link0_1_1_2)
+      (ptsRow_of_tags esd17_link0_1_2_0 esd17_link0_1_2_1 esd17_link0_1_2_2)))
+    (range'_all_join _ 2 1 2 (range'_all_one (ptsLev_of_rows
+      esd17_link0_2_0 esd17_link0_2_1 esd17_link0_2_2))
+    esd17_link0_3)))
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+theorem esd17_link1_len :
+    (decide ((postSQ 7 ESD17S0).length ≤ 5) && decide ((preSQ 7 ESD17S1).length ≤ 5)) = true := by
   decide +kernel
 
 -- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
--- one kernel check of a fixed link of a fixed certificate; finite, measured by the
--- pre-check of this module
-theorem esd17_link1 : agreeQ 7 5 (postSQ 7 ESD17S0) (preSQ 7 ESD17S1) = true := by
+-- one kernel check of the level 0 with the tags 0, 0 of a fixed link of a fixed certificate
+theorem esd17_link1_0_0_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 0 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 1 of a fixed link of a fixed certificate
+theorem esd17_link1_0_0_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 0 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 2 of a fixed link of a fixed certificate
+theorem esd17_link1_0_0_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 0 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 0 of a fixed link of a fixed certificate
+theorem esd17_link1_0_1_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 0 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 1 of a fixed link of a fixed certificate
+theorem esd17_link1_0_1_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 0 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 2 of a fixed link of a fixed certificate
+theorem esd17_link1_0_1_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 0 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 0 of a fixed link of a fixed certificate
+theorem esd17_link1_0_2_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 0 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 1 of a fixed link of a fixed certificate
+theorem esd17_link1_0_2_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 0 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 2 of a fixed link of a fixed certificate
+theorem esd17_link1_0_2_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 0 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 0 of a fixed link of a fixed certificate
+theorem esd17_link1_1_0_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 1 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 1 of a fixed link of a fixed certificate
+theorem esd17_link1_1_0_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 1 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 2 of a fixed link of a fixed certificate
+theorem esd17_link1_1_0_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 1 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 0 of a fixed link of a fixed certificate
+theorem esd17_link1_1_1_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 1 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 1 of a fixed link of a fixed certificate
+theorem esd17_link1_1_1_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 1 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 2 of a fixed link of a fixed certificate
+theorem esd17_link1_1_1_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 1 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 0 of a fixed link of a fixed certificate
+theorem esd17_link1_1_2_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 1 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 1 of a fixed link of a fixed certificate
+theorem esd17_link1_1_2_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 1 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 2 of a fixed link of a fixed certificate
+theorem esd17_link1_1_2_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 1 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 0 of a fixed link of a fixed certificate
+theorem esd17_link1_2_0 :
+    ptsRow 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 1 of a fixed link of a fixed certificate
+theorem esd17_link1_2_1 :
+    ptsRow 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 2 of a fixed link of a fixed certificate
+theorem esd17_link1_2_2 :
+    ptsRow 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1)) 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 1).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the levels 3 to 4 of a fixed link of a fixed certificate
+theorem esd17_link1_3 :
+    (List.range' 3 2).all (ptsLev 7 (agreeP (postSQ 7 ESD17S0) (preSQ 7 ESD17S1))) = true := by
+  decide +kernel
+
+theorem esd17_link1 : agreeQ 7 5 (postSQ 7 ESD17S0) (preSQ 7 ESD17S1) = true :=
+  agreeQ_of_levels esd17_link1_len
+    (range'_all_join _ 0 1 4 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags esd17_link1_0_0_0 esd17_link1_0_0_1 esd17_link1_0_0_2)
+      (ptsRow_of_tags esd17_link1_0_1_0 esd17_link1_0_1_1 esd17_link1_0_1_2)
+      (ptsRow_of_tags esd17_link1_0_2_0 esd17_link1_0_2_1 esd17_link1_0_2_2)))
+    (range'_all_join _ 1 1 3 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags esd17_link1_1_0_0 esd17_link1_1_0_1 esd17_link1_1_0_2)
+      (ptsRow_of_tags esd17_link1_1_1_0 esd17_link1_1_1_1 esd17_link1_1_1_2)
+      (ptsRow_of_tags esd17_link1_1_2_0 esd17_link1_1_2_1 esd17_link1_1_2_2)))
+    (range'_all_join _ 2 1 2 (range'_all_one (ptsLev_of_rows
+      esd17_link1_2_0 esd17_link1_2_1 esd17_link1_2_2))
+    esd17_link1_3)))
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+theorem esd17_link2_len :
+    (decide ((postSQ 7 ESD17S1).length ≤ 5) && decide ((preSQ 7 ESD17S2).length ≤ 5)) = true := by
   decide +kernel
 
 -- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
--- one kernel check of a fixed link of a fixed certificate; finite, measured by the
--- pre-check of this module
-theorem esd17_link2 : agreeQ 7 5 (postSQ 7 ESD17S1) (preSQ 7 ESD17S2) = true := by
+-- one kernel check of the level 0 with the tags 0, 0 of a fixed link of a fixed certificate
+theorem esd17_link2_0_0_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 0 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 1 of a fixed link of a fixed certificate
+theorem esd17_link2_0_0_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 0 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 2 of a fixed link of a fixed certificate
+theorem esd17_link2_0_0_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 0 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 0 of a fixed link of a fixed certificate
+theorem esd17_link2_0_1_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 0 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 1 of a fixed link of a fixed certificate
+theorem esd17_link2_0_1_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 0 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 2 of a fixed link of a fixed certificate
+theorem esd17_link2_0_1_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 0 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 0 of a fixed link of a fixed certificate
+theorem esd17_link2_0_2_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 0 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 1 of a fixed link of a fixed certificate
+theorem esd17_link2_0_2_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 0 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 2 of a fixed link of a fixed certificate
+theorem esd17_link2_0_2_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 0 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 0 of a fixed link of a fixed certificate
+theorem esd17_link2_1_0_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 1 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 1 of a fixed link of a fixed certificate
+theorem esd17_link2_1_0_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 1 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 2 of a fixed link of a fixed certificate
+theorem esd17_link2_1_0_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 1 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 0 of a fixed link of a fixed certificate
+theorem esd17_link2_1_1_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 1 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 1 of a fixed link of a fixed certificate
+theorem esd17_link2_1_1_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 1 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 2 of a fixed link of a fixed certificate
+theorem esd17_link2_1_1_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 1 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 0 of a fixed link of a fixed certificate
+theorem esd17_link2_1_2_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 1 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 1 of a fixed link of a fixed certificate
+theorem esd17_link2_1_2_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 1 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 2 of a fixed link of a fixed certificate
+theorem esd17_link2_1_2_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 1 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 0 of a fixed link of a fixed certificate
+theorem esd17_link2_2_0 :
+    ptsRow 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 1 of a fixed link of a fixed certificate
+theorem esd17_link2_2_1 :
+    ptsRow 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 2 of a fixed link of a fixed certificate
+theorem esd17_link2_2_2 :
+    ptsRow 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2)) 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 2).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the levels 3 to 4 of a fixed link of a fixed certificate
+theorem esd17_link2_3 :
+    (List.range' 3 2).all (ptsLev 7 (agreeP (postSQ 7 ESD17S1) (preSQ 7 ESD17S2))) = true := by
+  decide +kernel
+
+theorem esd17_link2 : agreeQ 7 5 (postSQ 7 ESD17S1) (preSQ 7 ESD17S2) = true :=
+  agreeQ_of_levels esd17_link2_len
+    (range'_all_join _ 0 1 4 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags esd17_link2_0_0_0 esd17_link2_0_0_1 esd17_link2_0_0_2)
+      (ptsRow_of_tags esd17_link2_0_1_0 esd17_link2_0_1_1 esd17_link2_0_1_2)
+      (ptsRow_of_tags esd17_link2_0_2_0 esd17_link2_0_2_1 esd17_link2_0_2_2)))
+    (range'_all_join _ 1 1 3 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags esd17_link2_1_0_0 esd17_link2_1_0_1 esd17_link2_1_0_2)
+      (ptsRow_of_tags esd17_link2_1_1_0 esd17_link2_1_1_1 esd17_link2_1_1_2)
+      (ptsRow_of_tags esd17_link2_1_2_0 esd17_link2_1_2_1 esd17_link2_1_2_2)))
+    (range'_all_join _ 2 1 2 (range'_all_one (ptsLev_of_rows
+      esd17_link2_2_0 esd17_link2_2_1 esd17_link2_2_2))
+    esd17_link2_3)))
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+theorem esd17_link3_len :
+    (decide ((postSQ 7 ESD17S2).length ≤ 5) && decide ((preSQ 7 ESD17S3).length ≤ 5)) = true := by
   decide +kernel
 
 -- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
--- one kernel check of a fixed link of a fixed certificate; finite, measured by the
--- pre-check of this module
-theorem esd17_link3 : agreeQ 7 5 (postSQ 7 ESD17S2) (preSQ 7 ESD17S3) = true := by
+-- one kernel check of the level 0 with the tags 0, 0 of a fixed link of a fixed certificate
+theorem esd17_link3_0_0_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 0 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 1 of a fixed link of a fixed certificate
+theorem esd17_link3_0_0_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 0 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 2 of a fixed link of a fixed certificate
+theorem esd17_link3_0_0_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 0 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 0 of a fixed link of a fixed certificate
+theorem esd17_link3_0_1_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 0 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 1 of a fixed link of a fixed certificate
+theorem esd17_link3_0_1_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 0 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 2 of a fixed link of a fixed certificate
+theorem esd17_link3_0_1_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 0 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 0 of a fixed link of a fixed certificate
+theorem esd17_link3_0_2_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 0 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 1 of a fixed link of a fixed certificate
+theorem esd17_link3_0_2_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 0 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 2 of a fixed link of a fixed certificate
+theorem esd17_link3_0_2_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 0 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 0 of a fixed link of a fixed certificate
+theorem esd17_link3_1_0_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 1 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 1 of a fixed link of a fixed certificate
+theorem esd17_link3_1_0_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 1 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 2 of a fixed link of a fixed certificate
+theorem esd17_link3_1_0_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 1 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 0 of a fixed link of a fixed certificate
+theorem esd17_link3_1_1_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 1 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 1 of a fixed link of a fixed certificate
+theorem esd17_link3_1_1_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 1 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 2 of a fixed link of a fixed certificate
+theorem esd17_link3_1_1_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 1 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 0 of a fixed link of a fixed certificate
+theorem esd17_link3_1_2_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 1 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 1 of a fixed link of a fixed certificate
+theorem esd17_link3_1_2_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 1 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 2 of a fixed link of a fixed certificate
+theorem esd17_link3_1_2_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 1 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 0 of a fixed link of a fixed certificate
+theorem esd17_link3_2_0 :
+    ptsRow 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 1 of a fixed link of a fixed certificate
+theorem esd17_link3_2_1 :
+    ptsRow 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 2 of a fixed link of a fixed certificate
+theorem esd17_link3_2_2 :
+    ptsRow 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3)) 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 3).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the levels 3 to 4 of a fixed link of a fixed certificate
+theorem esd17_link3_3 :
+    (List.range' 3 2).all (ptsLev 7 (agreeP (postSQ 7 ESD17S2) (preSQ 7 ESD17S3))) = true := by
+  decide +kernel
+
+theorem esd17_link3 : agreeQ 7 5 (postSQ 7 ESD17S2) (preSQ 7 ESD17S3) = true :=
+  agreeQ_of_levels esd17_link3_len
+    (range'_all_join _ 0 1 4 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags esd17_link3_0_0_0 esd17_link3_0_0_1 esd17_link3_0_0_2)
+      (ptsRow_of_tags esd17_link3_0_1_0 esd17_link3_0_1_1 esd17_link3_0_1_2)
+      (ptsRow_of_tags esd17_link3_0_2_0 esd17_link3_0_2_1 esd17_link3_0_2_2)))
+    (range'_all_join _ 1 1 3 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags esd17_link3_1_0_0 esd17_link3_1_0_1 esd17_link3_1_0_2)
+      (ptsRow_of_tags esd17_link3_1_1_0 esd17_link3_1_1_1 esd17_link3_1_1_2)
+      (ptsRow_of_tags esd17_link3_1_2_0 esd17_link3_1_2_1 esd17_link3_1_2_2)))
+    (range'_all_join _ 2 1 2 (range'_all_one (ptsLev_of_rows
+      esd17_link3_2_0 esd17_link3_2_1 esd17_link3_2_2))
+    esd17_link3_3)))
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+theorem esd17_link4_len :
+    (decide ((postSQ 7 ESD17S3).length ≤ 5) && decide ((preSQ 7 ESD17S4).length ≤ 5)) = true := by
   decide +kernel
 
 -- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
--- one kernel check of a fixed link of a fixed certificate; finite, measured by the
--- pre-check of this module
-theorem esd17_link4 : agreeQ 7 5 (postSQ 7 ESD17S3) (preSQ 7 ESD17S4) = true := by
+-- one kernel check of the level 0 with the tags 0, 0 of a fixed link of a fixed certificate
+theorem esd17_link4_0_0_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 0 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 1 of a fixed link of a fixed certificate
+theorem esd17_link4_0_0_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 0 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 2 of a fixed link of a fixed certificate
+theorem esd17_link4_0_0_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 0 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 0 of a fixed link of a fixed certificate
+theorem esd17_link4_0_1_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 0 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 1 of a fixed link of a fixed certificate
+theorem esd17_link4_0_1_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 0 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 2 of a fixed link of a fixed certificate
+theorem esd17_link4_0_1_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 0 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 0 of a fixed link of a fixed certificate
+theorem esd17_link4_0_2_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 0 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 1 of a fixed link of a fixed certificate
+theorem esd17_link4_0_2_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 0 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 2 of a fixed link of a fixed certificate
+theorem esd17_link4_0_2_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 0 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 0 of a fixed link of a fixed certificate
+theorem esd17_link4_1_0_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 1 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 1 of a fixed link of a fixed certificate
+theorem esd17_link4_1_0_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 1 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 2 of a fixed link of a fixed certificate
+theorem esd17_link4_1_0_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 1 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 0 of a fixed link of a fixed certificate
+theorem esd17_link4_1_1_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 1 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 1 of a fixed link of a fixed certificate
+theorem esd17_link4_1_1_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 1 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 2 of a fixed link of a fixed certificate
+theorem esd17_link4_1_1_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 1 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 0 of a fixed link of a fixed certificate
+theorem esd17_link4_1_2_0 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 1 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 1 of a fixed link of a fixed certificate
+theorem esd17_link4_1_2_1 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 1 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 2 of a fixed link of a fixed certificate
+theorem esd17_link4_1_2_2 :
+    ptsAt 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 1 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 0 of a fixed link of a fixed certificate
+theorem esd17_link4_2_0 :
+    ptsRow 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 1 of a fixed link of a fixed certificate
+theorem esd17_link4_2_1 :
+    ptsRow 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 2 of a fixed link of a fixed certificate
+theorem esd17_link4_2_2 :
+    ptsRow 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4)) 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects of the link 4).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the levels 3 to 4 of a fixed link of a fixed certificate
+theorem esd17_link4_3 :
+    (List.range' 3 2).all (ptsLev 7 (agreeP (postSQ 7 ESD17S3) (preSQ 7 ESD17S4))) = true := by
+  decide +kernel
+
+theorem esd17_link4 : agreeQ 7 5 (postSQ 7 ESD17S3) (preSQ 7 ESD17S4) = true :=
+  agreeQ_of_levels esd17_link4_len
+    (range'_all_join _ 0 1 4 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags esd17_link4_0_0_0 esd17_link4_0_0_1 esd17_link4_0_0_2)
+      (ptsRow_of_tags esd17_link4_0_1_0 esd17_link4_0_1_1 esd17_link4_0_1_2)
+      (ptsRow_of_tags esd17_link4_0_2_0 esd17_link4_0_2_1 esd17_link4_0_2_2)))
+    (range'_all_join _ 1 1 3 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags esd17_link4_1_0_0 esd17_link4_1_0_1 esd17_link4_1_0_2)
+      (ptsRow_of_tags esd17_link4_1_1_0 esd17_link4_1_1_1 esd17_link4_1_1_2)
+      (ptsRow_of_tags esd17_link4_1_2_0 esd17_link4_1_2_1 esd17_link4_1_2_2)))
+    (range'_all_join _ 2 1 2 (range'_all_one (ptsLev_of_rows
+      esd17_link4_2_0 esd17_link4_2_1 esd17_link4_2_2))
+    esd17_link4_3)))
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+theorem esd17_endS_len :
+    decide ((postSQ 7 ESD17S4).length ≤ 5) = true := by
   decide +kernel
 
 -- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
--- one kernel check of the end of a fixed certificate; finite, measured by the pre-check of this
--- module
-theorem esd17_endS : endQE 1 7 5 (postSQ 7 ESD17S4) = true := by
+-- one kernel check of the level 0 with the tags 0, 0 of a fixed end of a fixed certificate
+theorem esd17_endS_0_0_0 :
+    ptsAt 7 (endPE 1 7 (postSQ 7 ESD17S4)) 0 0 0 = true := by
   decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 1 of a fixed end of a fixed certificate
+theorem esd17_endS_0_0_1 :
+    ptsAt 7 (endPE 1 7 (postSQ 7 ESD17S4)) 0 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 0, 2 of a fixed end of a fixed certificate
+theorem esd17_endS_0_0_2 :
+    ptsAt 7 (endPE 1 7 (postSQ 7 ESD17S4)) 0 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 0 of a fixed end of a fixed certificate
+theorem esd17_endS_0_1_0 :
+    ptsAt 7 (endPE 1 7 (postSQ 7 ESD17S4)) 0 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 1 of a fixed end of a fixed certificate
+theorem esd17_endS_0_1_1 :
+    ptsAt 7 (endPE 1 7 (postSQ 7 ESD17S4)) 0 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 1, 2 of a fixed end of a fixed certificate
+theorem esd17_endS_0_1_2 :
+    ptsAt 7 (endPE 1 7 (postSQ 7 ESD17S4)) 0 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 0 of a fixed end of a fixed certificate
+theorem esd17_endS_0_2_0 :
+    ptsAt 7 (endPE 1 7 (postSQ 7 ESD17S4)) 0 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 1 of a fixed end of a fixed certificate
+theorem esd17_endS_0_2_1 :
+    ptsAt 7 (endPE 1 7 (postSQ 7 ESD17S4)) 0 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 0 with the tags 2, 2 of a fixed end of a fixed certificate
+theorem esd17_endS_0_2_2 :
+    ptsAt 7 (endPE 1 7 (postSQ 7 ESD17S4)) 0 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 0 of a fixed end of a fixed certificate
+theorem esd17_endS_1_0_0 :
+    ptsAt 7 (endPE 1 7 (postSQ 7 ESD17S4)) 1 0 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 1 of a fixed end of a fixed certificate
+theorem esd17_endS_1_0_1 :
+    ptsAt 7 (endPE 1 7 (postSQ 7 ESD17S4)) 1 0 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 0, 2 of a fixed end of a fixed certificate
+theorem esd17_endS_1_0_2 :
+    ptsAt 7 (endPE 1 7 (postSQ 7 ESD17S4)) 1 0 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 0 of a fixed end of a fixed certificate
+theorem esd17_endS_1_1_0 :
+    ptsAt 7 (endPE 1 7 (postSQ 7 ESD17S4)) 1 1 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 1 of a fixed end of a fixed certificate
+theorem esd17_endS_1_1_1 :
+    ptsAt 7 (endPE 1 7 (postSQ 7 ESD17S4)) 1 1 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 1, 2 of a fixed end of a fixed certificate
+theorem esd17_endS_1_1_2 :
+    ptsAt 7 (endPE 1 7 (postSQ 7 ESD17S4)) 1 1 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 0 of a fixed end of a fixed certificate
+theorem esd17_endS_1_2_0 :
+    ptsAt 7 (endPE 1 7 (postSQ 7 ESD17S4)) 1 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 1 of a fixed end of a fixed certificate
+theorem esd17_endS_1_2_1 :
+    ptsAt 7 (endPE 1 7 (postSQ 7 ESD17S4)) 1 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 1 with the tags 2, 2 of a fixed end of a fixed certificate
+theorem esd17_endS_1_2_2 :
+    ptsAt 7 (endPE 1 7 (postSQ 7 ESD17S4)) 1 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 0 of a fixed end of a fixed certificate
+theorem esd17_endS_2_0 :
+    ptsRow 7 (endPE 1 7 (postSQ 7 ESD17S4)) 2 0 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 1 of a fixed end of a fixed certificate
+theorem esd17_endS_2_1 :
+    ptsRow 7 (endPE 1 7 (postSQ 7 ESD17S4)) 2 1 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the level 2 with the first tag 2 of a fixed end of a fixed certificate
+theorem esd17_endS_2_2 :
+    ptsRow 7 (endPE 1 7 (postSQ 7 ESD17S4)) 2 2 = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `ESD17S4`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the levels 3 to 4 of a fixed end of a fixed certificate
+theorem esd17_endS_3 :
+    (List.range' 3 2).all (ptsLev 7 (endPE 1 7 (postSQ 7 ESD17S4))) = true := by
+  decide +kernel
+
+theorem esd17_endS : endQE 1 7 5 (postSQ 7 ESD17S4) = true :=
+  endQE_of_levels esd17_endS_len
+    (range'_all_join _ 0 1 4 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags esd17_endS_0_0_0 esd17_endS_0_0_1 esd17_endS_0_0_2)
+      (ptsRow_of_tags esd17_endS_0_1_0 esd17_endS_0_1_1 esd17_endS_0_1_2)
+      (ptsRow_of_tags esd17_endS_0_2_0 esd17_endS_0_2_1 esd17_endS_0_2_2)))
+    (range'_all_join _ 1 1 3 (range'_all_one (ptsLev_of_rows
+      (ptsRow_of_tags esd17_endS_1_0_0 esd17_endS_1_0_1 esd17_endS_1_0_2)
+      (ptsRow_of_tags esd17_endS_1_1_0 esd17_endS_1_1_1 esd17_endS_1_1_2)
+      (ptsRow_of_tags esd17_endS_1_2_0 esd17_endS_1_2_1 esd17_endS_1_2_2)))
+    (range'_all_join _ 2 1 2 (range'_all_one (ptsLev_of_rows
+      esd17_endS_2_0 esd17_endS_2_1 esd17_endS_2_2))
+    esd17_endS_3)))
 
 /-- The chain check of `ESD17Data` from its links. -/
 theorem esd17_chain : chainQ 7 5 [startQE 7 1 esd17Alpha] ESD17Data = true := by

@@ -10,17 +10,23 @@ sign equals `x_r` with `3` queries, from the degree-two kernel
 `AC5Data = [AC5S0, AC5S1, AC5S2]` (3 steps, 6 queried indices, 32 patterns) comes from one
 maximal-margin program on the exact faces of the problem, an exact completion over `ℚ` and an exact
 `LDL` of every block. The check `chainOK` is split into its links (`chainOK_cons_of`,
-`chainOK_one_of`), one kernel check per link.
+`chainOK_one_of`), and every link and the end check into ranges of rows of pattern pairs
+(`allPairs_of_rows`, `rows_join`), one kernel check per range.
 
 Decide sites (each `decide +kernel` on the one fixed certificate `AC5Data` or one of its steps):
-`ac5_nonneg`, `ac5_start`, `ac5_len0`, `ac5_len1`, `ac5_len2`, `ac5_link01`, `ac5_link12`,
-`ac5_end`, `ac5_length`: 9 sites.
+`ac5_nonneg`, `ac5_start`, `ac5_len0`, `ac5_len1`, `ac5_len2`, `ac5_link01_I` (`I < 4`, 8 rows
+each), `ac5_link12_I` (`I < 8`, 4 rows each), `ac5_end_I` (`I < 4`, 8 rows each), `ac5_length`:
+22 sites.
 
 Main results: `baseACAll_five : BaseACAll 5 1`, and its consumer `esd0_one_of_ACsix`: the first
 lemma `ESD0_1` of `statement_of_ESD_ge_seven` from `AC(m)`, `m ≥ 6`, alone.
 -/
 
 set_option autoImplicit false
+
+-- Check one declaration at a time: with asynchronous elaboration the finished kernel checks of
+-- this file are kept in memory together.
+set_option Elab.async false
 
 namespace ExactGapFamilyTwo.Cert
 
@@ -367,6 +373,23 @@ def AC5Data : List (List Block) := [AC5S0, AC5S1, AC5S2]
 /-- The weight `α` of the start kernel. -/
 def ac5Alpha : ℚ := (117 / 500 : ℚ)
 
+/-! ### Splitting a check on all pairs by rows -/
+
+/-- The row `a` of a check on all pairs of patterns below `P`. -/
+def pairsRow (P : ℕ) (p : ℕ → ℕ → Bool) (a : ℕ) : Bool :=
+  (List.range P).all fun b => p a b
+
+/-- A check on a range of rows from the checks on its two consecutive parts. -/
+theorem rows_join (f : ℕ → Bool) (s m n : ℕ) (h1 : (List.range' s m).all f = true)
+    (h2 : (List.range' (s + m) n).all f = true) : (List.range' s (m + n)).all f = true := by
+  rw [← List.range'_append_1, List.all_append, h1, h2, Bool.and_self]
+
+/-- **`allPairs` from its rows.** -/
+theorem allPairs_of_rows {P : ℕ} {p : ℕ → ℕ → Bool}
+    (h : (List.range' 0 P).all (pairsRow P p) = true) : allPairs P p = true := by
+  rw [← List.range_eq_range'] at h
+  exact h
+
 -- Fixed-certificate check (`decide +kernel` on the one fixed object `AC5Data`).
 set_option maxRecDepth 100000 in
 theorem ac5_nonneg : nonnegOK AC5Data = true := by decide +kernel
@@ -374,8 +397,7 @@ theorem ac5_nonneg : nonnegOK AC5Data = true := by decide +kernel
 -- Fixed-certificate check (`decide +kernel` on the one fixed object `AC5S0`).
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
--- one kernel check of a fixed link of 32 x 32 pattern pairs; finite, measured by the pre-check
--- of this module (whole module 251 s, peak 33.4 GB)
+-- one kernel check of the start on 32 x 32 pattern pairs
 theorem ac5_start : startKOK (allSigns 5).length (k0C 5 1 ac5Alpha) AC5S0 = true := by
   decide +kernel
 
@@ -391,32 +413,177 @@ theorem ac5_len2 : AC5S2.length = 5 + 1 := by decide +kernel
 -- Fixed-certificate check (`decide +kernel` on the fixed objects `AC5S0`, `AC5S1`).
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
--- one kernel check of a fixed link of 32 x 32 pattern pairs; finite, measured by the pre-check
--- of this module (whole module 251 s, peak 33.4 GB)
+-- one kernel check of the rows 0 to 7 of the link on 32 x 32 pattern pairs
+theorem ac5_link01_0 :
+    (List.range' 0 8).all (pairsRow (allSigns 5).length
+      (fun a b => stateQ AC5S1 a b == afterQ (sigC 5) AC5S0 a b)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects `AC5S0`, `AC5S1`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the rows 8 to 15 of the link on 32 x 32 pattern pairs
+theorem ac5_link01_1 :
+    (List.range' 8 8).all (pairsRow (allSigns 5).length
+      (fun a b => stateQ AC5S1 a b == afterQ (sigC 5) AC5S0 a b)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects `AC5S0`, `AC5S1`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the rows 16 to 23 of the link on 32 x 32 pattern pairs
+theorem ac5_link01_2 :
+    (List.range' 16 8).all (pairsRow (allSigns 5).length
+      (fun a b => stateQ AC5S1 a b == afterQ (sigC 5) AC5S0 a b)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects `AC5S0`, `AC5S1`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the rows 24 to 31 of the link on 32 x 32 pattern pairs
+theorem ac5_link01_3 :
+    (List.range' 24 8).all (pairsRow (allSigns 5).length
+      (fun a b => stateQ AC5S1 a b == afterQ (sigC 5) AC5S0 a b)) = true := by
+  decide +kernel
+
 theorem ac5_link01 :
     allPairs (allSigns 5).length (fun a b => stateQ AC5S1 a b == afterQ (sigC 5) AC5S0 a b) =
-      true := by
+      true :=
+  allPairs_of_rows
+    (rows_join _ 0 8 24 ac5_link01_0
+    (rows_join _ 8 8 16 ac5_link01_1
+    (rows_join _ 16 8 8 ac5_link01_2
+    ac5_link01_3)))
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects `AC5S1`, `AC5S2`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the rows 0 to 3 of the link on 32 x 32 pattern pairs
+theorem ac5_link12_0 :
+    (List.range' 0 4).all (pairsRow (allSigns 5).length
+      (fun a b => stateQ AC5S2 a b == afterQ (sigC 5) AC5S1 a b)) = true := by
   decide +kernel
 
 -- Fixed-certificate check (`decide +kernel` on the fixed objects `AC5S1`, `AC5S2`).
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
--- one kernel check of a fixed link of 32 x 32 pattern pairs; finite, measured by the pre-check
--- of this module (whole module 251 s, peak 33.4 GB)
+-- one kernel check of the rows 4 to 7 of the link on 32 x 32 pattern pairs
+theorem ac5_link12_1 :
+    (List.range' 4 4).all (pairsRow (allSigns 5).length
+      (fun a b => stateQ AC5S2 a b == afterQ (sigC 5) AC5S1 a b)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects `AC5S1`, `AC5S2`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the rows 8 to 11 of the link on 32 x 32 pattern pairs
+theorem ac5_link12_2 :
+    (List.range' 8 4).all (pairsRow (allSigns 5).length
+      (fun a b => stateQ AC5S2 a b == afterQ (sigC 5) AC5S1 a b)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects `AC5S1`, `AC5S2`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the rows 12 to 15 of the link on 32 x 32 pattern pairs
+theorem ac5_link12_3 :
+    (List.range' 12 4).all (pairsRow (allSigns 5).length
+      (fun a b => stateQ AC5S2 a b == afterQ (sigC 5) AC5S1 a b)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects `AC5S1`, `AC5S2`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the rows 16 to 19 of the link on 32 x 32 pattern pairs
+theorem ac5_link12_4 :
+    (List.range' 16 4).all (pairsRow (allSigns 5).length
+      (fun a b => stateQ AC5S2 a b == afterQ (sigC 5) AC5S1 a b)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects `AC5S1`, `AC5S2`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the rows 20 to 23 of the link on 32 x 32 pattern pairs
+theorem ac5_link12_5 :
+    (List.range' 20 4).all (pairsRow (allSigns 5).length
+      (fun a b => stateQ AC5S2 a b == afterQ (sigC 5) AC5S1 a b)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects `AC5S1`, `AC5S2`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the rows 24 to 27 of the link on 32 x 32 pattern pairs
+theorem ac5_link12_6 :
+    (List.range' 24 4).all (pairsRow (allSigns 5).length
+      (fun a b => stateQ AC5S2 a b == afterQ (sigC 5) AC5S1 a b)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the fixed objects `AC5S1`, `AC5S2`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the rows 28 to 31 of the link on 32 x 32 pattern pairs
+theorem ac5_link12_7 :
+    (List.range' 28 4).all (pairsRow (allSigns 5).length
+      (fun a b => stateQ AC5S2 a b == afterQ (sigC 5) AC5S1 a b)) = true := by
+  decide +kernel
+
 theorem ac5_link12 :
     allPairs (allSigns 5).length (fun a b => stateQ AC5S2 a b == afterQ (sigC 5) AC5S1 a b) =
-      true := by
+      true :=
+  allPairs_of_rows
+    (rows_join _ 0 4 28 ac5_link12_0
+    (rows_join _ 4 4 24 ac5_link12_1
+    (rows_join _ 8 4 20 ac5_link12_2
+    (rows_join _ 12 4 16 ac5_link12_3
+    (rows_join _ 16 4 12 ac5_link12_4
+    (rows_join _ 20 4 8 ac5_link12_5
+    (rows_join _ 24 4 4 ac5_link12_6
+    ac5_link12_7)))))))
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `AC5S2`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the rows 0 to 7 of the end check on 32 x 32 pattern pairs
+theorem ac5_end_0 :
+    (List.range' 0 8).all (pairsRow (allSigns 5).length
+      (fun a b => accC 5 a == accC 5 b || afterQ (sigC 5) AC5S2 a b == 0)) = true := by
   decide +kernel
 
 -- Fixed-certificate check (`decide +kernel` on the one fixed object `AC5S2`).
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
--- one kernel check of a fixed link of 32 x 32 pattern pairs; finite, measured by the pre-check
--- of this module (whole module 251 s, peak 33.4 GB)
+-- one kernel check of the rows 8 to 15 of the end check on 32 x 32 pattern pairs
+theorem ac5_end_1 :
+    (List.range' 8 8).all (pairsRow (allSigns 5).length
+      (fun a b => accC 5 a == accC 5 b || afterQ (sigC 5) AC5S2 a b == 0)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `AC5S2`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the rows 16 to 23 of the end check on 32 x 32 pattern pairs
+theorem ac5_end_2 :
+    (List.range' 16 8).all (pairsRow (allSigns 5).length
+      (fun a b => accC 5 a == accC 5 b || afterQ (sigC 5) AC5S2 a b == 0)) = true := by
+  decide +kernel
+
+-- Fixed-certificate check (`decide +kernel` on the one fixed object `AC5S2`).
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+-- one kernel check of the rows 24 to 31 of the end check on 32 x 32 pattern pairs
+theorem ac5_end_3 :
+    (List.range' 24 8).all (pairsRow (allSigns 5).length
+      (fun a b => accC 5 a == accC 5 b || afterQ (sigC 5) AC5S2 a b == 0)) = true := by
+  decide +kernel
+
 theorem ac5_end :
     allPairs (allSigns 5).length
-      (fun a b => accC 5 a == accC 5 b || afterQ (sigC 5) AC5S2 a b == 0) = true := by
-  decide +kernel
+      (fun a b => accC 5 a == accC 5 b || afterQ (sigC 5) AC5S2 a b == 0) = true :=
+  allPairs_of_rows
+    (rows_join _ 0 8 24 ac5_end_0
+    (rows_join _ 8 8 16 ac5_end_1
+    (rows_join _ 16 8 8 ac5_end_2
+    ac5_end_3)))
 
 theorem ac5_chain : chainOK (sigC 5) (5 + 1) (allSigns 5).length (accC 5) AC5Data = true :=
   chainOK_cons_of ac5_len0 ac5_link01 (chainOK_cons_of ac5_len1 ac5_link12
