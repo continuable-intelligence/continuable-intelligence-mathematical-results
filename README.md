@@ -457,7 +457,7 @@ Each entry describes what the investigation established. Open any result for the
 
 ## Verify a result
 
-On each push, the Lean checked workflow builds new and changed Lean projects with their pinned dependencies. It reuses a successful check when the project sources, build configuration, toolchain and lock file match a verified project. The run log lists the selected projects. The projects use Lean 4.33.1 and pin Mathlib as their sole direct external dependency. Each project's formalization notes map the mathematical claims to Lean declarations and identify arguments supplied in the paper or taken from the literature.
+On each push, the Lean checked workflow builds new and changed Lean projects with their pinned dependencies. It reuses a successful check when the project sources, build configuration, toolchain and lock file match a verified project. The run log lists the selected projects. The projects use Lean 4.33.1 and pin Mathlib as their sole direct external dependency. Most records include a `Statement.lean` and a `lean/README.md`; some declare results directly, and projects with multiple Lake roots may not have per-root notes. Where present, the notes map the mathematical claims to Lean declarations and identify arguments supplied in the paper or taken from the literature.
 
 Install Git and set up Lean with Elan. The following commands build the token-sliding project using its pinned Lean 4.33.1 toolchain and mathlib revision. [Install Lean with Elan](https://lean-lang.org/install/)
 
