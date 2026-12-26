@@ -3,6 +3,12 @@
 This Lean project accompanies the note "Depth two and depth three on a ball of polynomial radius"
 by SOTA PROJECT.
 
+Outside Lean, and dated after the note: an unrefereed preprint by Zhu and Ren (arXiv:2612.41251v1,
+24 December 2026) determines the minimum support radius for this separation under product distributions,
+obtaining `Θ(√d)` over product distributions and `Θ(d)` over uniform cubes, citing the note for the prior
+uniform-on-ball `Cd³` radius bound. This Lean project does not formalize that later work, and the note
+makes no optimality claim.
+
 ## Build
 
 Install [Elan](https://github.com/leanprover/elan) and run from this directory.

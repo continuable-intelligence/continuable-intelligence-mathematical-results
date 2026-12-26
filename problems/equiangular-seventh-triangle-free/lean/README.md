@@ -4,6 +4,13 @@ The case `k = 3` of the conjecture "Balla's conjecture for 1/α is odd" (C. Ge, 
 arXiv:2606.29392v1, Conjecture 5.1; after I. Balla, arXiv:2110.15842v5, Conjecture 1.7), for the
 configurations whose graph of negative pairs in some Perron switching has no triangle.
 
+Outside Lean and unrefereed: an alphaXiv AI Track preprint of 20 December 2026 (v1.0.1 dated
+17 December 2026; AI-assisted; not on arXiv as of 26 December 2026), *Infinite Counterexample Family to
+Balla's Odd-Reciprocal Equiangular Lines Conjecture via Symplectic Generalized Quadrangles*
+(https://www.alphaxiv.org/abs/2612.symplectic-quadrangles-equiangular-lines-counterexamples), claims a
+refutation of the odd-reciprocal conjecture for infinitely many `k = 2^{m+1}` (`m ≥ 2`), explicitly giving
+no conclusion for other `k`. It does not treat `k = 3`.
+
 ## Build
 
 ```sh
@@ -21,11 +28,13 @@ nonnegative maximiser on the unit sphere of `ℝ^n`) and the graph of the pairs 
 `n ≤ max 1128 (4 * (d - 1) / 3)` (natural-number subtraction and division).
 `EquiangularSeventh.main : Statement` proves it.
 
-The theorem proves a part of the conjecture. The conjecture asks for the bound for every `k ≥ 1` and every set of
-equiangular lines; the theorem gives `k = 3` and the configurations of the class above. The class is defined in this
-work; the sources do not name it. The case `k = 3` without the class condition is the first further
-question of the note. The constants are those of the conjecture at `k = 3`
-(`EquiangularSeventh.rung_constants`).
+The theorem proves the case `k = 3` of the conjecture for the configurations of the class above. The conjecture
+asks for the bound for every `k ≥ 1` and every set of equiangular lines; the class is defined in this work and
+the sources do not name it. The case `k = 3` without the class condition is the first further question of the
+note. The constants are those of the conjecture at `k = 3` (`EquiangularSeventh.rung_constants`). An unrefereed
+alphaXiv AI Track preprint of 20 December 2026 (v1.0.1 dated 17 December 2026; AI-assisted; not on arXiv as of
+26 December 2026) claims a refutation for infinitely many `k = 2^{m+1}` (`m ≥ 2`) and states that it covers
+only those `k`, with no conclusion for other `k`; it makes no claim about `k = 3`.
 
 | Note | Lean declarations |
 | --- | --- |
@@ -57,6 +66,10 @@ Not checked in Lean; each item is quoted or cited in the note.
   1/(1+2√2)` of Conjecture 1.7 (cited, not read; as stated by Ge and Liu, Section 1), and its
   failure for infinitely many `α` (Ge and Liu, Theorem 3).
 The next questions are the formulas of the section "Further questions" of the note.
+
+Outside the note (not checked in Lean): an unrefereed alphaXiv AI Track preprint of 20 December 2026
+(v1.0.1 dated 17 December 2026; AI-assisted; not on arXiv as of 26 December 2026) claims a refutation for
+infinitely many `k = 2^{m+1}` (`m ≥ 2`) and explicitly gives no conclusion for other `k`.
 
 ## Reading of the source
 

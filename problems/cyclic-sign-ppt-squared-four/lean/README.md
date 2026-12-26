@@ -72,7 +72,12 @@ family that grows with a parameter is evaluated.
 ### Scope
 * The theorem makes no statement against the numerical evidence of arXiv:2011.03809 on factor width greater than two.
 * The PPT squared conjecture for all maps in `d = 4`, and for all DOC maps in `d = 4` (Conjecture 5.1 of
-  arXiv:2011.03809 at `d = 4` is larger: `A, B, C` need not be circulant), is the next question.
+  arXiv:2011.03809 at `d = 4` is larger: `A, B, C` need not be circulant), is the next question here. As of
+  26 December 2026, two unrefereed preprints by Gulati, Nechita and Park (arXiv:2612.34631, 21 December 2026;
+  Hexagon `2612.04934v2`, 20 December 2026, whose page marks its text as AI-generated) claim a negative answer
+  to Conjecture 5.1 for two PPT DOC maps on `M_{22,950}` while stating that the `d = 4` case for two DOC maps
+  remains open. Neither treats the cyclic sign subclass, and the `d = 4` cyclic sign theorem here is
+  independent of that development.
 * The key open problem of arXiv:2501.04786v2, Section VII (the cone of circulant TCP vectors, criteria for
   membership), in full and in part, is a further question.
 * The cyclic sign case for `d ≥ 5` is the next question.
