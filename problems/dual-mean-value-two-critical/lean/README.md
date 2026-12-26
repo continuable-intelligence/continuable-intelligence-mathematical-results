@@ -105,7 +105,7 @@ most `1`), `DualMeanValueTwo.value_identity`, `DualMeanValueTwo.one_le_re_ball`,
 * The conjecture as quoted: arXiv:2611.41097v1 (Kayumov, Khammatova), p. 2; the class `𝔓_n`, `S(f)` and the form
   `min S(f) = 1/n`: arXiv:2303.17586v1 (Hinkkanen, Kayumov, Khammatova), p. 1; the dual problem, `P*(z) = (z+1)^d - 1` with
   `T(P*, 0) = 1/d`, and the conjecture `L(d) = 1/d`: arXiv:0906.4605v1 (Dubinin, Sugawa), p. 2.
-* The status remark of Section 1: arXiv:2611.41097v1, pp. 2-3 (the general case open; Tischler's conservative
+* The status remark of Section 1, as reported in arXiv:2611.41097v1, pp. 2-3 (the general case open as of that report; Tischler's conservative
   polynomials and `n ≤ 4`; the minimal-modulus approach up to `n ≤ 7`; the functional `F_n` and critical points on one
   ray); Theorem 1 of arXiv:2303.17586v1 (`n = 7`). Tischler's paper (cited, not read, as reported in both), the paper
   of Hinkkanen, Kayumov and Khammatova for `n = 5, 6` (cited, not read, as reported in arXiv:2303.17586v1, p. 2) and
@@ -124,6 +124,13 @@ most `1`), `DualMeanValueTwo.value_identity`, `DualMeanValueTwo.one_le_re_ball`,
   disks; universal all-multiplicity Fejér convexity, `fejerBinomRatio_second_diff_nonneg`, `twoCluster_fejer_disk`);
   the three-cluster claims named in (Q1). Cited in the abstract, Section 1, the remark on [VV], Section 3, the proof of
   Lemma 10, (Q1) and (Q3).
+* Teng Zhang, *Remarks on Smale's mean value conjecture and a proof of its dual*, Hexagon `hexagon:2612.03671v1`,
+  <https://hexagonmath.org/2612.03671v1>, version 1 dated 19 December 2026 (published `2026-12-19T18:00:21.977Z`,
+  332 pages): an unrefereed preprint whose abstract claims "We then prove the dual Smale mean value conjecture and
+  characterize all cases of equality", and whose equality discussion claims the maximum is strictly greater than
+  `1/n` whenever `p'` has at least two distinct zeros, covering the strict inequality on the class of `Statement`.
+  The Hexagon page credits Teng Zhang and describes the text as a mix of human-written and AI-generated parts, all
+  checked and understood by a human. Its proof has not been independently verified here.
 * The Eneström-Kakeya argument with the maximum modulus principle on a disk: Besevic, proof of the "Exact All-Degree
   Single-Outlier / Diagonal GWS Theorem" (`paper/dual_smale_pascal_hierarchy.tex`), credited in the proof of Lemma 10.
 * Besevic, github.com/ivan-fr/dual-smale-pascal-hierarchy, commit e52ee9a1 (2026-11-29), read as text, not built: the
@@ -141,5 +148,8 @@ most `1`), `DualMeanValueTwo.value_identity`, `DualMeanValueTwo.one_le_re_ball`,
 
 ### Scope
 * Polynomials with three or more distinct critical points, the full conjecture and the strict inequality on the class
-  of `Statement` are the next questions, (Q1)-(Q3) of the note. The strict inequality on the class (Q3) and some
-  three-cluster configurations (Q1) are claimed in the anonymous preprint of 8 December 2026.
+  of `Statement` were the next questions at the time of the note, (Q1)-(Q3). The strict inequality on the
+  class (Q3) and some three-cluster configurations (Q1) are claimed in the anonymous preprint of 8 December 2026.
+  Since 19 December 2026, Teng Zhang's unrefereed Hexagon preprint cited above claims the full dual Smale mean value
+  conjecture and a characterization of all equality cases, including the strict inequality on the class of `Statement`;
+  its proof has not been independently verified here.
