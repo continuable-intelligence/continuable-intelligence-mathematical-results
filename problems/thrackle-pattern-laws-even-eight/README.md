@@ -6,13 +6,19 @@ crossing. Conway conjectured, in the words of R. Fulek and J. Pach ([arXiv:1002.
 reduces the conjecture to abstract crossing patterns with two conditions (T) and (K), and asks in Section 5, item 2, whether
 every figure-eight, dumbbell or theta graph without 4-cycles fails "to admit an abstract pattern satisfying (T) and (K)". This package answers the case of dumbbells with two odd cycles: for all odd $`p,q\ge3`$, every graph containing
 vertex-disjoint cycles of lengths $`p`$ and $`q`$, at every size, admits no abstract pattern satisfying (K2), hence none
-satisfying (T) and (K). Filković's Lemma 3.3 states this parity law for drawings, and his computation excludes patterns up to 16
-vertices. The package also proves new laws toward the even figure-eights $`C_{2p}\vee C_{2q}`$, the core of the question from 17
-vertices on: an exact reduction to a no-block law and a no-switch law on block tables, and closed forms and signed laws of (K2)
-on block tables at the hub, along the second cycle and at the mixed pairs of the hub.
+satisfying (T) and (K). Filković's Lemma 3.3 states this parity law for drawings, and his computer-assisted computation excludes
+patterns up to 16 vertices. The package also proves new laws toward the even figure-eights $`C_{2p}\vee C_{2q}`$: an exact
+reduction to a no-block law and a no-switch law on block tables, and closed forms and signed laws of (K2) on block tables at the
+hub, along the second cycle and at the mixed pairs of the hub. The general even figure-eight question remains open, while
+Filković's follow-up ([arXiv:2612.39642](https://arxiv.org/abs/2612.39642)) settles the first cases after 16 vertices.
 
-State of the question: Conway's conjecture holds for every graph with at most 16 vertices (Filković, Theorem 1.1); the best
-refereed bound is $`\lvert E\rvert\le1.393(\lvert V\rvert-1)`$ (Y. Xu, Appl. Math. Comput. 389 (2021) 125573); $`24\lvert E\rvert\le29\lvert V\rvert-30`$
+State of the question: Conway's conjecture holds for every graph with at most 16 vertices (Filković, Theorem 1.1,
+computer-assisted); the best refereed bound is $`\lvert E\rvert\le1.393(\lvert V\rvert-1)`$ (Y. Xu, Appl. Math. Comput. 389 (2021) 125573);
+Filković's Theorem 1.2 in the cited paper (computer-assisted) gives $`\lvert E\rvert\le\lfloor5(\lvert V\rvert-1)/4\rfloor`$ for
+$`\lvert V\rvert\ge5`$ and $`\lfloor5(\lvert V\rvert-2)/4\rfloor`$ for bipartite graphs with $`\lvert V\rvert\ge10`$; his follow-up
+([arXiv:2612.39642](https://arxiv.org/abs/2612.39642), submitted 23 December 2026) gives
+$`\lvert E\rvert\le\lfloor6(\lvert V\rvert-1)/5\rfloor`$ for $`\lvert V\rvert\ge6`$ (bipartite $`\lvert V\rvert\ge12`$) and excludes
+$`C_p\vee C_q`$ for even $`p,q\ge6`$ with $`p+q\le22`$, the eight even figure-eights on 17, 19 and 21 vertices; $`24\lvert E\rvert\le29\lvert V\rvert-30`$
 for $`\lvert V\rvert\ge6`$ is claimed without refereeing (A. Houlberg, Zenodo,
 [doi:10.5281/zenodo.25348903](https://doi.org/10.5281/zenodo.25348903), 17 December 2026).
 
@@ -118,9 +124,12 @@ Lean proves every numbered statement of the note; the proofs use only the axioms
 | Proposition 16 | the place bit of $`A_{m-1}`$ forced at $`b_1`$ | [`EightHubMixed.lean:347`](lean/ConwayThrackle/EightHubMixed.lean#L347 "ConwayThrackle.Gen.EightHub.hubMixed_succ_last") `hubMixed_succ_last` |
 | Proposition 16 | the place bit of $`A_0`$ forced at $`b_1`$ | [`EightHubMixed.lean:366`](lean/ConwayThrackle/EightHubMixed.lean#L366 "ConwayThrackle.Gen.EightHub.hubMixed_succ_first") `hubMixed_succ_first` |
 
-Outside Lean, argued in the literature and cited: that the pattern of every thrackle satisfies (T) and (K) (Filković,
-Proposition 2.7) and that a minimal counterexample is a figure-eight, a dumbbell or a theta graph (Filković, Lemma 3.1, with a
-computer check up to 16 vertices); Theorem 2 covers cycles without triple points. The parity laws were proved for drawings by
+Outside Lean, argued in the literature and cited: that the pattern of every thrackle satisfies (T) and (K) (I. Filković,
+[arXiv:2612.01414v1](https://arxiv.org/abs/2612.01414v1), Proposition 2.7) and that a minimal counterexample is a figure-eight, a
+dumbbell or a theta graph (Filković, arXiv:2612.01414v1, Lemma 3.1, with a computer check up to 16 vertices); Theorem 2 covers
+cycles without triple points. The bounds and exclusions of the state of the question are Filković, arXiv:2612.01414v1,
+Theorem 1.1 and Theorem 1.2 (computer-assisted), and I. Filković, [arXiv:2612.39642](https://arxiv.org/abs/2612.39642),
+Theorem 1.1(b) and Theorem 1.2 (computer-assisted, 23 December 2026). The parity laws were proved for drawings by
 L. Lovász, J. Pach and M. Szegedy (Discrete Comput. Geom. 18 (1997) 369–376); Theorem 3 proves them for abstract patterns from
 (K).
 
