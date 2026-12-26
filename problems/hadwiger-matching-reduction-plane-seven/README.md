@@ -2,19 +2,31 @@
 
 Hadwiger's conjecture (H. Hadwiger, 1943) asserts that every finite graph with no `K_t` minor is
 `(t − 1)`-colourable; the cases `t ≤ 6` are known (Robertson, Seymour and Thomas, Combinatorica 13,
-1993, for `t = 6`), and the question here is the range `t ≥ 7`. The Hadwiger–Nelson problem, Erdős
-Problem 508, asks: "How many colors are required to color the plane such that no two points at distance 1
-from each other have the same color?" The refereed bounds are `5 ≤ χ(ℝ²) ≤ 7` (de Grey,
-arXiv:1804.02385). This package proves new theorems on the authors' question, on the way to its answer: laws that exclude
-classes of graphs of independence number two as counterexamples to Hadwiger's conjecture for `t ≥ 7`, and
-laws for six colours of the plane between the three-label annulus law and finite list certificates. Every
-theorem is checked by Lean 4 with mathlib. The package also gives an independent proof, checked by the Lean
-kernel, of results claimed earlier: the minor bound, the corollary, the triangle-free hole relations, the
-passage from raw supersaturation to `cm < m/100` and the collision lemmas of OpenAI's Hadwiger preprint
-(2026); the palette transfer (Lemma 5.2) of OpenAI's plane preprint (2026); the compactness of de Bruijn and
-Erdős (1951) behind list certificates; and the upper bound `χ(ℝ²) ≤ 7` (Isbell), here by a brick colouring.
-The bounds of Proposition 4 are weaker than `m ≥ 181`, `cm ≥ 22`, which follow from the verification of
-the connected matching conjecture for `t ≤ 22` by Chen and Deng (Graphs Combin. 41, 2025).
+1993, for `t = 6`). Hadwiger's conjecture was disproved by OpenAI's unrefereed preprint *A counterexample
+to Hadwiger's conjecture* (23 September 2026): its Theorem 1.1 gives graphs of independence number at most
+two with `cm < m/100`, and its Proposition 3.5 gives the minor bound `h(G) ≤ (m + 4 cm(G) + 2)/3`. The
+Hadwiger–Nelson problem, Erdős Problem 508, asks: "How many colors are required to color the plane such
+that no two points at distance 1 from each other have the same color?" The current bounds are
+`6 ≤ χ(ℝ²) ≤ 7`: the lower bound is from OpenAI's unrefereed preprint *The Euclidean plane is not
+five-colorable* (23 September 2026), which proves that the plane has no proper five-colouring even when
+arbitrary colour classes are allowed, and the upper bound is Isbell's brick colouring; the alternatives
+six and seven are unresolved. De Grey (arXiv:1804.02385) proved only the lower bound `χ(ℝ²) ≥ 5`. This
+package proves theorems on these questions: laws that exclude classes of graphs of independence number
+two as counterexamples to Hadwiger's conjecture for `t ≥ 7`, and laws for six colours of the plane
+between the three-label annulus law and finite list certificates. Lemma 1 and Theorem 3 give
+independent Lean-checked reproofs and consequences of Proposition 3.5 and Theorem 1.1 of the OpenAI
+Hadwiger preprint; Theorem 7(c) is conditional on raw supersaturation at all scales and is a chain of
+checked implications, not a single theorem. Every theorem is
+checked by Lean 4 with mathlib except where noted under "Argued outside Lean" (the raw supersaturation
+assumption, the single-scale composition in the remark after Theorem 7, the reading of the OpenAI
+comparator and the remarks on the next formulas). The package also gives an independent proof, checked
+by the Lean kernel, of results claimed earlier: the minor bound, the corollary, the triangle-free hole
+relations, the passage from raw supersaturation to `cm < m/100` and the collision lemmas of OpenAI's
+Hadwiger preprint (2026); the palette transfer (Lemma 5.2) of OpenAI's plane preprint (2026); the
+compactness of de Bruijn and Erdős (1951) behind list certificates; and the upper bound `χ(ℝ²) ≤ 7`
+(Isbell), here by a brick colouring. The bounds of Proposition 4 are weaker than `m ≥ 181`, `cm ≥ 22`,
+which follow from the verification of the connected matching conjecture for `t ≤ 22` by Chen and Deng
+(Graphs Combin. 41, 2025).
 
 ## Our contribution
 
@@ -23,8 +35,8 @@ matching number (the largest number of pairwise disjoint edges any two of which 
 Γ_S is the complement of the Cayley graph of S ⊆ F₂ⁿ. The theorems proved here:
 
 - **Matching certificate (Proposition 5).** if α(G) ≤ 2 and a matching covers all but two vertices, each edge with at most seven common non-neighbours, then m ≤ 8 cm(G) + 2 (`card_le_eight_mul_cm_add_two_of_matching`).
-- **Laws for sum-free Cayley complements (Theorem 9).** for sum-free S in an F₂-space V, subgroups and sets whose pairwise sums avoid d and S ∩ (S + d) bound cm(Γ_S) from below, and |S|² + 7|S| < 8(|V| − 1) gives |V| ≤ 8 cm(Γ_S) + 2 (`card_le_cm_of_coset`, `card_le_cm_of_sumAvoid`, `card_le_eight_mul_cm_add_two_of_small`).
-- **Class exclusions (Theorem 10).** sum-free quadrics, odd-weight sets and critical threshold sets give 2ⁿ ≤ 4 cm(Γ_S); every S with 4|S| + 4 ≤ 2ⁿ and |S|² ≤ 2^⌊n/2⌋ 2^(n−1) gives 2ⁿ ≤ 8 cm(Γ_S); holes of the form i + j ∈ S give cm ≥ cm(Γ_S); so none of these graphs has 8 cm + 4 < m (`card_le_four_mul_cm_of_quadric`, `two_pow_le_four_mul_cm_of_odd`, `two_pow_le_four_mul_cm_of_threshold_subset`, `two_pow_le_eight_mul_cm_of_sq_le`, `cm_capGraph_le_holeGraph`).
+- **Laws for sum-free Cayley complements (Theorem 9).** for a sum-free (cap) S in an F₂-space V and an outer direction d ≠ 0 with d ∉ S, subgroups and sets whose pairwise sums avoid d and S ∩ (S + d) bound cm(Γ_S) from below, and for a cap S with 0 ∉ S, |S|² + 7|S| < 8(|V| − 1) gives |V| ≤ 8 cm(Γ_S) + 2 (`card_le_cm_of_coset`, `card_le_cm_of_sumAvoid`, `card_le_eight_mul_cm_add_two_of_small`).
+- **Class exclusions (Theorem 10).** nonempty sum-free quadrics with |V| ≥ 4, nonempty odd-weight sets with n ≥ 2, and sum-free critical threshold sets (3t + 2 = 2n) with 1 ≤ t < n give 2ⁿ ≤ 4 cm(Γ_S); every S with n ≥ 3, 4|S| + 4 ≤ 2ⁿ and |S|² ≤ 2^⌊n/2⌋ 2^(n−1) gives 2ⁿ ≤ 8 cm(Γ_S); holes of the form i + j ∈ S give cm ≥ cm(Γ_S); so none of these graphs has 8 cm + 4 < m (`card_le_four_mul_cm_of_quadric`, `two_pow_le_four_mul_cm_of_odd`, `two_pow_le_four_mul_cm_of_threshold_subset`, `two_pow_le_eight_mul_cm_of_sq_le`, `cm_capGraph_le_holeGraph`).
 - **Arc case for six colours (Theorem 14).** the arc case of palette transport holds iff the plane has no measurable weak six-colouring, and its arc data are satisfiable (`d7ArcColouring_iff`, `palette_transport_arc_data_satisfiable`).
 - **Realized annulus (Theorem 15).** a palette set realized on directions of positive measure gives a unit annulus asymptotically coloured outside it (`realizedAnnulus`).
 - **Annulus law to palette bound (Theorem 16).** the three-label annulus law gives the six-label palette bound in realized form (`m1Realized_of_tla`).
@@ -47,20 +59,29 @@ disjoint edges any two of which are joined by an edge, `h(G)` the Hadwiger numbe
    `U_i`, and triangle-free for a symmetric form `T`; every position graph then has `α ≤ 2`.
 7. **Theorem 7.** (a) The raw supersaturation inequality at one scale, with a count condition, gives a list
    whose position graph has `cm < m/100`; (b) on the hole data of the construction with
-   `M = 2^1000`, `D = 4000g`, it gives `m = 2^(1000gN)` raw vertices with `cm < m/100`; (c) at all scales
-   it gives the main theorem and corollary of the OpenAI preprint and `¬` Hadwiger for some `t ≥ 7`.
+   `M = 2^1000`, `D = 4000g`, it gives `m = 2^(1000gN)` raw vertices with `cm < m/100`; (c) conditional on
+   raw supersaturation at all scales, the checked implications `holeSparseFamily_of_rawSupersat`,
+   `sparseTouchingFamily_of_holes`, `counterexampleFamily_of_sparse` and `not_hadwigerFromSeven_of_family`
+   give (not as a single theorem) the main theorem and corollary of the OpenAI preprint and `¬` Hadwiger
+   for some `t ≥ 7`. The remark after Theorem 7 instead chains Theorem 7(b) at one admissible `N`,
+   Theorem 6 and Theorem 3 on paper to refute `HadwigerFromSeven`.
 8. **Proposition 8.** The collision lemmas of the construction: integration of the cell bound, cell agreement
    under the character dichotomy, leaf min-entropy of the peeling, and two quotient-rank identities.
-9. **Theorem 9.** For `S ⊆ V` in an `F₂`-space and `Γ_S` the complement of `Cay(V, S)`: a sum-free `S`
-   gives `α(Γ_S) ≤ 2`; the coset and direction laws bound `cm(Γ_S)` from below; `|S| ≤ 2 cm`;
-   `Σ_d |S ∩ (S + d)| = |S|²`; `|S|² + 7|S| < 8(|V| − 1)` gives `|V| ≤ 8 cm + 2`; `S` and every subgroup
-   avoiding `S` are cliques of `Γ_S`, so `|S| ≤ cm` once `4 cm + 3 ≤ |V|`, and `|S| ≥ 2^(n−3)` gives `2ⁿ ≤ 8 cm`.
-10. **Theorem 10.** Sum-free quadrics, nonempty sets of odd-weight vectors, sets above a weight threshold
-    with `2n ≤ 3t + 2`, and sum-free sets containing every vector of weight `> t` with `3t + 2 = 2n` all
+9. **Theorem 9.** For `S ⊆ V` in an `F₂`-space (with `|V| = 2ⁿ` where `n` occurs) and `Γ_S` the
+   complement of `Cay(V, S)`: a sum-free (cap) `S` gives `α(Γ_S) ≤ 2`; for an outer direction `d ≠ 0`
+   with `d ∉ S`, the coset and direction laws bound `cm(Γ_S)` from below; a cap `S` satisfies
+   `|S| ≤ 2 cm` given such a `d`, and the
+   identity `Σ_d |S ∩ (S + d)| = |S|²` holds; for a cap `S` with `0 ∉ S`, `|S|² + 7|S| < 8(|V| − 1)` gives
+   `|V| ≤ 8 cm + 2`; for a cap `S`, `S` and every additive subgroup avoiding `S` are cliques of `Γ_S`, so
+   `|S| ≤ cm` once `4 cm + 3 ≤ |V|`, and `n ≥ 3` with `|S| ≥ 2^(n−3)` gives `2ⁿ ≤ 8 cm`.
+10. **Theorem 10.** Nonempty sum-free quadrics `{Q = 1}` in spaces of size `|V| ≥ 4`, nonempty sets of
+    odd-weight vectors with `n ≥ 2`, sets of vectors of weight `> t` with `1 ≤ t < n` and `2n ≤ 3t + 2`,
+    and sum-free sets containing every vector of weight `> t` with `1 ≤ t < n` and `3t + 2 = 2n` all
     satisfy `2ⁿ ≤ 4 cm(Γ_S)`; every `S` with `n ≥ 3`, `4|S| + 4 ≤ 2ⁿ` and `|S|² ≤ 2^⌊n/2⌋ 2^(n−1)` satisfies
-    `2ⁿ ≤ 8 cm(Γ_S)`, and so do sets of weights above `t` with `2n ≤ 3t + 5` and sum-free sets containing every
-    vector of weight `> t` with `3t + 1 ≤ 2n ≤ 3t + 2`; holes of the form `i + j ∈ S` on an `F₂`-space give
-    position graphs with `cm ≥ cm(Γ_S)`. None of these satisfies `8 cm + 4 < 2ⁿ`.
+    `2ⁿ ≤ 8 cm(Γ_S)`, and so do sets of vectors of weight `> t` with `1 ≤ t`, `t + 2 ≤ n` and `2n ≤ 3t + 5`,
+    and sum-free sets containing every vector of weight `> t` with `2 ≤ t < n` and `3t + 1 ≤ 2n ≤ 3t + 2`;
+    holes of the form `i + j ∈ S` on an `F₂`-space give position graphs with `cm ≥ cm(Γ_S)`. None of these
+    satisfies `8 cm + 4 < 2ⁿ`.
 11. **Theorem 11.** The brick colouring `(x, y) ↦ i + 5j mod 7`, `j = ⌊5y/3⌋`, `i = ⌊5x/4 − 2j/5⌋`, is a proper
     seven-colouring of the plane; there is no proper two-colouring; "no proper six-colouring and a proper
     seven-colouring" is `χ(ℝ²) = 7`.
@@ -119,8 +140,11 @@ disjoint edges any two of which are joined by an edge, `h(G)` the Hadwiger numbe
 
 ## Formal verification
 
-Two Lake projects under `lean/`. Every statement below is a Lean theorem or definition; the proofs use only
-the axioms `propext`, `Classical.choice` and `Quot.sound`.
+Two Lake projects under `lean/`. Every statement below is backed by Lean theorems or definitions; the
+proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`. Outside Lean are the raw
+supersaturation assumption at all scales in Theorem 7(c), the single-scale composition of the remark after
+Theorem 7 (Theorems 7(b), 6 and 3 chained on paper), the reading of the OpenAI comparator statement, and
+the remarks on the next formulas (see "Argued outside Lean").
 
 | Statement | What it says | Lean declaration |
 |---|---|---|
@@ -130,9 +154,9 @@ the axioms `propext`, `Classical.choice` and `Quot.sound`.
 | Proposition 4 | At `α(G) ≤ 2`: `m ≤ 2c(c+1) + 2`; with `4c + 3 ≤ m` cliques have at most `c` vertices and `m ≤ c(c+1)`; with `8c + 4 < m` also `m ≥ 69`, `c ≥ 8` | [`card_le_two_mul_cm_mul_succ`](lean/HadwigerAndPlane/HadwigerAndPlane/TouchingDomination.lean#L192), [`le_card_of_cm_lt`](lean/HadwigerAndPlane/HadwigerAndPlane/TouchingDomination.lean#L243), [`card_le_cm_of_isClique_of_partners`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L41), [`le_cm_of_two_mul_le_card_clique`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L78), [`card_le_cm_of_isClique_of_room`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L95), [`isClique_of_nonAdj`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L110), [`card_nonAdj_le`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L138), [`card_le_cm_of_isClique`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L148), [`cliqueNum_le_cm`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L160), [`cliqueNum_le_cm_of_lt`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L169), [`exists_isClique_card_le_mul`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueGreedy.lean#L26), [`card_le_cm_mul_cm_succ`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueGreedy.lean#L51), [`le_card_and_le_cm_of_lt`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueGreedy.lean#L65) |
 | Proposition 5 | A matching certificate gives `m ≤ 8 cm(G) + 2` | [`card_le_eight_mul_cm_add_two_of_matching`](lean/HadwigerAndPlane/HadwigerAndPlane/TouchingMatchingLaw.lean#L117) |
 | Theorem 6 | Hole relations of a symmetric form are triangle-free; position graphs have `α ≤ 2` | [`IsHole`](lean/HadwigerAndPlane/HadwigerAndPlane/Holes.lean#L111), [`isHole_parity`](lean/HadwigerAndPlane/HadwigerAndPlane/Holes.lean#L163), [`holeGraph`](lean/HadwigerAndPlane/HadwigerAndPlane/Holes.lean#L173), [`indepNum_holeGraph_le_two`](lean/HadwigerAndPlane/HadwigerAndPlane/Holes.lean#L201) |
-| Theorem 7 | Raw supersaturation gives sparse position graphs and, for all large orders, the refutation | [`rawSupersatAt`](lean/HadwigerAndPlane/HadwigerAndPlane/RawSupersat.lean#L40), [`exists_cm_lt_of_rawSupersatAt`](lean/HadwigerAndPlane/HadwigerAndPlane/RawSupersat.lean#L49), [`exists_cm_lt_of_rawSupersat_holeData`](lean/HadwigerAndPlane/HadwigerAndPlane/HoleData.lean#L258), [`holeSparseFamily_of_rawSupersat`](lean/HadwigerAndPlane/HadwigerAndPlane/HoleData.lean#L287), [`HoleSparseFamily`](lean/HadwigerAndPlane/HadwigerAndPlane/Holes.lean#L226), [`sparseTouchingFamily_of_holes`](lean/HadwigerAndPlane/HadwigerAndPlane/Holes.lean#L233), [`SparseTouchingFamily`](lean/HadwigerAndPlane/HadwigerAndPlane/FamilyReduce.lean#L27), [`counterexampleFamily_of_sparse`](lean/HadwigerAndPlane/HadwigerAndPlane/FamilyReduce.lean#L255), [`CounterexampleFamily`](lean/HadwigerAndPlane/HadwigerAndPlane/Family.lean#L50), [`not_hadwigerFromSeven_of_family`](lean/HadwigerAndPlane/HadwigerAndPlane/Family.lean#L81) |
+| Theorem 7 | Raw supersaturation at one scale gives sparse position graphs; raw supersaturation at all scales gives the conditional refutation through checked implications (not a single theorem); the remark after Theorem 7 chains Theorem 7(b) at one `N`, Theorem 6 and Theorem 3 on paper | [`rawSupersatAt`](lean/HadwigerAndPlane/HadwigerAndPlane/RawSupersat.lean#L40), [`exists_cm_lt_of_rawSupersatAt`](lean/HadwigerAndPlane/HadwigerAndPlane/RawSupersat.lean#L49), [`exists_cm_lt_of_rawSupersat_holeData`](lean/HadwigerAndPlane/HadwigerAndPlane/HoleData.lean#L258), [`holeSparseFamily_of_rawSupersat`](lean/HadwigerAndPlane/HadwigerAndPlane/HoleData.lean#L287), [`HoleSparseFamily`](lean/HadwigerAndPlane/HadwigerAndPlane/Holes.lean#L226), [`sparseTouchingFamily_of_holes`](lean/HadwigerAndPlane/HadwigerAndPlane/Holes.lean#L233), [`SparseTouchingFamily`](lean/HadwigerAndPlane/HadwigerAndPlane/FamilyReduce.lean#L27), [`counterexampleFamily_of_sparse`](lean/HadwigerAndPlane/HadwigerAndPlane/FamilyReduce.lean#L255), [`CounterexampleFamily`](lean/HadwigerAndPlane/HadwigerAndPlane/Family.lean#L50), [`not_hadwigerFromSeven_of_family`](lean/HadwigerAndPlane/HadwigerAndPlane/Family.lean#L81) |
 | Proposition 8 | Collision lemmas: integration, cell agreement, leaf min-entropy, quotient rank | [`collision_assembly_integrated`](lean/HadwigerAndPlane/HadwigerAndPlane/CollisionIntegrate.lean#L143), [`cell_hcell_of_bilinear`](lean/HadwigerAndPlane/HadwigerAndPlane/CollisionHcell.lean#L72), [`CharDichotomy`](lean/HadwigerAndPlane/HadwigerAndPlane/CollisionHcell.lean#L48), [`leaf_minentropy_tuple`](lean/HadwigerAndPlane/HadwigerAndPlane/FramePinMove.lean#L338), [`linearIndependent_mkQ_of_le`](lean/HadwigerAndPlane/HadwigerAndPlane/CollisionQuotientRank.lean#L25), [`finrank_sup_span_of_indep_mkQ`](lean/HadwigerAndPlane/HadwigerAndPlane/CollisionQuotientRank.lean#L36) |
-| Theorem 9 | Laws of the Cayley complements of sum-free sets over `F₂`; `S` is a clique of `Γ_S`, and `\|S\| ≥ 2^(n−3)` gives `2ⁿ ≤ 8 cm` | [`capGraph`](lean/HadwigerAndPlane/HadwigerAndPlane/CapGraph.lean#L52), [`indepNum_capGraph_le_two`](lean/HadwigerAndPlane/HadwigerAndPlane/CapGraph.lean#L62), [`card_le_cm_of_coset`](lean/HadwigerAndPlane/HadwigerAndPlane/CapGraph.lean#L98), [`card_le_cm_of_sumAvoid`](lean/HadwigerAndPlane/HadwigerAndPlane/CapSumAvoid.lean#L28), [`card_le_two_mul_cm_of_cap`](lean/HadwigerAndPlane/HadwigerAndPlane/CapCount.lean#L83), [`sum_card_filter_add_mem`](lean/HadwigerAndPlane/HadwigerAndPlane/CapCount.lean#L30), [`card_le_eight_mul_cm_add_two_of_small`](lean/HadwigerAndPlane/HadwigerAndPlane/CapCount.lean#L45), [`isClique_capGraph_self`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L182), [`isClique_capGraph_of_avoid`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L188), [`card_le_cm_capGraph`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L193), [`two_pow_le_eight_mul_cm_of_card`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L199), [`card_lt_of_eight_mul_cm_add_four_lt`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L213), [`exists_mem_of_eight_mul_cm_add_four_lt`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L222) |
+| Theorem 9 | Laws of the Cayley complements of sum-free (cap) sets over `F₂`; for a cap `S`, `S` is a clique of `Γ_S`, and `n ≥ 3` with `\|S\| ≥ 2^(n−3)` gives `2ⁿ ≤ 8 cm` | [`capGraph`](lean/HadwigerAndPlane/HadwigerAndPlane/CapGraph.lean#L52), [`indepNum_capGraph_le_two`](lean/HadwigerAndPlane/HadwigerAndPlane/CapGraph.lean#L62), [`card_le_cm_of_coset`](lean/HadwigerAndPlane/HadwigerAndPlane/CapGraph.lean#L98), [`card_le_cm_of_sumAvoid`](lean/HadwigerAndPlane/HadwigerAndPlane/CapSumAvoid.lean#L28), [`card_le_two_mul_cm_of_cap`](lean/HadwigerAndPlane/HadwigerAndPlane/CapCount.lean#L83), [`sum_card_filter_add_mem`](lean/HadwigerAndPlane/HadwigerAndPlane/CapCount.lean#L30), [`card_le_eight_mul_cm_add_two_of_small`](lean/HadwigerAndPlane/HadwigerAndPlane/CapCount.lean#L45), [`isClique_capGraph_self`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L182), [`isClique_capGraph_of_avoid`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L188), [`card_le_cm_capGraph`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L193), [`two_pow_le_eight_mul_cm_of_card`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L199), [`card_lt_of_eight_mul_cm_add_four_lt`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L213), [`exists_mem_of_eight_mul_cm_add_four_lt`](lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean#L222) |
 | Theorem 10 | Quadric, odd-weight and threshold classes satisfy `2ⁿ ≤ 4 cm`; the greedy law and the codimension-three law give `2ⁿ ≤ 8 cm`; translation-invariant holes reduce to these graphs | [`card_le_four_mul_cm_of_quadric`](lean/HadwigerAndPlane/HadwigerAndPlane/CapGraph.lean#L322), [`two_pow_le_four_mul_cm_of_odd`](lean/HadwigerAndPlane/HadwigerAndPlane/CapWeight.lean#L75), [`two_pow_le_four_mul_cm_of_weight`](lean/HadwigerAndPlane/HadwigerAndPlane/CapWeight.lean#L91), [`le_weight_of_threshold_subset`](lean/HadwigerAndPlane/HadwigerAndPlane/CapThresholdUnion.lean#L27), [`two_pow_le_four_mul_cm_of_threshold_subset`](lean/HadwigerAndPlane/HadwigerAndPlane/CapThresholdUnion.lean#L73), [`capPlanes`](lean/HadwigerAndPlane/HadwigerAndPlane/CapGreedy.lean#L34), [`sum_card_capPlanes`](lean/HadwigerAndPlane/HadwigerAndPlane/CapGreedy.lean#L53), [`le_cm_of_directions`](lean/HadwigerAndPlane/HadwigerAndPlane/CapGreedy.lean#L194), [`two_pow_le_eight_mul_cm_of_sq_le`](lean/HadwigerAndPlane/HadwigerAndPlane/CapGreedy.lean#L224), [`two_pow_le_eight_mul_cm_of_weight`](lean/HadwigerAndPlane/HadwigerAndPlane/CapWeightThree.lean#L29), [`two_pow_le_eight_mul_cm_of_threshold_subset`](lean/HadwigerAndPlane/HadwigerAndPlane/CapWeightThree.lean#L121), [`cm_le_of_equiv`](lean/HadwigerAndPlane/HadwigerAndPlane/CapHoleBridge.lean#L26), [`cm_capGraph_le_holeGraph`](lean/HadwigerAndPlane/HadwigerAndPlane/CapHoleBridge.lean#L73), [`two_pow_le_eight_mul_cm_holeGraph`](lean/HadwigerAndPlane/HadwigerAndPlane/CapHoleBridge.lean#L88) |
 | Theorem 11 | A proper seven-colouring of the plane; no proper two-colouring | [`exists_properColouring_seven`](lean/HadwigerAndPlane/HadwigerAndPlane/BrickSeven.lean#L176), [`brickColour`](lean/HadwigerAndPlane/HadwigerAndPlane/BrickSeven.lean#L33), [`brickColour_proper`](lean/HadwigerAndPlane/HadwigerAndPlane/BrickSeven.lean#L67), [`not_exists_properColouring_two`](lean/HadwigerAndPlane/HadwigerAndPlane/Sanity.lean#L216), [`plane_iff_chromaticNumber`](lean/HadwigerAndPlane/HadwigerAndPlane/Sanity.lean#L143), [`PlaneChromaticSeven`](lean/HadwigerAndPlane/HadwigerAndPlane/Statement.lean#L64), [`Statement`](lean/HadwigerAndPlane/HadwigerAndPlane/Statement.lean#L69), [`Plane`](lean/HadwigerAndPlane/HadwigerAndPlane/Statement.lean#L49), [`IsProperColouring`](lean/HadwigerAndPlane/HadwigerAndPlane/Statement.lean#L53) |
 | Proposition 12 | A measurable proper colouring is a weak measurable colouring | [`IsWeakMeasurableColouring`](lean/HadwigerNelsonSeven/HadwigerNelsonSeven/Palette.lean#L64), [`isWeakMeasurableColouring_of_proper`](lean/HadwigerNelsonSeven/HadwigerNelsonSeven/Palette.lean#L110) |
@@ -146,14 +170,17 @@ the axioms `propext`, `Classical.choice` and `Quot.sound`.
 The plane question is also stated in the second project:
 [`Statement`](lean/HadwigerNelsonSeven/HadwigerNelsonSeven/Statement.lean#L38), [`statement_iff_chromaticNumber`](lean/HadwigerNelsonSeven/HadwigerNelsonSeven/Sanity.lean#L36), [`exists_properColouring_seven`](lean/HadwigerNelsonSeven/HadwigerNelsonSeven/BrickSeven.lean#L176).
 
-**Argued outside Lean.** The remark after Theorem 7 of the note: Theorem 7(b) at one admissible `N`,
-Theorem 6 and Theorem 3 compose to a refutation of Hadwiger's conjecture (three checked theorems, chained on
-paper); the reading of the OpenAI comparator statement `exists_counterexamples` (openai/math, commit
-231fff3d8) as `¬ HadwigerFromSeven`; the remarks on the next formulas.
+**Argued outside Lean.** The raw supersaturation assumption at all scales in Theorem 7(c); the remark
+after Theorem 7 of the note: Theorem 7(b) at one admissible `N`, Theorem 6 and Theorem 3 compose on paper
+to a refutation of `HadwigerFromSeven` (three checked theorems, chained on paper), whereas Theorem 7(c) is
+the conditional chain of checked implications `holeSparseFamily_of_rawSupersat`,
+`sparseTouchingFamily_of_holes`, `counterexampleFamily_of_sparse` and `not_hadwigerFromSeven_of_family`
+(not a single theorem); the reading of the OpenAI comparator statement `exists_counterexamples` (openai/math,
+commit 231fff3d8) as `¬ HadwigerFromSeven`; the remarks on the next formulas.
 
 **Credits.** OpenAI, *A counterexample to Hadwiger's conjecture* and *The Euclidean plane is not
-five-colorable* (preprints, 23 September 2026, github.com/openai/math): the definitions and the statements
-reproved here were read from them; their Lean code is not used. The docstring of the Hadwiger–Nelson
+five-colorable* (unrefereed preprints, 23 September 2026, github.com/openai/math): the definitions and the
+statements reproved here were read from them; their Lean code is not used. The docstring of the Hadwiger–Nelson
 statement quotes the problem text of formal-conjectures (Google DeepMind, Apache-2.0,
 `ErdosProblems/508.lean`); the Lean text is written independently. No third-party code is copied. Cited, not read: J. Fox, SIAM J. Discrete Math. 24 (2010)
 1313-1321; Chen and Deng, Graphs Combin. 41 (2025) 107, arXiv:2409.05920; N. G. de Bruijn and P. Erdős,
