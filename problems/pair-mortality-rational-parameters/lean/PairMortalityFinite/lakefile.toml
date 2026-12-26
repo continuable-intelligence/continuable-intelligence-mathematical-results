@@ -19,6 +19,8 @@ name = "PairMortalityFinite"
 
 [[lean_lib]]
 name = "PairMortalityThree"
+globs = ["PairMortalityThree.+"]
 
 [[lean_lib]]
 name = "PairMortalityOrbit"
+globs = ["PairMortalityOrbit.+"]

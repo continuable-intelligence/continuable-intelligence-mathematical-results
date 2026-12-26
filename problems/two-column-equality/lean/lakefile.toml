@@ -19,3 +19,4 @@ name = "TwoColumnEquality"
 
 [[lean_lib]]
 name = "SeidelVolumeSampling"
+globs = ["SeidelVolumeSampling.+"]

@@ -19,3 +19,4 @@ name = "BipyramidFuglede"
 
 [[lean_lib]]
 name = "FivePointFuglede"
+globs = ["FivePointFuglede.+"]
