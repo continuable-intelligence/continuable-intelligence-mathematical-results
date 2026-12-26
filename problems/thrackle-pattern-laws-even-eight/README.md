@@ -64,7 +64,7 @@ Lean proves every numbered statement of the note; the proofs use only the axioms
 
 | Statement | What it says | Lean declaration |
 | --- | --- | --- |
-| Theorem 1 | Conway's conjecture as a proposition: every thrackle has $`\lvert E\rvert\le\lvert V\rvert`$ | [`Statement.lean:55`](lean/ConwayThrackle/Statement.lean#L55 "ConwayThrackle.Statement") `Statement` |
+| Conway's conjecture (proposition; not proved here) | every thrackle has $`\lvert E\rvert\le\lvert V\rvert`$ | [`Statement.lean:55`](lean/ConwayThrackle/Statement.lean#L55 "ConwayThrackle.Statement") `Statement` |
 | Theorem 1(a) | a thrackle restricts to every subgraph | [`O6Restrict.lean:34`](lean/ConwayThrackle/O6Restrict.lean#L34 "ConwayThrackle.Draw.O6Restrict.restrict") `restrict` |
 | Theorem 1(b) | (K) pulls back along embeddings | [`GenRestrict.lean:170`](lean/ConwayThrackle/GenRestrict.lean#L170 "ConwayThrackle.Gen.DEmb.condK_comap") `condK_comap` |
 | Theorem 1(c) | $`\lvert E\rvert>\lvert V\rvert`$ gives two disjoint cycles, a figure-eight or a theta graph | [`GenBicyclic.lean:269`](lean/ConwayThrackle/GenBicyclic.lean#L269 "ConwayThrackle.Gen.bicyclic_of_card") `bicyclic_of_card` |
