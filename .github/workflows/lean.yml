@@ -255,9 +255,7 @@ jobs:
           contains(matrix.projects, 'problems/exact-query-all-gaps/lean/ExactUnbalanceEight') ||
           contains(matrix.projects, 'problems/binary-rota-basis-ranks-four-five/lean') ||
           contains(matrix.projects, 'problems/borcea-one-variance-degree-four/lean') ||
-          contains(matrix.projects, 'problems/g1-stability-and-zames-falb/lean/G1Window') ||
-          contains(matrix.projects, 'problems/g1-absolute-stability-exact/lean') ||
-          contains(matrix.projects, 'problems/g1-window-hierarchy-reaches-margin/lean')
+          contains(matrix.projects, 'problems/g1-stability-and-zames-falb/lean/G1Window')
         run: |
           # ArcMaster peaked at 23.4 GiB and BorceaDegreeFour.CertL at 26.4 GiB in standalone builds.
           swap_file="$RUNNER_TEMP/lean-build.swap"
@@ -305,8 +303,6 @@ jobs:
               )],
               "binary-rota-basis-ranks-four-five": ["RotaBinary.MixedPatternCases"],
               "borcea-one-variance-degree-four": ["BorceaDegreeFour.CertL", "BorceaDegreeFour.CertU"],
-              "g1-absolute-stability-exact": ["G1AbsExact.Family.Cones0", "G1AbsExact.Family.Cones1", "G1AbsExact.Family.Cones2", "G1AbsExact.Family.Cones3", "G1AbsExact.Family.Cones4", "G1AbsExact.Family.Cones5"],
-              "g1-window-hierarchy-reaches-margin": ["G1AbsExact.Family.Cones0", "G1AbsExact.Family.Cones1", "G1AbsExact.Family.Cones2", "G1AbsExact.Family.Cones3", "G1AbsExact.Family.Cones4", "G1AbsExact.Family.Cones5"],
           }
 
           def lake(project, *args, env=None):
