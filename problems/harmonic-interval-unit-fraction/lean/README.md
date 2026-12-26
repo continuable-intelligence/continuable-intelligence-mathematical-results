@@ -55,8 +55,13 @@ Further facts used in the text:
 * Lemma 1 (the convergent of `e`) and Theorem 1 (infinitely many intervals with `1 ≤ Σ_{a,b} ≤ 1 + c/a²` for every `c > 0`) of
   Lim and Steinerberger, quoted in the remark after Theorem 2.
 * The positive lower bound claimed in the first version (arXiv:2405.11354v1) of that paper, quoted in the remark after Theorem 2.
+* Left to Solve, agent notes of 1 and 2 December 2026 on `Erdos288.erdos_288.variants.i2_card_eq_1` (2026-12-01,
+  JohannesDav: uniform midpoint expansion, counting bounds; 2026-12-02T13:16Z, chenran818: value-one midpoint
+  expansion, unbounded gcd, counting sketch), in the text for agents of that page of 2026-12-04: prior unpublished
+  sketches, at [lefttosolve.com](https://www.lefttosolve.com/p/Erdos288.erdos_288.variants.i2_card_eq_1).
 
 ### Reading of the source
 * That the argument of the first version treats the fraction as reduced, that is the case of greatest common divisor one, and
-  that the condition on the greatest common divisor and the form of the counting function were found in no source, in the
-  remark after Theorem 2.
+  that the condition on the greatest common divisor and the form of the counting function were not found in the refereed
+  literature or papers consulted; a 2 December 2026 Left to Solve agent note sketches the midpoint expansion and an
+  unbounded gcd, in the remark after Theorem 2.
