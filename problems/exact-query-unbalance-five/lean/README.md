@@ -53,11 +53,15 @@ are computed exact points without a formula. The chain uses the envelope
 ### Cited from the literature
 * The question (remark of Section 1): the definition of `EXACT^n_{k,l}` and Conjecture 1 quoted from
   arXiv:1608.02374v2, the results of that paper for `d ∈ {2, 3}`, the lower bound for all `d` and the upper
-  bound for `d ≥ 4`, the cases of Yao and Ye, and the nine certificates of the anonymous note.
+  bound for `d ≥ 4`, the cases of Yao and Ye, and the nine certificates of the anonymous Zenodo
+  dataset *Rational certificates for the exact quantum query complexity of nine open cases of
+  EXACT_{k,l}^n (Ambainis-Iraids-Nagaj conjecture)* (anonymous creator, version 1.0.0, 20 October
+  2026, [DOI 10.5281/zenodo.23509172](https://doi.org/10.5281/zenodo.23509172)).
 * Conjecture 1 for `d = 4` and all `n`, `k`: our earlier work [SO] ("The exact quantum query complexity of
   EXACT^n_{k,k+4}"), proved in its own Lean project (remark of Section 1).
 * The semidefinite characterization of exact query algorithms by Barnum, Saks and Szegedy (cited, not read; as quoted
-  in Lemma 1 of the anonymous note) (remark "sources" at the end).
+  in Lemma 1 of the same anonymous Zenodo dataset; version 1.0.0, 20 October 2026,
+  [DOI 10.5281/zenodo.23509172](https://doi.org/10.5281/zenodo.23509172)) (remark "sources" at the end).
 
 ### Reading of the source
 * The record of the literature search of 26 November 2026 (remark of Section 1): no proof for an infinite family with
