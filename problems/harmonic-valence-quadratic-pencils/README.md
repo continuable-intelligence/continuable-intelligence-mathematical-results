@@ -6,13 +6,13 @@ The harmonic polynomial $`p+\overline q`$ has a sharp maximum of $`3n`$ or $`3n+
 
 - **A sharp upper bound in Lundberg’s family.** We determine how many of the $`n`$ lines supporting the zeros can carry four of them. This gives an upper bound that matches the explicit lower constructions for every degree, including odd degrees (Part I, Theorems 2 and 3, `cap_all`, `isGreatest_familyCounts`).
 - **One quadratic for every degree.** With $`q(z)=iz^2/2`$ and $`T_n(z)=\prod_{k=1}^n(z-k)`$, the polynomial $`\varepsilon T_n+q+\overline q`$ has at least $`4n-3`$ distinct zeros for odd $`n`$ and $`4n-4`$ for even $`n`$, for all sufficiently small positive real $`\varepsilon`$ (Part II, Theorem 2, `main_explicit`).
-- **A separation of asymptotic bounds.** The exact maximum in the first family divided by $`n`$ tends to $`3`$. In the second family the guaranteed count divided by $`n`$ tends to $`4`$. This excludes an upper bound $`3n+C`$ for the unrestricted problem (Part I, Corollary 4 and Part II, Corollaries 3 and 4, `tendsto_sSup_familyCounts_div`, `statement_slope`, `statement_not_upperBranch`).
+- **A separation of asymptotic bounds.** The exact maximum in the first family divided by $`n`$ tends to $`3`$. In the second family the guaranteed count divided by $`n`$ tends to $`4`$, so no universal upper bound of the form $`3n+C`$ can hold for $`N(n,2)`$ (Part I, Corollary 4 and Part II, Corollaries 3 and 4, `tendsto_sSup_familyCounts_div`, `statement_slope`, `statement_not_upperBranch`). These are lower-bound statements only; Lundberg, Rosen and Zhang prove the asymptotically sharp upper bound and sharp-slope examples for $`N(n,2)`$ ([arXiv:2611.13278v1](https://arxiv.org/abs/2611.13278v1)).
 
 E. Lundberg introduced the first family for positive $`\varepsilon`$, restricted it to lines and asked whether the resulting Descartes bound can be saturated ([Sections 3 and 4](https://arxiv.org/abs/2201.00788v2)). The constructions giving $`3n`$ and, in one congruence class, $`3n+2`$ zeros are due to SOTA PROJECT. The upper bound in Part I proves their optimality within this family. Companion records [harmonic-valence-column-two](../harmonic-valence-column-two/) and [wilmshurst-column-two-excess](../wilmshurst-column-two-excess/) hold the shared constructions and the Lean copies of the statements used here.
 
 ## Result
 
-Write $`N(n,2)`$ for the maximum number of distinct complex zeros of $`p+\overline q`$ over complex polynomials of degrees $`n`$ and $`2`$, respectively. All counts below are without multiplicity and $`n\ge3`$.
+Write $`N(n,2)`$ for the maximum number of distinct complex zeros of $`p+\overline q`$ over complex polynomials of degrees $`n`$ and $`2`$, respectively. All counts below are without multiplicity and $`n\ge3`$. In the general setting of degree $`m<n`$ in $`\bar z`$, Erik Lundberg, Zvi Rosen and Teng Zhang prove that a polynomial with finitely many zeros has at most $`(4m+1)n-5m`$ distinct zeros, with examples asymptotically sharp as $`n\to\infty`$ for fixed $`m`$ ([“On the number of zeros of polyanalytic polynomials”](https://arxiv.org/abs/2611.13278v1), arXiv:2611.13278v1, 9 November 2026). For $`m=2`$ this gives $`N(n,2)\le9n-10`$ and examples with $`N(n,2)/n\to9`$.
 
 **Part I, Theorems 2 and 3.** Let $`M(n)`$ be the maximum for $`p=\varepsilon z^n+q`$ over all quadratics $`q`$ and nonzero real $`\varepsilon`$. Then
 
@@ -35,7 +35,7 @@ K(n)=3n-2+2\left\lfloor\frac{n-1}{2}\right\rfloor
 \end{cases}
 ```
 
-points. Consequently $`\liminf_{n\to\infty}N(n,2)/n\ge4`$. For the second family, whether the count equals $`K(n)`$ for sufficiently small $`\varepsilon`$ remains a further question.
+points. Consequently $`\liminf_{n\to\infty}N(n,2)/n\ge4`$; this lower bound lies below the known asymptotic slope $`9`$ from the asymptotically sharp examples of Lundberg, Rosen and Zhang ([arXiv:2611.13278v1](https://arxiv.org/abs/2611.13278v1)). For the second family, whether the count equals $`K(n)`$ for sufficiently small $`\varepsilon`$ remains a further question.
 
 ## How the proof works
 
@@ -45,7 +45,7 @@ In Part II, the $`n`$ real roots of $`T_n`$ persist exactly. Additional zeros li
 
 ## Formal verification
 
-The first project proves the upper bound, attainment and the limit for Lundberg’s family. The second proves the uniform-in-degree choice of quadratic, the explicit lower count for all sufficiently small positive parameters and the exclusion of a universal bound of the form $`3n+C`$. The limit inferior for unrestricted valence follows in the paper from the lower count. The [Guide](GUIDE.pdf) maps the numbered statements in both parts to their declarations.
+The first project proves the upper bound, attainment and the limit for Lundberg’s family. The second proves the uniform-in-degree choice of quadratic, the explicit lower count for all sufficiently small positive parameters and the exclusion of a universal bound of the form $`3n+C`$. These are lower-bound and family-specific results; the unrestricted frontier is governed by the upper bound $`N(n,2)\le9n-10`$ and asymptotically sharp examples of Lundberg, Rosen and Zhang ([arXiv:2611.13278v1](https://arxiv.org/abs/2611.13278v1)). The limit inferior for unrestricted valence follows in the paper from the lower count. The [Guide](GUIDE.pdf) maps the numbered statements in both parts to their declarations.
 
 | Statement | What it says | Lean declaration |
 | --- | --- | --- |
