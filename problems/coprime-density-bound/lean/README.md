@@ -23,8 +23,13 @@ The entry point is `CoprimeDensity.lean`; the definitions and the statements are
 `coprimeSum M k` is `S_k(M)`, `bound M` is `B(M)`, `density M r` is the density of the integers in at least one of the classes `r m` modulo
 `m`, `m ∈ M`. `StatementSeven`: the bound holds if the least common multiple of the moduli has at most seven prime factors.
 `StatementEight`: the bound fails for a system whose moduli have the prime factors `2, 3, 5, 7, 11, 13, 17, 19`. `StatementCovering`: the bound takes
-arbitrarily small values for systems that cover all integers, matching Majchrzak's prior conclusion by an independent explicit construction; `StatementSeven` and
-`StatementEight` sharpen his ten-prime bound to the exact seven-versus-eight threshold. No axioms beyond `propext`, `Classical.choice` and `Quot.sound` are used.
+arbitrarily small values for systems that cover all integers, matching Majchrzak's prior conclusion by an independent explicit construction. `StatementSeven` and
+`StatementEight` give the exact seven-versus-eight prime threshold for general counterexamples; in Majchrzak's Section 3, `r` is the least number of distinct
+prime factors of the common period among complete-covering counterexamples and `4 ≤ r ≤ 10`, so ten distinct primes suffice for a complete-covering
+counterexample, not for the bound. The eight-prime example is not a complete covering (it leaves `0` uncovered, and its uncovered density is at most
+`1/4096`), so `StatementSeven` raises the complete-covering lower bound to `8 ≤ r ≤ 10` rather than lowering the upper bound from ten to eight. No axioms
+beyond `propext`, `Classical.choice` and
+`Quot.sound` are used.
 
 | Note | Lean declarations |
 | --- | --- |
@@ -56,8 +61,9 @@ Further facts used in the text:
   Zenodo DOI [10.5281/zenodo.24408596](https://doi.org/10.5281/zenodo.24408596), PDF dated 20 November 2026 UTC, revision 2,
   published 21 November 2026, [PDF](https://zenodo.org/records/24408596/files/Majchrzak_HKLT_Problem4.pdf): the prior negative
   answer to Problem 4, complete coverings with the upper-bound expression tending to minus infinity, including a 210-modulus
-  example with value 0.991607913... and covered density one, ten-prime sufficiency (`4 ≤ r ≤ 10`), and the
-  chordal-coprime-graph condition (abstract and Sections 1-3 read).
+  example with value 0.991607913... and covered density one, the complete-covering bound `4 ≤ r ≤ 10` on the least
+  number `r` of distinct prime factors of the common period of a complete-covering counterexample (ten primes suffice
+  for such a counterexample, not for the bound), and the chordal-coprime-graph condition (abstract and Sections 1-3 read).
 * The remark after `thm:covering`: Proposition 3.7 of Schroeder (the system of 75 moduli and its structure) and his
   Theorem 3.2; the note of Harrington, Klein, Lowrance and Trifonov that their proof works for any three primes and the
   last sentence of their Theorem 1.9; the lemma of Shearer in the form of Scott and Sokal (cited, not read; read as Theorem 3.2
@@ -66,10 +72,13 @@ Further facts used in the text:
 ### Scope
 * Problem 4 was already answered negatively by Majchrzak (Zenodo DOI 10.5281/zenodo.24408596, PDF dated 20 November 2026 UTC,
   published 21 November 2026), who constructed complete coverings with the upper-bound expression tending to minus infinity
-  (including a 210-modulus example with value 0.991607913... and covered density one), showed that ten distinct prime factors
-  suffice (`4 ≤ r ≤ 10`), and gave a chordal-coprime-graph condition. The exact seven-versus-eight prime threshold and explicit
-  eight-prime counterexample here sharpen that bound; sets of eight primes other than `2, 3, 5, 7, 11, 13, 17, 19` and conditions
-  of other kinds are the next question.
+  (including a 210-modulus example with value 0.991607913... and covered density one), gave a chordal-coprime-graph condition,
+  and showed that for complete-covering counterexamples the least number `r` of distinct prime factors of the common period
+  satisfies `4 ≤ r ≤ 10` — ten distinct primes suffice for such a counterexample, not for the bound. The exact seven-versus-eight
+  prime threshold and explicit eight-prime counterexample here concern general counterexamples: the eight-prime example is not
+  a covering (it leaves `0` uncovered, and its uncovered density is at most `1/4096`), so it raises the complete-covering lower bound to
+  `8 ≤ r ≤ 10` rather than lowering the upper bound of ten. Complete-covering counterexamples with `8 ≤ r ≤ 10`, sets of eight primes other than
+  `2, 3, 5, 7, 11, 13, 17, 19` and conditions of other kinds are the next question.
 
 ### Argued in the note
 * The remark after `thm:covering`: a set of moduli with many prime factors can still satisfy the bound.
