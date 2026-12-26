@@ -16,6 +16,8 @@ For example $`(3,6)\in\mathcal S`$ with $`k=20`$.
 
 **Theorem 2.** There is a constant $`C`$ such that for every integer $`X\ge3`$ the number of $`(a,b)\in\mathcal S`$ with $`b\le X`$ is at most $`C\sqrt{\log X/\log\log X}`$.
 
+The upper bound in Theorem 2 is replaced by the second-floor result in the companion record [Harmonic intervals and the continued fraction of sinh(1)/6](../harmonic-interval-second-floor/), whose Theorem 2 gives the bound $`C\log\log X`$.
+
 The quantities behind both theorems are
 
 ```math

@@ -10,7 +10,7 @@ Let $`\mathcal S`$ be the set of pairs $`(a,b)`$ with $`1\le a\le b`$ and $`\sum
 
 **Theorem 2.** There is a constant $`C`$ such that for every integer $`X\ge3`$ the number of $`(a,b)\in\mathcal S`$ with $`b\le X`$ is at most $`C\log\log X`$.
 
-An earlier note of the same authors proved that only finitely many elements of $`\mathcal S`$ have $`d\le G`$, for each $`G`$, and the bound $`O(\sqrt{\log X/\log\log X})`$; Theorem 2 replaces that bound. Lim and Steinerberger state, to the first order, that $`d^2/(2k+3)`$ is close to $`\frac13\sinh1`$ for infinitely many pairs of integers (their Lemma 8), which, as we read their paper, they use to build intervals with sum close to $`1`$; Theorem 1 is a second-order condition that every large solution must meet.
+An earlier note of the same authors, [Intervals whose harmonic sum and a unit fraction add up to one](../harmonic-interval-unit-fraction/), proved that only finitely many elements of $`\mathcal S`$ have $`d\le G`$, for each $`G`$, and the bound $`O(\sqrt{\log X/\log\log X})`$; Theorem 2 replaces that bound. Lim and Steinerberger state, to the first order, that $`d^2/(2k+3)`$ is close to $`\frac13\sinh1`$ for infinitely many pairs of integers (their Lemma 8), which, as we read their paper, they use to build intervals with sum close to $`1`$; Theorem 1 is a second-order condition that every large solution must meet.
 
 ## The two floors of approximation
 
