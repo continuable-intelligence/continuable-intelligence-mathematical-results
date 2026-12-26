@@ -28,6 +28,8 @@ Theorem 2 is a lower bound on two classes and says nothing about a minimiser in 
 
 For the pair qMUB itself the corrections can be zero (a substitution into the cell criterion): $`A_3=B_3`$ makes the cell $`(3,3)`$ equal to $`(2+2\sqrt2)A_3`$, the cells $`(i,3)`$ and $`(3,j)`$ with $`i,j\le2`$ are sums of two orthogonal projections, and the four cells of the plane have $`c_{ij}^2=\frac12`$. So the qMUB pair is jointly measurable at $`\eta_3`$, and by the dual point at no larger $`\eta`$; the source gives $`\eta^{\mathrm d}_{\mathrm{qMUB}}(3)\approx0.6602`$.
 
+**Shared Lean base.** The Lean trees of this project and [the block-diagonal project](../qubit-mub-blocks/README.md) share 21 identical Lean files (25 here versus 28 there). The block-diagonal project generalizes this project's $`\mathbb C^3`$ result.
+
 ## Formal verification
 
 Lean proves both theorems, the comparison with (C12) as a statement about its right-hand side, and every lemma and proposition of the note: the corrections, the pivot lemmas, the cofactor and phase bounds, the four-ray lemma, the two hard cases of dimension three and the weak-duality upper bound. The polynomial certificates are checked in Lean as exact identities with nonnegative coefficients. The robustness is defined in Lean as the supremum over $`\eta\in[0,1]`$, as in the source, and rank-one projective measurements are shown to be exactly the measurements of orthonormal bases. Cited from the source and not formalised: the conjecture and the value (80) of the pair qMUB for $`d\ge4`$, the theorem for $`d=2`$, and the bound (C12) as a lower bound for the robustness. The case of small overlaps (all at most $`1/\sqrt2`$) follows from (C12) by Proposition 3(a) of the note, and is not claimed as new.

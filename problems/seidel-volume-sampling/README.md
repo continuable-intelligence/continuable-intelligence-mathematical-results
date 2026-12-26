@@ -19,6 +19,8 @@ For a positive definite $`K`$ and a set $`I`$ of columns, $`\mathop{\mathrm{err}
 
 At $`q=3`$ the spectrum $`(\tfrac14,\tfrac14,1,1)`$ has $`y_2=\tfrac{10}{11}`$, $`s=3-\sqrt{17/5}\approx1.156`$, and so $`y_2/x_2\ge1.051`$. For equality with $`n-2`$ columns, every $`2\times2`$ block of $`aI+bS`$ has trace $`2a`$ and determinant $`a^2-b^2`$, so all errors equal $`2a/(a^2-b^2)`$. For even $`n`$, the Seidel matrix with entries $`(-1)^{\max(i,j)}`$ has distinct eigenvalues, as Mandal and Mehatari showed.
 
+**Shared Lean files.** Seven identical Lean files of the `SeidelVolumeSampling` library are shared with [the two-column companion](../two-column-equality/README.md).
+
 ## Formal verification
 
 Lean proves $`R_{4,2}=6/(3+\sqrt5)`$ as a least upper bound, together with the five inequalities, the polynomial identities and positivity of Table 1, and the comparison with Holden's formula. It also proves the equality criterion for every $`k`$, the inverse condition for $`k=n-2`$, the Seidel case and equality at spectra of distinct numbers for every $`n\ge3`$. The remarks on the literature are outside Lean. They cover Holden's submissions and their bounds on $`R_{n,k}`$, Guruswami–Sinop, Deshpande et al., Barrett–Butler–Hall and Mandal–Mehatari.

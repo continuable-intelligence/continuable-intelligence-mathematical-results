@@ -22,6 +22,8 @@ Let $`\kappa_N`$ be the supremum of positive slope bounds certified by [Khariten
 2. **Longer windows.** Delete the oldest lag to transfer the cone conditions. Add $`\tau I_2`$ to the storage on the new coordinates, with $`\tau=\varepsilon/(2(7+2/\kappa^2))`$ for the old margin $`\varepsilon`$. The enlarged test retains a positive margin. Every feasible slope bound gives actual robust stability, so no window can cross the period-three bound.
 3. **Odd symmetry.** The [odd multiplier class of Zhang, Carrasco and Heath](https://arxiv.org/abs/2008.11975v2) permits signed coefficients. With $`a=217965/259786`$, the multiplier $`M(e^{i\omega})=1+ae^{-i\omega}`$ gives $`\mathrm{Re}\{M(G_1-1/\kappa)\}\lt0`$ for all frequencies when $`0\lt\kappa\lt37/17`$. An independent time-domain argument combines a finite-window inequality with an exact sum-of-squares identity. At and above $`37/17`$ frequency zero rules out the test, and linear feedback rules out robust stability.
 
+**Shared Lean base.** The `G1AbsStability` library is shared with [the two-sided bound project](../g1-absolute-stability-interval/README.md), with 18 shared content hashes. The headline declaration `G1AbsStability.robustlyStable_of_cert9` is repeated at `StrictLMI.lean:207` in both trees.
+
 ## Formal verification
 
 SOTA PROJECT · [Guide](GUIDE.pdf) · [Research note](g1-stability-and-zames-falb.pdf) · [Lean projects](lean/) · [Formalization notes](lean/README.md)
