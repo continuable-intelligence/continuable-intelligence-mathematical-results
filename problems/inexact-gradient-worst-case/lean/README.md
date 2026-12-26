@@ -2,7 +2,7 @@
 
 This Lean project accompanies the note "The worst-case error of one relatively inexact gradient step
 at the best stepsize" by SOTA PROJECT. The question is from P. Vernimmen and
-F. Glineur, arXiv:2506.17145v2, end of Section 2.4 and Section 4.
+F. Glineur, [arXiv:2506.17145v2](https://arxiv.org/abs/2506.17145v2), end of Section 2.4 and Section 4.
 
 ## Build
 
@@ -74,7 +74,7 @@ are checks of the definitions.
 ### Cited from the literature
 * The rates and upper bounds of the three regimes (Theorem 2.3 of the source of the question) and the univariate worst-case
   functions of the outer regimes (its Theorem 2.4), in the remark on the literature.
-* Conjecture 2.6 of the source, on the tightness of the middle regime, proved by J. Zhao (arXiv:2610.00156v1), and his Remark
+* Conjecture 2.6 of the source, on the tightness of the middle regime, proved by J. Zhao ([arXiv:2610.00156v1](https://arxiv.org/abs/2610.00156v1)), and his Remark
   4.3 on the terms that vanish for equality in the middle regime, in the remark on the literature.
 * The formula `t²(2 - t)/(-t² + 3t - 1)` with `(2t - 1)² = δ² t³` and the uniqueness of the best stepsize for the gap criterion,
   attributed to M. M. Hassan (Zenodo 23539836, script for Corollary 4.9), in the remark on the literature; its identity with

@@ -17,8 +17,8 @@ The entry point is `SectorThree.lean`. The main theorem is `SectorThree.main`, o
 ## Formal scope
 
 The statement is ours; no sentence of the sources read asks whether the `2 × 2` formula of Remark 5.16 of
-arXiv:2611.01503v2 is the constant of `3 × 3` matrices. For the sector `S = {z = 0} ∪ {|arg z| ≤ π/16}`: the function `phi`
-of Remark 5.16 of arXiv:2611.01503v2 is bounded on `y > 0`, and there are a `3 × 3` complex
+[arXiv:2611.01503v2](https://arxiv.org/abs/2611.01503v2) is the constant of `3 × 3` matrices. For the sector `S = {z = 0} ∪ {|arg z| ≤ π/16}`: the function `phi`
+of Remark 5.16 of [arXiv:2611.01503v2](https://arxiv.org/abs/2611.01503v2) is bounded on `y > 0`, and there are a `3 × 3` complex
 matrix `A` with numerical range in `S`, polynomials `p, q` with `q ≠ 0` and `|p| ≤ |q|` on `S`, and
 a vector `x ≠ 0` with `sup_y phi(π/16, y) · ‖x‖ < ‖p(A) q(A)⁻¹ x‖`. So the formula is not the
 constant of `3 × 3` matrices at this angle.
@@ -37,7 +37,7 @@ the fixed data.
 
 Not claimed: the value of the `3 × 3` constant; any other angle; anything about the optimal
 constant of the sector (the open question of the source); that the supremum of `phi` is the
-constant of `2 × 2` matrices (Crouzeix 2004, cited, not read; as quoted by arXiv:2611.01503v2, Remark 5.16). That matrices of some size exceed the formula follows already from Proposition 5.15 of arXiv:2611.01503v2 together with our separate note on the `2 × 2` constant of a sector (an argument of the note, not checked in Lean); the content here is the size three with an explicit certificate. The form of the witness is that of Crouzeix 2016, Section 8 (arXiv:1601.06159).
+constant of `2 × 2` matrices (Crouzeix 2004, cited, not read; as quoted by [arXiv:2611.01503v2](https://arxiv.org/abs/2611.01503v2), Remark 5.16). That matrices of some size exceed the formula follows already from Proposition 5.15 of [arXiv:2611.01503v2](https://arxiv.org/abs/2611.01503v2) together with our separate note on the `2 × 2` constant of a sector (an argument of the note, not checked in Lean); the content here is the size three with an explicit certificate. The form of the witness is that of Crouzeix 2016, Section 8 ([arXiv:1601.06159](https://arxiv.org/abs/1601.06159)).
 
 | Note | Lean declarations |
 | --- | --- |
