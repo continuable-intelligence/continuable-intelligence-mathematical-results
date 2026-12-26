@@ -463,12 +463,14 @@ Install Git and set up Lean with Elan. The following commands build the token-sl
 
 ```sh
 git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git
-cd continuable-intelligence-mathematical-results/problems/token-sliding-distances/lean
+cd continuable-intelligence-mathematical-results
+git checkout --detach d4a06d49ec8641a3e308f8447216cdc5d2685bb2
+cd problems/token-sliding-distances/lean
 lake exe cache get
 lake build
 ```
 
-The cache command downloads precompiled mathlib files. To build another result, run the same Lake commands in its `lean/` directory. If it contains multiple projects, run the commands in each subdirectory that contains a `lean-toolchain` file.
+The checkout pins the commit cited in this catalogue revision; replace it with the commit or release tag of the catalogue revision you are checking when available. The cache command downloads precompiled mathlib files. To build another result, run the same Lake commands in its `lean/` directory. If it contains multiple projects, run the commands in each subdirectory that contains a `lean-toolchain` file.
 
 ## Citing a result
 
