@@ -14,10 +14,7 @@ The entry point is `KuramotoFourCluster.lean`. The main theorem is `KuramotoFour
 
 ## Formal scope
 
-The statement is ours: an exact theorem in our setting, toward the next question stated in the note (Lebesgue measure zero of W(θ*) for every graph); the question of Remark 1 is claimed for minimum degree at least 0.717n − 1 in arXiv:2612.02130, conditional on the certificates of Theorems 2 and 3 of arXiv:2611.40684 (cited from the literature, not checked in Lean). The question is the dynamical version of the 3/4 theorem of arXiv:2608.20010 (Remark 1: the
-negative gradient flow synchronizes from almost every initial condition), whose remaining piece in arXiv:2608.20010 is the exactly
-clustered case. `Statement` is the algebraic core of that case; it contains no differential equation and no
-statement of measure.
+The statement is ours: an exact theorem in our setting concerning the algebraic core of the exactly clustered case in Remark 1 of arXiv:2608.20010. For connected graphs, the Lebesgue measure zero statement for W(θ*) is now proved by Huang ([arXiv:2612.29420v1](https://arxiv.org/abs/2612.29420v1), 16 December 2026), who establishes both the static and dynamical thresholds at `μ0 = 0.69290770636958636...` (sufficient for `(δ(G) + 1)/n >= μ0`, hence `δ(G)/(n - 1) >= μ0`) with a Lean 4 formalization (taking the Łojasiewicz gradient inequality and the Kurdyka–Mostowski–Parusiński limiting-secant theorem as explicit hypotheses in the dynamical part); O'Keeffe ([arXiv:2612.25900v1](https://arxiv.org/abs/2612.25900v1), 16 December 2026) independently proves the same exact threshold `μ0` and global synchronization for `δ(G) >= μ0 (n - 1)`. These 16 December 2026 results supersede the earlier conditional claim for minimum degree at least `0.717n − 1` in arXiv:2612.02130, conditional on the certificates of Theorems 2 and 3 of arXiv:2611.40684 (all cited from the literature, not checked in this project's Lean). The Remark 1 question is the dynamical version of the 3/4 theorem of arXiv:2608.20010 (the negative gradient flow synchronizes from almost every initial condition), whose remaining piece in arXiv:2608.20010 is the exactly clustered case. `Statement` is the algebraic core of that case; it contains no differential equation and no statement of measure.
 
 For every graph `G` on `Fin n` and every partition `B : Fin n → ZMod 4` whose quarter-turn configuration
 `θ_v = π B(v) / 2` satisfies the source's conditions of order one (`IsEquilibrium`) and two
@@ -58,12 +55,22 @@ Not claimed in Lean:
 * the Hessian at the exactly clustered point (block Laplacians; [sketch] kernel of dimension four for minimum degree at least (3/4 − η)n, η < 1/28);
 * the number of critical points of `p` ([sketch] fourteen, as in arXiv:2612.02130 Appendix D; only finiteness is proved);
 * Theorem 1 of arXiv:2608.20010 and Theorems 1.3, 1.5, 1.6 of arXiv:2511.23268v2;
-* Theorem 1 of arXiv:2612.02130 (almost-everywhere synchronization at minimum degree >= 0.717n - 1), conditional on the
-  certificates of Theorems 2 and 3 of arXiv:2611.40684.
+* Theorem 1.1 and Proposition 11.1 of Huang ([arXiv:2612.29420v1](https://arxiv.org/abs/2612.29420v1), 16 December 2026:
+  connected-graph measure-zero basin theorem for nonsynchronous square equilibria, and static/dynamical threshold
+  `μ0 = 0.69290770636958636...` formalized externally in Lean 4 with explicit Łojasiewicz and limiting-secant
+  hypotheses in the dynamical part) and Theorem 1 of O'Keeffe ([arXiv:2612.25900v1](https://arxiv.org/abs/2612.25900v1),
+  16 December 2026: independent proof of the same sharp threshold `μ0` and global synchronization for
+  `δ(G) >= μ0 (n - 1)`), as well as the earlier conditional result in Theorem 1 of arXiv:2612.02130v1
+  (almost-everywhere synchronization at minimum degree >= 0.717n - 1, conditional on the certificates of Theorems 2
+  and 3 of arXiv:2611.40684v1); none of these external results are checked in this project's Lean.
 
 ## Reading of the source
 
 * The identity of clause 1 (written with `x = (A/2, -C/2, -D/2)`), the cubic of clause 2 and the critical points of `p`
   behind clause 4 (six axis points, one point in each octant, for every positive definite metric) appear in Sec. III and
   Appendix D of arXiv:2612.02130, posted on 1 December 2026; the Lean proof dates from 26 November 2026, and the two were
-  obtained independently (remark "sources").
+  obtained independently (remark "sources"). The subsequent 16 December 2026 preprints by Huang
+  ([arXiv:2612.29420v1](https://arxiv.org/abs/2612.29420v1)) and O'Keeffe
+  ([arXiv:2612.25900v1](https://arxiv.org/abs/2612.25900v1)) treat the same square and cubic states and settle the
+  connected-graph null-basin and sharp-threshold (`μ0 = 0.69290770636958636...`) questions, superseding the earlier
+  conditional `0.717` state of the question in arXiv:2612.02130.
