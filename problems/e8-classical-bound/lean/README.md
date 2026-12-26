@@ -76,6 +76,11 @@ set.
 * The remark on the source: the sentence of arXiv:2611.22893v1, Section 5; Table I of arXiv:2409.03739v4, where the
   matrix `P - λ I` with `λ = 13/6` has the ratio `165/109`, marked as heuristic; the larger lower bound for `K_G(8)`
   due to Davie and Reeds (cited, not read; as printed in Table I of arXiv:2609.35399v1).
+* The exact classical value `6104`, the eight-dimensional vector value `9240` and the ratio `165/109` in Lean in
+  S. Pokutta's Lemmata entry "Exact Bell values and local visibility for the E₈ root correlations", v1, 22 November
+  2026, https://lemmata.iol.berlin/modified-e8-bell, commit `bd73f94ac4181d47c5500ed97927a27bbec041d9` (theorems
+  `Lemmata.ModifiedE8Bell.exact_classical_value` and `Lemmata.ModifiedE8Bell.exact_vector_value`; checked by
+  computation under Lean v4.35.0 with `native_decide`, not run here).
 * The claim `L_1(U_120) = 6104` with a Lean 4 proof in the public repository of J. Butler,
   grothendieck-constant-certificates (MIT licence; first commit with the claim 3b92bef, 26 November 2026) (remark after
   the proof of `thm:main`).
@@ -83,8 +88,8 @@ set.
 ### Reading of the source
 * That the entries of the published file U120.txt of the repository of arXiv:2611.22893v1 agree with `6P - 13I` up
   to the order and the signs of the lines (checked entry by entry with a computer program; remark on the source).
-* The dates set side by side in the remark after the proof of `thm:main`: the first commit of Butler's repository with the
-  claim (26 November 2026) and the kernel check of `thm:main` (24 November 2026).
+* The dates set side by side: the Lemmata entry of S. Pokutta (22 November 2026), which predates both; the kernel check
+  of `thm:main` (24 November 2026); and the first commit of Butler's repository with the claim (26 November 2026).
 
 ### Argued in the note
 * The remark on the source: `thm:main` shows that this matrix certifies the bound `K_G(8) ≥ 165/109` for the
