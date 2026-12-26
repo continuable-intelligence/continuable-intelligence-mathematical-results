@@ -92,7 +92,7 @@ of `Statement` are inhabited).
   stalex444/golden-mahler-bound-odd ("The golden ratio as the sharp Mahler bound for nonreciprocal polynomials with
   odd coefficients", commit a433fcc7d663, 2026-11-20) and yooeonwoo/lehmer-mahler-measure-lean (commit eeefaf1a1c6f,
   2026-11-29), whose READMEs were read; neither was built.
-* Chervonyi, Gukov and Luong, arXiv:2610.30277v1, Section 1: Lehmer's polynomial is proved optimal for degree
+* Chervonyi, Gukov and Luong, [arXiv:2610.30277v1](https://arxiv.org/abs/2610.30277v1), Section 1: Lehmer's polynomial is proved optimal for degree
   `d ≤ 54` (their references [28-30], papers of Boyd, of Mossinghoff, and of Mossinghoff, Rhin and Wu, cited,
   not read, as reported there).
 

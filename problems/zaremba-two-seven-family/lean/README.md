@@ -59,22 +59,22 @@ inhabited).
 ## Outside the Lean project
 
 ### Cited from the literature
-* Zhang, arXiv:2605.02518v2, Section 1: Conjecture 1.1 (quoted in the note), "In fact, Zaremba conjectured that
+* Zhang, [arXiv:2605.02518v2](https://arxiv.org/abs/2605.02518v2), Section 1: Conjecture 1.1 (quoted in the note), "In fact, Zaremba conjectured that
   M = 5", Theorem 1.2 and Remark 1.3 (the conjecture announced with a large absolute constant, not with 5; preprint, v2 of
   8 May 2026).
-* Dubno, arXiv:2310.11279v1 (Amer. Math. Monthly 2024), Section 1: Definition 1 (A-Zaremba), the strong conjecture
+* Dubno, [arXiv:2310.11279v1](https://arxiv.org/abs/2310.11279v1) (Amer. Math. Monthly 2024), Section 1: Definition 1 (A-Zaremba), the strong conjecture
   "every integer d ≥ 2 is 5-Zaremba", stated as a conjecture ("To this day, the conjecture remains unproven"); refereed
   (Amer. Math. Monthly 131 (2024), 530-535); Section 2: Niederreiter's powers of 2, 3, 5, Corollary 4, Algorithm 5,
   Corollary 7.
-* Shulga, arXiv:2310.09801 (Bull. LMS 2024): Theorem 1.2 (rad(q) - 1 for q ≠ 2^n, 3^n), Corollary 1.4 (2^n 3^m at
+* Shulga, [arXiv:2310.09801](https://arxiv.org/abs/2310.09801) (Bull. LMS 2024): Theorem 1.2 (rad(q) - 1 for q ≠ 2^n, 3^n), Corollary 1.4 (2^n 3^m at
   5), Komatsu's 7^(c 2^n), odd c ≤ 11, at 3 (p. 2).
 * Hughes, Edition 5 (2026-12-06), mathdiscoveries.org: Section 1 (Niederreiter, Komatsu), Theorem 1 (7^n with odd
   part ≤ 41 and n ∈ {43, 86} at 5), Section 6 (Mendès France's folding identity; Dubno's bound 6 for d = 7;
   Conjecture 5, item 3 and the sentence on Lemma 3(2), quoted in the note). Lean repository
   mathdiscoveries/zaremba-powers-of-7 at commit 8223da89fd: README read, not built.
-* Correia, Zenodo doi:10.5281/zenodo.24867026, Version 2.0 (5 December 2026): Section 1 (Niederreiter, Mendès France),
+* Correia, Zenodo [doi:10.5281/zenodo.24867026](https://doi.org/10.5281/zenodo.24867026), Version 2.0 (5 December 2026): Section 1 (Niederreiter, Mendès France),
   Theorem 1 (7^(c 2^j), c ∈ {43, 45}), Corollary 2 (odd part ≤ 45).
-* Moshchevitin and Shkredov, arXiv:1911.07487, abstract: multiples q = O(p^C) of every prime p with partial quotients
+* Moshchevitin and Shkredov, [arXiv:1911.07487](https://arxiv.org/abs/1911.07487), abstract: multiples q = O(p^C) of every prime p with partial quotients
   at most two.
 * Niederreiter: bound 3 for the powers of 2 and of 3, bound 4 for the powers of 5 (cited, not read; as reported by
   Hughes and Correia, Section 1).
@@ -89,7 +89,7 @@ inhabited).
 ### Reading of the sources
 * The statement that no read source asks for the constant five on the family or on a class containing it other than all
   `d ≥ 2` (sources read: those above).
-* Zhang, arXiv:2605.02518: the abstract page of 2026-12-11 shows v1 of 4 May 2026, v2 of 8 May 2026 and no journal
+* Zhang, [arXiv:2605.02518](https://arxiv.org/abs/2605.02518): the abstract page of 2026-12-11 shows v1 of 4 May 2026, v2 of 8 May 2026 and no journal
   reference; neither that page nor the text of v2 mentions Lean.
 
 ### Scope

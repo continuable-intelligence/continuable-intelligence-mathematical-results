@@ -27,7 +27,7 @@ are the lower and upper limits of `|A ∩ [1, N]| / N ^ (1/3)`; `blockProfile r 
 Axioms of both: `propext`, `Classical.choice`, `Quot.sound`.
 
 The question in the sources is Erdős Problem 41 (is `l = 0` for every infinite `B₃` set?).
-O'Bryant (arXiv:2607.23795v2, Section 5.2) announces for a Part III a bound of the lower limit in terms of the
+O'Bryant ([arXiv:2607.23795v2](https://arxiv.org/abs/2607.23795v2), Section 5.2) announces for a Part III a bound of the lower limit in terms of the
 upper limit for odd `h`, without a formula; Part III is not posted. No read source asks for the block law or for
 the divergence of `S_I(1)`; both statements are ours. The law is empty at `l = 0` (`law_of_lowerLimit_eq_zero`):
 it constrains only sets with `l > 0` and says nothing about whether `l = 0`.
@@ -54,7 +54,7 @@ These are cited in the note in unnumbered remarks and are not checked in Lean.
 
 - T. F. Bloom, erdosproblems.com/41 (page last edited 6 April 2026): the question.
 - formal-conjectures, `FormalConjectures/ErdosProblems/41.lean` at 8f228f29: `erdos_41`, `NtupleCondition`.
-- K. O'Bryant, arXiv:2607.23795v2, Section 5.2, p. 24: the announced Part III bound of the lower limit in terms
+- K. O'Bryant, [arXiv:2607.23795v2](https://arxiv.org/abs/2607.23795v2), Section 5.2, p. 24: the announced Part III bound of the lower limit in terms
   of the upper limit for odd `h` and `d = 1`.
 - M. Helm, J. Number Theory 58 (1996) 124-129 (no `B₃` sequence has `A(x) ~ α x^(1/3)` with `α > 0`, and one
   with positive lower limit oscillates between dense stretches and long runs of nearly empty intervals; Lemma 1
@@ -75,7 +75,7 @@ These are cited in the note in unnumbered remarks and are not checked in Lean.
   e8aabf84 (sets with positive upper limit and lower limit 0).
 - laughingbear, github.com/laughingbear/erdos-sidon-liminf-lean at d5263990e0: Lean proof of the Sidon case
   `erdos_41.variants.pairwise`.
-- G. Wang, W. Yang, arXiv:2611.01871v2: infinite `B₃` sets with positive upper limit and lower limit 0 (Wang and
+- G. Wang, W. Yang, [arXiv:2611.01871v2](https://arxiv.org/abs/2611.01871v2): infinite `B₃` sets with positive upper limit and lower limit 0 (Wang and
   Yang, cited, not read, as cited by Parobek and jeanfelixM).
 - Our earlier note on the lower limit of a `B₃` set (`l ≤ 59/50`).
 

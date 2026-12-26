@@ -3,7 +3,7 @@
 This Lean project accompanies the note "The tree cover number and the positive semidefinite maximum
 nullity of graphs of large degeneracy" by SOTA PROJECT. The question is from
 F. Barioli, S. M. Fallat, L. H. Mitchell and S. K. Narayan, Electronic Journal of Linear Algebra 22
-(2011), Section 4; the definitions follow C. Bozeman, arXiv:1810.09728v3.
+(2011), Section 4; the definitions follow C. Bozeman, [arXiv:1810.09728v3](https://arxiv.org/abs/1810.09728v3).
 
 ## Build
 

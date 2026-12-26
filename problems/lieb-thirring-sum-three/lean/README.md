@@ -77,15 +77,15 @@ code is copied or adapted; the projects depend on Lean and Mathlib only.
 
 ## Cited
 
-* L. Schimmer, arXiv:2203.06051v1: Section 2 (Theorem 3 and the relation (5) between the two constants) for the duality
+* L. Schimmer, [arXiv:2203.06051v1](https://arxiv.org/abs/2203.06051v1): Section 2 (Theorem 3 and the relation (5) between the two constants) for the duality
   between the eigenvalue sum and the kinetic energy inequality; Section 4.1 for the conjecture of Lieb and Thirring and its dual
   version at `γ = 1`.
-* L. Read and M. R. Schulz, arXiv:2609.10478v2, Theorem 2: `L_{1,d} ≤ (2/√3) L^cl_{1,d}` for every `d`.
-* R. L. Frank, D. Gontier and M. Lewin, arXiv:2002.04964v3, Theorem 1 (for `d ≥ 3`, `γ ≥ 1`, the constant with `N` bound states
-  is below the optimal one for every `N`), and arXiv:2010.02981v2, Theorem 1.1 (the periodic constant equals the optimal one).
+* L. Read and M. R. Schulz, [arXiv:2609.10478v2](https://arxiv.org/abs/2609.10478v2), Theorem 2: `L_{1,d} ≤ (2/√3) L^cl_{1,d}` for every `d`.
+* R. L. Frank, D. Gontier and M. Lewin, [arXiv:2002.04964v3](https://arxiv.org/abs/2002.04964v3), Theorem 1 (for `d ≥ 3`, `γ ≥ 1`, the constant with `N` bound states
+  is below the optimal one for every `N`), and [arXiv:2010.02981v2](https://arxiv.org/abs/2010.02981v2), Theorem 1.1 (the periodic constant equals the optimal one).
 * Cited, not read: E. H. Lieb and W. Thirring (1976), the conjecture and the duality; A. Laptev and T. Weidl (2000), the lifting in dimension; M. I. Weinstein (1983), the sharp two-dimensional
   Gagliardo–Nirenberg constant `‖Q‖²/2` of the Townes profile; R. de L. Kronig and W. G. Penney (1931); the unrefereed claim
-  `L_{1,3} < 1.13 L^cl_{1,3}` at doi:10.5281/zenodo.25121252 (2026).
+  `L_{1,3} < 1.13 L^cl_{1,3}` at [doi:10.5281/zenodo.25121252](https://doi.org/10.5281/zenodo.25121252) (2026).
 
 None of the cited results is used in a Lean proof.
 

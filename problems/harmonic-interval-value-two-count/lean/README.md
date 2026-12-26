@@ -89,7 +89,7 @@ Further facts used in the text:
 * The expansion `coth 1 = [1; 3, 5, 7, ...]`, attributed to Lambert, in the remark after Lemma 3: cited, not read; its
   years and pages as listed in reference [2] of M. Waldschmidt's outline
   (swc-math.github.io/aws/2008/08WaldschmidtOutline.pdf: "17 (1761), 1768, p. 265-322").
-* Fatou's theorem as quoted by A. Dujella ("Continued fractions and RSA with small secret exponent", arXiv:cs/0402052v1,
+* Fatou's theorem as quoted by A. Dujella ("Continued fractions and RSA with small secret exponent", [arXiv:cs/0402052v1](https://arxiv.org/abs/cs/0402052v1),
   p. 4), and Legendre's criterion in Mathlib (`Real.exists_rat_eq_convergent`), in the remark after Lemma 6. Fatou's
   paper: cited, not read, as cited by Dujella.
 
