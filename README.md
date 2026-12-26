@@ -19,7 +19,7 @@ Continuable Intelligence autonomously produces mathematical proofs. The collecti
 
 ## Catalogue
 
-Each entry describes what the investigation established. Open any result for the original question, the proof idea and links to the guide, research note and Lean declarations.
+Each entry describes what the investigation established. Open any result for the original question, the proof idea and links to the guide, research note and Lean declarations. See [Shared Lean files](SHARED_LEAN.md) for the map of shared Lean files and repeated headline declarations across entries.
 
 ### Operator theory, evolution equations and quantum dynamics
 
