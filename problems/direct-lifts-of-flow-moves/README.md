@@ -21,7 +21,7 @@ Lean verifies the binary criterion, the cut obstructions, the simple cycle trave
 
 ## Files and verification
 
-[Guide](GUIDE.pdf) · [Research note](direct-lifts-of-flow-moves.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md) · [Two-move bypass and direct-lift obstruction in Lean](lean/ModularFlowLifting/Cycles.lean#L332)
+[Guide](GUIDE.pdf) · [Research note](direct-lifts-of-flow-moves.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md) · [Direct-lift criterion in Lean](lean/ModularFlowLifting/Direct.lean#L194) · [Two-move bypass and direct-lift obstruction in Lean](lean/ModularFlowLifting/Cycles.lean#L332)
 
 With Git and Elan installed, run the following commands from this directory. Elan selects Lean 4.33.1 from the project’s toolchain file. Lake uses the Mathlib revision recorded in the dependency manifest.
 

@@ -24,7 +24,7 @@ Lean verifies the interval calculation for positive Borel matrix measures, its t
 
 ## Files and verification
 
-[Guide](GUIDE.pdf) · [Research note](exact-mass-closure.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md) · [Characterization of the attainable masses in Lean](lean/ExactAtomicMasses/IntervalMeasured.lean#L133)
+[Guide](GUIDE.pdf) · [Research note](exact-mass-closure.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md) · [Characterization of the attainable masses in Lean](lean/ExactAtomicMasses/IntervalMeasured.lean#L133) · [Closure of the attainable masses in Lean](lean/ExactAtomicMasses/IntervalMeasured.lean#L139) · [Missing boundary masses in Lean](lean/ExactAtomicMasses/IntervalMeasured.lean#L145)
 
 With Git and Elan installed, run the following commands from this directory. Elan selects Lean 4.33.1 from the project’s toolchain file. Lake uses the Mathlib revision recorded in the dependency manifest.
 

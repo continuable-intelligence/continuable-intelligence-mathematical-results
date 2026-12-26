@@ -24,7 +24,7 @@ The algorithm propagates reachable spaces forward and unobservable spaces backwa
 
 ## Files and verification
 
-[Guide](GUIDE.pdf) · [Research note](fixed-signal-realization.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md) · [Strict dimension comparison in Lean](lean/SwitchedRealization.lean#L8)
+[Guide](GUIDE.pdf) · [Research note](fixed-signal-realization.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md) · [Exact minima away from zero cosine in Lean](lean/SwitchedRealization/Minimum.lean#L264) · [Exact minimum at zero cosine in Lean](lean/SwitchedRealization/Minimum.lean#L273) · [Strict dimension comparison in Lean](lean/SwitchedRealization.lean#L8)
 
 With Git and Elan installed, run the following commands from this directory. Elan selects Lean 4.33.1 from the project’s toolchain file. Lake uses the Mathlib revision recorded in the dependency manifest.
 
