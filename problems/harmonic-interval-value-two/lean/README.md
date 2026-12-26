@@ -23,7 +23,11 @@ The question in the sources is the sentence of Erdős and Graham (1980, p. 34), 
 even show that Σ_{a,b} + 1/n is an integer only a finite number of times", and its formal version
 `erdos_288.variants.i2_card_eq_1` of formal-conjectures: finiteness for all integer values and all intervals. No
 source asks for the value 2 with a bound on `gcd (2 a - 1) (2 b + 1)`; that restriction and the value are ours, so
-the statement answers neither the sentence nor the formal variant.
+the statement answers neither the sentence nor the formal variant. Later, Qikai Gao and Ao Yuan (v0.3.0, 22 December 2026,
+[Zenodo 10.5281/zenodo.25532621](https://doi.org/10.5281/zenodo.25532621); v0.4.0/v0.5.0, 25 December 2026,
+[Zenodo 10.5281/zenodo.25630013](https://doi.org/10.5281/zenodo.25630013)) proved `singleton_finite_harmonic`, matching
+`erdos_288.variants.i2_card_eq_1`, and classified the six triples with bound `b < 10,000,000`, including the value-two
+pairs `[1,1]`, `[1,2]` and `[1,3]`. This is external context, not checked in this Lean project.
 
 `HarmonicIntervalTwo/Extras.lean` adds statements around `Statement` without changing it: the greatest common
 divisor divides the length, the finiteness at each fixed length, every length with greatest common divisor 1, the
@@ -63,4 +67,5 @@ These are cited in the note in unnumbered remarks and are not checked in Lean.
 - H. Cohn, arXiv:math/0601660 (integrals of Hermite type for the continued fraction of e).
 - A. Dujella, arXiv:cs/0402052v1, p. 4: Fatou's theorem (P. Fatou, cited, not read, as quoted by Dujella;
   C. R. Acad. Sci. Paris 139 (1904), 1019-1021, as given there).
+- Q. Gao, A. Yuan, *Uniform Exponential Separation of Interval Harmonic Sums and Complete Classification of the Singleton-Tail Case of Erdős–Graham Problem #288*, Zenodo [10.5281/zenodo.25630013](https://doi.org/10.5281/zenodo.25630013) (v0.5.0, 25 December 2026), and earlier v0.3.0 [10.5281/zenodo.25532621](https://doi.org/10.5281/zenodo.25532621) (22 December 2026): singleton finiteness and complete classification; cited as later context, not checked in this Lean project.
 - Mathlib: `Real.exists_rat_eq_convergent` (Legendre's criterion with the constant 1/2), not used.

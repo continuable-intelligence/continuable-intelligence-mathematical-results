@@ -24,6 +24,7 @@ The entry point is `HarmonicRegion.lean`; the definitions and the statements are
 `Statement`: every solution is `(2,2)`, `(2,3)` or `(3,6)`, or `log b > 10 ^ 1000`. `Converse`: the three pairs are solutions.
 Two certificates are evaluated by the kernel (`decide +kernel`): the values for `a = 3, ..., 37` (`lastBelow_certificate`)
 and the continued fraction of `sinh 1 / 6` (`cert_holds`). No axioms beyond `propext`, `Classical.choice` and `Quot.sound` are used.
+Later, Qikai Gao and Ao Yuan (v0.3.0, 22 December 2026, [Zenodo 10.5281/zenodo.25532621](https://doi.org/10.5281/zenodo.25532621); v0.4.0/v0.5.0, 25 December 2026, [Zenodo 10.5281/zenodo.25630013](https://doi.org/10.5281/zenodo.25630013)) prove that every value-one solution has `b < 10,000,000` and that the solutions are exactly `[2,2]`, `[2,3]` and `[3,6]`; this settles the unrestricted value-one question. This is external context, not checked in this Lean project.
 
 | Note | Lean declarations |
 | --- | --- |
@@ -57,6 +58,7 @@ Further facts used in the text:
   work of Lim and Steinerberger is referred to [so2].
 * The lists of solutions with `b ≤ 20000` and with `a > b/2` for every integer value in the repository of D. Canter, with the
   value `1` for the three pairs of Theorem 2, quoted in the remark after Theorem 2.
+* Q. Gao, A. Yuan, *Uniform Exponential Separation of Interval Harmonic Sums and Complete Classification of the Singleton-Tail Case of Erdős–Graham Problem #288*, Zenodo [10.5281/zenodo.25630013](https://doi.org/10.5281/zenodo.25630013) (v0.5.0, 25 December 2026), and v0.3.0 [10.5281/zenodo.25532621](https://doi.org/10.5281/zenodo.25532621) (22 December 2026): Lean singleton finiteness and complete value-one classification; cited as later context, not checked in this Lean project.
 
 ### Reading of the source
 * That Lemmas 5 to 8 are those of [so2] with explicit constants, and that the inequality `3a ≤ 2b + 2` of Lemma 3 and the case
