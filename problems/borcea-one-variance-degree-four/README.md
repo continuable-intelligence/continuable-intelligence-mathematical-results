@@ -6,7 +6,7 @@ How far can a zero of a polynomial be from its nearest critical point? [Khavinso
 
 We give an independent Lean proof for **every complex quartic**. For each root $`a`$ there is a zero $`\zeta`$ of the derivative with $`\lvert a-\zeta\rvert\le\sigma_1(F)`$. Our proof reduces the geometry of four roots to two cases and certifies the key inequalities with exact rational sums of squares. The power mean inequality then gives the bound for every real $`p\ge1`$.
 
-[Schubr, Theorem 1.3](https://zenodo.org/records/25109672) proves a stronger quartic bound using the circular deviation. [Sendov, Shen and Yuan](https://github.com/Mengxu3/BorceaLean) and [Li](https://doi.org/10.5281/zenodo.25252842) report the mean-deviation bound in all degrees. The accompanying proof is independent of those developments.
+[Schubr, Theorem 1.3](https://zenodo.org/records/25109672) proves a stronger quartic bound using the circular deviation. [Sendov, Shen and Yuan](https://github.com/Mengxu3/BorceaLean), [Li](https://doi.org/10.5281/zenodo.25252842) and [Teng Zhang](https://hexagonmath.org/2612.04066v1) report the mean-deviation bound in all degrees; Zhang's preprint *Borcea's variance conjecture for complex polynomials* (hexagon:2612.04066v1, version 1, 18 December 2026; manuscript dated 15 December 2026) proves the mean-deviation bound in every degree and hence the $`r`$-variance bound for all $`1\le r\le\infty`$. The accompanying proof is independent of those developments.
 
 ## Result
 
@@ -26,7 +26,7 @@ so that $`\sigma_1(F)`$ is the least mean distance of the zeros from a centre. W
 
 The power mean inequality gives $`\sigma_1(F)\le\sigma_p(F)`$. The bound in Theorem 1 is sharp for $`F=z(z-1)^3`$, as the example below shows.
 
-[Zhang, Theorem 1.2](https://arxiv.org/abs/2610.02035v1) proves the bound at $`p=2`$ for every degree. [Yi Taifeng](https://github.com/TaifengYi/borcea-variance) reports the bound for every degree at $`p\ge17/10`$ and for polynomials with at most three distinct roots at $`p\ge1`$. Section 1 of the paper compares the results in detail.
+[Zhang, Theorem 1.2](https://arxiv.org/abs/2610.02035v1) proves the bound at $`p=2`$ for every degree, and [Zhang](https://hexagonmath.org/2612.04066v1) proves the $`\sigma_1`$ bound in every degree and hence the bound for every $`p\ge1`$. [Yi Taifeng](https://github.com/TaifengYi/borcea-variance) reports the bound for every degree at $`p\ge17/10`$ and for polynomials with at most three distinct roots at $`p\ge1`$. Section 1 of the paper compares the results in detail.
 
 ## How the proof works
 

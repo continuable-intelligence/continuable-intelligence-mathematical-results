@@ -115,8 +115,11 @@ none is cited in the note.
   `n ≥ 2`, with a Lean development of the same theorem, and by the monotonicity of power means the
   bound `σ_p` for every `p ≥ 1`; not built or imported here.
 * (P4) https://github.com/zhangteng2000/borcea-p1-variance, commit 9bc8380496bd of 15 December
-  2026: verification code of a computer-assisted proof of the bound `σ_1` in every degree (README
-  read; the article was not located; not run here).
+  2026: verification code of a computer-assisted proof of the bound `σ_1` in every degree; the
+  accompanying preprint is T. Zhang, "Borcea's variance conjecture for complex polynomials",
+  hexagon:2612.04066v1, https://hexagonmath.org/2612.04066v1, version 1 posted 18 December 2026,
+  manuscript dated 15 December 2026, Theorem 1.4 (abstract and statement read; the repository and
+  proof were not built or run here).
 * (P5) L. Eriksson, https://github.com/lluiseriksson/borcea-l1-variance-conjecture, commit
   2d560c118d68 of 10 December 2026: a claimed elementary proof of `h(P, P') ≤ σ_1(P)` for every
   real-rooted polynomial of degree `n ≥ 2` (Theorem 3), and as Theorem 4 a "Complete All-n Resolution
