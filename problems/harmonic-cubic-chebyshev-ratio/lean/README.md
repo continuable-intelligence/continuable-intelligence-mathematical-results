@@ -51,14 +51,18 @@ Some further facts used in the text:
 * Dimension four, the other half of Conjecture 6.8 (`κ₄ = 32/9` with the Lawson cubic): our note [SO] ("The smallest Chebyshev
   ratios of harmonic cubic forms in dimensions three and four"), proved in its own Lean project (`HarmonicCubicFour.main`), quoted
   in the paragraph "Further questions".
+* The independent public parallel posting on the dimension-three clause by Zixuan He, "The global Chebyshev optimum for harmonic ternary
+  cubics", dated 10 December 2026: [Synapse page](https://synapsesocial.com/papers/6b1ce58ba1d630fa6412be4c), DOI
+  [10.5281/zenodo.25039178](https://doi.org/10.5281/zenodo.25039178).
 * The bound `κ₃ ≥ 5/2` (Proposition 6.5 of Tkachev, from Agrachev, Kozhasov and Uschmajew, whose paper is cited, not read) and the strict local minimality of
   `x₁x₂x₃` modulo rotations and scaling (Theorem E of Tkachev), quoted in the remark on the literature.
 * The normal form at a maximum and the algebraic equation of the boundary of the set of forms whose global maximum is the pole, in
   Sections 2 and 4 of Chen, Qi and Virga (after Gaeta and Virga, cited, not read), quoted in the remark on the literature.
 
 ### Reading of the source
-* That the ratio `R` is not considered in Chen, Qi and Virga, and that our search found no proof of the equality, in the remark on
-  the literature.
+* That the ratio `R` is not considered in Chen, Qi and Virga, and that our literature search of 11 December 2026 found no proof of the
+  equality, in the remark on the literature. The collection's companion note on dimensions three and four, dated 4 December 2026,
+  already proved `n = 3` and `n = 4`.
 
 ### Scope
 * The rest of Problem 11.2 of Tkachev (whether `κ_n` is attained by a Hsiang cubic for every `n`, and if so by the one maximizing
