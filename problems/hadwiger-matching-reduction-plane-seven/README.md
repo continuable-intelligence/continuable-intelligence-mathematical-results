@@ -10,7 +10,7 @@ that no two points at distance 1 from each other have the same color?" The curre
 `6 ≤ χ(ℝ²) ≤ 7`: the lower bound is from OpenAI's unrefereed preprint *The Euclidean plane is not
 five-colorable* (23 September 2026), which proves that the plane has no proper five-colouring even when
 arbitrary colour classes are allowed, and the upper bound is Isbell's brick colouring; the alternatives
-six and seven are unresolved. De Grey (arXiv:1804.02385) proved only the lower bound `χ(ℝ²) ≥ 5`. This
+six and seven are unresolved. De Grey ([arXiv:1804.02385](https://arxiv.org/abs/1804.02385)) proved only the lower bound `χ(ℝ²) ≥ 5`. This
 package proves theorems on these questions: laws that exclude classes of graphs of independence number
 two as counterexamples to Hadwiger's conjecture for `t ≥ 7`, and laws for six colours of the plane
 between the three-label annulus law and finite list certificates. Lemma 1 and Theorem 3 give
@@ -179,11 +179,11 @@ the conditional chain of checked implications `holeSparseFamily_of_rawSupersat`,
 commit 231fff3d8) as `¬ HadwigerFromSeven`; the remarks on the next formulas.
 
 **Credits.** OpenAI, *A counterexample to Hadwiger's conjecture* and *The Euclidean plane is not
-five-colorable* (unrefereed preprints, 23 September 2026, github.com/openai/math): the definitions and the
+five-colorable* (unrefereed preprints, 23 September 2026, [github.com/openai/math](https://github.com/openai/math)): the definitions and the
 statements reproved here were read from them; their Lean code is not used. The docstring of the Hadwiger–Nelson
 statement quotes the problem text of formal-conjectures (Google DeepMind, Apache-2.0,
 `ErdosProblems/508.lean`); the Lean text is written independently. No third-party code is copied. Cited, not read: J. Fox, SIAM J. Discrete Math. 24 (2010)
-1313-1321; Chen and Deng, Graphs Combin. 41 (2025) 107, arXiv:2409.05920; N. G. de Bruijn and P. Erdős,
+1313-1321; Chen and Deng, Graphs Combin. 41 (2025) 107, [arXiv:2409.05920](https://arxiv.org/abs/2409.05920); N. G. de Bruijn and P. Erdős,
 Indag. Math. 13 (1951) 371-373.
 
 [Guide](GUIDE.pdf) · [Research note](hadwiger-matching-reduction-plane-seven.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)
