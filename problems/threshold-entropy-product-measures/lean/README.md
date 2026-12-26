@@ -1,7 +1,7 @@
 # The Fourier entropy of threshold functions under product measures
 
 This Lean project accompanies the note of the same title by SOTA PROJECT. The question is from
-Y. Shmalo, arXiv:2610.16069v1, Section 9.2.
+Y. Shmalo, arXiv:2610.16069v1, Section 9.2. An independent answer to that question, which postdates the 5 December 2026 first commit of the note and its 24 November 2026 literature search and is not checked in this Lean project, is Ali Uyar, *Fourier Entropy and Influence on Product Spaces: Weighted Thresholds, Transfer, and Spectral-Superset Counterexamples*, Zenodo v2 (12 December 2026), DOI [10.5281/zenodo.25126903](https://doi.org/10.5281/zenodo.25126903), reporting the same inequality with the sharper constant `35/4`; that preprint is unrefereed and its reported formal check has not been independently verified here.
 
 ## Build
 
@@ -61,4 +61,7 @@ Definitions and further facts used in the text:
 Not claimed in Lean:
 
 * the remarks on the literature and on consequences for formulas;
-* optimality of the constant.
+* optimality of the constant;
+* the external literature cited in the note: Ali Uyar's 12 December 2026 preprint (Zenodo v2, DOI [10.5281/zenodo.25126903](https://doi.org/10.5281/zenodo.25126903)), reporting the sharper constant `35/4`; it is unrefereed and not checked in this Lean project.
+
+The record's own `ThresholdEntropy.main`, `ThresholdEntropy.hplus_le` and `ThresholdEntropy.entropyConst_le` remain unchanged.

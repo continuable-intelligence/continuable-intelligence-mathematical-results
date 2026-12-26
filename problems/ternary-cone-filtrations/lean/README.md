@@ -37,6 +37,8 @@ are not considered. The number of strict inclusions is not part of the statement
 `V_0, ..., V_18` of Example 3.2 of arXiv:2411.06468v1 (filtration (8)), the cones `C_0, ..., C_8` are the sums of
 squares and `C_i ⊂ C_{i+1}` is strict for `i = 8, ..., 17`.
 
+The same Example 3.2 filtration and strict-inclusion count were already made public by Keito Takeyama, *Exact Cone Filtration of Example 3.2 (Ternary Decics) in Toric Separating Cones (arXiv:2411.06468)*, Zenodo (11 December 2026), DOI [10.5281/zenodo.25076097](https://doi.org/10.5281/zenodo.25076097), and the repository https://github.com/sntntHb/toric-example32-separations-lean4 (initial commit `0adeccd`, 9 December 2026). `TernaryCones.ExampleStatement` and `TernaryCones.example_main` are therefore an independent Lean proof of an already public determination; the count of strict inclusions remains outside the main `Statement`.
+
 | Note | Lean declarations |
 | --- | --- |
 | `thm:main` | `TernaryCones.Statement`, `TernaryCones.main`, `TernaryCones.part_one`, `TernaryCones.part_two`, `TernaryCones.part_three` |
