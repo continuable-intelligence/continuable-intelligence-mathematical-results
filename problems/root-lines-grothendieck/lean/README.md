@@ -21,12 +21,23 @@ definitions and the statements are in `RootLines/Statement.lean`.
 
 ## Formal scope
 
-This answers, as posed, the sentence of arXiv:2611.22893v1, Section 4.1, on the ratio of the family
-`F_{k(k-1)}`. `Statement` says for every `k ≥ 3`: signs give at most `k(k-1)(2k-3)/3` on `P - (2/3) I`,
-equal signs attain it, unit vectors of any `ℝ^d` give at most `k(k-1)(3k-5)/3`, the lines attain it in
-dimension `k`, and the ratio of the two suprema is `(3k-5)/(2k-3)`. `StatementParameter` says that for
-every `k ≥ 8` some `t > 2/3` gives a larger ratio for `P - t I`; it is our statement and answers no question
-of the source, and for `k = 8` it negates a sentence of arXiv:2409.03739v4, Section III.B.
+This package gives an independent proof, checked by the Lean kernel, of the theorem proved earlier by
+Pokutta in [The exact classical value of the Fishburn-Reeds matrices](https://lemmata.iol.berlin/fishburn-reeds-classical-bound)
+(Lemmata, v1 2026-11-22, last 2026-11-29), which proves the exact classical and vector values and the
+ratio in every dimension `d ≥ 2` and has the Lean theorem
+`Lemmata.FishburnReedsClassicalBound.fixed_shift` in
+[ZIB-IOL/lemmata](https://github.com/ZIB-IOL/lemmata/blob/7ef78a67b09046bc2adc6dd978eeb8e3f29efe0a/lean/Lemmata/FishburnReedsClassicalBound/Main.lean). It answers, as posed, the sentence
+of arXiv:2611.22893v1, Section 4.1, on the ratio of the family `F_{k(k-1)}`. `Statement` says for every
+`k ≥ 3`: signs give at most `k(k-1)(2k-3)/3` on `P - (2/3) I`, equal signs attain it, unit vectors of any
+`ℝ^d` give at most `k(k-1)(3k-5)/3`, the lines attain it in dimension `k`, and the ratio of the two
+suprema is `(3k-5)/(2k-3)`. `StatementParameter` says that for every `k ≥ 8` some `t > 2/3` gives a
+larger ratio for `P - t I`; it is our statement and answers no question of the source, and is weaker
+than the prior results of Pokutta's note and its
+[shifts page](https://lemmata.iol.berlin/fishburn-reeds-classical-bound/shifts), which prove the standard
+shift `2/3` is suboptimal for every `d ≥ 7`, give `35/24` and `28/19` in dimensions seven and eight, and
+determine the optimal uniform shifts in dimensions seven through ten. For `k = 8` it negates a sentence
+of arXiv:2409.03739v4, Section III.B; the shifts page already shows this contradiction for `d = 7` and
+`d = 8`.
 
 | Note | Lean declarations |
 | --- | --- |
