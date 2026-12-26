@@ -55,6 +55,7 @@ Further facts used in the text:
 * Lemma 1 (the convergent of `e`) and Theorem 1 (infinitely many intervals with `1 ≤ Σ_{a,b} ≤ 1 + c/a²` for every `c > 0`) of
   Lim and Steinerberger, quoted in the remark after Theorem 2.
 * The positive lower bound claimed in the first version (arXiv:2405.11354v1) of that paper, quoted in the remark after Theorem 2.
+* The singleton finiteness and complete value-one classification of Qikai Gao and Ao Yuan (v0.3.0, 22 December 2026, [Zenodo 10.5281/zenodo.25532621](https://doi.org/10.5281/zenodo.25532621); v0.5.0, 25 December 2026, [Zenodo 10.5281/zenodo.25630013](https://doi.org/10.5281/zenodo.25630013)): every solution has `b < 10,000,000`, and the value-one solutions are exactly `[2,2]`, `[2,3]` and `[3,6]`. Cited as later context, not checked in Lean.
 
 ### Reading of the source
 * That the argument of the first version treats the fraction as reduced, that is the case of greatest common divisor one, and

@@ -71,5 +71,5 @@ Further facts used in the text:
   to `1`, in the remark after Theorem 2.
 
 ### Scope
-* The finiteness of the set of solutions is the next question.
+* The finiteness of the set of solutions is settled by Qikai Gao and Ao Yuan's later classification (v0.3.0, 22 December 2026, [Zenodo 10.5281/zenodo.25532621](https://doi.org/10.5281/zenodo.25532621); v0.5.0, 25 December 2026, [Zenodo 10.5281/zenodo.25630013](https://doi.org/10.5281/zenodo.25630013)): every solution has `b < 10,000,000`, and the value-one solutions are exactly `[2,2]`, `[2,3]` and `[3,6]`. The present note's counting and convergent statements remain valid.
 * An explicit value of the constant `C` of `Statement` is a further question.
