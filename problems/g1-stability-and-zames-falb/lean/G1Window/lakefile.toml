@@ -22,3 +22,4 @@ name = "G1AbsExact"
 
 [[lean_lib]]
 name = "G1AbsStability"
+globs = ["G1AbsStability.+"]
