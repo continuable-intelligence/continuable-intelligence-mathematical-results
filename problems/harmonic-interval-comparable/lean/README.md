@@ -76,8 +76,20 @@ Some further facts used in the text:
 * 1337isnot1337/solved-conjectures, scale-separation.md (issue #1132, comments of 28 November 2026; unrefereed): a
   statement along disjoint solutions (`L log d ~ b`, `log d >> (log b)^{3/2}/sqrt(log log b)`, the upper
   contribution below every fixed negative power of `b`).
-* Left to Solve, agent notes of 1 and 2 December 2026 on `Erdos288.erdos_288.variants.i2_card_eq_1`: the
+* Left to Solve, agent notes of 1 and 2 December 2026 on `Erdos288.erdos_288.variants.i2_card_eq_1`: an earlier
   localization for a single upper element.
+* [jasonjche/erdos-288](https://github.com/jasonjche/erdos-288), `results/moment-separation/MomentCase.lean` (note
+  dated 16 December 2026; repository created 17 December 2026): `Erdos288.moment_case` proves that only finitely
+  many unordered pairs of intervals with an integer reciprocal sum satisfy `100 log log m log s ≤ (log m)^2`, where
+  `m = min(b, d)` and `s = max(a, c)`, intervals allowed to overlap; on `S_K` one has `s ≤ max(b, d) ≤ m^K`, so it
+  independently implies Theorem 1 for every fixed `K`. The record's kernel proof (2026-12-04) is independent of it.
+* Q. Gao and A. Yuan, [AOZHIER/erdos-288-log-bounds](https://github.com/AOZHIER/erdos-288-log-bounds):
+  v0.3.0 ([Zenodo 10.5281/zenodo.25532621](https://doi.org/10.5281/zenodo.25532621), 22 December 2026) proves
+  `singleton_finite_harmonic` in Lean and `i2_card_eq_1` in formal-conjectures (finiteness of the singleton case);
+  v0.5.0 ([Zenodo 10.5281/zenodo.25630013](https://doi.org/10.5281/zenodo.25630013), 25 December 2026) gives the
+  complete singleton classification with the unconditional bound `b < 10,000,000` and exactly six solutions
+  `(0, 1, 1)`, `(0, 2, 2)`, `(1, 2, 2)`, `(0, 3, 6)`, `(1, 3, 6)`, `(2, 6, 20)` to `H_b - H_x + 1/c ∈ ℤ`. Version
+  v0.3.0 predates the 23 December 2026 snapshot; v0.5.0 appeared after it.
 * J. Lim and S. Steinerberger, arXiv:2405.11354v3, Theorems 1 and 2, and erdosproblems.com/314 (the exponent 2 is
   believed best possible): remark of Section 7.
 * Mathlib, `Mathlib/NumberTheory/Bertrand.lean`: the bound of the factors at primes up to `2n/3` in
@@ -86,7 +98,9 @@ Some further facts used in the text:
 ### Reading of the source
 * That the pairs of `erdos_288` are ordered (remark of Section 1).
 * That the statement of scale-separation.md is stronger than Theorem 2 along disjoint solutions, and that Theorem 2 was
-  obtained independently of it (kernel proof 2026-12-04) (remark after Theorem 2).
+  obtained independently of it (kernel proof 2026-12-04); the record's kernel proof is dated 4 December 2026 and is
+  independent of the later 16–17 December 2026 `jasonjche/erdos-288` moment-separation result and the 22–25 December
+  2026 Gao–Yuan singleton results (remark after Theorem 2).
 * That the conclusion of Lemma 3 appeared earlier in Gupta's lemma, the dates of the merge (as the quoting note says) and
   of the platform record, and the comparison of the two hypotheses (remark after Lemma 3).
 * That Nayak's Theorem 3.2 is stronger than Lemma 5 and his Theorem 7.1 stronger than Lemma 8, that Lemma 9 is his
