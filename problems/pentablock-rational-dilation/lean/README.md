@@ -86,6 +86,9 @@ Of the remarks of Section 5, the failure of the complete spectral set condition 
   Lemma 2.15, Theorems 7.5, 7.6 and Proposition 7.8 of Pal and Tomar; Arveson's theorem (cited, not read; as cited by Jindal and Kumar and by Pal and Tomar, arXiv:2507.14589v2); Theorem 0.1 and Corollary 3.3 of Mandal and Ray on the tetrablock; Propositions
   5.9, 5.10, 5.11 of Pal and Tomar, arXiv:2507.14589v2, on the hexablock; the theorem of Agler (cited, not read; as quoted by Bhowmik); Section 6 and
   Theorem 3.3 of Pal and Paul; Proposition 6.4 of Su and Tomar.
+* For later independent context: S. Pal and N. Tomar, arXiv:2612.14194v1 (9 December 2026), establish the failure of
+  rational dilation on the hexablock and pentablock; this record (catalogue date 4 December 2026) predates that paper.
+  Cited, not read; not part of the Lean development.
 * The standard fact that the joint spectrum of a commuting normal tuple is its Taylor spectrum (Section 4; cited, not
   read, no source is named for it); the note does not use it.
 
