@@ -53,7 +53,7 @@ Some further facts used in the text:
   in the paragraph "Further questions".
 * The independent public parallel posting on the dimension-three clause by Zixuan He, "The global Chebyshev optimum for harmonic ternary
   cubics", dated 10 December 2026: [Synapse page](https://synapsesocial.com/papers/6b1ce58ba1d630fa6412be4c), DOI
-  [10.5281/zenodo.25039178](https://doi.org/10.5281/zenodo.25039178).
+  [10.5281/zenodo.25039178](https://doi.org/10.5281/zenodo.25039178) (Zenodo record removed 18 December 2026; the Synapse page remains available).
 * The bound `κ₃ ≥ 5/2` (Proposition 6.5 of Tkachev, from Agrachev, Kozhasov and Uschmajew, whose paper is cited, not read) and the strict local minimality of
   `x₁x₂x₃` modulo rotations and scaling (Theorem E of Tkachev), quoted in the remark on the literature.
 * The normal form at a maximum and the algebraic equation of the boundary of the set of forms whose global maximum is the pole, in
