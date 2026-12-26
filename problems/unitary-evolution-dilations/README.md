@@ -1,6 +1,6 @@
 # A criterion for unitary dilation of contractive evolution families
 
-Dahya asks whether a single fixed embedding can realize every jointly strongly continuous contractive evolution on a Hilbert space as a compression of a strongly continuous unitary evolution. The criterion below gives the exact additional continuity forced by this representation. [Source paper, §7.2](https://arxiv.org/abs/2501.16314v4)
+Dahya asks whether a single fixed embedding can realize every jointly strongly continuous contractive evolution on a Hilbert space as a compression of a strongly continuous unitary evolution. The criterion below gives the exact additional continuity forced by this representation. [Source paper, §7.2](https://arxiv.org/abs/2501.16314v4) (a historical reference: Problem 7.4 in §7.2 was removed in v6, whose §7.2 is "Partition systems").
 
 ## Result
 
