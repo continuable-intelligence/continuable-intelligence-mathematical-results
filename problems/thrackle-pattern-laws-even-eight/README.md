@@ -18,8 +18,13 @@ Filković's Theorem 1.2 in the cited paper (computer-assisted) gives $`\lvert E\
 $`\lvert V\rvert\ge5`$ and $`\lfloor5(\lvert V\rvert-2)/4\rfloor`$ for bipartite graphs with $`\lvert V\rvert\ge10`$; his follow-up
 ([arXiv:2612.39642](https://arxiv.org/abs/2612.39642), submitted 23 December 2026) gives
 $`\lvert E\rvert\le\lfloor6(\lvert V\rvert-1)/5\rfloor`$ for $`\lvert V\rvert\ge6`$ (bipartite $`\lvert V\rvert\ge12`$) and excludes
-$`C_p\vee C_q`$ for even $`p,q\ge6`$ with $`p+q\le22`$, the eight even figure-eights on 17, 19 and 21 vertices; $`24\lvert E\rvert\le29\lvert V\rvert-30`$
-for $`\lvert V\rvert\ge6`$ is claimed without refereeing (A. Houlberg, Zenodo,
+$`C_p\vee C_q`$ for even $`p,q\ge6`$ with $`p+q\le22`$, the eight even figure-eights on 17, 19 and 21 vertices. Three intervening claimed bounds are likewise unreferenced:
+$`\lvert E\rvert\le1.385(\lvert V\rvert-1)`$ for $`\lvert V\rvert\ge4`$
+(T. Scoppetto, [arXiv:2610.17508](https://arxiv.org/abs/2610.17508), 13 October 2026); $`\lvert E\rvert\le\lfloor4(\lvert V\rvert-1)/3\rfloor`$
+for $`\lvert V\rvert\ge4`$ (D. G. Simon, [arXiv:2610.31589](https://arxiv.org/abs/2610.31589), 22 October 2026; v2 4 November 2026);
+and $`\lvert E\rvert\le\lfloor(87\lvert V\rvert-90)/70\rfloor`$ for $`\lvert V\rvert\ge6`$ (X. Song,
+[arXiv:2612.06932](https://arxiv.org/abs/2612.06932), 4 December 2026). A later unreferenced claim is
+$`24\lvert E\rvert\le29\lvert V\rvert-30`$ for $`\lvert V\rvert\ge6`$ (A. Houlberg, Zenodo,
 [doi:10.5281/zenodo.25348903](https://doi.org/10.5281/zenodo.25348903), 17 December 2026).
 
 ## Our contribution
