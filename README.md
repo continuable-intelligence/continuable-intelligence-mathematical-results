@@ -259,7 +259,7 @@ Each entry describes what the investigation established. Open any result for the
 ### Combinatorics, graph reconfiguration and polytopes
 
 - **[Rota's basis conjecture for binary matroids and a reduction in rank five](problems/binary-rota-basis-ranks-four-five/)**\
-  For every frame of four bases of $`\mathbb F_2^5`$ containing a full flat, the rows can be arranged so that the column normals are independent. Two conditions on the occupancy of codimension-two flats suffice to settle the remaining frames and hence the binary rank-five case.
+  For every frame of four bases of $`\mathbb F_2^5`$ containing a full flat, the rows can be arranged so that the column normals are independent. The binary rank-five case is reduced to two unproved occupancy conditions on codimension-two flats.
 - **[Connected matchings in Hadwiger's conjecture and six-colourings of the plane](problems/hadwiger-matching-reduction-plane-seven/)**\
   In a graph on $`m`$ vertices with independence number at most two, a matching covering all but two vertices whose edges each have at most seven common non-neighbours guarantees a connected matching of size at least $`(m-2)/8`$. For the plane, the arc case of palette transport is equivalent to the nonexistence of a measurable weak six-colouring.
 - **[Hamiltonian cycles on products of odd p-groups with the group of order two](problems/hamiltonian-cayley-p-times-two/)**\
