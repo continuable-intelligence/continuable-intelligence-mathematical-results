@@ -9,7 +9,7 @@ package IsoholonomicVerification where
     ⟨`maxSynthPendingDepth, 3⟩
   ]
 
-require "leanprover-community" / "mathlib" @ git "v4.33.1"
+require "leanprover-community" / "mathlib" @ git "0df444a360eaa60ab8c11dca51a86af692955474"
 
 @[default_target]
 lean_lib IsoholonomicVerification where
