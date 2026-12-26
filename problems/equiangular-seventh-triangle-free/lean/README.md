@@ -7,6 +7,7 @@ configurations whose graph of negative pairs in some Perron switching has no tri
 ## Build
 
 ```sh
+lake exe cache get
 lake build
 ```
 

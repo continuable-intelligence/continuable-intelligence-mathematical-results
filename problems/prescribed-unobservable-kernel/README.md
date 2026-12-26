@@ -32,5 +32,6 @@ The default build target is `PositiveObservableReduction`. Elan selects Lean 4.3
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```

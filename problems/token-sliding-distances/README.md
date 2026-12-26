@@ -30,5 +30,6 @@ The default Lake target is `TokenSlidingDistances`. With Git and Elan installed,
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```

@@ -32,5 +32,6 @@ The default build target is `ProjectedShapley`. Elan selects Lean 4.33.1 from th
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```

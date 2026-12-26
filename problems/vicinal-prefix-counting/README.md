@@ -34,5 +34,6 @@ The default Lake target is `VicinalCapacity`. With Git and Elan installed, build
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```

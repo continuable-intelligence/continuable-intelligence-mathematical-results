@@ -8,6 +8,7 @@ project proves that in the column `deg q = 2`, for every `n ≥ 3`, every member
 ## Build
 
 ```sh
+lake exe cache get
 lake build
 ```
 

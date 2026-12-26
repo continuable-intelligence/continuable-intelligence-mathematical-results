@@ -28,5 +28,6 @@ With Git and Elan installed, run the following commands from this directory. Ela
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```

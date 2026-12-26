@@ -7,6 +7,7 @@ feedback gain stabilizes all compatible systems; the library decides when the co
 ## Build
 
 ```sh
+lake exe cache get
 lake build
 ```
 

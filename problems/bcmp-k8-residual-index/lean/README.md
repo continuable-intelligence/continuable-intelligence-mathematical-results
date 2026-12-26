@@ -16,6 +16,7 @@ The arena is the tree-like arena of the game module (Definition 1, Item 1 of arX
 From this directory, with the pinned toolchain and Mathlib of `lakefile.toml`:
 
 ```sh
+lake exe cache get
 lake build
 ```
 

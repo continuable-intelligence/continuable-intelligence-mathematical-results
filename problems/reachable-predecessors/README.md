@@ -34,5 +34,6 @@ The default build target is `ProgressFibers`. Elan selects Lean 4.33.1 from the 
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```
