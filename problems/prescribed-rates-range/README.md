@@ -1,6 +1,6 @@
 # Representation functions with prescribed rates: a limit of the range
 
-We answer the question of Táfula exactly as he posed it, in the negative for every $`h\ge3`$: the range of his theorem on representation functions with prescribed rates of growth cannot be extended to $`(x\log x)^{1/h}\ll f(x)\ll x`$, because an explicit continuous regular function $`f`$ in that range is the counting function of no set $`A`$ whose $`h`$-fold representation function has order $`f(x)^h/x`$, for any positive coefficients. Táfula proves the existence of such sets in a smaller range and asks after his [Theorem 1.4](https://arxiv.org/abs/2405.01530v3) whether the range extends; the case $`h=2`$ of the extended range is settled in his paper.
+We answer the question of Táfula exactly as he posed it, in the negative for every $`h\ge3`$: the range of his theorem on representation functions with prescribed rates of growth cannot be extended to $`(x\log x)^{1/h}\ll f(x)\ll x`$, because an explicit continuous regular function $`f`$ in that range is the counting function of no set $`A`$ whose $`h`$-fold representation function has order $`f(x)^h/x`$, for any positive integer coefficients. Táfula proves the existence of such sets in a smaller range and asks after his [Theorem 1.4](https://arxiv.org/abs/2405.01530v3) whether the range extends; the case $`h=2`$ of the extended range is settled in his paper.
 
 ## Result
 
@@ -24,7 +24,7 @@ Whether the bounded-ratio condition, together with the extended range and regula
 
 ## Formal verification
 
-Lean proves Theorem 1 with the order relations, the extended range and the regularity hypothesis stated with explicit constants and thresholds, the representation function as the cardinality of a set of coefficient vectors, and the conclusion for every positive coefficient vector and every set of natural numbers; it also proves the form over the integers, the pigeonhole lemma, the necessary condition and the properties of the oscillating function, including the attainment of both exponents. Táfula's Theorem 1.4, his question and the case $`h=2`$ are cited and lie outside Lean.
+Lean proves Theorem 1 with the order relations, the extended range and the regularity hypothesis stated with explicit constants and thresholds, the representation function as the cardinality of a set of coefficient vectors, and the conclusion for every positive integer coefficient vector and every set of natural numbers; it also proves the form over the integers, the pigeonhole lemma, the necessary condition and the properties of the oscillating function, including the attainment of both exponents. Táfula's Theorem 1.4, his question and the case $`h=2`$ are cited and lie outside Lean.
 
 [No set prescribes the oscillating rate](lean/PrescribedRates/Main.lean#L240 "PrescribedRates.main") · [The form over the integers](lean/PrescribedRates/Integers.lean#L104 "PrescribedRates.main_integers") · [The necessary condition](lean/PrescribedRates/Necessary.lean#L12 "PrescribedRates.not_prescribes_of_unbounded") · [The pigeonhole lemma](lean/PrescribedRates/Counting.lean#L67 "PrescribedRates.exists_rep_ge")
 
