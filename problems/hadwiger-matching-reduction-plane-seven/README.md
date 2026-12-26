@@ -26,7 +26,10 @@ Hadwiger preprint (2026); the palette transfer (Lemma 5.2) of OpenAI's plane pre
 compactness of de Bruijn and Erdős (1951) behind list certificates; and the upper bound `χ(ℝ²) ≤ 7`
 (Isbell), here by a brick colouring. The bounds of Proposition 4 are weaker than `m ≥ 181`, `cm ≥ 22`,
 which follow from the verification of the connected matching conjecture for `t ≤ 22` by Chen and Deng
-(Graphs Combin. 41, 2025).
+(Graphs Combin. 41, 2025); Ankan Sadhu's later unrefereed verification for `t ≤ 42`
+([Zenodo 10.5281/zenodo.22896747](https://doi.org/10.5281/zenodo.22896747), 22 September 2026)
+is stronger, so `m ≥ 181`, `cm ≥ 22` are explicitly consequences of the `t ≤ 22` verification rather
+than the strongest known comparison.
 
 ## Our contribution
 
@@ -183,7 +186,9 @@ five-colorable* (unrefereed preprints, 23 September 2026, [github.com/openai/mat
 statements reproved here were read from them; their Lean code is not used. The docstring of the Hadwiger–Nelson
 statement quotes the problem text of formal-conjectures (Google DeepMind, Apache-2.0,
 `ErdosProblems/508.lean`); the Lean text is written independently. No third-party code is copied. Cited, not read: J. Fox, SIAM J. Discrete Math. 24 (2010)
-1313-1321; Chen and Deng, Graphs Combin. 41 (2025) 107, [arXiv:2409.05920](https://arxiv.org/abs/2409.05920); N. G. de Bruijn and P. Erdős,
+1313-1321; Chen and Deng, Graphs Combin. 41 (2025) 107, [arXiv:2409.05920](https://arxiv.org/abs/2409.05920); Ankan Sadhu,
+*The Füredi–Gyárfás–Simonyi Conjecture for t ≤ 42* (unrefereed preprint, 22 September 2026),
+[Zenodo 10.5281/zenodo.22896747](https://doi.org/10.5281/zenodo.22896747); N. G. de Bruijn and P. Erdős,
 Indag. Math. 13 (1951) 371-373.
 
 [Guide](GUIDE.pdf) · [Research note](hadwiger-matching-reduction-plane-seven.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)
