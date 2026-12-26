@@ -56,10 +56,21 @@ Further facts used in the text:
 * Cilleruelo's Corollary 6 (cited, not read; as reported by Carter, O'Bryant and Tao) and his earlier bounds, Riblet's
   Theorem 3.1 and inequality (3.4), and the uniform distribution of dense Sidon sets by Erdős and Freud (cited, not read;
   as reported by Carter, O'Bryant and Tao) (same remark).
+* I. O. Bado, "Gap-tail inequalities and sharp positional stability for dense Golomb rulers" (preprint, 2026;
+  cited, not read, as [1] in Cintioli): the largest-gap assertion and the fixed-triple positional coefficient.
+* Cintioli, "On the Distribution of Dense Golomb Rulers" (arXiv:2612.00687v1, 1 December 2026; v3,
+  16 December 2026; abstract, Section 1.2 and Corollary 1.7): Conjecture 4.1 in its stated uniform form,
+  with constants `C = C(γ, b)` and threshold `n₀ = n₀(γ, b)` for every strong WT-triple.
 
 ### Reading of the source
-* That the theorems are Conjecture 4.1 of Carter, O'Bryant and Tao for a fixed triple, in the form of their
-  Theorems 2.4 and 2.5 (same remark).
+* That the theorems are the fixed-triple form of Conjecture 4.1 of Carter, O'Bryant and Tao, in the form of
+  their Theorems 2.4 and 2.5 (same remark).
+
+### Priority
+Bado's fixed-triple results (preprint, 2026; cited as [1] by Cintioli) preceded Cintioli's uniform proof of
+Conjecture 4.1 (arXiv:2612.00687v1, 1 December 2026; v3, 16 December 2026), which predates this record's
+first commit on 4 December 2026. The statements formalized here are the fixed-triple form, with constants
+`C` depending on the triple; the Lean project is an independent formalization of those statements.
 
 ### Argued in the note
 * For `b ≥ 1.88607` the hypothesis of both theorems fails for large `k`, by the diameter bound of Carter,
