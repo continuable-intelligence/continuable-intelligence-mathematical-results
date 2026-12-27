@@ -74,6 +74,8 @@ inhabited).
   mathdiscoveries/zaremba-powers-of-7 at commit 8223da89fd: README read, not built.
 * Correia, Zenodo [doi:10.5281/zenodo.24867026](https://doi.org/10.5281/zenodo.24867026), Version 2.0 (5 December 2026): Section 1 (Niederreiter, Mendès France),
   Theorem 1 (7^(c 2^j), c ∈ {43, 45}), Corollary 2 (odd part ≤ 45).
+* Wang, *Bounded continued fractions for powers of seven*, Hexagon [`2612.03262v1`](https://hexagonmath.org/2612.03262v1) (17 December 2026, unrefereed): at least `4 · 2^j` reduced fractions for `7^(c 2^j)` with odd `c ≤ 73` and partial quotients at most five; bound four for `c ≤ 53` and bound three for `c ≤ 39`. This postdates the record's initial commit.
+* `SU-sakana/inazuma-7`, [repository](https://github.com/SU-sakana/inazuma-7) (first public commit 20 December 2026): an unrefereed, non-formally-verified computational claim of `N_K(7^(c 2^j)) ≥ 4 · 2^j` for odd `c ≤ 99` (bound 5), `c ≤ 59` (bound 4), and `c ≤ 41` (bound 3), citing Wang's Lemma 3; the repository makes no priority claim.
 * Moshchevitin and Shkredov, [arXiv:1911.07487](https://arxiv.org/abs/1911.07487), abstract: multiples q = O(p^C) of every prime p with partial quotients
   at most two.
 * Niederreiter: bound 3 for the powers of 2 and of 3, bound 4 for the powers of 5 (cited, not read; as reported by
