@@ -68,8 +68,11 @@ representing measure (`not_represented`).
   the last column of their `Z_1`.
 
 ### Scope
-* The least total rank for singular moment matrices, real symmetric masses in `StatementRank` (the matrices are complex
-  Hermitian), and infinitely supported measures are the next questions, stated at the end of Section 4.
+* The least total rank for singular moment matrices is settled by Theorem 1 of the companion problem
+  `matrix-moments-least-rank` (for every positive semidefinite moment matrix recursive along both axes, including
+  singular `M`, the least total rank is `rank M + e`, attained; its Proposition 4 gives a singular rank-4 example
+  with `e = 0`). Real symmetric masses in `StatementRank` (the matrices are complex Hermitian) and infinitely
+  supported measures are the next questions, stated at the end of Section 4.
 
 ### Argued in the note
 * The second remark of Section 1: for `q = 1` and `k ≥ 2` the least number of atoms of a representation of a positive definite

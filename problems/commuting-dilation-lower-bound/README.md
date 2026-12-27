@@ -20,7 +20,7 @@ c(U)\ \ge\ \frac{\mathop{\mathrm{Re}}\nolimits \sum_i\mathop{\mathrm{tr}}\nolimi
 
 **Theorem 3.** The hypothesis of Theorem 2 holds for $`p/r=5/12`$, $`t=2.59462`$ and for $`p/r=181/437`$, $`t=2.591046794`$. Hence $`C_2\ge4/2.591046794\gt1.5437775995`$, $`C_{2k}\ge\sqrt k\,4/2.591046794`$, $`C_{2k+1}\ge\sqrt{k(4/2.591046794)^2+1}`$, and $`C_d\gt1.0916156\sqrt d`$ for even $`d\gt0`$.
 
-These are lower bounds only. Gerhold and Shalit obtain $`C_2\ge4/\varphi^2=1.527\dots`$ from the almost Mathieu operator at $`\theta=4\pi/5`$, and Thompson shows $`C_2\le2/\sqrt\varphi=1.572\dots`$. For odd $`d\le2797`$ Thompson's bound $`\sqrt{1.1916d-0.1227}`$, which uses the numerical value $`C_3\gtrsim1.858`$, is larger than the odd bound of Theorem 3.
+These are lower bounds only. Gerhold and Shalit obtain $`C_2\ge4/\varphi^2=1.527\dots`$ from the almost Mathieu operator at $`\theta=4\pi/5`$, and Thompson shows $`C_2\le2/\sqrt\varphi=1.572\dots`$ and $`\sqrt d\lt C_d\lt\sqrt{2d}`$ for $`d\ge2`$. Dhang and Mukherjee (arXiv:2612.30405v1, 18 December 2026) prove $`C_2\le\pi/2\approx1.5708`$, improving Thompson's bound, and $`C_3\le2.0243`$, so the rigorous lower bound gives $`1.5437775995\dots\lt C_2\le\pi/2`$; sharper upper bounds for $`d\ge3`$ and closing the $`C_2`$ gap remain open. For odd $`d\le2797`$ Thompson's bound $`\sqrt{1.1916d-0.1227}`$, which uses the numerical value $`C_3\gtrsim1.858`$, is larger than the odd bound of Theorem 3.
 
 ## How the proof works
 

@@ -65,7 +65,9 @@ are derived from these three results of the literature in the note (see "Argued 
 * The remark on the sources: the lower bound `4 / ‖h_θ‖` for `C_2` and the reduction to one phase of
   arXiv:1902.10362, with the value `4 / φ² = 1.527...` at `θ = 4π/5`; the theorem of Thompson (arXiv:2606.12506) on
   `C_d ≥ (∑ c_{Θ_j}²)^{1/2}`, his numerical bounds `1.0916 √d` for even `d` and `√(1.1916 d - 0.1227)` for odd `d`
-  with `C_3 ≳ 1.858`, and his upper bound `C_2 ≤ 2 / √φ = 1.572...`; the angle `181 / 437`, the estimate
+  with `C_3 ≳ 1.858`, and his upper bounds `C_2 ≤ 2 / √φ = 1.572...` and `C_d < √(2d)` for `d ≥ 2`; the improvement
+  `C_2 ≤ π/2 ≈ 1.5708` and `C_3 ≤ 2.0243` of Dhang and Mukherjee (arXiv:2612.30405v1, 18 December 2026); the
+  angle `181 / 437`, the estimate
   `‖h_{2π·181/437}‖ < 2.591046794` and the formula `c_{2πα} = 4 / E(α)` recalled by Shchukin and van Loock
   (arXiv:2611.23265); the semidefinite program of Section 3 of arXiv:2510.12540.
 
@@ -82,4 +84,4 @@ are derived from these three results of the literature in the note (see "Argued 
 ### Scope
 * The value of `C_d`, `d ≥ 2`, is the next question.
 * `C_{2k} ≥ √k C_2` for the exact constant `C_2` is the next question.
-* Upper bounds other than `2 d` are the next question.
+* Sharper upper bounds for `d ≥ 3` and closing the gap between `4 / 2.591046794` and `π/2` for `C_2` are the next question.
