@@ -24,7 +24,8 @@ nonlinearities with slope in `[0, 2]`: the frequency condition of Conjecture 1 o
 after the loop transform `G ↦ G - 1/κ` (arXiv:2607.23599v1, Section 2.2).
 
 The authors of arXiv:2210.14992v1 (Section 4) state without proof, on the evidence of a
-linear program with `N = 5`, that no multiplier exists for `κ > 1.86`; `Statement` proves the case `κ = 2`
+linear program with `N = 5`, that no multiplier exists for `κ > 1.86` (the published IEEE TAC 69(7):4851-4858 (2024)
+version gives `κ > 1.8408`, Section F, p. 4855); `Statement` proves the case `κ = 2`
 (plant `G1 - 1/2` after the loop transform), for linear time-invariant multipliers only. Conjecture 1 of
 arXiv:2112.07456v1, whose necessity direction that paper calls the Carrasco conjecture (Section 3), is not answered
 here. Section 1 there says that the Carrasco conjecture "would thus be disproved if one could find an LTI system
@@ -63,14 +64,16 @@ copies from our note on two frequencies that exclude a Zames-Falb multiplier; th
 * Conjecture 1 and the name Carrasco conjecture for its necessity direction (Section 3), Definition 4 and the route
   to a disproof in Section 1: Su, Seiler, Carrasco, Khong,
   arXiv:2112.07456v1 (Automatica 150 (2023), 110872).
-* The class of doubly hyperdominant Toeplitz multipliers (Section 2.4), the plant and the numerical claim that no
+* The class of doubly hyperdominant Toeplitz multipliers (Section 2.4), the plant, the numerical claim that no
   multiplier exists for `κ > 1.86` (`N = 5`, Section 4), the exactness question (Section 6) and the frequency
   certificate of Theorem 11 (Proposition 1 of Zhang, Carrasco and Heath, arXiv:2008.11975) with the
-  unbiasedness condition (Section 5.2): Kharitenko and Scherer, arXiv:2210.14992v1 (IEEE TAC 69 (2024)).
+  unbiasedness condition (Section 5.2): Kharitenko and Scherer, arXiv:2210.14992v1; and the published version
+  IEEE TAC 69(7):4851-4858 (2024), Section F, p. 4855, which gives `κ > 1.8408`.
 * The frequency certificate with arbitrary frequencies (Theorem 4, p. 5), its specialisation Proposition 1, and the
   class `M_odd` of multipliers for odd nonlinearities (Definition 4, p. 3): Zhang, Carrasco and Heath,
   arXiv:2008.11975v2 (IEEE TAC, doi:10.1109/TAC.2021.3095418).
-* The loop transform `G ↦ G - 1/κ` (Section 2.2), the bound `1.8408` attributed to Kharitenko-Scherer, and
+* The loop transform `G ↦ G - 1/κ` (Section 2.2), the bound `1.8408` given by Kharitenko and Scherer, IEEE TAC
+  69(7):4851-4858 (2024), Section F, p. 4855 (and attributed to them), and
   the claimed robust stability of `G1` against slope-restricted nonlinearities in `[0, 2]` with rational
   certificates (Example 2, Appendix A), stated there to disprove Carrasco's conjecture: Kharitenko,
   arXiv:2607.23599v1.

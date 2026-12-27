@@ -21,7 +21,7 @@ definitions and the statements are in `PauliLayers/Statement.lean`.
 
 ## Formal scope
 
-No source read asks this question; the formulation is ours. `Statement` gives the exact
+Lemma 4.2 and Theorem 4.3 of Kasra Masoudi, “The Channel Representation and Non-Clifford Resources,” M.Sc. thesis, Simon Fraser University, Summer 2026 (Summit item 40971; publication date 2026-08-10; PDF posted 2026-11-06), already give Corollary 2, the one-operator-per-layer consecutive-anticommutation case, for all `n` and signs; the general multi-operator linked-layer Theorem 1 and its T-depth clause are ours. `Statement` gives the exact
 T-count of a product of Pauli rotations written in linked layers (in the written or in the reversed
 order), and the exact T-depth if there are more rotations than fit into one layer less.
 `StatementCriterion` gives, for an arbitrary word of `N ≥ 1` rotations, the exact condition under which the
@@ -55,7 +55,8 @@ the proved half of Lemma 8(b) of arXiv:2608.22801v1 with the known lower bound.
   T-depth ≥ T-count/`n` (Gheorghiu, Mosca and Mukhopadhyay, Section 5 and Fact 3.2; Corollary 2 of Kam et al.);
   Lemmas 7 and 8 and Sections VII and IX of Kam et al.; Lemma 2.4, Proposition 2.2 and Theorem 4.2 of
   Kliuchnikov; the stabilizer-nullity bound of Jiang and Wang (Theorems 7 and 11); the exact T-counts of CCZ
-  layers of Mazumder.
+  layers of Mazumder; Lemma 4.2 and Theorem 4.3 of Masoudi's 2026 Simon Fraser University M.Sc. thesis
+  (Summit item 40971; publication date 2026-08-10; PDF posted 2026-11-06), for Corollary 2 for all `n` and signs.
 * Gottesman, arXiv:quant-ph/9807006v1, Section 3: "R, P, and CNOT, applied to arbitrary qubits or pairs of qubits,
   generate the full Clifford group C", with R the Hadamard matrix, P = diag(1, i) and C the normalizer of the Pauli
   group; the note does not use it.
@@ -64,8 +65,10 @@ the proved half of Lemma 8(b) of arXiv:2608.22801v1 with the known lower bound.
 * The readings in the remark on sources: that `R(P)` of Gosset et al. is `e^{iπ/8} exp(-iπ P/8)`; that
   Corollary 2 for `n = 1` is the induction in the proof of their Theorem 1, since for one qubit neighbours that
   differ anticommute; that Theorem 4 is the iteration of the proved half of Lemma 8 of Kam et al. with the
-  known lower bound; that Theorem 1(a) for one layer is Lemma 2.4 of Kliuchnikov; and that no statement of Theorem 1
-  for `n ≥ 2` and at least two nonempty layers was found in the sources read (search of 24 November 2026).
+  known lower bound; that Theorem 1(a) for one layer is Lemma 2.4 of Kliuchnikov; that Lemma 4.2 and Theorem 4.3
+  of Masoudi's thesis already give Corollary 2 for all `n` and signs (signs absorbed into the trailing Clifford);
+  and that no statement of the general multi-operator linked-layer Theorem 1 or its T-depth clause for `n ≥ 2` and
+  at least two nonempty layers was found in the sources read (search of 24 November 2026).
 * In the same remark: Gottesman leaves global phases implicit in his Section 3.
 
 ### Scope

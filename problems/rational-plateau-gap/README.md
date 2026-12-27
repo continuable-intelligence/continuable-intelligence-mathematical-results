@@ -14,7 +14,7 @@ $`\sigma`$ the sum of the entries of $`A`$, and $`H=(8\sigma^4)^q`$. Here $`\rho
 
 **Theorem 1.** (i) There are integers $`c_2\ne0`$, $`c_1`$, $`c_0`$ with $`c_2e^2+c_1e+c_0=0`$ and $`|c_i|\le2H^2`$. (ii) If $`a\in\mathbb Z`$, $`b\ge1`$ and $`|a/b-e|\lt 1/(3b^2H^2)`$, then $`a/b=e`$.
 
-For a standard pair $`(u,v)`$ of a rational $`p/q`$, with $`B_1=\mathcal A(u)`$, $`B_2=\mathcal A(v)`$, $`q=|u|+|v|`$ and $`q_1=|u|`$, the number $`e`$ is the left endpoint of the plateau $`\mathfrak r^{-1}(p/q)`$ (Morris and Sidorov, Theorem 2.3(ii)). The theorem is stated on wider data: the pair need not be standard, and $`q,q_1`$ are not tied to word lengths. The bound $`1/(3b^2H^2)`$ is explicit in $`b`$, $`q`$ and the entries of $`A`$.
+For a standard pair $`(u,v)`$ of a rational $`p/q`$, with $`B_1=\mathcal A(u)`$, $`B_2=\mathcal A(v)`$, $`q=|u|+|v|`$ and $`q_1=|u|`$, the number $`e`$ is the left endpoint of the plateau $`\mathfrak r^{-1}(p/q)`$ (Morris and Sidorov, Theorem 2.3(ii)). Morris and Sidorov also observe after Theorem 2.3 (arXiv:1107.3506v3, p. 8) that rational $`A_0`$ and $`A_1`$ give endpoints of $`\mathfrak r^{-1}(p/q)`$ algebraic of degree either 1 or 2 in the same quadratic field; Theorem 1(i) makes this observation effective with explicit coefficients bounded by $`2H^2`$ and extends it to wider data: the pair need not be standard, and $`q,q_1`$ are not tied to word lengths. The bound $`1/(3b^2H^2)`$ is explicit in $`b`$, $`q`$ and the entries of $`A`$.
 
 ## How the proof works
 
