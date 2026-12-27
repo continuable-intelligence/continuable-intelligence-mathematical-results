@@ -69,8 +69,9 @@ Checks of the definitions:
 * That in arXiv:2607.23599 the gain is uniform over the class (as stated in arXiv:2210.14992), in Section 1.
 
 ### Scope
-* Robust stability for `κ < 73/34` (the matching lower bound), with the gain uniform over the class as in arXiv:2607.23599, is
-  the next question.
+* Robust stability for `κ < 73/34` with the gain uniform over the class as in arXiv:2607.23599 is proved in the companion
+  record `g1-stability-and-zames-falb` (`G1AbsExact.main`/`G1AbsExact.Statement`); the period-three obstruction above remains
+  this record's contribution.
 
 ### Argued in the note
 * That Proposition 1 of Seiler and Carrasco, applied to the plant `G_1` of Kharitenko at the frequency `2π/3`, gives the number

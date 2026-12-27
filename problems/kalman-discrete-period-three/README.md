@@ -22,6 +22,8 @@ is admissible for $`\kappa`$, its loop has exactly one solution for every input,
 
 The threshold in (3) is exact: below $`73/34`$ no admissible nonlinearity has a nonzero periodic solution of period dividing three, and from $`73/34`$ on the single function $`\varphi^*`$ has one. The notion of robust stability used here lets the constants depend on $`\varphi`$, so it is weaker than the one of Kharitenko, where the gain is uniform over the class; its failure is therefore the failure of Kharitenko's notion as well. In addition the loop is robustly stable for $`\kappa=1/60`$, and the $`\ell_2`$ gain of $`G_1`$ is at most $`30`$.
 
+The matching uniform-gain stability side for the same plant is proved by the companion record [g1-stability-and-zames-falb](../g1-stability-and-zames-falb/): uniform robust stability holds exactly for $`\kappa\lt73/34`$ (`G1AbsExact.main`/`G1AbsExact.Statement`), so the period-three obstruction here is sharp.
+
 ## How the proof works
 
 - **Well-posedness.** $`G_1`$ is strictly proper: $`e_2`$ at time $`t`$ depends on $`e_1`$ up to time $`t-1`$, so the loop is solved forward in time, for every function $`\varphi`$.
