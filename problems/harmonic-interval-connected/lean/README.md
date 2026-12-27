@@ -29,7 +29,10 @@ Proof: Lemma S (`sieve`), a Bertrand prime (`exists_sieve_prime`, mathlib
 with the constant `bound k`), and inclusion in a finite set of tuples with bounded ends (`connected_finite`).
 `length_lt` is the length bound for arbitrary tuples with an integral sum. Satisfiability witnesses:
 `two_nonempty`, `connected_nonempty` (the pair `[1, 1], [1, 1]`). No axioms beyond `propext`,
-`Classical.choice` and `Quot.sound` are used.
+`Classical.choice` and `Quot.sound` are used. The Lean project of
+[harmonic-interval-comparable](../../harmonic-interval-comparable/) contains a namespace-renamed copy of this
+Theorem 1's declarations and modules (`StatementTwo`, `StatementConnected`, `connected_finite`, `two_finite`, plus
+`Bound`, `Valuation` and `Transfer`).
 
 | Note | Lean declarations |
 | --- | --- |
@@ -78,4 +81,9 @@ Some further facts used in the text:
 
 ### Next question
 * Two separated intervals: is the set of `(c, d, e, B)` with `1 ≤ c ≤ d`, `d + 1 < e ≤ B` and
-  `∑_{m=c}^{d} 1/m + ∑_{m=e}^{B} 1/m ∈ ℕ` finite? Stated in Section 5 of the note.
+  `∑_{m=c}^{d} 1/m + ∑_{m=e}^{B} 1/m ∈ ℕ` finite? Stated in Section 5 of the note. The companion
+  [harmonic-interval-comparable](../../harmonic-interval-comparable/) proves localization (all but finitely many
+  Erdős 288 pairs are `K`-local) and its `Q K` finiteness question (`finite_iff_exists_Q`) is equivalent to this
+  separated-intervals question: intersecting and adjacent disjoint pairs are finite by Theorem 1(a)-(b) at `k = 2`
+  (`StatementConnected`/`StatementTwo`, also copied as `two_finite` in comparable), so finiteness of the separated
+  set is equivalent to finiteness of the whole solset and hence to finiteness of some `Q K`.

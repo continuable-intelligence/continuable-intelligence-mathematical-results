@@ -29,7 +29,7 @@ set (Theorem 2); `LocalForm K I` says that one interval `[c, d]` lies below the 
 `H(c, d) + H(a, B) ∈ ℕ`; `finite_Q_of_finite`: if it is finite, `Q K` is finite for every `K`.
 
 Proof: Lemma 3 (`sieve`) and a Bertrand prime (`exists_sieve_prime`, `length_lt`); intersecting pairs
-(`two_finite`); the prime-supply inequalities (`card_primes_density`, `exists_spread_primes`,
+(`two_finite`, via `connected_finite` at `k = 2`); the prime-supply inequalities (`card_primes_density`, `exists_spread_primes`,
 `primeCounting_le_quarter`); the shape of a large disjoint pair (`lower_half`, `top_short`, `residue_r1`);
 the divided-difference exclusion (`dd_gap`) and the residue theorem for every polynomial range
 (`band_exclusion`); then `large_form`, `disjoint_bound` and `main`, and `local_or_bound`, `small_bound` and
@@ -42,7 +42,7 @@ the divided-difference exclusion (`dd_gap`) and the residue theorem for every po
 | `thm:local` | `HarmonicComparable.localization`, `HarmonicComparable.LocalForm`, `HarmonicComparable.local_or_bound`, `HarmonicComparable.small_bound`, `HarmonicComparable.upper_bounded`, `HarmonicComparable.tail_scaled` |
 | `lem:sieve` | `HarmonicComparable.sieve`, `HarmonicComparable.padicNorm_double_sum_eq_one`, `HarmonicComparable.padicNorm_one_div` |
 | `cor:lengths` | `HarmonicComparable.exists_sieve_prime`, `HarmonicComparable.length_lt`, `HarmonicComparable.pair_length_lt` |
-| `lem:intersect` | `HarmonicComparable.two_finite`, `HarmonicComparable.StatementTwo`, `HarmonicComparable.connected_finite`, `HarmonicComparable.StatementConnected`, `HarmonicComparable.connected_bound`, `HarmonicComparable.ends_lt_bound`, `HarmonicComparable.bound` |
+| `lem:intersect` | `HarmonicComparable.two_finite`, `HarmonicComparable.StatementTwo`, `HarmonicComparable.connected_finite`, `HarmonicComparable.StatementConnected`, `HarmonicComparable.connected_bound`, `HarmonicComparable.ends_lt_bound`, `HarmonicComparable.bound` (namespace-renamed copy of harmonic-interval-connected Theorem 1; modules `Connected`, `Bound`, `Valuation`, `Transfer`) |
 | `lem:primes` | `HarmonicComparable.card_primes_density`, `HarmonicComparable.four_pow_le_bertrand`, `HarmonicComparable.prod_small_le`, `HarmonicComparable.prod_large_le`, `HarmonicComparable.bertrandPrimes`, `HarmonicComparable.exists_spread_primes`, `HarmonicComparable.exists_block`, `HarmonicComparable.exists_spread`, `HarmonicComparable.pow_primeCounting_le`, `HarmonicComparable.pow_card_big_le`, `HarmonicComparable.primeCounting_le_quarter` |
 | `lem:lower` | `HarmonicComparable.lower_half`, `HarmonicComparable.tail_lt`, `HarmonicComparable.harmonic_le_log`, `HarmonicComparable.one_div_le_log_sub`, `HarmonicComparable.sum_Icc_le` |
 | `lem:short` | `HarmonicComparable.top_short`, `HarmonicComparable.top_short_core`, `HarmonicComparable.top_not_dvd`, `HarmonicComparable.choose_le_pow_primeCounting`, `HarmonicComparable.pow_le_choose_mul`, `HarmonicComparable.pow_sqrt_lt_two_pow` |
@@ -118,4 +118,8 @@ Some further facts used in the text:
 * Is there `K` such that the set of `(c, d, a, B)` with `1 ≤ c ≤ d < a ≤ B`, `2c ≤ d`, `2 (B - a + 1) < d`,
   `B > d ^ K` and `H(c, d) + H(a, B) ∈ ℕ` is finite? By `localization` and the definition of `LocalForm`, the
   set of `erdos_288` is finite exactly when this set is finite for some `K`, and then it is finite for every `K`
-  (`finite_iff_exists_Q`, `finite_Q_of_finite`; the set is `Q K`).
+  (`finite_iff_exists_Q`, `finite_Q_of_finite`; the set is `Q K`). This is the same Erdős 288 frontier as the
+  separated-intervals question of [harmonic-interval-connected](../../harmonic-interval-connected/): intersecting and
+  adjacent disjoint pairs are finite by its Theorem 1(a)-(b) at `k = 2` (`StatementConnected`/`StatementTwo`), so
+  finiteness of its separated set is equivalent to finiteness of `SolSet` and hence, by `localization` and
+  `finite_iff_exists_Q`, to finiteness of some `Q K`.
