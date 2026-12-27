@@ -1,4 +1,6 @@
-# The absolute-stability margin of the plant G1 lies between 107/50 and 73/34
+# The earlier absolute-stability margin bracket of the plant G1: 107/50 to 73/34
+
+The exact margin `kappaAbs = 73/34` and uniform robust stability for every `κ < 73/34` are proved by the companion record [`g1-stability-and-zames-falb`](../../g1-stability-and-zames-falb/README.md) (`G1AbsExact.main`/`G1AbsExact.Statement`). This project remains the earlier two-sided bound and its `107/50` certificate.
 
 ## Build
 
