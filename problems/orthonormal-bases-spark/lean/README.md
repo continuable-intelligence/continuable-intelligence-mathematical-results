@@ -63,6 +63,9 @@ Some further facts used in the text:
   wider question of Section 6.3 is the next step.
 
 ### Scope
-* Equality in the bound with coherence smaller than `1 / (L - 1)` is the next question, stated in "Further questions".
+* Equality in the bound with coherence smaller than `1 / (L - 1)`, listed in "Further questions", is settled by the
+  companion record `orthonormal-bases-sharpness`: for `L ≥ 3`, over `ℝ` and `ℂ`, a union of `L` orthonormal bases with
+  coherence `μ` has spark `(1 + 1 / (L - 1)) / μ` if and only if `μ = 1 / ((L - 1) m)` for a positive integer `m`, so the
+  cases `m ≥ 2` give coherence below `1 / (L - 1)`. The present record is the case `m = 1`.
 * The smallest dimension for a given `L` when `L - 1` is not a prime power (over `ℂ`) or not a power of two (over `ℝ`), and
   Problem 1 of Zhang and Ge, are the next questions, stated in "Further questions".

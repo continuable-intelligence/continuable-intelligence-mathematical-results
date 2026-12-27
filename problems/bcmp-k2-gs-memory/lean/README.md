@@ -90,5 +90,9 @@ Unnumbered sentences of the note that are ours:
   Borel set, and for the remark of Section 1; no code from it was copied.
 
 ### Scope
-* The next questions, stated in "Further questions": the memory Eve needs in the simulation of `G_s` on the binary tree quoted in
-  the remark of Section 1, and a computable `c` with the memory property for the classes `G_alt(2, n)`.
+* The memory Eve needs in the simulation of `G_s` on the binary tree quoted in the remark of Section 1, listed as a next
+  question in "Further questions", is settled by the companion record `bcmp-k5-binary-simulation`: its `BinarySimulation`
+  preserves winning memories for both players for every finite game and memory type, and its `Prop41Binary` realizes `G_s` on
+  the binary tree with `2s + 1` states, winning with `s + 1` memory and with no memory of at most `s` states.
+* The remaining next question, stated in "Further questions", is a computable `c` with the memory property for the classes
+  `G_alt(2, n)`.

@@ -23,6 +23,13 @@ asymptotics", and Remark 5.8) asks for the rate at which `σ² - J*(k)/k²` tend
 `k → 0`, and for the `k`-dependent level count. Formalised here is a part of it, the upper side of the rate
 exponent.
 
+A later preprint by David Ganz, *Optimal strategies and exact costs in Witsenhausen's counterexample*,
+`hexagon:2612.02440v1` (15 December 2026; <https://hexagonmath.org/2612.02440v1>), is unrefereed,
+labelled "Primarily AI-generated" with "Human understanding: no parts", and its proof has not been
+independently verified. After converting its effective weight to the `k²` convention used here, its
+Theorem 8.1 claims the matching order of the first nonlinear gain for `σ > 1/2`, but does not determine
+all farther jumps or the full level count. This is not formalised here.
+
 `prior s` is `N(0, s²)` (`s` is the source's `σ`). `cost s k f g` is Witsenhausen's cost
 `k² E[(f(X₀) - X₀)²] + E[(f(X₀) - g(f(X₀) + N))²]` with `(X₀, N) ~ N(0, s²) ⊗ N(0, 1)`, a lower
 Lebesgue integral. `Jstar s k` is its infimum over measurable `f` and `g`, `Gstar s k` is
@@ -64,7 +71,10 @@ Together: `limsup_{k → 0} ln Gstar(k) / ln k ≤ min (2, θ₃(s))` for `s > 1
 Not claimed in Lean:
 
 * the lower side of the exponent (an upper bound `Gstar s k ≤ k ^ (θ(s) - ε)`), hence the value of
-  the rate itself;
+  the rate itself (the later unrefereed, primarily AI-generated Ganz preprint `hexagon:2612.02440v1`
+  claims the matching order after converting its effective weight to the `k²` convention used here,
+  but its proof has not been independently verified and it does not determine all farther jumps or
+  the full level count);
 * the level count of minimizers, and any statement about minimizers;
 * the variational form `inf_Q {k² W₂²(P, Q) + mmse(Q)}` of the source (its value equals `Jstar` by
   the source's Theorem 1.7, not checked in Lean);

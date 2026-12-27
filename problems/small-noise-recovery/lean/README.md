@@ -47,7 +47,7 @@ map Q.
 - The Euclidean-noise result of Foucart and Liao, Theorem 8, gives the optimal decoder and squared error for the Euclidean noise ball from its weight program (last paragraph of Section 1).
 
 ### Reading of the source
-- The zero-report programs in directions j = 1, 2 are the lower-bound programs of Foucart and Liao, Theorem 10 and Section 4.1; the directional programs are their M₁₁ and M₂₁ at the fixed decoder QD₁, and M₁₁ < M₂₁ is the failure of their condition (36) in the journal version, numbered (38) in the preprint (Proposition 1).
+- The zero-report programs in directions j = 1, 2 are the lower-bound programs of Foucart and Liao, Theorem 10 and Section 4.1; the directional programs are their M₁₁ and M₂₁ at the fixed decoder QD₁, and M₁₁ < M₂₁ is the failure of their condition (38) (Proposition 1).
 
 ### Scope
 - All estimates are direct quadratic certificates over real coordinates (Section 1.1, first paragraph).

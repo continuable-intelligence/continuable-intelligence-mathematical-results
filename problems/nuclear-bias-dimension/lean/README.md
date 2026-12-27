@@ -65,5 +65,9 @@ Definitions and further facts used in the text:
   results of Li, Luo and Lyu on the first phase of greedy low rank learning.
 
 ### Scope
-* Matrix completion problems of size three and nonsymmetric factorisations are the next questions, stated in "Further
-  questions".
+* Matrix completion problems of size three, listed in "Further questions", are settled negatively for the universal question by
+  the companion record `nuclear-bias-pairs`: its Theorem 3 says the matrix completion conjecture holds for all problems of size
+  `n` if and only if `n ≤ 2`, and its Proposition 5 gives the explicit size-three counterexample `X_{12} = 3`, `X_{13} = 3`,
+  `X_{23} = 1`. The finer classification of which masks satisfy the conjecture, including size-three masks with four entries,
+  remains open there.
+* Nonsymmetric factorisations are the next question, stated in "Further questions".

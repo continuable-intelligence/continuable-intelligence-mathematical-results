@@ -64,7 +64,8 @@ Definitions and further facts used in the text:
 
 ### Scope
 * Which masks of matrix completion satisfy the conjecture, in particular the masks of size three with four entries, is the
-  next question, stated in "Further questions".
+  next question, stated in "Further questions". The universal size question is settled in the companion
+  record `nuclear-bias-dimension`.
 
 ### Argued in the note
 * The remark of Section 1: Theorem 2 is contained in Theorem 1 except for dependent families.

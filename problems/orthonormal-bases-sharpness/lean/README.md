@@ -44,8 +44,8 @@ with `μ z = 1 + 1 / (L - 1)`.
 * The results quoted in the remark of Section 1: equality for `L = 2^r + 1` and `M = 2^{-rt}` in prescribed real dimensions by
   Shen, Yu, Shen and Li (Theorems I.1 and I.2), who mention the discussion of tightness by Gribonval and Nielsen, and by Zhang
   and Ge (Theorem 1.4); Problem 1 of Zhang and Ge; the relaxed minimum of Li and Zhong, in which equal block sizes occur.
-* Our earlier work [SO] ("Unions of orthonormal bases with extremal spark"), proved in its own Lean project: the case `m = 1`,
-  quoted in the remark of Section 1.
+* The companion note [SO] ("Unions of orthonormal bases with extremal spark", record `orthonormal-bases-spark`), proved in its
+  own Lean project: the case `m = 1`, quoted in the remark of Section 1.
 
 ### Reading of the source
 * The reading in Section 1 of the quoted sentence of Gribonval and Nielsen as the question for which `L` and `M` equality
