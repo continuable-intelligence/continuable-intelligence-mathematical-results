@@ -70,7 +70,7 @@ Unnumbered sentences of the note that are ours:
   to this remark for the games `G_s`.
 
 ### Reading of the source
-* The sentence of Section 2 that `H_1` is not in the paper and is a two-state variant of `G_1` with the Adam states `q̂` and `q_1` merged.
+* The sentence of Section 2 that `H_1` is not in the paper and is a two-state variant of `G_1` with the Adam states `q̂` and `q_1` merged. This is a reading of arXiv:2611.10136v1, while the published LICS 2026 version (DOI `10.4230/LIPIcs.LICS.2026.21`) already identifies `G_1` with `H_1` and states Proposition 28/Lemma 29. The companion record `bcmp-k7-hs-memory` (4 December 2026) proves `HsMemory` for every `s ≥ 1`; its `s = 1` specialization is the same two-state game on reachable positions, up to the `Bool`/`Fin 2` encoding and the unreachable `(w, p)` filler edge, and already states the two-state/two-memory conclusion. The published LICS 2026 paper retains priority over both records.
 * Section 2, first sentence: the definitions of the note follow Definition 10 and Section 4.1 of arXiv:2611.10136v1.
 * "Further questions", paragraph on the classes `G_alt(n)`: the question there is the second sentence of Conjecture 19 read on the
   subclass of binary games with three priorities, `W_1 = 2^ω` and `W_2 = ∅`.

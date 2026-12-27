@@ -45,6 +45,7 @@ Some further facts used in the text:
 Not claimed in Lean:
 
 * the second singular value for odd `n ≥ 5`, non-uniform marginals, global rates;
+* the strict comparison `t < T` for odd `n ≥ 5`;
 * the remark of the note, which concerns the literature.
 
 ## Outside the Lean project

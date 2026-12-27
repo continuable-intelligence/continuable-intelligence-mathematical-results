@@ -10,7 +10,7 @@ Let $`c(z)=\sum_mc_mz^m`$ be a Laurent polynomial, $`T_n(c)=(c_{i-j})_{i,j=0}^{n
 - (ii) For every real $`\gamma`$ with $`\kappa\gamma\le0`$ and $`d_{e^\gamma}(c)\gt0`$, $`\sigma_i(T_n(b))\le\frac{\|c\|_1^2}{d_{e^\gamma}(c)}q_n(\gamma)`$ if $`n\le i+|\kappa|`$.
 - (iii) If $`d=d_1(c)\gt0`$ and $`c_m=0`$ for $`|m|\gt s`$, then with $`\gamma_0=\frac1s\log\bigl(1+\frac d{2\sum_{m\ne0}|c_m|}\bigr)`$, $`\sigma_i(T_n(b))\le\frac{2\|c\|_1^2}d\,q_n(\gamma_0)`$ if $`n\le i+|\kappa|`$.
 - (iv) For every matrix $`E`$ both bounds hold for $`T_n(b)+E`$ up to $`\|E\|`$.
-- (v) For a Toeplitz perturbation $`T_n(e)`$ the lower bound holds up to $`\|e\|_1`$. The last $`|\kappa|`$ singular values remain exponentially small whenever $`e^{-\kappa\gamma}\|e\|_{e^\gamma}\lt d_{e^\gamma}(c)`$.
+- (v) For a Toeplitz perturbation $`T_n(e)`$ the lower bound holds up to $`\|e\|_1`$. For every real $`\gamma`$ with $`\kappa\gamma\le0`$ and $`e^{-\kappa\gamma}\|e\|_{e^\gamma}\lt d_{e^\gamma}(c)`$, $`\sigma_i(T_n(b)+T_n(e))\le\frac{(\|c\|_1+\|e\|_1)^2}{d_{e^\gamma}(c)-e^{-\kappa\gamma}\|e\|_{e^\gamma}}\,q_n(\gamma)`$ if $`n\le i+|\kappa|`$; in particular the last $`|\kappa|`$ singular values are exponentially small for $`\gamma\ne0`$.
 
 The condition $`d_1(c)\gt 0`$ makes $`b`$ a symbol of winding number $`\kappa`$ about the origin. For nonzero $`\kappa`$ the theorem bounds the smallest singular values from above only. No sharpness of the constants or exponents is claimed.
 

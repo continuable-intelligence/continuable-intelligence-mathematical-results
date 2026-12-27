@@ -64,15 +64,23 @@ Definitions and further facts used in the text:
   Hontarenko, Müller-Rigat and Życzkowski (arXiv:2609.38382v1), the classical case; the lower bound of Gu; the
   replacement path in the proof of Theorem 4.3 of Cai, Govindarajan and Junge; the norms treated by Prośniak and
   Życzkowski.
+* arXiv:2612.31474v1 (18 December 2026), "On Lindblad dynamics under normalized generators", by Fernández de
+  Bobadilla, Hontarenko, Müller-Rigat and Życzkowski (the same four authors as arXiv:2609.38382v1), an unrefereed
+  preprint: its Example "Replacer dynamics", Eqs. (7)-(8) and footnote 1, gives the max-relative-entropy minimum time
+  only for unit-strength (`κ = 1`) time-independent replacer Lindbladians with invertible target `σ` (or a
+  support-qualified reading). It postdates the 11 December 2026 record and precedes the 24 December 2026 snapshot;
+  Theorems 1 and 2 add the finite-time reachability criterion for arbitrary channels and rates and the free-Hamiltonian
+  theorem; no priority claim is made.
 
 ### Reading of the source
 * The readings in the remark on the literature: that the normalisations of the cited speed limits do not fix a
   rate in `L_t = κ_t (Φ_t - id)`; that with `τ = 1` the classical generators are `κ (P - id)` with `P` stochastic
   and `0 ≤ κ ≤ 1`, so that the classical result is the diagonal case of `thm:main`(a), (b), stated there for all
   pairs and proved for interior states; the words of the classical authors on the quantum counterpart; and that
-  the announced paper on Lindblad dynamics was not available.
-* The quantum question with this normalisation was not found in the sources cited in the note; its classical case
-  is arXiv:2609.38382v1 (cited there), and the formulation is ours.
+  the announced paper on Lindblad dynamics was not available at the time of the record.
+* The quantum question with this normalisation was not found in the sources cited in the note (search of
+  11 December 2026); its classical case is arXiv:2609.38382v1 (cited there), and the formulation is ours.
+  The 18 December 2026 preprint arXiv:2612.31474v1 postdates that search and is noted above.
 
 ### Scope
 * Other normalisations of the generator, general Lindblad generators, bounds on the norm of the Hamiltonian, and

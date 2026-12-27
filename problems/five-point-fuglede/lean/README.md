@@ -97,8 +97,8 @@ eigenvalues" (files `FourPointDefs.lean`, `FourPointScalar.lean`, `FourPointUppe
 
 ### Scope
 * The value of `c₅` is the next question; the theorem states the bracket `(1 + √33) / 4 ≤ c₅ ≤ 2`.
-* Whether `(1 + √33) / 4` is also an upper bound for the eigenvalues `0, 1, -1, i√3, -i√3` is the next
-  question.
+* The eigenvalues `0, 1, -1, i√3, -i√3` have least constant `t = (1+√33)/4` in every order, by the companion
+  record `bipyramid-fuglede` (`BipyramidFuglede.least`; `problems/bipyramid-fuglede/README.md:3`).
 * Least constants for six or more eigenvalues, for pairs `(A, B)`, and in other unitarily invariant norms are
   further questions.
 * Points at infinity are the next step; fractional linear maps are applied where they are finite.

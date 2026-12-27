@@ -8,7 +8,7 @@ Graphs are finite and simple, with vertex set $`V`$, $`|V|=n`$. $`\mathcal S_+(G
 
 **Theorem 1.** If $`G`$ is a graph on $`n`$ vertices and $`l(G)\ge\lceil n/2\rceil`$, then $`T(G)\le M_+(G)`$.
 
-In particular the inequality holds when the minimum degree is at least $`\lceil n/2\rceil\ge1`$. For connected $`G`$ the proof is the chain $`T(G)\le\lceil n/2\rceil\le l(G)\le M_+(G)`$; with $`\kappa`$ connected components it becomes $`2T(G)\le n+\kappa\le2M_+(G)`$.
+In particular the inequality holds when the minimum degree is at least $`\lceil n/2\rceil\ge1`$. For connected $`G`$ the proof is the chain $`T(G)\le\lceil n/2\rceil\le l(G)\le M_+(G)`$; with $`\kappa`$ connected components, $`2T(G)\le n+\kappa`$, which for $`\kappa=1`$ gives $`T(G)\le\lceil n/2\rceil\le M_+(G)`$ and for $`\kappa\ge2`$ gives $`2T(G)\le n+\kappa\le n+2\kappa-2\le2M_+(G)`$.
 
 ## How the proof works
 

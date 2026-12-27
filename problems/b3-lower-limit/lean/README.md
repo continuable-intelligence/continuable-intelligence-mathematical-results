@@ -49,6 +49,12 @@ Further facts used in the text:
 * The statements quoted in the remark of Section 1: Problem 41 of erdosproblems.com and its record there, the bounds
   `ℓ(A) ≤ 3^(1/3)` and `ℓ(A) ≤ 1.199856` of Parobek, the sentence of O'Bryant on odd `h`, and the constants of White
   (Corollary 2) and of Rechnitzer.
+* Aleksei Voskresenskii, *Upper Bounds, Coupling Laws, and First-Moment Barriers for Lower Densities of Infinite
+  `B_{2k+1}` Sets and Sidon Sequences (Erdos Problems #41 and #1191)*, Zenodo (published 21 December 2026), DOI
+  `10.5281/zenodo.25465347`: after this record (4 December 2026), unrefereed external literature not checked in this
+  Lean project; for every infinite `B_3` set `A`, `liminf |A ∩ [1,N]| / N^(1/3) < 53/46 ≈ 1.152174` (finite `B_3`
+  sets trivially have liminf `0`), and a quantitative `liminf`–`limsup` coupling law for every odd `h = 2k+1 ≥ 3`;
+  its claimed Lean formalization was not independently checked here.
 
 ### Argued in the note
 * The bound `ℓ(A) ≤ 1.5155` in the remark of Section 1: an upper bound for the size of finite `B_3` sets bounds `ℓ(A)`, and
