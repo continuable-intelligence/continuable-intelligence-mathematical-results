@@ -10,7 +10,7 @@ Partition the vertices of an $`n`$-vertex graph into $`d`$ vicinal chains, order
 d^d(n+1)^{\lfloor d/2\rfloor}.
 ```
 
-For $`r\ge1`$ and $`L\ge2`$, a graph of Dilworth number $`d=2r`$ on $`n=2rL`$ vertices has exactly $`(L+1)^r`$ maximal vectors. Each selects $`k=rL`$ vertices, and all belong to one token-jumping component. Thus the exponent of $`n`$ is attained for even $`d`$, even within a single reachable component.
+For $`r\ge1`$ and $`L\ge2`$, there is a graph of Dilworth number $`d=2r`$ on $`n=2rL`$ vertices with exactly $`(L+1)^r`$ maximal vectors: take the disjoint union of $`r`$ half-graphs with $`L`$ vertices on each side. Each selects $`k=rL`$ vertices, and all belong to one token-jumping component. Thus the exponent of $`n`$ is attained for even $`d`$, even within a single reachable component.
 
 ## Why the exponent is half the number of chains
 
