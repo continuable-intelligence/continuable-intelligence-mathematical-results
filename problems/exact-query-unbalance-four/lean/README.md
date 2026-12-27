@@ -67,4 +67,4 @@ in the note.
   Section 1).
 
 ### Scope
-* The gaps `d ≥ 5` are the next question (Section 1 and remark "sources").
+* The gap `d = 5` is settled by the companion note "The exact quantum query complexity of EXACT^n_{k,k+5}", proved in its own Lean project in the same release (11 December 2026); the remaining frontier for the general family is `d ≥ 9`.

@@ -80,9 +80,4 @@ exactly over the rationals; no floating-point number enters a proof. The chain s
   nine triples of the anonymous note (Anonymous, *Rational certificates for the exact quantum query complexity of nine open cases of EXACT_{k,l}^n (Ambainis-Iraids-Nagaj conjecture)*, version 1.0.0, 20 October 2026, [Zenodo 10.5281/zenodo.23509172](https://doi.org/10.5281/zenodo.23509172)) has `d = 7` (remark of Section 1).
 
 ### Scope
-* The gaps `d ≥ 8` are the next question (remark "the next question"): for a gap `d`, starting
-  subroutines `R(m, γ_m, (m + d)/2 - 2)` on `d, d + 2, ..., n_0` variables with a chain that stays in
-  `[0, 1)` from `n_0` on; for `d = 8` these are `R(m, γ_m, m/2 + 2)`. A rational evaluation of the
-  recursion from `γ = 0`, every value rounded up, outside every proof, reaches 1 for `d = 7` from 23
-  variables, and for `d = 8` from 30 variables but not from 32. For even `d` and for general `d`: a
-  formula in `m` and `d` for the starting subroutines, with a bound for the chain of each `d`.
+* The gap `d = 8` is settled by the companion note "The exact quantum query complexity of EXACT^n_{k,k+8}", proved in its own Lean project in the same release (11 December 2026); the remaining frontier for the general family is `d ≥ 9`: for a gap `d`, starting subroutines `R(m, γ_m, (m + d)/2 - 2)` on `d, d + 2, ..., n_0` variables with a chain that stays in `[0, 1)` from `n_0` on. For general `d`: a formula in `m` and `d` for the starting subroutines, with a bound for the chain of each `d`.

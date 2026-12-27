@@ -80,8 +80,5 @@ up to 480 variables, and uses the envelope `γ_m ≤ 2 / (m + 20)` from 480 vari
   anonymous note (Anonymous, *Rational certificates for the exact quantum query complexity of nine open cases of EXACT_{k,l}^n (Ambainis-Iraids-Nagaj conjecture)*, version 1.0.0, 20 October 2026, [Zenodo 10.5281/zenodo.23509172](https://doi.org/10.5281/zenodo.23509172)) (remark after `thm:main`).
 
 ### Scope
-* The gaps `d ≥ 7` are the next question (remark "the next question"). For `d = 7`: starting subroutines on
-  `7, 9, ..., n_0` variables with a chain that stays in `[0, 1)` from `n_0` on; a floating-point evaluation
-  of the recursion from `γ = 0` up to 20000 variables, outside every proof, stays below 1 from 25 variables
-  and not from 23. For even `d`: a formula in `m` and `d` for the starting subroutines, with a bound for
-  the chain of each `d`.
+* The gap `d = 7` is settled by the companion note "The exact quantum query complexity of EXACT^n_{k,k+7}", proved in its own Lean project in the same release (11 December 2026); the remaining frontier for the general family is `d ≥ 9`.
+* For general `d`: a formula in `m` and `d` for the starting subroutines, with a bound for the chain of each `d`.
