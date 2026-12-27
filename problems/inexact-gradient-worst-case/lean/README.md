@@ -90,7 +90,8 @@ are checks of the definitions.
 ### Scope
 * The worst cases at the ends `h = 0` and `h = 2 / (1 + δ)` of the range of the source are the next question (at `h = 0` the
   step does not depend on the direction); the best stepsize is compared with every `h ≥ 0`.
-* Worst cases in dimension one, and more than one step, are further questions.
+* An anonymous, unrefereed, AI-assisted Zenodo research candidate ([DOI 10.5281/zenodo.25459820](https://doi.org/10.5281/zenodo.25459820), version `0.1.0-candidate`, 20 December 2026; concept DOI [10.5281/zenodo.25459819](https://doi.org/10.5281/zenodo.25459819)), not formalised in a proof assistant and making no priority claim, reports a written proof of the exact worst case `C_N(h, δ)` for every `N ≥ 2`, `0 < δ < 1` and `0 < h < 2 / (1 + δ)`, with worst functions needing two or three dimensions in the intermediate window; this record does not adopt its claims as established.
+* Worst cases in dimension one remain a further question in the one-step setting.
 
 ### Argued in the note
 * The remark after `lem:admissible` (Section 7), that the admissibility of the step vector at larger stepsizes explains why `d`,
