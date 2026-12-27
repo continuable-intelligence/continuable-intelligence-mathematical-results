@@ -12,8 +12,8 @@ lake build
 The entry point is `ConwayThrackle.lean`; it imports every module of the library `ConwayThrackle`, which in turn uses the
 library `CurveIndex` (winding index of closed plane curves). Conway's thrackle conjecture is the proposition
 `ConwayThrackle.Statement` (`ConwayThrackle/Statement.lean`): every finite simple graph with a `ConwayThrackle.Thrackle`
-has at most as many edges as vertices. The package proves the sixteen numbered statements of the note; the numbering below is
-that of the note. The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`; `decide` is used only on
+has at most as many edges as vertices; it is not proved here. The package proves the sixteen numbered statements of the note;
+the numbering below is that of the note. The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`; `decide` is used only on
 fixed tables of constant size.
 
 ## Formal scope
@@ -50,7 +50,7 @@ fixed tables of constant size.
 
 | Note | Lean declarations |
 | --- | --- |
-| Theorem 1 | `ConwayThrackle.Statement`, `ConwayThrackle.Thrackle`, `ConwayThrackle.Draw.O6Restrict.restrict`, `ConwayThrackle.Gen.DEmb.condK_comap`, `ConwayThrackle.Gen.bicyclic_of_card` |
+| Theorem 1 | `ConwayThrackle.Thrackle`, `ConwayThrackle.Draw.O6Restrict.restrict`, `ConwayThrackle.Gen.DEmb.condK_comap`, `ConwayThrackle.Gen.bicyclic_of_card` |
 | Theorem 2 | `ConwayThrackle.Draw.O6cyc`, `ConwayThrackle.Draw.rankParity_drawing`, `ConwayThrackle.RankParity.rankParity` |
 | Theorem 3 | `ConwayThrackle.Gen.dumbbell_law`, `ConwayThrackle.Gen.figureEight_law`, `ConwayThrackle.Gen.theta_law`, `ConwayThrackle.Gen.no_four_cycle`, `ConwayThrackle.Gen.parity_laws` |
 | Theorem 4 | `ConwayThrackle.Gen.jmir_condK`, `ConwayThrackle.Gen.jmir_pat` |
