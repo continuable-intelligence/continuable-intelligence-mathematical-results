@@ -31,7 +31,8 @@ We welcome independent examination of our results. Please [report a discrepancy]
 | 27 November 2026 | 45 | 45 |
 | 4 December 2026 | 50 | 95 |
 | 11 December 2026 | 89 | 184 |
-| 23 December 2026 | 18 | 202 |
+| 21 December 2026 (withdrawn) | 13 | 197, back to 184 after same-day withdrawal |
+| 23 December 2026 | 18 (9 new + 9 restored/consolidated) | 202 |
 
 ## Catalogue
 

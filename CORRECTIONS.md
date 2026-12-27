@@ -4,6 +4,26 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### 21 December release and 23 December composition
+
+On 21 December 2026 we published 13 results, bringing the collection to 197. We withdrew that release the same day, returning the collection to 184. On 23 December 2026 the collection reached 202 with 18 entries: 9 new results and 9 restored or consolidated records covering the 13 withdrawn records. All 13 withdrawn records returned.
+
+| Withdrawn 21 December record | Current record | Status |
+| --- | --- | --- |
+| `borcea-one-variance-degree-four` | [borcea-one-variance-degree-four](problems/borcea-one-variance-degree-four/) | Same-path restoration |
+| `bordered-horn-copositive-six-parrilo` | [bordered-horn-copositive-six-parrilo](problems/bordered-horn-copositive-six-parrilo/) | Same-path restoration |
+| `casas-alvero-support-f1` | [casas-alvero-support-f1](problems/casas-alvero-support-f1/) | Same-path restoration |
+| `harmonic-interval-value-two-count` | [harmonic-interval-value-two-count](problems/harmonic-interval-value-two-count/) | Same-path restoration |
+| `ppt-squared-four-cptp-bridge` | [ppt-squared-four-cptp-bridge](problems/ppt-squared-four-cptp-bridge/) | Same-path restoration |
+| `g1-absolute-stability-exact` | [g1-stability-and-zames-falb](problems/g1-stability-and-zames-falb/) | Consolidated |
+| `g1-odd-zames-falb-threshold` | [g1-stability-and-zames-falb](problems/g1-stability-and-zames-falb/) | Consolidated |
+| `g1-window-hierarchy-reaches-margin` | [g1-stability-and-zames-falb](problems/g1-stability-and-zames-falb/) | Consolidated |
+| `column-two-pencil-separated-regime` | [harmonic-valence-quadratic-pencils](problems/harmonic-valence-quadratic-pencils/) | Consolidated |
+| `lundberg-family-column-two-cap` | [harmonic-valence-quadratic-pencils](problems/harmonic-valence-quadratic-pencils/) | Consolidated |
+| `pair-mortality-finitely-many-bases` | [pair-mortality-rational-parameters](problems/pair-mortality-rational-parameters/) | Consolidated |
+| `pair-mortality-orbit-padic-trap` | [pair-mortality-rational-parameters](problems/pair-mortality-rational-parameters/) | Consolidated |
+| `symmetrized-tridisc-parrott-four-by-four` | [tridisc-tetrablock-least-size-three](problems/tridisc-tetrablock-least-size-three/) | Restructured replacement |
+
 ### Verification and autonomous research
 
 Thanks to [Daniel Ari Friedman (@docxology)](https://github.com/docxology) for raising [#1](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/issues/1) and [#2](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/issues/2).
