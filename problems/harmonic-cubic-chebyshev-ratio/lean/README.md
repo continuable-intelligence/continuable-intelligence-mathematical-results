@@ -66,6 +66,11 @@ Some further facts used in the text:
 
 ### Scope
 * The rest of Problem 11.2 of Tkachev (whether `κ_n` is attained by a Hsiang cubic for every `n`, and if so by the one maximizing
-  `tr K`) is the next question.
+  `tr K`) was the next question, but a later preprint by Daniele Del Gobbo, *Reconstructing Hsiang Cubics from Their Maxima:
+  Volume Quadrature, Two Sharp Chebyshev Minima and a Counterexample in Dimension Ten* (version 1.0, 21 December 2026, DOI
+  `10.5281/zenodo.25476676`), claims an explicit non-polar ten-dimensional harmonic cubic with ratio `560/81 < 70/9`, challenging
+  universal Hsiang attainment. The preprint postdates this record (11 December 2026) and is not a priority claim; it is unrefereed
+  and GPT-assisted, its proof has not been independently verified, its non-polar `n = 10` exclusion relies on Tkachev
+  arXiv:1009.5409v2 Table 1 outside Lean, and its external Lean/FLINT/Arb archive was not independently rebuilt.
 * The question of Remark 6.6 of Tkachev, whether the Chebyshev form is extremal among all cubic forms in four variables, is a
   further question.
