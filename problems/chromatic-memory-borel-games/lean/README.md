@@ -38,8 +38,10 @@ All declarations are in the `BorelVisibility` namespace.
 - winning_controller_iff_chromatic_le states the threshold for the general
   conflict graph directly. measurable_address_report_stream checks the
   measurability of every stream of finite-address reports.
-- full_address_positional_win proves that the positional echo wins
-  on every legal infinite path following that move.
+- full_address_positional_win is a conditional path-level corollary: for
+  every legal infinite path whose bits follow positionalBit, it proves the
+  winning-condition equivalence. The total policy is completedFullAddressBit,
+  with legality and winning in the Bitwise declarations below.
 
 The module `BorelVisibility.Bitwise` verifies the following results.
 

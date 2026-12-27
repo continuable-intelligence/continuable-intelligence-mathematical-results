@@ -122,7 +122,7 @@ of branching `2s`. The memory bound as a function of the number of states is the
   `BCMPK7/Games.lean`.
 * Lemma 42 (p. 30), Claims 43 and 44 (p. 30), the fragment of `G_s` isomorphic to `G_{s-1}` in the proof of Claim 44 (p. 31) and the
   final play (p. 31) of arXiv:2611.10136v1, quoted in the remark of Section 4 of the note. The game `G_s`, Proposition 41, Lemma 42 and
-  Claims 43 and 44 are theirs.
+  Claims 43 and 44 are theirs. Published version: Mikołaj Bojańczyk, Antonio Casares, Sven Manthe and Paweł Parys, *Automata for MSO over Infinite Trees with Quantification over Borel Sets of Branches*, LICS 2026, LIPIcs volume 380, pp. 21:1–21:24, 9 July 2026, DOI [10.4230/LIPIcs.LICS.2026.21](https://doi.org/10.4230/LIPIcs.LICS.2026.21). The conference version numbers Proposition 28 and Lemma 29 where arXiv:2611.10136v1 numbers Proposition 41 and Lemma 42 and changes `G_s` from `2s` to `2s+1` states per node; arXiv v1 also corrects Remark 25 and the proof of Proposition 26. References here to Proposition 41, Lemma 42, Remark 25 and Proposition 26 are to arXiv:2611.10136v1.
 
 ### Cited from the accompanying notes
 * The pointer strategy of Section 3 is the one of the accompanying note on `G_s`, read on the states of `H_s`; `lem:borel` and its

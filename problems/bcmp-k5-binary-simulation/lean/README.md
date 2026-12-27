@@ -103,6 +103,7 @@ and `W = ∅` to the binary game (`BCMPK5.pullback_class`).
   phrases on the game `G_s` and the parenthesis "(Actually, Eve can win using s + 1 memory states.)", and Lemma 42 of
   arXiv:2611.10136v1 (pp. 14, 15, 27-28, 29-30), quoted in Section 1. Definition 18 is formalised in `BCMPK5/Games.lean`,
   the sentence of Section 5.3 as `BCMPK5.BinarySimulation`, Proposition 41 on the binary tree as `BCMPK5.Prop41Binary`.
+* Published version: Mikołaj Bojańczyk, Antonio Casares, Sven Manthe and Paweł Parys, *Automata for MSO over Infinite Trees with Quantification over Borel Sets of Branches*, LICS 2026, LIPIcs volume 380, pp. 21:1–21:24, 9 July 2026, DOI [10.4230/LIPIcs.LICS.2026.21](https://doi.org/10.4230/LIPIcs.LICS.2026.21). The conference version numbers Proposition 28 and Lemma 29 where arXiv:2611.10136v1 numbers Proposition 41 and Lemma 42 and changes `G_s` from `2s` to `2s+1` states per node; arXiv v1 also corrects Remark 25 and the proof of Proposition 26. References here to Proposition 41 and Lemma 42 are to arXiv:2611.10136v1.
 * The remark of Section 1: two sentences of Section A14 of the file `PAPER-VS-FORMALIZATION.md` among the ancillary files of
   arXiv:2611.10136v1, quoted.
 * `def:gs`: the game `G_s` of arXiv:2611.10136v1, p. 29; `thm:gs` is the main theorem of the accompanying note on `G_s`, proved

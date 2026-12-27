@@ -28,7 +28,8 @@ The entry point is `CopositiveHierarchy.lean`. The definitions and the three sta
 `StatementStrict` says that for every `r` some matrix lies in `parrilo 5 (r + 1)` and not in
 `parrilo 5 r`. `StatementOrbit` says that for every `s ≥ 1` some positive diagonal matrix `D` has
 `s` as the least `r` with `D H D ∈ parrilo 5 r`, where `H` is the Horn matrix. `StatementAll` says
-that `parrilo n r ⊂ parrilo n (r + 1)` for `n ≥ 5` and `r ≥ 1`. Indices run from `0` to `n - 1`.
+that `parrilo n r ⊂ parrilo n (r + 1)` for `n ≥ 5` and `r ≥ 1`. The full `r ≥ 0` inclusion is
+`CopositiveHierarchy.ssubset_all`. Indices run from `0` to `n - 1`.
 
 | Note | Lean declarations |
 | --- | --- |

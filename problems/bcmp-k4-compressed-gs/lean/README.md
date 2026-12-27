@@ -107,7 +107,7 @@ of branching `2s`. The memory bound as a function of the number of states is the
 * Definition 1 (p. 3), Definition 18 (p. 14), Conjecture 19 and Remark 20 (p. 15), the sentences of Section 5.3 on games with a finite
   set of child directions and their simulation over the binary tree (pp. 27-28), Proposition 41 with the formal definition of `G_s`
   (pp. 29-30) and Lemma 42 (p. 30) of arXiv:2611.10136v1, quoted in Section 1 of the note and in the docstrings of
-  `BCMPK4/Statement.lean` and `BCMPK4/Games.lean`. The game `G_s`, Proposition 41 and Lemma 42 are theirs.
+  `BCMPK4/Statement.lean` and `BCMPK4/Games.lean`. The game `G_s`, Proposition 41 and Lemma 42 are theirs. Published version: Mikołaj Bojańczyk, Antonio Casares, Sven Manthe and Paweł Parys, *Automata for MSO over Infinite Trees with Quantification over Borel Sets of Branches*, LICS 2026, LIPIcs volume 380, pp. 21:1–21:24, 9 July 2026, DOI [10.4230/LIPIcs.LICS.2026.21](https://doi.org/10.4230/LIPIcs.LICS.2026.21). The conference version numbers Proposition 28 and Lemma 29 where arXiv:2611.10136v1 numbers Proposition 41 and Lemma 42 and changes `G_s` from `2s` to `2s+1` states per node; arXiv v1 also corrects Remark 25 and the proof of Proposition 26. References here to Proposition 41 and Lemma 42 are to arXiv:2611.10136v1.
 * `thm:gs` is the main theorem (Theorem 5) of the accompanying note on `G_s`, proved in `BCMPK4/K2`; `thm:sim` is Theorem 11 of the
   accompanying note on the binary simulation, proved in `BCMPK4/K5`.
 

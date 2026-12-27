@@ -115,6 +115,7 @@ Sanity facts:
   nodes); Remark 25 (p. 19: a single state, the lexicographically maximal profile, increases and decreases "from a node to its
   child", the set `W_2'`, the proof of `W_2' ⊆ W_2` through (i), (ii), the limit of the maximal profiles and Kőnig's lemma, Eve
   still winning after replacing `W_1`, `W_2` by `W_1'`, `W_2'`, and the coloring count: Boolean combinations of Fσ sets).
+  This Remark 25 is the corrected version of arXiv:2611.10136v1. Published version: Mikołaj Bojańczyk, Antonio Casares, Sven Manthe and Paweł Parys, *Automata for MSO over Infinite Trees with Quantification over Borel Sets of Branches*, LICS 2026, LIPIcs volume 380, pp. 21:1–21:24, 9 July 2026, DOI [10.4230/LIPIcs.LICS.2026.21](https://doi.org/10.4230/LIPIcs.LICS.2026.21). The conference version numbers Proposition 28 and Lemma 29 where arXiv:2611.10136v1 numbers Proposition 41 and Lemma 42 and changes `G_s` from `2s` to `2s+1` states per node; arXiv v1 also corrects Remark 25 and the proof of Proposition 26. References here to Proposition 41, Lemma 42 and Remark 25 are to arXiv:2611.10136v1.
 * The remark of Section 1, quoted from the ancillary files of arXiv:2611.10136v1, file `PAPER-VS-FORMALIZATION.md`, Section A11:
   for one state the authors' Lean statement of Remark 25 gives `W_2'` as a Boolean combination of four Fσ sets (`W_σ` and the
   sets of branches visiting finitely many witnesses, decreases, increases).

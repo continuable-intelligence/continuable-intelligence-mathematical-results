@@ -73,8 +73,16 @@ and the kernel checks the resulting identity.
 * The record of the search: no proof of either equality was found (same remark).
 
 ### Scope
-* The second question of Problem 11.2 of the source (attainment of `κ_n` by a Hsiang cubic for every `n`)
-  is the next question, and the question of Remark 6.6 of the source is a further question.
+* Daniele Del Gobbo's later preprint *Reconstructing Hsiang Cubics from Their Maxima: Volume Quadrature,
+  Two Sharp Chebyshev Minima and a Counterexample in Dimension Ten* (version 1.0, 21 December 2026,
+  DOI [10.5281/zenodo.25476676](https://doi.org/10.5281/zenodo.25476676)) claims an explicit non-polar
+  ten-dimensional harmonic cubic with ratio `560/81 < 70/9`, challenging the proposed universal minimizing
+  property of Hsiang cubics in the second question of Problem 11.2 of the source (attainment of `κ_n` by a
+  Hsiang cubic for every `n`). The preprint postdates this record (4 December 2026) and is not a priority
+  claim; it is unrefereed and GPT-assisted, its proof has not been independently verified, its non-polar
+  `n = 10` exclusion relies on Tkachev arXiv:1009.5409v2 Table 1 outside Lean, and its external
+  Lean/FLINT/Arb archive was not independently rebuilt. The question of Remark 6.6 of the source remains
+  a further question.
 
 ### Argued in the note
 * Tkachev's form `u = v₀v₂v₃ + (v₂² - v₃²) v₁ / 2` of the Lawson cubic satisfies `ℓ = 2u` under
