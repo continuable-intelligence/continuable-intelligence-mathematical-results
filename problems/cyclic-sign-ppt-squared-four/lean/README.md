@@ -81,8 +81,13 @@ family that grows with a parameter is evaluated.
 * The key open problem of arXiv:2501.04786v2, Section VII (the cone of circulant TCP vectors, criteria for
   membership), in full and in part, is a further question.
 * The cyclic sign case for `d ≥ 5` is the next question.
-* The theorem is not derived from the unrestricted conjecture (false in dimension `10`) and makes no statement about
-  it.
+* The theorem is not derived from the unrestricted conjecture and makes no statement about it. The unrestricted
+  conjecture is false in the two-map form: OpenAI's 27 September 2026 manuscript “Entanglement with zero distillable
+  secret key in local dimension ten” (public GitHub release, 6 October 2026, Theorems 1.2–1.3; not peer-reviewed;
+  `https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Entanglement-with-zero-distillable-secret-key-in-local-dimension-ten-September-27-2026/paper.pdf`)
+  constructs two PPT maps on `M_10(C)` whose composition is not entanglement breaking. Its trace-preserving
+  single-channel counterexample is on `M_21(C)`, and dimension four remains open; neither result affects the
+  theorem here. See also Open Quantum Problems C12.
 * The theorem is about compositions: a single PPT map of the class need not be entanglement breaking
   (`prop:witness`, `Witness.lean`).
 * The theorem is on linear maps and contains channels.
