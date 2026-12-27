@@ -96,7 +96,7 @@ none is cited in the note.
   list of known cases, and Theorem 1.2 (the case `p = 2`, with a Lean formalization of the author;
   that project was not built or imported here).
 * (P1) S. Schubr, "Borcea's mean-deviation conjecture for quartic polynomials and for polynomials
-  with three distinct zeros", Zenodo, doi:10.5281/zenodo.25109671, dated 11 December 2026:
+  with three distinct zeros", Zenodo, doi:10.5281/zenodo.25109672, dated 11 December 2026:
   Theorem 1.3 (every zero `a` of a quartic `F` has a critical point `w` with
   `|a - w| ≤ σ_circ(F) ≤ σ_1(F)`, `σ_circ(F)` one quarter of the largest sum of distances over the
   three pairings of the zeros, with the cases of equality; computer-assisted proof). It contains
