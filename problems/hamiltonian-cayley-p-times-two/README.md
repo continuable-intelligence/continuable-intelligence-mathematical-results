@@ -4,7 +4,7 @@ In his talk *Hamiltonian cycles in some easy Cayley graphs* (UCLA, February 2015
 nilpotent group as G = P₁ × ⋯ × P_r with |P_i| a prime power, recalls that a Hamiltonian cycle exists when r = 1 (Witte,
 1986), and states: "Open Problem. Find ham cycle when r = 2 (and |P₂| = Z₂)." So the question is: for every odd prime p,
 every finite p-group P and every generating set S of P × Z₂, does the Cayley graph Cay(P × Z₂; S) have a Hamiltonian cycle?
-When the commutator subgroup P' is cyclic, the answer is yes by Ghaderpour and Morris (arXiv:1111.6216, Theorem 1.2). This
+When the commutator subgroup P' is cyclic, the answer is yes by Ghaderpour and Morris ([arXiv:1111.6216](https://arxiv.org/abs/1111.6216), Theorem 1.2). This
 package answers a case of the authors' question: the answer is yes when P' has exponent p and order at most p², which beyond
 the cyclic case is the case P' ≅ C_p × C_p. For all other P it proves that the full assertion is equivalent to its
 restriction to irredundant generating sets without a *central lift* (a Hamiltonian cycle of a quotient by a central subgroup
@@ -26,8 +26,8 @@ The theorems proved here, numbered as in the note (`hamiltonian-cayley-p-times-t
 * **Propositions 18 to 20** (`jointCoverAt_iff`, `eq_or_inv_of_fibre_step`, `not_coboundary_of_connected`): joint covers by one-cycle switches exist exactly when one labelling of voltage ≠ 1 exists; steps of a switch inside one fibre are trivial or inversions; three certificate forms (coboundaries on all arcs, switch elements in a subgroup, Hamiltonian words that open with a closed walk of a central quotient) are excluded.
 
 Proved again on the way, with credit: the Factor Group Lemma (Lemma 1; Kutnar, Marušič, Morris, Morris and Šparl,
-arXiv:1009.5795, Corollary 2.8; Ghaderpour and Morris, arXiv:1111.6216, (2.4)), Witte's theorem for p-groups (Theorem 2;
-D. Witte, J. Combin. Theory Ser. B 40 (1986), with the proof of Maghsoudi, Marušič and Miraftab, arXiv:2611.13415), the
+[arXiv:1009.5795](https://arxiv.org/abs/1009.5795), Corollary 2.8; Ghaderpour and Morris, [arXiv:1111.6216](https://arxiv.org/abs/1111.6216), (2.4)), Witte's theorem for p-groups (Theorem 2;
+D. Witte, J. Combin. Theory Ser. B 40 (1986), with the proof of Maghsoudi, Marušič and Miraftab, [arXiv:2611.13415](https://arxiv.org/abs/2611.13415)), the
 standard closed cases (Lemma 3), the Factor Group Lemma in voltage form (Proposition 6) and the classical lemma that a
 noncyclic normal subgroup of a p-group, p odd, contains a normal subgroup C_p × C_p (Theorem 8; D. Gorenstein, *Finite
 Groups*, Theorem 5.4.10).
@@ -127,11 +127,11 @@ label x ∈ S is odd when x₂ = ζ.
 All declarations depend only on the axioms propext, Classical.choice and Quot.sound. Argued outside Lean: the identification
 of the quoted question with `Statement` (the reading in `Statement.lean`), the worked example's hand computation, and the
 next statements of the note's last section. Credits (read sources, no third-party code is copied or adapted): D. W. Morris,
-talk slides, UCLA, February 2015 (the question); E. Ghaderpour and D. W. Morris, arXiv:1111.6216 (Theorem 1.2, (2.4), Lemma
+talk slides, UCLA, February 2015 (the question); E. Ghaderpour and D. W. Morris, [arXiv:1111.6216](https://arxiv.org/abs/1111.6216) (Theorem 1.2, (2.4), Lemma
 3.3, Definition 5.1 and Lemma 5.2, the commutator snake and connected sums); K. Kutnar, D. Marušič, D. W. Morris, J. Morris
-and P. Šparl, arXiv:1009.5795 (Definition 1.1, Corollary 2.8, the Factor Group Lemma; Theorem 1.2 for the orders 2p, 2p²,
-2p³); F. Lehner, F. Maghsoudi and B. Miraftab, arXiv:2607.14440 (Theorem 1.1, the same orders); F. Maghsoudi, D. Marušič
-and B. Miraftab, arXiv:2611.13415 (Lemma 2.4, Corollary 2.6, the proof of Witte's theorem); D. Gorenstein, *Finite Groups*,
+and P. Šparl, [arXiv:1009.5795](https://arxiv.org/abs/1009.5795) (Definition 1.1, Corollary 2.8, the Factor Group Lemma; Theorem 1.2 for the orders 2p, 2p²,
+2p³); F. Lehner, F. Maghsoudi and B. Miraftab, [arXiv:2607.14440](https://arxiv.org/abs/2607.14440) (Theorem 1.1, the same orders); F. Maghsoudi, D. Marušič
+and B. Miraftab, [arXiv:2611.13415](https://arxiv.org/abs/2611.13415) (Lemma 2.4, Corollary 2.6, the proof of Witte's theorem); D. Gorenstein, *Finite Groups*,
 Theorem 5.4.10. Witte's theorem (D. Witte, J. Combin. Theory Ser. B 40 (1986) 107–112) is cited through Maghsoudi, Marušič
 and Miraftab.
 
