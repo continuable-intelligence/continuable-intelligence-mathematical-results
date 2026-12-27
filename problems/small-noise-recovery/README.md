@@ -22,7 +22,7 @@ For the all-decoder lower bound, the states $`\pm(-\eta,0,\sqrt{1-\eta^2},0)`$ p
 
 ## Formal scope and literature
 
-The sufficient condition appears as (36) in the journal and (38) in the preprint. Lean checks the Euclidean model, the attained minima for the zero-report and fixed-decoder programs in both directions, the decoder errors and the all-decoder lower bound. Identifying the concrete directional programs with those in the source uses the notation correspondence set out in the note. [Journal article, §4.1](https://doi.org/10.1016/j.jco.2024.101841) · [First preprint](https://arxiv.org/abs/2401.11112v1)
+The sufficient condition appears as (38) in both the journal and the preprint; (36) defines the constrained regularization map. Lean checks the Euclidean model, the attained minima for the zero-report and fixed-decoder programs in both directions, the decoder errors and the all-decoder lower bound. Identifying the concrete directional programs with those in the source uses the notation correspondence set out in the note. [Journal article, §4.1](https://doi.org/10.1016/j.jco.2024.101841) · [First preprint](https://arxiv.org/abs/2401.11112v1)
 
 [Guide](GUIDE.pdf) · [Research note](small-noise-recovery.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)
 
