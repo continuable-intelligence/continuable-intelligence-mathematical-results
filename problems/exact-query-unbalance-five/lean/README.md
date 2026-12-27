@@ -75,6 +75,6 @@ are computed exact points without a formula. The chain uses the envelope
   Section 1).
 
 ### Scope
-* The gaps `d ≥ 6` are the next question (remark "sources").
+* The gap `d = 6` is settled by the companion note "The exact quantum query complexity of EXACT^n_{k,k+6}", proved in its own Lean project in the same release (11 December 2026); the remaining frontier for the general family is `d ≥ 9`.
 * A formula for the base points as functions of `m` and `d`, which with a bound for the chain of each `d`
   would give every odd `d`, is the next question (remark "the data").
