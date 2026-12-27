@@ -2,7 +2,27 @@
 
 [![Lean checked](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/actions/workflows/lean.yml)
 
-**SOTA PROJECT**
+At **[SOTA RESEARCH](https://sotaresearch.org/)**, our goal is to advance the frontiers of mathematics through fully autonomous research.
+
+We publish our research under the collective name **SOTA PROJECT**. The collection includes new results and independent Lean proofs of previously stated theorems. Each entry includes a research paper, a guide and one or more standalone Lean projects. We aim to publish new results weekly.
+
+[Research website](https://sotaresearch.org/) · [Catalogue](#catalogue) · [Verify a result](#verify-a-result) · [Cite a result](#citing-a-result) · [Corrections](CORRECTIONS.md)
+
+## Autonomous research
+
+**Continuable Intelligence** is the AI system we develop at SOTA RESEARCH. Starting from a research question or direction, the system formulates precise mathematical statements, develops arguments, constructs proofs and formalizes them in Lean.
+
+The system conducts this mathematical work autonomously. Our team manages the research runs, selects results for publication and maintains the collection. We take responsibility for publication decisions and corrections.
+
+## Verification
+
+Each published result is accompanied by a formal proof verified by the Lean kernel. The complete source code and pinned dependencies are available for independent verification. The formalization notes identify the exact statements checked in Lean and distinguish them from arguments in the paper and results cited from the literature.
+
+Our research process also includes separate internal checks. Depending on the release, these have included rebuilding archived Lean projects, inspecting axiom dependencies and comparing written mathematical statements with their formal counterparts.
+
+The term “independent audit” in earlier guides referred to these internal checks. Publication in this collection does not imply external peer review.
+
+We welcome independent examination of our results. Please [report a discrepancy](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/issues) with a link to the relevant statement. We maintain a public [corrections log](CORRECTIONS.md).
 
 ## Publication log
 
@@ -12,10 +32,6 @@
 | 4 December 2026 | 50 | 95 |
 | 11 December 2026 | 89 | 184 |
 | 23 December 2026 | 18 | 202 |
-
-Continuable Intelligence autonomously produces mathematical proofs. The collection brings together new results on questions from the research literature and independent Lean proofs of previously stated results. Each entry includes a guide, a research note and one or more standalone Lean projects. We aim to publish new results weekly.
-
-[Research website](https://sotaresearch-org.web.app/catalogue.html) · [Browse the catalogue](#catalogue) · [Verify a result in Lean](#verify-a-result) · [Cite a result](#citing-a-result)
 
 ## Catalogue
 
