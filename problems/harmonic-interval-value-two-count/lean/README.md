@@ -110,5 +110,11 @@ Further facts used in the text:
 
 ### Scope
 * Whether the set `rung2Set` is finite is the next question; by `solutions_finite_of_rung2` a positive answer gives the
-  finiteness of `solutions`. Finiteness at every fixed value is claimed by another method (remark after Theorem 2).
-* Beyond it: the formal variant `erdos_288.variants.i2_card_eq_1` for every integer value of the sum.
+  finiteness of `solutions`.
+* Finiteness at every fixed integer total, including total 2, is proved in Lean 4 by Qikai Gao and Ao Yuan,
+  `AOZHIER/erdos-288-log-bounds`: v0.3.0/v0.3.1 (Zenodo `10.5281/zenodo.25532621` / `25552148`, 22–23 December 2026)
+  prove `singleton_finite_harmonic`. Their v0.4.0/v0.5.0 (`10.5281/zenodo.25619559` / `25630013`, 25 December 2026)
+  give a complete classification ($b<29{,}050{,}000$ then $b<10{,}000{,}000$; six solutions), as a paper plus
+  exact-computation proof rather than end-to-end Lean; this is separate from the present Lean development.
+* The formal variant `erdos_288.variants.i2_card_eq_1` for every integer value of the sum is settled externally by
+  `singleton_finite_harmonic`.
