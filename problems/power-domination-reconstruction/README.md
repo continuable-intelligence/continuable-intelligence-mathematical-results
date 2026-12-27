@@ -1,6 +1,6 @@
 # Reconstruction from the power-domination TAR graph
 
-Which complete bipartite graphs are determined by the graph of their power-dominating sets, with two sets adjacent when one vertex is added or removed? For positive integers $`s,t`$, the TAR graph determines $`K_{s,t}`$ among graphs without isolated vertices exactly when $`s\ne 2`$ and $`t\ne 2`$. This settles the reconstruction conjecture of Bjorkman, Bozeman, Ferrero, Flagg, Grood, Hogben, Jacob and Reinhart in *Power Domination Reconfiguration*.
+Which complete bipartite graphs are determined by the graph of their power-dominating sets, with two sets adjacent when one vertex is added or removed? For positive integers $`s,t`$, the TAR graph determines $`K_{s,t}`$ among graphs without isolated vertices exactly when $`s\ne 2`$ and $`t\ne 2`$. This proves the reconstruction conjecture of Bjorkman, Bozeman, Ferrero, Flagg, Grood, Hogben, Jacob and Reinhart in *Power Domination Reconfiguration*, independently of an earlier public [MathDB draft by MJ Kang](https://mathdb.com/abs/2611.00034) (MathDB 353203, submitted 4 November 2026) that states the same TAR-uniqueness theorem and labelled core; that draft is unrefereed and AI-assisted.
 
 The formal rigidity theorem fixes a labeled bipartition $`A\sqcup B`$ with both sides of size at least three. If an isolate-free graph has the same power-dominating sets as the complete bipartite graph on these parts, it is that graph up to isomorphism. Its bipartition either agrees with the given one or exchanges one vertex across the two sides. An exchange requires $`|A|=|B|=3`$. The note combines this theorem with the published TAR relabeling theorem and small cases to obtain the full classification.
 
@@ -14,7 +14,9 @@ Apply that observation to seeds obtained by deleting a pair from one part. When 
 
 ## Formal scope and literature
 
-The formal development also handles the two-vertex case and the indistinguishable seed families of the path and triangle on three vertices. The passage from an isomorphism of full TAR graphs to equality of labeled seed families uses the published relabeling theorem, and the note uses the published star and size-two-part cases. The conjecture is numbered 3.25 in the journal and 3.24 in the first preprint. [Published conjecture](https://doi.org/10.1007/s44007-025-00187-5) · [First preprint](https://arxiv.org/abs/2201.01798v1) · [TAR relabeling theorem](https://doi.org/10.1007/s44007-026-00207-y)
+The formal development also handles the two-vertex case and the indistinguishable seed families of the path and triangle on three vertices. The passage from an isomorphism of full TAR graphs to equality of labeled seed families uses the published relabeling theorem, and the note uses the published star and size-two-part cases. The conjecture is numbered 3.25 in the journal and 3.24 in the first preprint. [Published conjecture](https://doi.org/10.1007/s44007-025-00187-5) · [First preprint](https://arxiv.org/abs/2201.01798v1) · [TAR relabeling theorem](https://doi.org/10.1007/s44007-026-00207-y) · [Earlier MathDB draft](https://mathdb.com/abs/2611.00034)
+
+The earlier public AI-assisted MathDB draft by MJ Kang (record 353203, `mathdb:2611.00034v1`, submitted 4 November 2026; PDF dated 3 November 2026) states the same TAR-uniqueness theorem and labelled core for parts of size at least three; it is unrefereed and explicitly disclaims priority adjudication. This record gives an independent proof and Lean formalization. The MathDB identifier is not an arXiv identifier.
 
 [Guide](GUIDE.pdf) · [Research note](power-domination-reconstruction.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)
 
