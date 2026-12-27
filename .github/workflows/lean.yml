@@ -2,6 +2,7 @@ name: Lean checked
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -353,3 +354,28 @@ jobs:
                       lake(project, "build", f"+{module}", env=build_env)
               lake(project, "build", env=build_env)
               print("::endgroup::", flush=True)
+
+  verify:
+    name: Lean verification
+    needs: [plan, build]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - name: Require a successful plan and every selected build group
+        shell: bash
+        env:
+          PLAN: ${{ needs.plan.result }}
+          GROUPS_PLANNED: ${{ needs.plan.outputs.count }}
+          BUILD: ${{ needs.build.result }}
+        run: |
+          echo "Plan=$PLAN groups=$GROUPS_PLANNED build=$BUILD"
+          [[ "$PLAN" == success ]] || exit 1
+          if [[ "$GROUPS_PLANNED" == 0 ]]; then
+            [[ "$BUILD" == skipped ]]
+          elif [[ "$GROUPS_PLANNED" =~ ^[1-9][0-9]*$ ]]; then
+            [[ "$BUILD" == success ]]
+          else
+            echo "::error::Missing or invalid build group count"
+            exit 1
+          fi
