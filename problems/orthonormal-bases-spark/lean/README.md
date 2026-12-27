@@ -46,6 +46,11 @@ Some further facts used in the text:
 | Section 2, characters | `BasesSpark.exists_real_char`, `BasesSpark.conj_char`, `BasesSpark.extremal_of_char` |
 | Section 3, the complex form of real vectors | `BasesSpark.inner_cvec` |
 
+## Code reuse
+
+The modules `BasesSpark/{Sums,Rotate}` are copied or adapted from the Lean project `BasesSharp` of
+the companion record `orthonormal-bases-sharpness`.
+
 ## Outside the Lean project
 
 ### Cited from the literature

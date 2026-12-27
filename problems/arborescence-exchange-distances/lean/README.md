@@ -54,6 +54,14 @@ packing test, residual directed minimum cuts and quantified search probe
 bounds are all derived. `input_small_simple_monotone` and
 `input_dag_monotone` verify the distance and monotone sequence formulas.
 
+## Code reuse
+
+This project and the ResidualFlow companions `vertex-cover-reconfiguration-kernel`,
+`binary-tree-minors-in-bipartite-doubles` and `token-sliding-distances` share `WalkModel`,
+`AugmentFlow`, `CutFlow`, `ResidualSearchCost`, `ResidualCutCost`, `BreadthTrace`, `BreadthSearch`,
+`FlowWalk` and `SearchCost` under renamed namespaces; `ArborescenceDistances/WalkModel.lean` still
+declares `namespace TokenSlidingDistances`.
+
 ## Outside the Lean project
 
 ### Reading of the source

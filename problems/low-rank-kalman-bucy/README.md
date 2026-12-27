@@ -18,6 +18,8 @@ For the certificate, propagate the Riccati discrepancy under the implemented dri
 
 Lean checks the stochastic directional divergence, bounded optimal covariance, uniform Gramians and residual certificate. The transition estimate must be established for the implemented gain on the specified horizon. The counterexample answers the tracking implication for this filter. The positive certificate gives a test for individual implementations.
 
+Support-library reuse: this project, [`oja-subspace-tracking`](../oja-subspace-tracking/README.md) and [`cell-gramian-output-control`](../cell-gramian-output-control/README.md) share the `FundamentalSolution`/`FundSol` ODE and distance-estimate support library under renamed namespaces (`LowRankFiltering/FundamentalSolution.lean`, `OjaSubspaceTracking/FundSol.lean`, `QuantumOutputControl/FundamentalSolution.lean`).
+
 [Exponential lower bound on the actual covariance in Lean](lean/LowRankFiltering/StochasticWitness.lean#L95)
 
 [Guide](GUIDE.pdf) · [Research note](low-rank-kalman-bucy.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)

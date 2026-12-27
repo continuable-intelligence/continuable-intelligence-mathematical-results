@@ -37,6 +37,13 @@ where an explicit qualified name is given.
 | Hausdorff convergence simultaneously at every fixed positive matrix level | `ae_half_gue_matrixRange_hausdorff` |
 | The bounds (4) for any sequence with the three displayed scalar limits | `matrix_dilation_constant_limit_bounds` |
 
+## Code reuse
+
+This project, `dominated-competitive-spectral-radius` and `isoholonomic-exact-minimum` share
+circle/frame support modules (such as `CircleParseval`, `PositiveMoments`) and linear-algebra
+support modules (such as `SpectralApproximation`), with namespace renaming (`Support`,
+`SpectralSupport`, `Isoholonomic`).
+
 ## Outside the Lean project
 
 ### Cited from the literature

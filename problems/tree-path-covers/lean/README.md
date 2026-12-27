@@ -90,6 +90,10 @@ three slides) is a model of the hypotheses.
 The three remarks of the note (known results; what is taken from the source; the companion notes in the section
 "Further questions") are outside this Lean project.
 
+**Code reuse.** `TreePathCovers/{Packed,Main}` copy or adapt modules of the Lean project `TreeSlides` of the
+companion record `tree-slides-not-quadratic`. `TreePathCovers/Line.lean` shares its counting proof block
+(`cnt`) with `SpiderPathCovers/Leg.lean` of the companion record `spider-path-covers`.
+
 ### Cited from the literature
 * The remark of the section "Further questions": the bound `18 n ^ 3` for every `k ≥ 2` and the cubic lower bounds
   for every `k ≥ 3` of the companion note [SO2], proved in its own Lean project; the program of the companion note

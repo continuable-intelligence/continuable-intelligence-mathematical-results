@@ -36,6 +36,12 @@ the listed theorems, the sufficiency construction, the kernel positivity
 lemma, and the witness specification. It allows only `propext`,
 `Classical.choice`, and `Quot.sound`.
 
+## Code reuse
+
+This project and the companion record `evolution-dilations` share seven core Lean modules
+(`FiniteKernel`, `ChronologicalGram`, `KernelFeatures` and the `Counterexample` family), with
+namespace renaming between `UnitaryDilation` and `EvolutionDilation`.
+
 ## Outside the Lean project
 
 ### Cited from the literature

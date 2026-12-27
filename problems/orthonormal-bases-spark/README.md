@@ -26,6 +26,8 @@ For $`L=3`$ over $`\mathbb F_2`$, with $`t=1`$ and $`\chi(y)=(-1)^y`$, the twelv
 
 Lean proves all three parts of the theorem, the bound of Gribonval and Nielsen with its proof, the dimension bound $`NM^2\ge1`$ and every lemma of the construction, including the reflection estimates. The four-dimensional case $`L=3`$ is checked as an instance. The literature remark is not part of the Lean project: it cites the earlier real cases, Problem 1 of Zhang and Ge, and the later sentence of Gribonval and Nielsen on sharpness for three or more bases, and argues that Theorem I.1 of Shen, Yu, Shen and Li gives (b) for powers of two at once.
 
+Code reuse: the modules `BasesSpark/{Sums,Rotate}` are copied or adapted from the Lean project `BasesSharp` of [`orthonormal-bases-sharpness`](../orthonormal-bases-sharpness/README.md).
+
 [Equality for every L, over the reals and complex numbers](lean/BasesSpark/Main.lean#L295 "BasesSpark.main") · [Bound of Gribonval and Nielsen](lean/BasesSpark/Extras.lean#L86 "BasesSpark.le_coherence_mul_spark") · [Prime-power case in dimension (L-1)^2](lean/BasesSpark/Field.lean#L232 "BasesSpark.extremal_complex_primePow") · [Every L by reflections](lean/BasesSpark/Main.lean#L172 "BasesSpark.exists_real")
 
 [Guide](GUIDE.pdf) · [Research note](orthonormal-bases-spark.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)

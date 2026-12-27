@@ -1,7 +1,7 @@
 import TridiscTetrablockParrott.Statement
 
 /-!
-# Checks of the statement
+# Checks of the statement (adapted from `tetrablock-parrott-four-by-four`)
 
 The symmetrized tridisc.
 * `Γ₃` is the closure of `G₃` (`closure_symmetrizedTridisc`) and is compact; it contains the

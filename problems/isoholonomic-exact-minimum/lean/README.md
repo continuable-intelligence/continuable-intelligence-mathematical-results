@@ -32,6 +32,13 @@ The entry point checks that the listed Lean declarations do not depend on `sorry
 | Section 4.1, example Γ = diag(1, ω, ω²), N = 4, n = 3: at each candidate cut λ⁻¹Γ, λ ∈ spec Γ, the nonzero phases are 1/3, 2/3, the single terms sum to 4/9, the pair term is 1/9, and the minimum of M_{4,3}(λ⁻¹Γ) over the cuts is 20π²/9 | `Isoholonomic.ExactLength.nonunitPhases_cut_cubeGate`, `Isoholonomic.ExactLength.single_and_pair_third`, `Isoholonomic.ExactLength.minimum_cuts_cubeGate` |
 | Section 4.1, last sentence, the projective lower bound of Sönnerborn's Eq. (30) has square 16π²/9 in this example | `Isoholonomic.ExactLength.cubePhases_spec`, `Isoholonomic.ExactLength.projectiveBoundTerm_cube`, `Isoholonomic.ExactLength.projectiveBound_cube` |
 
+## Code reuse
+
+This project, `wigner-dilation-bounds` and `dominated-competitive-spectral-radius` share
+circle/frame support modules (such as `CircleParseval`, `PositiveMoments`) and linear-algebra
+support modules (such as `SpectralApproximation`), with namespace renaming (`Isoholonomic`,
+`Support`, `SpectralSupport`).
+
 ## Outside the Lean project
 
 ### Reading of the source

@@ -25,6 +25,8 @@ Inside the ball a scalar comparison gives the displayed exponential bound. Apply
 
 The code checks the global trajectory, chart reconstruction, invariant radius and physical principal-angle estimate. With exact initial alignment the angle sine is at most $`\kappa b/\mu`$, of order $`\varepsilon`$ for fixed frame bounds and gap, where $`\kappa=\sup_t\|\Psi(t)\|_{\rm op}\|\Psi(t)^{-1}\|_{\rm op}`$. The conclusion controls the column space, allowing rotations of the frame within that space. The note explains uniqueness for the Oja initial-value problem and illustrates the role of eigenframe conditioning with nonnormal examples.
 
+Support-library reuse: this project, [`low-rank-kalman-bucy`](../low-rank-kalman-bucy/README.md) and [`cell-gramian-output-control`](../cell-gramian-output-control/README.md) share the `FundamentalSolution`/`FundSol` ODE and distance-estimate support library under renamed namespaces (`OjaSubspaceTracking/FundSol.lean`, `LowRankFiltering/FundamentalSolution.lean`, `QuantumOutputControl/FundamentalSolution.lean`).
+
 [Uniform tracking theorem in Lean](lean/OjaSubspaceTracking/UniformTracking.lean#L106)
 
 [Guide](GUIDE.pdf) · [Research note](oja-subspace-tracking.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)

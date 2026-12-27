@@ -72,6 +72,12 @@ Definitions and further facts used in the text:
 | Section 5, the target and neurons are square integrable | `GaussianRidge.memLp_sine`, `GaussianRidge.memLp_neuron` |
 | Section 5, zeros of the polynomial | `GaussianRidge.exists_roots` |
 
+## Code reuse
+
+This project and the companion record `ridge-depth-separation` share Lean code:
+`GaussianRidge/Oscillation.lean` appears inside `RidgeDepthSeparation/Energy.lean`, and
+`GaussianRidge/Profile.lean` inside `RidgeDepthSeparation/Density.lean`.
+
 ## Outside the Lean project
 
 ### Cited from the literature

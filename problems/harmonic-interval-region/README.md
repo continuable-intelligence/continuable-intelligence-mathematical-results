@@ -23,6 +23,8 @@ A public repository of D. Canter lists, for every integer value, the solutions w
 
 Lean proves both theorems as stated, with the sum in the rationals and the bound $`10^{1000}\lt \log b`$ in the reals, and every lemma: the divisibility and size bounds, the case of small left ends, the error bounds with explicit constants, the first and second continued fraction, the window and the certificate. The two certificates, the values for $`a=3,\dots,37`$ and the Euclidean algorithm for $`\frac16\sinh1`$, are evaluated by the kernel with `decide +kernel`, and the functions they evaluate are proved correct. The quotations of Erdős and Graham and of the problem page, the results of the earlier note, and the lists of Canter's repository are cited and lie outside Lean.
 
+Code reuse: the modules `HarmonicRegion/{Coth,Quality,Sharp,...}` reproduce or adapt modules of the Lean project `HarmonicSecondFloor` of [`harmonic-interval-second-floor`](../harmonic-interval-second-floor/README.md).
+
 [The three pairs, or log b > 10^1000](lean/HarmonicRegion/Main.lean#L389 "HarmonicRegion.main") · [The three pairs are solutions](lean/HarmonicRegion/Sanity.lean#L8 "HarmonicRegion.converse") · [The window for a solution](lean/HarmonicRegion/Main.lean#L287 "HarmonicRegion.window_of_solution") · [The kernel certificate for sinh(1)/6](lean/HarmonicRegion/Computation.lean#L7 "HarmonicRegion.cert_holds")
 
 [Guide](GUIDE.pdf) · [Research note](harmonic-interval-region.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)

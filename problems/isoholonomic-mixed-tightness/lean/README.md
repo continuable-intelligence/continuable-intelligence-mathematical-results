@@ -56,6 +56,11 @@ Further checks: `IsoholonomicMixed.exists_frames` (frame families exist for `N â
 `IsoholonomicMixed.statement_witness` (the hypotheses are satisfiable), `IsoholonomicMixed.state_posSemidef`,
 `IsoholonomicMixed.state_trace`, `IsoholonomicMixed.isoBoundSq_one`.
 
+## Code reuse
+
+`IsoholonomicMixed/Spectrum.lean` and support modules adapt the `Isoholonomic` development of
+the companion record `isoholonomic-exact-minimum`.
+
 ## Outside the Lean project
 
 ### Cited from the literature

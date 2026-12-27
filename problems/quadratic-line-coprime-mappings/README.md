@@ -29,6 +29,8 @@ For example, in $`\mathbb Z[\sqrt{-2}]`$ ($`D=-8`$) the line $`\alpha_k=(1+k)+k\
 
 Lean proves Theorem 1 over Mathlib's `QuadraticAlgebra ℤ a b`, for all integers $`a,b`$ with $`b^2+4a`$ not a square, with coprimality as generation of the unit ideal; it proves Corollary 2 with the nine discriminants and every lemma of the note: the reduction to integers, the residue class of non-residue primes, the descent and base interval, the sieve, the moments, the pattern count, the degree criterion, the windows with Hall's theorem, and the choice of scale. Theorem 11, the prediction and the sentence on the nine fields from Sections 4 and 5 of the source are cited, with our reading of which rings and lines the source considers; the Gaussian case is the companion result on Gaussian lines.
 
+Code reuse: several `QuadraticLine` modules, including `Sieve`, `MulDense` and `Hall`, are copied or adapted from the Lean project `GaussianLine` of [`gaussian-line-coprime-mappings`](../gaussian-line-coprime-mappings/README.md).
+
 [Long intervals on primitive lines of nonzero determinant](lean/QuadraticLine/Main.lean#L337 "QuadraticLine.main") · [A bound exists exactly for these lines](lean/QuadraticLine/Extras.lean#L108 "QuadraticLine.bound_iff") · [The nine fields of class number one](lean/QuadraticLine/Extras.lean#L146 "QuadraticLine.class_number_one") · [Residue patterns modulo 15](lean/QuadraticLine/Patterns.lean#L97 "QuadraticLine.pattern_count")
 
 [Guide](GUIDE.pdf) · [Research note](quadratic-line-coprime-mappings.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)

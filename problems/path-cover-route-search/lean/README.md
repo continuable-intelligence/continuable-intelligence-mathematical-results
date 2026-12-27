@@ -157,6 +157,11 @@ vertices of `t`. `comps F t` lists the components of `t` without `F`, each roote
 nearest to the root of `t`. Labels in comments such as `Node K3` or `T4` number the steps of the
 proof.
 
+## Code reuse
+
+`RouteSearch/{Basic,FillC,PackedC,MainC}` copy or adapt the corresponding `TreeSlides` modules of the
+Lean project of `tree-slides-not-quadratic`, with namespace and names changed.
+
 ## Outside the Lean project
 
 ### Cited from the literature

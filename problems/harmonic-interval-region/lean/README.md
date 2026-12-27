@@ -46,6 +46,11 @@ Further facts used in the text:
 | Section 5, bounds for `s`, size of `4 ^ n` | `HarmonicRegion.limitErr_bounds`, `HarmonicRegion.pow_large`, `HarmonicRegion.dens_le_of_window` |
 | Section 5, the checker | `HarmonicRegion.chk`, `HarmonicRegion.win`, `HarmonicRegion.winAt`, `HarmonicRegion.cert`, `HarmonicRegion.serL`, `HarmonicRegion.serD` |
 
+## Code reuse
+
+The modules `HarmonicRegion/{Coth,Quality,Sharp,...}` reproduce or adapt modules of the Lean
+project `HarmonicSecondFloor` of the companion record `harmonic-interval-second-floor`.
+
 ## Outside the Lean project
 
 ### Cited from the literature

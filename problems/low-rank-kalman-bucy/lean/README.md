@@ -48,6 +48,13 @@ equation. The same project verifies the uniformly observable and
 controllable witness, its causal estimator and divergent error, and
 the stated finite-horizon residual bounds.
 
+## Code reuse
+
+This project, `oja-subspace-tracking` and `cell-gramian-output-control` share the
+`FundamentalSolution`/`FundSol` ODE and distance-estimate support library under renamed namespaces
+(`LowRankFiltering/FundamentalSolution.lean`, `OjaSubspaceTracking/FundSol.lean`,
+`QuantumOutputControl/FundamentalSolution.lean`).
+
 ## Outside the Lean project
 
 ### Cited from the literature

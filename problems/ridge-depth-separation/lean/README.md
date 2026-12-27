@@ -68,3 +68,9 @@ Not claimed in Lean:
 * one constant `C` for all `A`;
 * bounds on the weights of the network of depth three;
 * ridge functions that are not square integrable.
+
+## Code reuse
+
+This project and the companion record `gaussian-ridge-approximation` share Lean code:
+`RidgeDepthSeparation/Energy.lean` contains `GaussianRidge/Oscillation.lean`, and
+`RidgeDepthSeparation/Density.lean` contains `GaussianRidge/Profile.lean`.

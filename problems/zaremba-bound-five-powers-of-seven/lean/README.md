@@ -111,7 +111,7 @@ reduction `ZarembaSeven.statement_of_odd_shaped` (`ZarembaSeven/Doubling.lean`),
 * `Residues.lean`, `Glue.lean`, `OddOrbitNo.lean`, `SelfFoldBarrier.lean`, `Linkage.lean`: obstructions (Theorem 14).
 * `OddOrbit.lean`, `OddOrbitTower.lean`, `OddOrbitSysLaws.lean`, `OddOrbitSysYShift.lean`: tower systems (Theorem 16).
 
-No third-party code is copied or adapted. The middle-word wall (`middle_word_wall`) follows a statement written for the prime
+No third-party code is copied or adapted. Within this collection, `ZarembaSeven/Words.lean` reproduces the `Words` module of the earlier companion Lean projects `zaremba-powers-of-ten` and `zaremba-two-seven-family` (the latter documents the reuse of the same `Words`/`Fold`/`Pairs` modules). The middle-word wall (`middle_word_wall`) follows a statement written for the prime
 eleven in the README of the repository Svyable/zaremba-fold (commit 907cc4821c05), read as text; its code was not used. The classical-fold obstruction
 `oddOrb_classical_even` is Lemma 3(2) of T. B. Hughes (Edition 7), read, with our proof; `twisted_two_step` and `twisted_step`
 formalize the twisted fold of the same lemma.

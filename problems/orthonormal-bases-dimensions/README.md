@@ -26,6 +26,8 @@ For $`d=3`$ the possible coherences are $`\frac12,\frac14,\frac16,\ldots`$ and r
 
 Lean proves both parts of the theorem for every $`d\ge2`$ and $`m\ge1`$, the trivial case $`d=2`$ (one basis taken twice), the bound of Gribonval and Nielsen, the flat bases in dimension $`2p^2`$, their direct sums and their existence in all large even dimensions, the stage induction and the block vectors. Outside Lean is the remark on the literature. It covers the earlier settled cases $`(n,d)=(q^{2t},q+1)`$, $`q=2^r`$ (their consequence for $`d=2^r+1`$ is the note's own), and the origin of the real flat bases in the work of Yang, Zhang, Wen and Feng. It also notes that equality for all $`d\ge3`$ in some dimension, a power of four, is the result of the companion note on when the spark bound is sharp.
 
+Code reuse: the modules `BasesDim/{Sums,Necessity,Rotate,Field,Blocks,Simplex}` are copied or adapted from the Lean project `BasesSharp` of [`orthonormal-bases-sharpness`](../orthonormal-bases-sharpness/README.md).
+
 [All large dimensions and the necessary conditions](lean/BasesDim/Main.lean#L310 "BasesDim.main") · [Flat bases in all large even dimensions](lean/BasesDim/Good.lean#L148 "BasesDim.exists_good") · [From flat bases to equality](lean/BasesDim/Main.lean#L69 "BasesDim.attains_of_good") · [The dimension bound](lean/BasesDim/Main.lean#L283 "BasesDim.sq_le_of_attains")
 
 [Guide](GUIDE.pdf) · [Research note](orthonormal-bases-dimensions.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)

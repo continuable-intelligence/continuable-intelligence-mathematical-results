@@ -46,6 +46,13 @@ singular-value gap for all round words. It constructs the compact
 thickening and invariant growth and derives the rate, strategy and
 two-game Hausdorff conclusions on the same inputs.
 
+## Code reuse
+
+This project, `wigner-dilation-bounds` and `isoholonomic-exact-minimum` share circle/frame
+support modules (such as `CircleParseval`, `PositiveMoments`) and linear-algebra support modules
+(such as `SpectralApproximation`), with namespace renaming (`SpectralSupport`, `Support`,
+`Isoholonomic`).
+
 ## Outside the Lean project
 
 ### Cited from the literature

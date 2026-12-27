@@ -5,7 +5,8 @@ import TridiscTetrablockParrott.Tetra.YesBlock
 # `main`: rational dilation fails on the tetrablock with a row Parrott triple of `3 × 3` matrices
 
 * No dilation in `Ē`: a dilation along `j` to the restriction of a commuting normal triple `N`
-  (along `e`) makes `N` a dilation of `T` along `e ∘ j` (`dilates_of_extension`); compression does
+  (along `e`) makes `N` a dilation of `T` along `e ∘ j` (`dilates_of_extension`, copied from
+  `pentablock-rational-dilation` via `tetrablock-parrott-four-by-four`); compression does
   not increase norms, so the block bound for `N` (`block_bound`, with `sup_Ē ‖P_n‖ ≤ 1 + tⁿ`) bounds
   the first row of `P_n(T)` on the test vector `(16 e₃, 21 e₂)` by `(1 + tⁿ) √697`, while that row
   is `(697/25) e₁`.

@@ -36,6 +36,11 @@ with different indices. `Attains n d μ` says that some union of `d` orthonormal
 | `lem:blocks` | `BasesDim.sum_bcoef_mul`, `BasesDim.sum_bcoef`, `BasesDim.sum_abs_bcoef` |
 | `prop:good` | `BasesDim.attains_of_good`, `BasesDim.attains_of_blocks`, `BasesDim.le_coherence_mul_card` |
 
+## Code reuse
+
+The modules `BasesDim/{Sums,Necessity,Rotate,Field,Blocks,Simplex}` are copied or adapted from the
+Lean project `BasesSharp` of the companion record `orthonormal-bases-sharpness`.
+
 ## Outside the Lean project
 
 ### Cited from the literature

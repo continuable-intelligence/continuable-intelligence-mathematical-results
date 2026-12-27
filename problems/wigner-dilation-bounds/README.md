@@ -25,6 +25,8 @@ The written proof cites strong convergence of Gaussian matrix polynomials and th
 
 Lean verifies the semicircular value, almost-sure interval and fixed-level convergence in the compression formulation. Gerhold, Scherer and Shalit identify that formulation with their dilation constant in the cited remark.
 
+Support-library reuse: this project, [`dominated-competitive-spectral-radius`](../dominated-competitive-spectral-radius/README.md) and [`isoholonomic-exact-minimum`](../isoholonomic-exact-minimum/README.md) share the circle/frame support modules (such as `CircleParseval`, `PositiveMoments`) and linear-algebra support modules (such as `SpectralApproximation`), with namespace renaming (`Support`, `SpectralSupport`, `Isoholonomic`).
+
 [Almost-sure bounds for the Gaussian dilation constants](lean/WignerDilation/OperatorProofs/GUEExactInterval.lean#L20) · [Convergence at fixed matrix levels](lean/WignerDilation/OperatorProofs/GUEApplications.lean#L36)
 
 [Guide](GUIDE.pdf) · [Research note](wigner-dilation-bounds.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)

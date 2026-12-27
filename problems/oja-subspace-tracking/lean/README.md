@@ -45,6 +45,13 @@ The original physical radii, oscillatory shear and transverse
 exit are proved with the original time dependence. The compression
 proof uses the principal-frame representation.
 
+## Code reuse
+
+This project, `low-rank-kalman-bucy` and `cell-gramian-output-control` share the
+`FundamentalSolution`/`FundSol` ODE and distance-estimate support library under renamed namespaces
+(`OjaSubspaceTracking/FundSol.lean`, `LowRankFiltering/FundamentalSolution.lean`,
+`QuantumOutputControl/FundamentalSolution.lean`).
+
 ## Outside the Lean project
 
 ### Cited from the literature

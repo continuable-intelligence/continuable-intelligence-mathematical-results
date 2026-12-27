@@ -134,7 +134,7 @@ triple of `m × m` matrices has `Γ₃`, respectively `Ē`, as a spectral set an
   is not a failure witness, `(4, 0, 0) ∉ Γ₃`, `(1, 0, 0) ∉ E`, `tridiscMatrices ≠ 0`, and the hypotheses of `Statement` are
   satisfiable, `main_telescope`).
 
-No third-party code is copied or adapted. The project depends on Lean 4 and Mathlib (Apache License 2.0), pinned by
+No third-party code is copied or adapted. Within this collection, the Lean modules under `TridiscTetrablockParrott/Tridisc/` and `TridiscTetrablockParrott/Tetra/` share code with [`tetrablock-parrott-four-by-four`](../../tetrablock-parrott-four-by-four/lean/README.md), which in turn copied some operator code from [`pentablock-rational-dilation`](../../pentablock-rational-dilation/lean/README.md): `Tridisc/{YesNormal,YesSpectrum,YesBlock,YesCalculus}` and `Tetra/{YesNormal,YesSpectrum,YesBlock,YesCalculus,YesClosure}` are copied or adapted from `TetrablockParrott`, while `Tetra/{YesSpectral,YesMain}`, `Statement` and `Sanity` are adapted. The project depends on Lean 4 and Mathlib (Apache License 2.0), pinned by
 `lean-toolchain` and `lake-manifest.json`; the one-variable Schwarz lemma and the spectral theory of normal operators used here are
 Mathlib's.
 

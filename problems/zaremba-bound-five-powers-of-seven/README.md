@@ -51,6 +51,8 @@ The junction $`\mathrm J(X,x,e,Y)=X\left(\begin{smallmatrix}x&e\\1&0\end{smallma
 
 Lean checks every numbered statement of the note; the one step argued only in the note is the induction on $`j`$ in Corollary 2. The table lists the main declarations; [the formalization notes](lean/README.md) match all eighteen numbered statements to their declarations. The question is the proposition [`Statement.lean:38`](lean/ZarembaSeven/Statement.lean#L38 "ZarembaSeven.Statement") `Statement`; Theorem 4 reduces it to the odd exponents.
 
+Code reuse: `ZarembaSeven/Words.lean` reproduces the `Words` module of the earlier companion records [`zaremba-powers-of-ten`](../zaremba-powers-of-ten/README.md) and [`zaremba-two-seven-family`](../zaremba-two-seven-family/README.md).
+
 | Statement | What it says | Lean declaration |
 | --- | --- | --- |
 | Theorem 1(a) | a shaped integer is $`5`$-Zaremba | [`Doubling.lean:123`](lean/ZarembaSeven/Doubling.lean#L123 "ZarembaSeven.Shaped") `Shaped`, [`Doubling.lean:138`](lean/ZarembaSeven/Doubling.lean#L138 "ZarembaSeven.Shaped.isZaremba") `Shaped.isZaremba` |

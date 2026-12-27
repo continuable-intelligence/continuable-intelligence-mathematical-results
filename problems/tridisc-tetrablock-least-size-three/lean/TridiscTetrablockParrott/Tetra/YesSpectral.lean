@@ -5,7 +5,8 @@ import TridiscTetrablockParrott.Tetra.YesWitness
 /-!
 # The closed tetrablock is a spectral set for the row Parrott triple of the witness
 
-The value of a rational function at a row Parrott triple
+`schwarz_pick` and `hasDerivAt_eval` are copied from `pentablock-rational-dilation`, via `tetrablock-parrott-four-by-four`. The
+value of a rational function at a row Parrott triple
 sees only the value and the first derivatives at the origin (`polyEval_rowParrottTriple`); the
 Schwarz-Pick lemma along the bidisc slices `λ ↦ (uλ, vλ, uvλ²)` and the axis `λ ↦ (0, 0, λ)` ([MR],
 Proposition 2.1) bounds those derivatives in the ball of `ℓ¹₂ ⊕∞ ℂ` (`derivative_bounds`); the

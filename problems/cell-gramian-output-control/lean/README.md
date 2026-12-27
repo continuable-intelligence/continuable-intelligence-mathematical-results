@@ -43,6 +43,13 @@ Gramian mesh estimate and the certificates for w and for the row bounds after
 Proposition 2, and derives the three-qubit example from its Pauli
 Hamiltonians.
 
+## Code reuse
+
+This project, `low-rank-kalman-bucy` and `oja-subspace-tracking` share the
+`FundamentalSolution`/`FundSol` ODE and distance-estimate support library under renamed namespaces
+(`QuantumOutputControl/FundamentalSolution.lean`, `LowRankFiltering/FundamentalSolution.lean`,
+`OjaSubspaceTracking/FundSol.lean`).
+
 ## Outside the Lean project
 
 ### Reading of the source

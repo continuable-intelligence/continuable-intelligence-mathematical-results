@@ -1,7 +1,7 @@
 import TridiscTetrablockParrott.Tridisc.YesCalculus
 
 /-!
-# Joint spectra of commuting normal operators
+# Joint spectra of commuting normal operators (copied from `tetrablock-parrott-four-by-four`, copied there from `pentablock-rational-dilation`)
 
 The joint spectrum of the statement is the smallest of the usual ones, and for commuting normal
 operators it is the spectrum of the commutative `C*`-algebra they generate.
