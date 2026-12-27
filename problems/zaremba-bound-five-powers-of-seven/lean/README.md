@@ -133,3 +133,5 @@ formalize the twisted fold of the same lemma.
 * E. Dubno, *Zaremba's conjecture for geometric sequences: an algorithm*, Amer. Math. Monthly 131 (2024), 530–535, arXiv:2310.11279.
 * T. Komatsu, *On a Zaremba's conjecture for powers*, Sarajevo J. Math. 1 (2005), 9–13, Zbl 1068.11004 (cited as in Hughes, Edition 7).
 * The README of the repository Svyable/zaremba-fold at commit 907cc4821c05 (2026).
+* Z. Wang, *Bounded continued fractions for powers of seven*, Hexagon [`2612.03262v1`](https://hexagonmath.org/2612.03262v1) (17 December 2026, unrefereed): bound 5 through odd part 73, bound 4 through 53, bound 3 through 39.
+* `SU-sakana/inazuma-7`, [repository](https://github.com/SU-sakana/inazuma-7) (first public commit 20 December 2026): unrefereed, non-formally-verified computational claim of bound 5 through 99, bound 4 through 59, bound 3 through 41, citing Wang's Lemma 3; no priority claim.
