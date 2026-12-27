@@ -94,6 +94,15 @@ note.
 * The question (the threshold `p_th` "is not known exactly", p. 1), the bracket `0.2029161 ≤ p_th ≤ 1/4`, the hashing bound
   `0.18929`: R. G. Ahmed, S. Bhalerao, S. Lee, F. Leditzky,
   D. Leung, L. Schaeffer and G. Smith, arXiv:2609.39747v3.
+* The lower bound `0.2196699`, and unrefereed claims not verified here: Ahmed et al., arXiv:2612.35474v1
+  (21 December 2026), report improving 0.2029161 to 0.2196699; Yi Yu, Zenodo 10.5281/zenodo.25136213 (12 December 2026), proves
+  positive capacity for `0 ≤ p < 3(1 − 1/√2)/4 = 0.2196699141`. Goel, Hexagon hexagon:2612.01781v1 and Zenodo
+  10.5281/zenodo.25162753 (13 December 2026, unrefereed), claims positive capacity for all `0 ≤ p ≤ 11069611/50000000 = 0.22139222`
+  together with the Schwarz criterion; Aharodni (21 December 2026, unrefereed,
+  https://mikitaaharodni.com/papers/depolarizing-threshold/2026-12-21/quadratic.pdf) gives a computer-assisted proof that the
+  symmetrized quadratic test has `q3 = q4 = 0.221392221577…` and `q5 < 0.221494976`, while stating that the positive-capacity
+  threshold remains open; Yan–Gan, Hexagon hexagon:2612.06437v1 (23 December 2026), calls the transfer to positive capacity
+  "proposed" and the exact unassisted threshold open. The proved bracket `8/100 ≤ p_th ≤ 1/4` and Lean declarations are unaffected.
 * The upper end `1/4` by no-cloning: D. Bruß, D. P. DiVincenzo, A. Ekert, C. A. Fuchs, C. Macchiavello and J. A. Smolin, Phys. Rev. A
   57 (1998), 2368, arXiv:quant-ph/9705038 (cited from Ahmed et al.). Degenerate codes above the hashing bound: D. P. DiVincenzo,
   P. W. Shor and J. A. Smolin, Phys. Rev. A 57 (1998), 830, arXiv:quant-ph/9706061 (cited from Ahmed et al.).
