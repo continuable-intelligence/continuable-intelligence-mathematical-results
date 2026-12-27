@@ -28,6 +28,8 @@ lake build
 | `prop:slab` | `ChebyshevRegularization.exists_slab`, `ChebyshevRegularization.exists_eigenpair`, `ChebyshevRegularization.inner_eq_zero_of_regularizer` |
 | Section 1, the paragraph after `prop:exchange`: the example of the TruReTuring dossier, its exchange and the center `(7/5, 1/5)` | `ChebyshevRegularization.swap_example`, `ChebyshevRegularization.swap_center`, `ChebyshevRegularization.swap_feasible_eq`, `ChebyshevRegularization.swap_regularizers_eq`, `ChebyshevRegularization.swap_regularizer_line`, `ChebyshevRegularization.swap_exchanged_line` |
 
+`ChebyshevRegularization.Statement` and `ChebyshevRegularization.main` formalize the recovery equivalence of Theorem 1; the equal-tolerance counterexample clause with `η = 1` is proved separately by `ChebyshevRegularization.exists_observation`, which asserts existence of data and a Chebyshev center outside the closure of the regularizers.
+
 ## Outside the Lean project
 
 ### Cited from the literature

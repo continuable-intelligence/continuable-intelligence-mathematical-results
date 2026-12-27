@@ -4,6 +4,11 @@
 three priorities. The statement is ours; the game notions are those of M. Bojańczyk, A. Casares,
 S. Manthe, P. Parys, *Automata for MSO over Infinite Trees with Quantification over Borel Sets of
 Branches*, arXiv:2611.10136v1 (Definitions 1, 10 and 18, the strategies with memory of Section 4.1).
+The published version is LICS 2026, LIPIcs volume 380, pp. 21:1–21:24, 9 July 2026,
+[DOI 10.4230/LIPIcs.LICS.2026.21](https://doi.org/10.4230/LIPIcs.LICS.2026.21). The conference
+version uses Proposition 28 and Lemma 29 where arXiv:2611.10136v1 uses Proposition 41 and Lemma 42,
+and its game `G_s` has `2s` states per node against `2s+1` in arXiv v1; arXiv v1 corrects Remark 25
+and the proof of Proposition 26. All citations here follow arXiv:2611.10136v1.
 
 Class: prioritized games with three priorities on a tree `D^*` (finite `D`, finite `Q`), `W_1 = 2^ω`,
 `W_2 = ∅`, `W_3` arbitrary, any initial position. Priority 3 is the label `Fin.last 2`.

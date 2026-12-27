@@ -4,6 +4,8 @@
 
 The arena is the tree-like arena of the game module (Definition 1, Item 1 of arXiv:2611.10136v1: positions `D^* × Q`, edges to children); `D`, `Q` and `Λ` are arbitrary types.
 
+Source: M. Bojańczyk, A. Casares, S. Manthe and P. Parys, *Automata for MSO over Infinite Trees with Quantification over Borel Sets of Branches*, LICS 2026, LIPIcs volume 380, pp. 21:1–21:24, 9 July 2026, [DOI 10.4230/LIPIcs.LICS.2026.21](https://doi.org/10.4230/LIPIcs.LICS.2026.21); arXiv:2611.10136v1 (6 November 2026). The conference version uses Proposition 28 and Lemma 29 where arXiv v1 uses Proposition 41 and Lemma 42, and its game `G_s` has `2s` states per node against `2s+1`; arXiv v1 corrects Remark 25 and the proof of Proposition 26. All citations here follow arXiv:2611.10136v1.
+
 * `BCMPK8/Games.lean`: the game notions of arXiv:2611.10136v1 (Definitions 1, 10 and 18, strategies with memory of Section 4.1).
 * `BCMPK8/Statement.lean`: end positions of continuations `endFrom` and paths `IsPathFrom` from a position; `endPos_append`; σ-histories `IsSigmaHistory` for any player; the residual `residual σ h`; the residuals `residuals σ v` at a position and the residual index `residualIndex σ v` (`Set.encard`, in `ℕ∞`); `Statement`.
 * `BCMPK8/Shift.lean`: the forward direction (`forward`); reading a continuation that starts with an edge (`endFrom_cons`, `isPathFrom_cons`); the shift of a residual by one edge (`shift`) and `residual_append_singleton` (the residual after `h ++ [e]` is the shift of the residual after `h`).

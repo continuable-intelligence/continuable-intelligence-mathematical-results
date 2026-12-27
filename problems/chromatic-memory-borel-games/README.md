@@ -16,7 +16,7 @@ Every finite nonempty graph occurs as $`G_R`$ with at most two compatible symbol
 
 Lean checks the coding threshold, the all-history counterstrategy, the bitwise equivalence, measurability of the specified reports, and the positional strategy for our arena with the full address visible. The one-round coding criterion is classical and the note identifies it with Witsenhausen’s characteristic graph. Realizing a graph takes one two-symbol observation per edge, with singleton observations available for isolated symbols. The chromatic number measures the exact memory cost of the specified masking rule.
 
-[Exact chromatic threshold for legal bitwise controllers in Lean](lean/BorelVisibility/Bitwise.lean#L873) · [Full-address positional strategy](lean/BorelVisibility.lean#L650)
+[Exact chromatic threshold for legal bitwise controllers in Lean](lean/BorelVisibility/Bitwise.lean#L873) · [Completed full-address positional policy](lean/BorelVisibility/Bitwise.lean#L1133) · [Legality of the completed positional policy](lean/BorelVisibility/Bitwise.lean#L1144) · [Winning of the completed positional policy](lean/BorelVisibility/Bitwise.lean#L1155) · [Path-level full-address positional equivalence, conditional on a legal path following the policy](lean/BorelVisibility.lean#L650)
 
 [Guide](GUIDE.pdf) · [Research note](chromatic-memory-borel-games.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)
 

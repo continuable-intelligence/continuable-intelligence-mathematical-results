@@ -2,6 +2,8 @@
 
 H. Taghavian and J. Sjölund study minimum-size positive Markov realizations (CDC 2025, arXiv:2502.21102v3). This note treats sequences with reduced transfer denominator $`(z-1)(z^2+r^2)`$. A positive realization of size $`n`$ writes the sequence as $`h_j=c^{\mathsf T}A^j b`$ with entrywise nonnegative $`A,b,c`$ and $`n`$ states. [Source paper](https://arxiv.org/abs/2502.21102v3)
 
+Kevin Fathi's unrefereed Zenodo working paper *Positive Realization: Structural Methods and Exact Minimum Problems* (v1, 8 November 2026, [DOI 10.5281/zenodo.24047298](https://doi.org/10.5281/zenodo.24047298); v8, 19 November 2026, [DOI 10.5281/zenodo.24356987](https://doi.org/10.5281/zenodo.24356987); concept DOI [10.5281/zenodo.24047297](https://doi.org/10.5281/zenodo.24047297)) predates this record's 27 November 2026 release and 2 December 2026 first commit. It states the boundary coefficient criterion (Theorem 68.1), the $`G_{r,a}`$ $`2/9`$ threshold and three-versus-four classification (Proposition 77.2 and Theorems 78.1 and 78.4), the $`F_r`$ order transition (Proposition 77.2 and Theorem 78.1), and the $`(I + 2P)/3`$ construction (Remark 78.5), as numbered in v8. This note gives a Lean formalization and extension of Fathi's prior criterion, together with the all-block finite Hankel nonnegative-rank bounds for $`F_r`$, the Sperner-based exact rank/order-four theorem for $`G_{r,a}`$, the literal controllable Markov companion orders $`N_M = 4`$, and the rescaling and witness computations.
+
 At $`r^2=1/3`$, a three-state positive realization exists exactly when all three quantities
 
 ```math
@@ -20,7 +22,7 @@ Conversely, call those quantities $`m_0,m_1,m_2`$. Take $`P`$ to be the cyclic p
 
 ## Formal scope
 
-Lean starts the criterion from the reduced Laurent denominator and checks the all-index witnesses. For $`G_{r,a}`$ on the boundary the three test values are $`1`$, $`1+9a/2`$ and $`1-9a/2`$, which gives the jump quoted above once the four-state companion is included. Its least Markov companion order stays four on either side. The paper’s earlier pole criterion applies outside the three-state spectral region. The present coefficient criterion resolves the boundary, and its interior conclusions concern the explicit families in the note. The code also proves that a common positive rescaling of the poles into the open unit disk preserves the relevant orders.
+Lean starts the criterion from the reduced Laurent denominator and checks the all-index witnesses. For $`G_{r,a}`$ on the boundary the three test values are $`1`$, $`1+9a/2`$ and $`1-9a/2`$, which gives the jump quoted above once the four-state companion is included. Its least Markov companion order stays four on either side. The paper’s earlier pole criterion applies outside the three-state spectral region. The note gives a Lean formalization and extension of Fathi’s prior boundary coefficient criterion, and its interior conclusions concern the explicit families in the note. The code also proves that a common positive rescaling of the poles into the open unit disk preserves the relevant orders.
 
 [Three-state criterion at the boundary radius in Lean](lean/PositiveRealizationOrder/Reciprocal.lean#L117)
 

@@ -16,7 +16,7 @@ Indeed, translating any candidate center in that plane by $`e_2/16`$ decreases i
 
 Lean verifies the model maps, strict feasibility, existence of a center and the quantitative displacement estimate. It also proves that for an oblique projection on a real Hilbert space the norm prior and the distance-to-kernel prior give different sets at every positive radius. The note separately gives the reflection argument for orthogonal projections, attributed to the TruReTuring discussion. The counterexample addresses the relaxation to oblique projections while the observation still has orthonormal rows.
 
-[Exclusion of every center from the proposed plane in Lean](lean/CenterLocation/Basic.lean#L293) · [Strict improvement in squared worst-case radius](lean/CenterLocation/Basic.lean#L282)
+[Existence of a center](lean/CenterLocation/Basic.lean#L251) · [Existence and exclusion throughout the data disc](lean/CenterLocation/Basic.lean#L304) · [Exclusion of every center from the proposed plane, conditional on an existing center](lean/CenterLocation/Basic.lean#L293) · [Strict improvement in squared worst-case radius](lean/CenterLocation/Basic.lean#L282) · [Norm prior differs from the distance-to-kernel prior](lean/CenterLocation/Prior.lean#L91) · [Model-specific prior separation](lean/CenterLocation/Prior.lean#L101)
 
 [Guide](GUIDE.pdf) · [Research note](chebyshev-center-location.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)
 

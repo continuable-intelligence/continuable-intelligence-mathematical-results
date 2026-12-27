@@ -2,6 +2,8 @@
 
 `BCMPK3.Statement := LemmaY1 ∧ TheoremR`: the phantom-drift reduction and the reduction theorem for prioritized games with three priorities in which `W1 = 2^ω` and `W2 = ∅` (labels `0, 1, 2` = priorities `1, 2, 3`), on a tree with finite directions `D` and finite states `Q`; `W3` is arbitrary and the initial position is arbitrary.
 
+Source: M. Bojańczyk, A. Casares, S. Manthe and P. Parys, *Automata for MSO over Infinite Trees with Quantification over Borel Sets of Branches*, LICS 2026, LIPIcs volume 380, pp. 21:1–21:24, 9 July 2026, [DOI 10.4230/LIPIcs.LICS.2026.21](https://doi.org/10.4230/LIPIcs.LICS.2026.21); arXiv:2611.10136v1 (6 November 2026). The conference version uses Proposition 28 and Lemma 29 where arXiv v1 uses Proposition 41 and Lemma 42, and its game `G_s` has `2s` states per node against `2s+1`; arXiv v1 corrects Remark 25 and the proof of Proposition 26. All citations here follow arXiv:2611.10136v1, including the proof of Proposition 26 cited below.
+
 * `BCMPK3/Games.lean`: the game notions of arXiv:2611.10136v1, Definitions 10 and 18, strategies with memory).
 * `BCMPK3/Statement.lean`: transducers `Transducer` and `Transducer.run`; σ-histories `IsSigmaHistory`; `Hset`; profiles `prof`; the order `LexLt` and the key `histKey = (prof 2, prof 1)`; the representative `rep` (`Classical.epsilon` of a greatest element); the strategy `sigmaT` with memory `M`; `IsPhantomDrift`; `LemmaY1`, `TheoremR`, `Statement`.
 * `BCMPK3/Sanity.lean`: `LexLt` unfolded; the choice of `σ_T` is independent of the value of `Classical.epsilon` (fallback edge without a greatest σ-history, `σ` on a greatest σ-history otherwise); no transducer over an empty memory; Theorem R at `c = 0`; a model of all hypotheses (`statement_witness`).
