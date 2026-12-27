@@ -10,6 +10,8 @@ Fix a rational $`2\times2`$ matrix $`H`$ with four nonzero entries. Only finitel
 
 The orbit reduction uses the factorization identity of J. Cassaigne, V. Halava, T. Harju and F. Nicolas ([Lemma 6](https://arxiv.org/abs/1404.0644v3)). The technique of a common invariant defined by valuations appears for a fixed finite family in the work of Quartz, Shevchenko, De Sterck and Liu ([Section 5.1](https://arxiv.org/abs/2611.06562v1)).
 
+The same preprint resolves the general dimension-two integer problem: Quartz, Shevchenko, De Sterck and Liu, arXiv:2611.06562v1 (4 November 2026), prove that mortality is undecidable for families of 5,799 distinct $`2\times2`$ integer matrices (Theorem 1.1 and Corollary 1.2), settling the general Mortality(2)=M2 question quoted as open from Bournez and Branicky (1999) and Cassaigne et al. (2014). It does not settle M3(2), R2(2), the decidability of mortality for pairs of $`3\times3`$ rational matrices, or the structured family $`\{A_\rho,B_H\}`$ studied here.
+
 ## Result
 
 For $`H=(h_{ij})\in M_2(\mathbb Q)`$ let

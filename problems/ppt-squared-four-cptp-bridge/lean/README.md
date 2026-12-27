@@ -76,19 +76,32 @@ authors (unchanged up to the namespace).
   and the normalisation of the partial trace by a local congruence after restriction to the range of `Tr_B C`:
   T. Correia, Zenodo preprint, Version 3.0 (11 December 2026), doi:10.5281/zenodo.25098858. Credited in the note
   for the mechanism of `lem:support` and `prop:normalize`; `prop:normalize` keeps the dimension `4` by the fill
-  map instead of the restriction.
+  map instead of the restriction. The abstract of Version 3.0 also records that high-dimensional
+  counterexamples refute the unrestricted PPT2 conjecture in local dimension `10` for map pairs and dimension
+  `14` for single trace-preserving channels, leaving complex dimension four as the first open dimension.
+* The high-dimensional counterexamples: OpenAI Math Release, *Entanglement with zero distillable secret key in
+  local dimension ten*, preprint dated 27 September 2026 (public 6 October 2026), Theorems 1.2–1.3 (two PPT maps
+  on `M10(C)` whose composition is not entanglement breaking; a trace-preserving PPT channel on `M21(C)` whose
+  square is not entanglement breaking).
+* Correia and Faisal, *Disproving the PPT^k Conjecture for Every k: No Fixed Power Breaks Entanglement for All
+  PPT Channels*, arXiv:2612.27195v1 (16 December 2026): records the dimension-10 and dimension-21 counterexamples
+  and that the four-dimensional case remains under study.
 
 ### Comparison with the literature
 This proof establishes the trace-preserving part of the reduction stated by Rahaman, Jaques
 and Paulsen at fixed dimension `(4, 4, 4)`. It applies even when `traceMat Φ` is singular.
 
 ### Scope
-* `Statement` relates the two forms at `d1 = d2 = d3 = 4`; the answer at `(4, 4, 4)`, in either form, is the
-  next question.
+* `Statement` relates the two forms at `d1 = d2 = d3 = 4`; the answer at `(4, 4, 4)`, in either form, remains
+  open. The unrestricted two-map conjecture (Conjecture IV.1) is false in local dimension `10`, and the
+  trace-preserving single-channel square question fails in higher dimensions (local dimension `14` as recorded
+  by Correia, dimension `21` in OpenAI's Theorem 1.3), so complex dimension four is the first open dimension
+  (OpenAI, 27 September 2026, public 6 October 2026; Correia, v3.0, 11 December 2026; Correia and Faisal,
+  arXiv:2612.27195, 16 December 2026).
 * The pairs covariant under the diagonal orthogonal group and the pairs in which one map has Kraus rank at most
   two are the next questions on the way to it.
 * `Statement` is about pairs of maps; the single map composed with itself (Conjecture I.1 of
-  arXiv:1807.01266v2) is a further question.
+  arXiv:1807.01266v2) is a further question at `d = 4`.
 
 ### Argued in the note
 * That `IsPPT` is "completely positive and completely copositive" under Choi's theorem (cited; the identity

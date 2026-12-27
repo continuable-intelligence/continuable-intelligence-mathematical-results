@@ -61,7 +61,8 @@ checked, and no `decide` is used.
   sentence "the general complexity of Mortality(2) and Pair-Mortality(n), n < 27, remains unknown": O. Bournez and
   M. Branicky, *On matrix mortality in low dimensions*, Problem 14 of V. D. Blondel, E. D. Sontag, M. Vidyasagar and
   J. C. Willems (eds.), *Open Problems in Mathematical Systems and Control Theory*, Springer 1999, Section 1.1
-  (author copy).
+  (author copy). The quotation records the 1999 status; the `Mortality(2)` part was resolved in 2026 by Quartz,
+  Shevchenko, De Sterck and Liu, cited below.
 * Lemma 2 (a finite set of `2 × 2` matrices is mortal if and only if some null product has singular end factors and
   invertible inner factors), Theorem 4 (MortQ(2, 2) is decidable) and the sentence after its proof "We do not know
   whether MortQ (2, 3) is decidable": O. Bournez and M. Branicky, *On the mortality problem for matrices of low
@@ -69,6 +70,12 @@ checked, and no `decide` is used.
 * Lemma 6 and its proof (for a row `L`, a column `C` and a set `X` of matrices, `0 ∈ (X ∪ {CL})⁺` if and only if
   `L Y C = 0` for some `Y ∈ X*`, through `L (X ∪ {CL})* C = (L X* C)⁺`) and Section 5.1 (the decidability of
   `M₃(2)` and of `R₂(2)` is open): J. Cassaigne, V. Halava, T. Harju and F. Nicolas, arXiv:1404.0644v3.
+* Theorem 1.1 and Corollary 1.2 (mortality is undecidable for families of 5,799 distinct `2 × 2` integer matrices),
+  resolving the general `Mortality(2) = M2` problem quoted above from Bournez and Branicky (1999) and Cassaigne
+  et al. (2014), without settling `M3(2)`, `R2(2)`, pairs of `3 × 3` rational matrices, or the structured family
+  `{pairA ρ, pairB H}` of this record: T. Quartz, I. O. Shevchenko, H. De Sterck and J. Liu, *Mortality is
+  undecidable for 2 × 2 integer matrices*, arXiv:2611.06562v1 (4 November 2026; preprint with a Lean
+  formalization; not built or run here).
 * Section 3: Lemma 3.1 (rank-one conversion, for a finite `G ⊆ GL₂(ℚ)`; there a restatement in projective form of
   Lemma 6 and Proposition 4 of Cassaigne, Halava, Harju and Nicolas) and the paragraph before it
   (R W R = (λ W u) R; a zero product splits at the occurrences of R), Section 5.1 with (5.1) and Lemma 5.2 (the sets

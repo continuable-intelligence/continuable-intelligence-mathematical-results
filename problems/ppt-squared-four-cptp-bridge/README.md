@@ -2,6 +2,8 @@
 
 The [PPT squared question for pairs](https://arxiv.org/abs/1807.01266v2) asks whether the composition of two completely positive, completely copositive maps must break entanglement. On complex $`4\times4`$ matrices, does it matter if both maps must also preserve the trace?
 
+In higher dimensions the unrestricted pair conjecture is false. OpenAI's preprint dated 27 September 2026 (public 6 October 2026), Theorems 1.2–1.3, constructs two PPT maps on $`M_{10}(\mathbb C)`$ whose composition is not entanglement breaking and a trace-preserving PPT channel on $`M_{21}(\mathbb C)`$ whose square is not entanglement breaking. Correia's v3.0 (11 December 2026) records that these counterexamples refute the unrestricted conjecture in local dimension 10 for map pairs and dimension 14 for single trace-preserving channels, leaving complex dimension four as the first open dimension; Correia and Faisal (arXiv:2612.27195, 16 December 2026) restate that the four-dimensional case remains under study. This record concerns only complex dimension four.
+
 ## Our contribution
 
 We prove that the two formulations are equivalent in dimension four. Every PPT map factors as $`\Phi'\circ\mathrm{Ad}_M`$, where $`\Phi'`$ is a trace-preserving PPT map and $`\mathrm{Ad}_M(X)=MXM^*`$. Even when the matrix representing the trace functional is singular, an explicit correction on its kernel keeps the dimension fixed. Applying this construction twice converts any counterexample into a pair of channels on the same space.
@@ -29,7 +31,7 @@ The proposition is exact: $`\Phi'`$ and $`M`$ are given by a closed formula from
 
 The hypotheses of both sides can be met and neither side is automatic. With $`R(X)=\frac14\mathop{\mathrm{tr}}\nolimits(X)\,1`$ and $`\tau(X)=\mathop{\mathrm{tr}}\nolimits(X)\,1`$, the map $`R`$ is PPT and trace preserving and $`R\circ R`$ is entanglement breaking; $`\tau`$ is PPT and not trace preserving, so (G) quantifies over more pairs than (T); the identity is trace preserving and not PPT, and $`\mathrm{id}\circ\mathrm{id}`$ is not entanglement breaking.
 
-The theorem lets either form serve as the target at $`d_1=d_2=d_3=4`$. It concerns pairs of maps; the single map composed with itself, Conjecture I.1 of Christandl, Müller-Hermes and Wolf, is a further question.
+The theorem lets either form serve as the target at $`d_1=d_2=d_3=4`$, and the question at $`(4,4,4)`$ in either pair form remains open. It concerns pairs of maps; the single map composed with itself, Conjecture I.1 of Christandl, Müller-Hermes and Wolf, is a further question at $`d=4`$. The unrestricted two-map conjecture (Conjecture IV.1) is false in local dimension 10 (OpenAI's 27 September 2026 manuscript, Theorem 1.2; Correia v3.0, 11 December 2026), and the trace-preserving single-channel form fails in higher dimensions (local dimension 14 as recorded by Correia; dimension 21 in OpenAI's Theorem 1.3), so complex dimension four is the first open dimension (Correia and Faisal, arXiv:2612.27195, 16 December 2026).
 
 ## How the proof works
 
