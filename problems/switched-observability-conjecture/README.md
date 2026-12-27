@@ -18,7 +18,7 @@ Part (a) refutes the "only if" direction. Part (b) refutes the "if" direction ev
 - **An unobservable tail.** In $`\Sigma^1`$ the double integrator is active on $`(-\infty,1)`$ with a free initial state. For $`u=0`$ the solution $`\xi(r)=(r-1,1)`$ reaches $`\xi_0(1^-)=0`$, so mode 2 starts at $`0`$. Its output is $`0`$ at all times, as for the zero solution, with different states.
 - **System (b).** Two scalar modes with $`A_k=B_k=D_k=0`$, $`C_k=1`$ and $`J_1=0`$. Each mode outputs its state, so $`\Sigma^0`$ and $`\Sigma^1`$ are observable. The second state is always $`0`$, and dropping it leaves the same input-output pairs. So the dimensions $`(1,0)`$ suffice.
 
-The note adds attributions. The thesis refutes Conjectures 5.4.1 and 5.4.4 by examples, and for $`l=1`$ its Example 5.4.3 already contradicts the "if" part with the printed range. It has no example against the "only if" part, and none against the "if" part with the range $`0\le i\le l`$. Modes without states, used in (a), are allowed by Remark 2.4.6 (iii) of the thesis.
+The note adds attributions. The thesis refutes Conjectures 5.4.1 and 5.4.4 by examples; for $`l=1`$ its Example 5.4.3 already contradicts the "if" part with the printed range and, because both its full system and its observable scalar tail satisfy the hypothesis, also with the extended range $`0\le i\le l`$. It has no example against the "only if" part. Modes without states, used in (a), are allowed by Remark 2.4.6 (iii) of the thesis.
 
 ## Formal verification
 
