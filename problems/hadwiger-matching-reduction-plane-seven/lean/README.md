@@ -125,6 +125,9 @@ The declarations `exists_properColouring_seven`, `statement_iff_chromaticNumber`
   OpenAI, *The Euclidean plane is not five-colorable* (preprint, 23 September 2026, openai/math),
   Definition 1.2, Definition 5.1, Lemma 5.2, Corollary 5.4, Proposition 5.6.
 * Cited, not read: H. Hadwiger, Vierteljschr. Naturforsch. Ges. Zürich 88 (1943) 133-142;
+  Z. Dvořák, S. Norin and J. Turcotte, arXiv:2612.22338 (unrefereed preprint, 14 December 2026: every
+  graph with no `K_7` minor is 7-colourable); S. Norin, arXiv:2612.26943 (unrefereed preprint, 16 December
+  2026: `3t − 2` colours suffice with no `K_{t+1}` minor, i.e. `χ(G) ≤ 3 h(G) − 2`);
   N. Robertson, P. Seymour, R. Thomas, Combinatorica 13 (1993) 279-361; A. D. N. J. de Grey,
   Geombinatorics 28 (2018) 18-31, arXiv:1804.02385; the hexagonal seven-colouring of Hadwiger and
   Isbell, as described in Section 1 of the second OpenAI preprint; J. Fox, SIAM J. Discrete Math. 24 (2010)
@@ -132,6 +135,8 @@ The declarations `exists_properColouring_seven`, `statement_iff_chromaticNumber`
   P. Erdős, Indag. Math. 13 (1951) 371-373.
 * Argued in the note: the raw supersaturation assumption; the composition of Theorem 7(b), Theorem 6 and Theorem 3 at one `N`; the
   remark after Theorem 10 (Theorem 9(g) with Theorem 10(e)); the remarks on the next formulas.
+* State of the question: the December 2026 preprints above give `t ≤ 7` true, some `t ≥ 7` false (OpenAI), and
+  `χ(G) ≤ 3 h(G) − 2`; no Lean statement or declaration changes.
 * Reading of the source: the Lean comparator statement `exists_counterexamples` of the OpenAI
   repository (commit 231fff3d8) implies `¬ HadwigerFromSeven` in our reading of its text; its code is
   not built, imported or run here.

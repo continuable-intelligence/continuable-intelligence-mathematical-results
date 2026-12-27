@@ -1,8 +1,13 @@
 # Hadwiger's conjecture through graphs of independence number two, and the chromatic number of the plane
 
 Hadwiger's conjecture (H. Hadwiger, 1943) asserts that every finite graph with no `K_t` minor is
-`(t − 1)`-colourable; the cases `t ≤ 6` are known (Robertson, Seymour and Thomas, Combinatorica 13,
-1993, for `t = 6`). Hadwiger's conjecture was disproved by OpenAI's unrefereed preprint *A counterexample
+`(t − 1)`-colourable; the cases `t ≤ 7` are now known. The case `t = 6` is Robertson, Seymour and Thomas,
+Combinatorica 13, 1993; the case `t = 7` is Zdeněk Dvořák, Sergey Norin and Jérémie Turcotte, unrefereed
+preprint [arXiv:2612.22338](https://arxiv.org/abs/2612.22338) (14 December 2026), proving that every graph
+with no `K_7` minor is 7-colourable. Sergey Norin, unrefereed preprint
+[arXiv:2612.26943](https://arxiv.org/abs/2612.26943) (16 December 2026), proves that `3t − 2` colours
+suffice for graphs with no `K_{t+1}` minor (`χ(G) ≤ 3t − 2`, equivalently `χ(G) ≤ 3 h(G) − 2` for every
+graph). Hadwiger's conjecture was disproved by OpenAI's unrefereed preprint *A counterexample
 to Hadwiger's conjecture* (23 September 2026): its Theorem 1.1 gives graphs of independence number at most
 two with `cm < m/100`, and its Proposition 3.5 gives the minor bound `h(G) ≤ (m + 4 cm(G) + 2)/3`. The
 Hadwiger–Nelson problem, Erdős Problem 508, asks: "How many colors are required to color the plane such
@@ -185,7 +190,8 @@ commit 231fff3d8) as `¬ HadwigerFromSeven`; the remarks on the next formulas.
 five-colorable* (unrefereed preprints, 23 September 2026, [github.com/openai/math](https://github.com/openai/math)): the definitions and the
 statements reproved here were read from them; their Lean code is not used. The docstring of the Hadwiger–Nelson
 statement quotes the problem text of formal-conjectures (Google DeepMind, Apache-2.0,
-`ErdosProblems/508.lean`); the Lean text is written independently. No third-party code is copied. Cited, not read: J. Fox, SIAM J. Discrete Math. 24 (2010)
+`ErdosProblems/508.lean`); the Lean text is written independently. No third-party code is copied. Cited, not read: Z. Dvořák, S. Norin and J. Turcotte, arXiv:2612.22338 (unrefereed preprint, 14 December 2026);
+S. Norin, arXiv:2612.26943 (unrefereed preprint, 16 December 2026); J. Fox, SIAM J. Discrete Math. 24 (2010)
 1313-1321; Chen and Deng, Graphs Combin. 41 (2025) 107, [arXiv:2409.05920](https://arxiv.org/abs/2409.05920); Ankan Sadhu,
 *The Füredi–Gyárfás–Simonyi Conjecture for t ≤ 42* (unrefereed preprint, 22 September 2026),
 [Zenodo 10.5281/zenodo.22896747](https://doi.org/10.5281/zenodo.22896747); N. G. de Bruijn and P. Erdős,
