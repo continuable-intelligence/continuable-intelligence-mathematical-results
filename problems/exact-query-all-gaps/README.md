@@ -14,6 +14,8 @@ Theorems proved here, each checked by the Lean kernel:
 - **The top step (Proposition 13).** For $`d\ge4`$, the base $`G(d)`$ gives $`U(d+4,d+1)`$. `ExactGapFamilyTwo.U_top_of_G`
 - **The family $`k=2`$, $`l=n-2`$ (Theorem 14).** If two degree-two rows hold for every $`d\ge9`$, then $`Q_E(\mathrm{EXACT}^n_{2,n-2})=n-3`$ for every $`n\ge6`$; an exact dual certificate refutes the row $`\mathrm{ESD}_1(4;a)`$ at every $`a\ge0`$. `ExactGapFamilyTwo.statement_of_ESD_weight_one`, `ExactGapFamilyTwo.NoESD.not_baseESDAll_one_four`
 
+The cases $`d=4,5,6,7`$ for all $`n`$ and $`k`$ are already settled by the earlier companion records `exact-query-unbalance-four`, `exact-query-unbalance-five`, `exact-query-unbalance-six` and `exact-query-unbalance-seven` (11 December 2026): their `Statement`/`main` declarations and `Chain.lean` prove both the exact gap-$`d`$ statements and $`\mathrm{Col}(d)`$ for $`d=4,5,6,7`$ for every sign model. The all-gaps laws here reduce the remaining even gaps to promise problems.
+
 The case $`d=8`$ for all $`n`$ and $`k`$ (Theorem 3) is proved in an earlier note of the same authors, [Exact quantum query complexity of EXACT with gap eight, for all n and k](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/7ee92fce9b747dcb22562c5665475d63b4ad2e0e/problems/exact-query-unbalance-eight). Proved again here, with credit: the lower bound for every gap (Theorem 2; A. Ambainis, J. Iraids and D. Nagaj, arXiv:1608.02374v2, Theorem 5), their two recursive steps (Proposition 6; Lemmas 4 and 5 there), their gaps $`d\in\{2,3\}`$ at the level of the main routine (Theorem 8; Theorem 2 there), the case $`(k,l)=(1,n-1)`$ of P. Yao and Z. Ye (Theorem 7(b); arXiv:2303.10935v5, Theorem 2 with Lemma 2), and the semidefinite characterization of exact algorithms of H. Barnum, M. Saks and M. Szegedy, CCC 2003, in the form with an explicit algorithm of A. Montanaro, R. Jozsa and G. Mitchison, arXiv:1111.0475v2, Theorem 4 and Section 4.1 (Proposition 5). The general symmetric-function bounds of Ye, Huang, Li and Zheng, arXiv:2612.12924v1, are not reproved here and do not prove Conjecture 1 for $`\mathrm{EXACT}`$; the laws and finite reductions of this package are unchanged by them.
 
 ## Result
@@ -32,7 +34,7 @@ Put $`j=\max\{k,n-l\}`$ and $`m=d+2j`$; then $`\max\{n-k,l\}-1=d+j-1`$, and afte
 
 **Theorem 14 (the family $`k=2`$, $`l=n-2`$).** Two degree-two rows for $`d\ge9`$ give $`Q_E(\mathrm{EXACT}^n_{2,n-2})=n-3`$ for every $`n\ge6`$; an exact dual certificate refutes the row $`\mathrm{ESD}_1(4;a)`$ at every weight $`a\ge0`$.
 
-Of the two demands of the conjecture, the lower bound holds for every gap in the two halves of Theorem 2, and the matching algorithm is Theorem 3 at $`d=8`$; Section 5 of the note states, for the other gaps, the column statements from which the conjecture follows, each with its opening step.
+Of the two demands of the conjecture, the lower bound holds for every gap in the two halves of Theorem 2; matching algorithms are established for $`d=4,5,6,7`$ by the companion records and for $`d=8`$ by Theorem 3, while Section 5 states the column statements for the remaining even gaps.
 
 ## How the proof works
 
