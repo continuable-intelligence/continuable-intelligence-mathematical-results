@@ -3,6 +3,18 @@
 Three Lake projects, each built on its own with Lean 4 (`leanprover/lean4:v4.33.1`, pinned in `lean-toolchain`) and Mathlib
 (pinned in `lake-manifest.json`). The numbering below is that of the note.
 
+## Status and credits
+
+Conjecture 1, the statement of `ExactQueryAllGaps.Statement` for every gap `d = l - k ≥ 2`, remains open. For the general
+symmetric-function question, G. Xu, S. Xue, H. Zhang and M. Wu,
+[arXiv:2612.09507v1](https://arxiv.org/abs/2612.09507v1) (6 December 2026), and, independently and concurrently, Z. Ye,
+Y. Huang, L. Li and S. Zheng, [arXiv:2612.12924v1](https://arxiv.org/abs/2612.12924v1) (8 December 2026), prove that every
+nonconstant symmetric total Boolean function `f` on `n` bits has `Q_E(f) ≥ ⌈n/2⌉` (Corollary 3.11 and Corollary 1.2
+respectively), tight for parity, hence `D(f) ≤ 2 Q_E(f)`, answering the open question of Ambainis, Iraids and Nagaj
+(SOFSEM 2017). arXiv:2612.12924v1 explicitly cites arXiv:2612.09507v1 as independent concurrent work, so the lower bound
+is independently proved by both, with arXiv:2612.09507v1 earlier. Neither paper proves Conjecture 1 for `EXACT`, and they
+do not alter the Lean statements or proofs here.
+
 ## Build
 
 Install [Elan](https://github.com/leanprover/elan) and run, in each of the folders `ExactQueryAllGaps`, `ExactGapFamilyTwo` and
