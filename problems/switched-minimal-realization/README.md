@@ -33,7 +33,7 @@ d_k=\bigl[\dim(P_k+\mathcal U_k)-\dim(\mathcal R_k+\mathcal U_k)\bigr]+\bigl[\di
 
 **Theorem 2.** Let $`0\le\alpha_k\lt \beta_k`$ and fix $`s_0`$. A system that is a realization for all signals with $`\tau_k\in(\alpha_k,\beta_k)`$ has at least $`\overline d_k`$ states in mode $`k`$, where $`\overline d_k`$ is the dimension that the reduction of Hossain and Trenn keeps in mode $`k`$. Some system with exactly $`\overline d_k`$ states is a realization for all signals.
 
-Always $`d_k\le\overline d_k`$ and $`d_k\le n_k`$. For one switch $`d_k=\overline d_k`$ for all dwell times, so the belief of Hossain and Trenn holds there for all switching times. In their Example 19, with two switches, $`(d_0,d_1,d_2)=(1,2,1)`$ if $`\cos\tau_1\ne0`$ and $`(1,1,1)`$ if $`\cos\tau_1=0`$, while the reduction keeps $`\overline d_1=3`$; so for a fixed signal it is not minimal for any signal of that example.
+Always $`d_k\le\overline d_k`$ and $`d_k\le n_k`$. For one switch $`d_k=\overline d_k`$ for all dwell times, so the belief of Hossain and Trenn holds there for all switching times. In their Example 19, with two switches, $`(d_0,d_1,d_2)=(1,2,1)`$ if $`\cos\tau_1\ne0`$ and $`(1,1,1)`$ if $`\cos\tau_1=0`$, while the reduction keeps $`\overline d_1=3`$; so for a fixed signal it is not minimal for any signal of that example. Hossain and Trenn's paper asserts in Example 19 that "for τ1 ≠ kπ/2, our method actually produces a minimal realization"; the calculation here and the Lean declarations instead give minimal dimension $`d_1=2`$ whenever $`\cos\tau_1\ne0`$ and $`d_1=1`$ when $`\cos\tau_1=0`$, while the reduction keeps $`\overline d_1=3`$.
 
 ## How the proof works
 
