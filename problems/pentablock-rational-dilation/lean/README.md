@@ -80,6 +80,11 @@ Of the remarks of Section 5, the failure of the complete spectral set condition 
 (`not_isCompleteSpectralSet_triple` with the definition `IsCompleteSpectralSet`); the rest is listed here.
 
 ### Cited from the literature
+* This record entered the catalogue on 4 December 2026. In a later preprint, S. Pal and N. Tomar,
+  [On rational dilation on two domains associated with the μ-synthesis, arXiv:2612.14194v1](https://arxiv.org/abs/2612.14194v1)
+  (9 December 2026, Theorem 1.4 and Examples 2.2–2.4), independently establish failure of rational dilation
+  on the hexablock and the pentablock. This comparison is external to the Lean development.
+  Example 2.4 uses the pair from Example 2.2 without the factor of two on the second matrix of our triple.
 * The results quoted in the remarks of Section 5: the Euclidean-ball example of Misra, Pal and Varughese,
   with their credit to Misra and to Misra and Sastry (cited, not read); Example 6.1 and Corollary 6.10 of Meyer with
   the bound of Paulsen (cited, not read; as used by Meyer); the method of Parrott; Proposition 2.18, Theorem 4.2(3),
@@ -95,7 +100,8 @@ Of the remarks of Section 5, the failure of the complete spectral set condition 
   2.15; that by Arveson's theorem the failure of the complete spectral set condition is another form of the
   failure of rational dilation; that no implication from the tetrablock to the pentablock was found in the
   sources cited; and that the sentence after Proposition 5.11 of Pal and Tomar (arXiv:2507.14589v2) transfers a failure on the pentablock
-  to the hexablock.
+  to the hexablock. These readings concern the earlier papers. The later preprint cited above
+  gives explicit counterexamples on both domains in Section 2.
 * The remark after Definition 1.2 of Pal and Tomar identifying the polynomial joint spectrum with the Taylor
   joint spectrum (Section 4).
 

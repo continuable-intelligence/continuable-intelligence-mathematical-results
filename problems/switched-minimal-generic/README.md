@@ -16,6 +16,8 @@ with $`x_k\in\mathbb R^{n_k}`$ and zero initial value. A realization for the sig
 
 More precisely, there is a real analytic function $`f\ne0`$ on $`\mathbb R^m`$ such that the minimal dimensions are $`(g_k)`$ whenever $`f(s_1,\dots,s_m)\ne0`$, and they depend on $`\tau_1,\dots,\tau_{m-1}`$ only. The two cases exclude each other. For one switch the first case holds. For Example 19 of Hossain and Trenn the second case holds, and some signals have minimal dimensions below the generic $`(g_0,g_1,g_2)=(1,2,1)`$. So "almost all" cannot be replaced by "all" in the first assertion.
 
+The last sentence of [Example 19, p. 7](https://stephantrenn.net/wp-content/uploads/2024/02/HossTren23a.pdf#page=7) asserts minimality for $`\tau_1\ne k\pi/2`$. Yet at $`\tau_1=\pi/4`$ the fixed-signal minimum in the middle mode is two and the reduction keeps three. The [fixed-signal formula](../switched-minimal-realization/) gives a minimum of one exactly at the positive odd multiples of $`\pi/2`$, and two everywhere else. Thus the reduction fails to be minimal for every signal in this example. This also disproves the separate conjecture in §6 that it is minimal for almost all switching times.
+
 ## Why the dimensions are generic
 
 - **A formula for each signal.** By a theorem of our earlier note, which the Lean project contains, the minimal dimensions for a fixed signal are numbers $`d_k`$ built from sums, intersections, images and preimages of subspaces under the matrices $`e^{A_k\tau_k}`$, $`J_k`$, $`B_k`$, $`C_k`$, and from invariant hulls. They do not depend on $`\tau_0`$ and $`\tau_m`$.

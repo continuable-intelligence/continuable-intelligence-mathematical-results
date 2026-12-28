@@ -1,6 +1,8 @@
 # Two memory states suffice when Adam’s filler bound is public
 
-We prove a precise form, stated by us, of the memory question for the three-priority games of Bojańczyk, Casares, Manthe and Parys. Their game $`G_s`$ shows that Eve’s required memory can grow with the number of arena states. Their bound on Adam’s filler directions is determined by his state. We study a class in which the bound is a function of the visible tree node and show that Eve wins with two memory states. An explicit Borel game with one state per player shows that both memory states are needed. [Source paper, Proposition 41 and Lemma 42](https://arxiv.org/html/2611.10136v1#S5.SS3.SSS2)
+We prove a precise form, stated by us, of the memory question for the three-priority games of Bojańczyk, Casares, Manthe and Parys. Their game $`G_s`$ shows that Eve’s required memory can grow with the number of arena states. Their bound on Adam’s filler directions is determined by his state. We study a class in which the bound is a function of the visible tree node and show that Eve wins with two memory states. An explicit Borel game with one state per player shows that both memory states are needed. [Source paper, Proposition 41 and Lemma 42](https://arxiv.org/html/2611.10136v1#S5.SS3.SSS2) · [LICS 2026, LIPIcs 380, pp. 21:1–21:24, 9 July 2026](https://doi.org/10.4230/LIPIcs.LICS.2026.21)
+
+**Source versions.** Proposition 28 and Lemma 29 in the conference paper correspond to Proposition 41 and Lemma 42 in arXiv:2611.10136v1 (6 November 2026). The authors explain on p. 4 that two memory states suffice for the original family. The arXiv revision changes the transitions and the number of states. Its game $`G_s`$ has $`2s+1`$ states per tree node in place of $`2s`$. The arXiv version also corrects the topological claim in Remark 25 and the proof of Proposition 26.
 
 ## Result
 

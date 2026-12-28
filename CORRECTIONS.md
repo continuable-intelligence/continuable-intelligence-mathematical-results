@@ -4,6 +4,20 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Earlier results and precise statements
+
+The [power-domination study](problems/power-domination-reconstruction/) now cites an earlier [MathDB draft](https://mathdb.com/abs/2611.00034) of the same classification. We distinguish the labeled rigidity theorem, including the exceptional three-by-three case, from the argument using published relabeling and small cases.
+
+The [two-state game](problems/bcmp-k1-h1/) already occurs in the LICS paper. The twelve related records now distinguish that construction from the revised family used for the growing memory bound. The [family study](problems/bcmp-k7-hs-memory/) explains which positions agree in the first case.
+
+In [rational dilation on symmetrized polydiscs](problems/tridisc-tetrablock-least-size-three/), Pal and Tomar’s later four-by-four examples leave a minimum-size question in dimensions divisible by six. The [pentablock record](problems/pentablock-rational-dilation/) compares their construction with ours. We also linked the [cubic bound on tree routes](problems/exact-detours/) and distinguished the [constant for a fixed spectrum](problems/five-point-fuglede/) from a bound uniform over spectra.
+
+The records on [common support](problems/common-compact-support/), [Chebyshev centers](problems/chebyshev-center-location/) and [chromatic memory](problems/chromatic-memory-borel-games/) now link the exact Lean statements with their hypotheses. The [switching example](problems/switched-minimal-realization/) distinguishes the specific claim in Example 19 from the question about almost all switching times.
+
+We corrected version references for [small-noise recovery](problems/small-noise-recovery/), [one-variance bounds](problems/borcea-one-variance-degree-four/) and [Chowla’s cosine problem](problems/chowla-cosine-doubling/). We restored the parameter restriction in [Banerjee’s bound](problems/two-colour-rado-numbers/) and distinguished finding [an exchange sequence](problems/arborescence-packing-distances/) from finding a shortest one.
+
+We thank Daniel Ari Friedman (@docxology) for identifying these issues and proposing corrections. The formal statements and proofs are unchanged.
+
 ### Companion results and catalogue summaries
 
 The [exact query study](problems/exact-query-all-gaps/) now links the proofs for gaps four through seven. In each case the companion proof supplies the column statement used in the reduction. For the separate weight-two result, the formula for the query count requires both fixed-weight conditions in Theorem 14.

@@ -18,7 +18,9 @@ The net transport across edge cuts is two. For fixed $`k`$, the distance grows l
 
 ## Formal scope
 
-Lean works with the finite subdivided star, paths and admissible unit slides. It proves existence of a route of the displayed length and the lower bound for every route. On these stars it also checks the cut identity: length equals net transport plus twice the number of oppositely directed crossing pairs, summed over edges. Thus every shortest route has exactly $`r(k-b)`$ such pairs. The broader quadratic upper-bound question for arbitrary trees is open.
+Lean works with the finite subdivided star, paths and admissible unit slides. It proves existence of a route of the displayed length and the lower bound for every route. On these stars it also checks the cut identity: length equals net transport plus twice the number of oppositely directed crossing pairs, summed over edges. Thus every shortest route has exactly $`r(k-b)`$ such pairs.
+
+For reachable pairs on arbitrary trees, the [polynomial route theorem](../tree-path-covers/) gives a bound of $`6n^4`$ for $`k\ge2`$. The [cubic bounds](../tree-slides-not-quadratic/) give $`18n^3`$ for $`k\ge2`$ and matching cubic lower bounds for each fixed $`k\ge3`$. Thus the least exponent is three for each such $`k`$, ruling out the quadratic bound in Hoang’s Section 6. These results establish route lengths without claiming a construction algorithm or a running time.
 
 [Source question](https://arxiv.org/abs/2610.31261v1)
 

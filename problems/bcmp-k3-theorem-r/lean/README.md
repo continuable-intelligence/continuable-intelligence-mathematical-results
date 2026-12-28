@@ -73,6 +73,8 @@ Some further facts:
 
 ## Outside the Lean project
 
+**Source versions.** Proposition 28 and Lemma 29 in [LICS 2026, LIPIcs 380, pp. 21:1–21:24, 9 July 2026](https://doi.org/10.4230/LIPIcs.LICS.2026.21) correspond to Proposition 41 and Lemma 42 in [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (6 November 2026). The authors explain on p. 4 that two memory states suffice for the original family. The arXiv revision changes the transitions and the number of states. Its game `G_s` has `2s+1` states per tree node in place of `2s`. We cite Proposition 26 in the arXiv version, which corrects its proof and the topological claim in Remark 25.
+
 ### Cited from the literature
 * S. Manthe, Decidability in Borel Monadic Logic, Dissertation, Universität Bonn, 2026, quoted in the remark of Section 1: Definition
   3.4.3 (p. 67: the set `H(x)` of histories consistent with `σ_0`, the `p`-profile, item (c) the `p`-maximizing order), the proof of

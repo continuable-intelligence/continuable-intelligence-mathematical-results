@@ -16,6 +16,8 @@ for all normal $`A`$ of order $`n`$ with spectrum in $`S`$ and all $`X`$ of orde
 
 In (c) and (d) the set $`S`$ need not be finite, and in (c) the point $`p`$ may lie in $`S`$. The theorem gives a bracket for $`c_5`$, not its value. Further, $`g(0)=1`$, $`g(1)=\varphi`$, $`g(\tfrac32)=2`$, and $`g(c)\lt c+1`$ for $`c\gt 0`$. The bordering rule is attained for $`S=\{0\}`$, $`c=0`$: the least constant for the eigenvalues $`\{0,1\}`$ is $`1=g(0)`$. The hypothesis $`c\ge0`$ cannot be dropped: $`-1\in\mathcal K(\{0\},2)`$, while $`g(-1)=\tfrac{\sqrt5-1}2`$ is not in $`\mathcal K(\{0,1\},2)`$.
 
+For the single spectrum $`S=\{0,\pm1,\pm i\sqrt3\}`$, the [triangular bipyramid study](../bipyramid-fuglede/) proves that $`t=(1+\sqrt{33})/4`$ is the least constant valid across all orders. Order five already requires it. The question for $`c_5`$ is whether the same upper bound holds for every spectrum with at most five points.
+
 ## How the proof works
 
 - **A quadratic inequality.** For $`c\ge0`$, $`g=g(c)`$ satisfies $`g^2=cg+1`$, and $`y^2+(x+cy)^2\le g^2(x^2+y^2)`$ for real $`x,y`$, because $`g\,(g^2(x^2+y^2)-y^2-(x+cy)^2)=c\,(gx-y)^2`$.

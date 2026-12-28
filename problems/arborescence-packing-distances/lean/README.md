@@ -130,7 +130,7 @@ The `k` arborescences of the two sets of `G(k, q)` are indexed by `ZMod q ⊕ Fi
   accepted journal manuscript with the arXiv version.
 
 ### Scope
-* Finding a shortest sequence, or any sequence, in polynomial time is the next question, stated in "Further questions".
+* [Kobayashi, Mahara and Schwarcz](https://arxiv.org/abs/2304.13217v2) give polynomial-time constructions of exchange sequences for a fixed root (Theorem 1.1) and for unrestricted roots (Theorem 1.2). Section 9 asks whether a **shortest** sequence can be found in polynomial time.
 * Whether the largest distance `2p - ceil(p/k)` is attained within simple digraphs, and the distance in a given digraph other
   than those of Section 5, are the next question.
 * Other pairs of matroids are the next question, stated in "Further questions".

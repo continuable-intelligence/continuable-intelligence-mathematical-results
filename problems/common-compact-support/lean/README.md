@@ -20,13 +20,13 @@ precompiled Mathlib files. The entry point is `CommonMomentSupport.lean`.
 
 | Declaration in `CommonMomentSupport` | Statement |
 |---|---|
-| `uniform_even_bound_of_nonmeagre` | Local exponential bounds on a nonmeagre set imply a uniform quadratic bound. |
-| `support_subset_of_even_moment_bound` | An exponential even-moment bound implies support in the closed interval. |
-| `common_support_of_nonmeagre` | Theorem 1, in the real part of the diagonal pairing. The same family of measures has common support. |
-| `representsScalarMoments_iff_complex` | For a self-adjoint sequence the real-part equality is equivalent to the original complex equality. |
-| `exists_common_compact_interval` | The all-vector case with the original self-adjoint and complex moment hypotheses. |
-| `common_support_of_nonmeagre_complex` | The nonmeagre-set theorem directly with complex diagonal moments and self-adjointness. |
-| `all_representing_measures_supported` | The same radius covers every finite scalar representing measure of every vector. |
+| [`uniform_even_bound_of_nonmeagre`](CommonMomentSupport.lean#L25) | Local exponential bounds on a nonmeagre set imply a uniform quadratic bound. |
+| [`support_subset_of_even_moment_bound`](CommonMomentSupport.lean#L99) | An exponential even-moment bound implies support in the closed interval. |
+| [`common_support_of_nonmeagre`](CommonMomentSupport.lean#L223) | Theorem 1, in the real part of the diagonal pairing. The same family of measures has common support. |
+| [`representsScalarMoments_iff_complex`](CommonMomentSupport.lean#L243) | For a self-adjoint sequence the real-part equality is equivalent to the original complex equality. |
+| [`exists_common_compact_interval`](CommonMomentSupport.lean#L262) | The all-vector case with the original self-adjoint and complex moment hypotheses. |
+| [`common_support_of_nonmeagre_complex`](CommonMomentSupport.lean#L278) | The chosen family has a common support bound under the complex diagonal moment conditions and self-adjointness. |
+| [`all_representing_measures_supported`](CommonMomentSupport.lean#L172) | Given a representing family with compact support on a nonmeagre set, a single radius covers every finite scalar representing measure of every vector. |
 
 ## Outside the Lean project
 

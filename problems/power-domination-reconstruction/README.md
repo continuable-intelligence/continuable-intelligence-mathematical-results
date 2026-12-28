@@ -1,8 +1,10 @@
 # Reconstruction from the power-domination TAR graph
 
-Which complete bipartite graphs are determined by the graph of their power-dominating sets, with two sets adjacent when one vertex is added or removed? For positive integers $`s,t`$, the TAR graph determines $`K_{s,t}`$ among graphs without isolated vertices exactly when $`s\ne 2`$ and $`t\ne 2`$. This settles the reconstruction conjecture of Bjorkman, Bozeman, Ferrero, Flagg, Grood, Hogben, Jacob and Reinhart in *Power Domination Reconfiguration*.
+Which complete bipartite graphs are determined by the graph of their power-dominating sets, with two sets adjacent when one vertex is added or removed? For positive integers $`s,t`$, the TAR graph determines $`K_{s,t}`$ among graphs without isolated vertices exactly when $`s\ne 2`$ and $`t\ne 2`$. We give a proof of the reconstruction conjecture of Bjorkman, Bozeman, Ferrero, Flagg, Grood, Hogben, Jacob and Reinhart in *Power Domination Reconfiguration*.
 
 The formal rigidity theorem fixes a labeled bipartition $`A\sqcup B`$ with both sides of size at least three. If an isolate-free graph has the same power-dominating sets as the complete bipartite graph on these parts, it is that graph up to isomorphism. Its bipartition either agrees with the given one or exchanges one vertex across the two sides. An exchange requires $`|A|=|B|=3`$. The note combines this theorem with the published TAR relabeling theorem and small cases to obtain the full classification.
+
+**Earlier public draft.** On 4 November 2026 Myeongjin Kang submitted a draft for MathDB problem 353203. This unrefereed, AI-assisted draft states the same criterion. Its Core Theorem concerns labeled rigidity for $`s,t\ge3`$ outside $`(3,3)`$, which the draft treats separately. The manuscript, dated 3 November, identifies no human author and makes no claim of acceptance, credit or priority. Our Lean proof includes the exceptional case in the rigidity theorem. [MathDB:2611.00034v1](https://mathdb.com/abs/2611.00034)
 
 ## From failed seeds to the bipartition
 

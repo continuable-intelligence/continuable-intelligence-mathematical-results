@@ -98,6 +98,8 @@ and `W = ∅` to the binary game (`BCMPK5.pullback_class`).
 
 ## Outside the Lean project
 
+**Source versions.** Proposition 28 and Lemma 29 in [LICS 2026, LIPIcs 380, pp. 21:1–21:24, 9 July 2026](https://doi.org/10.4230/LIPIcs.LICS.2026.21) correspond to Proposition 41 and Lemma 42 in [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (6 November 2026). The authors explain on p. 4 that two memory states suffice for the original family. The arXiv revision changes the transitions and the number of states. Its game `G_s` has `2s+1` states per tree node in place of `2s`. The arXiv version also corrects the topological claim in Remark 25 and the proof of Proposition 26.
+
 ### Cited from the literature
 * Definition 18, Conjecture 19, the sentence of Section 5.3 on the simulation over the binary tree, Proposition 41 with the
   phrases on the game `G_s` and the parenthesis "(Actually, Eve can win using s + 1 memory states.)", and Lemma 42 of

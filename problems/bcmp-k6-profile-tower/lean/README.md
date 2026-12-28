@@ -105,6 +105,8 @@ Sanity facts:
 
 ## Outside the Lean project
 
+**Source versions.** Proposition 28 and Lemma 29 in [LICS 2026, LIPIcs 380, pp. 21:1–21:24, 9 July 2026](https://doi.org/10.4230/LIPIcs.LICS.2026.21) correspond to Proposition 41 and Lemma 42 in [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (6 November 2026). The authors explain on p. 4 that two memory states suffice for the original family. The arXiv revision changes the transitions and the number of states. Its game `G_s` has `2s+1` states per tree node in place of `2s`. We cite Remark 25 in the arXiv version, which corrects the topological claim and the proof of Proposition 26.
+
 ### Cited from the literature
 * Definition 18 (p. 14), Conjecture 19 (p. 15) and two sentences of Section 5.2.1 (p. 17) of arXiv:2611.10136v1, quoted in
   Section 1 of the note. Definitions 1, 10 and 18 are formalised in `BCMPK6/Games.lean`, Conjecture 19 is stated there as

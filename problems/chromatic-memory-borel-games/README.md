@@ -16,7 +16,13 @@ Every finite nonempty graph occurs as $`G_R`$ with at most two compatible symbol
 
 Lean checks the coding threshold, the all-history counterstrategy, the bitwise equivalence, measurability of the specified reports, and the positional strategy for our arena with the full address visible. The one-round coding criterion is classical and the note identifies it with Witsenhausen’s characteristic graph. Realizing a graph takes one two-symbol observation per edge, with singleton observations available for isolated symbols. The chromatic number measures the exact memory cost of the specified masking rule.
 
-[Exact chromatic threshold for legal bitwise controllers in Lean](lean/BorelVisibility/Bitwise.lean#L873) · [Full-address positional strategy](lean/BorelVisibility.lean#L650)
+On the completed tree, `completedFullAddressBit` specifies a legal move at every address. With a nonempty symbol alphabet and a compatible observation for each symbol, every path from the root following this policy at Eve’s echo moves satisfies the winning condition. The separate path result `full_address_positional_win` assumes a legal path whose echo bits follow `positionalBit`.
+
+[Exact chromatic threshold for bitwise controllers legal on their own paths](lean/BorelVisibility/Bitwise.lean#L873 "BorelVisibility.winning_bitController_onItsPaths_iff_chromatic_le")
+
+[Full-address positional policy on the completed tree](lean/BorelVisibility/Bitwise.lean#L1133 "BorelVisibility.completedFullAddressBit") · [Legality at every address](lean/BorelVisibility/Bitwise.lean#L1144 "BorelVisibility.completedFullAddressBit_legal") · [Winning condition on every root path following the policy](lean/BorelVisibility/Bitwise.lean#L1155 "BorelVisibility.completedFullAddressBit_wins")
+
+[Conditional result for a legal path following positionalBit](lean/BorelVisibility.lean#L650 "BorelVisibility.full_address_positional_win")
 
 [Guide](GUIDE.pdf) · [Research note](chromatic-memory-borel-games.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)
 

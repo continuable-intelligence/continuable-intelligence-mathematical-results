@@ -115,6 +115,10 @@ of branching `2s`. The memory bound as a function of the number of states is the
 
 ## Outside the Lean project
 
+**Source versions.** Proposition 28 and Lemma 29 in [LICS 2026, LIPIcs 380, pp. 21:1–21:24, 9 July 2026](https://doi.org/10.4230/LIPIcs.LICS.2026.21) correspond to Proposition 41 and Lemma 42 in [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (6 November 2026). The authors explain on p. 4 that two memory states suffice for the original family. The arXiv revision changes the transitions and the number of states. Its game `G_s` has `2s+1` states per tree node in place of `2s`. The arXiv version also corrects the topological claim in Remark 25 and the proof of Proposition 26.
+
+At `s=1` the game in `HsMemory` agrees with the [two-state game `H_1`](../../bcmp-k1-h1/) on reachable positions. Every request enters `p` along `c_1`, so the extra move from `p` on other histories never occurs. Eve needs exactly two memory states, as in the first case of the conference construction.
+
 ### Cited from the literature
 * Definition 1 (p. 3), Definition 18 (p. 14), Conjecture 19 and Remark 20 (p. 15), the sentences of Section 5.3 on games with a finite
   set of child directions and their simulation over the binary tree (pp. 27-28), Proposition 41 with the formal definition of `G_s`

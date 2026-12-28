@@ -35,6 +35,8 @@ d_k=\bigl[\dim(P_k+\mathcal U_k)-\dim(\mathcal R_k+\mathcal U_k)\bigr]+\bigl[\di
 
 Always $`d_k\le\overline d_k`$ and $`d_k\le n_k`$. For one switch $`d_k=\overline d_k`$ for all dwell times, so the belief of Hossain and Trenn holds there for all switching times. In their Example 19, with two switches, $`(d_0,d_1,d_2)=(1,2,1)`$ if $`\cos\tau_1\ne0`$ and $`(1,1,1)`$ if $`\cos\tau_1=0`$, while the reduction keeps $`\overline d_1=3`$; so for a fixed signal it is not minimal for any signal of that example.
 
+In [Example 19, p. 7](https://stephantrenn.net/wp-content/uploads/2024/02/HossTren23a.pdf#page=7), Hossain and Trenn state that their reduction is minimal for $`\tau_1\ne k\pi/2`$. Under their fixed-signal Definition 1, $`\tau_1=\pi/4`$ already contradicts this claim. The middle mode needs only two states. In fact, its minimum drops to one precisely at $`\tau_1=(2j+1)\pi/2`$ for integers $`j\ge0`$, and the reduction always keeps three. The [direct calculation](../fixed-signal-realization/) gives the full reduced profile $`(1,3,1)`$ from equations (11)–(12), since the final unobservable space is the plane $`\ker C_2`$. Failure at every fixed signal also refutes the separate conjecture in §6 about almost all switching times. Theorem 2 concerns a single realization required to work throughout an open box.
+
 ## How the proof works
 
 - **Difference system.** Two realizations of each other give a system with state $`(x,\hat x)`$ and output $`C_kx-\hat C_k\hat x`$ that is zero for every input. For such a system, $`\mathcal R_k\subseteq\mathcal U_k\cap\mathcal N'_k`$, $`\mathcal M_k\subseteq\mathcal N'_k`$ and $`Z_k\subseteq\mathcal N_k`$. Its reachable and unobservable spaces project onto those of the two factors.

@@ -46,6 +46,10 @@ All declarations are in the namespace `PowerDominationRigidity`.
 
 ## Outside the Lean project
 
+### Earlier statement of the criterion
+
+[MathDB:2611.00034v1](https://mathdb.com/abs/2611.00034) (problem 353203, submitted by Myeongjin Kang on 4 November 2026) gives the same classification. Its Core Theorem excludes `(3,3)` and the draft handles that case separately. Here the labeled theorem includes `(3,3)`. This comparison concerns the two statements. The external proof files are outside this project.
+
 ### Cited from the literature
 - The robust TAR relabeling theorem of Curtis, Flagg and Hogben, Theorem 2.23 and Section 3.2, extending the isomorphism results of Bong et al. (proof of Corollary 3).
 - Bjorkman et al., Theorem 3.16 and Corollary 3.22, for `K_{1,t}` with `t ≥ 3` and `K_{2,t}` with `t ≥ 2`, and Corollary 3.3: TAR isomorphism determines the order (proof of Corollary 3).
