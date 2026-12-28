@@ -37,6 +37,10 @@ affected Lean project locally before submitting a change that touches it. The
 workflow in `.github/workflows/lean.yml` builds new and changed Lean projects on
 pull requests and pushes to `main`. It reuses checks for matching verified projects.
 
+If you change a heartbeat limit or disable a linter, explain the reason near the
+command and update the [module index](LEAN_BUILD.md#module-index). Prefer an
+exception scoped to one command with `in`.
+
 ## Review and verification
 
 Read the proposed mathematical statement against the linked declaration.
