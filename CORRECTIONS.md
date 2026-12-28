@@ -4,6 +4,16 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Threshold functions, ternary forms and densities of additive sets
+
+For [weighted thresholds](problems/threshold-entropy-product-measures/), we now cite Ali Uyar’s later preprint, which reports a constant of 35/4 for the entropy inequality. Our Lean proof gives 1300.
+
+Keito Takeyama previously determined the ten strict inclusions in Example 3.2 for ternary forms of degree ten. The [filtration study](problems/ternary-cone-filtrations/) now separates this case from the general theorem on degrees and monomial orders.
+
+For infinite B₃ sets, Aleksei Voskresenskii’s later preprint reports a lower limit strictly below 53/46. The [density study](problems/b3-lower-limit/) compares this with our bound. The [block inequality study](problems/b3-liminf-limsup-block-law/) explains how the same preprint relates the lower and upper limits for every odd order at least three.
+
+We thank Daniel Ari Friedman (@docxology) for these references. The cited estimates are identified separately from the results proved in the accompanying Lean projects.
+
 ### Last gradients, dilation bounds, similarity and quantum resets
 
 The [gradient study](problems/inexact-gradient-worst-case/) asks about the last gradient after several steps. An anonymous [manuscript](https://doi.org/10.5281/zenodo.25459820) studies the smallest gradient norm along the trajectory. We added a two-step example in the [formalization notes](problems/inexact-gradient-worst-case/lean/README.md) showing how those scores can differ. The one-step theorem is unchanged.

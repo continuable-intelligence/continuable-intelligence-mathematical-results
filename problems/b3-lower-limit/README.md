@@ -2,6 +2,8 @@
 
 We prove a precise form, stated by us, of an upper bound related to Erdős Problem 41: for every set $`A`$ of natural numbers whose sums of three elements are distinct, the lower limit $`\ell`$ of $`|A\cap[1,N]|/N^{1/3}`$ satisfies $`\ell^3(T^2+\frac12)\le2`$ with $`T=\int_0^1(1-s^3)^{1/3}\,ds`$, and in particular $`\ell\le59/50`$. [Erdős Problem 41](https://www.erdosproblems.com/41) asks whether $`\ell=0`$ for every infinite such set, and it is recorded there as open. Our theorem bounds $`\ell`$ from above by a positive constant and does not decide whether $`\ell=0`$. L. Parobek (November 2026) proved $`\ell\le1.199856`$ by another method; the constant $`(2/(T^2+\frac12))^{1/3}\approx1.1603`$ here is smaller.
 
+**Later literature.** This note appeared on 4 December 2026. On 21 December 2026, Aleksei Voskresenskii posted “Upper Bounds, Coupling Laws, and First-Moment Barriers for Lower Densities of Infinite $`B_{2k+1}`$ Sets and Sidon Sequences (Erdős Problems 41 and 1191)”, Zenodo, DOI [10.5281/zenodo.25465347](https://doi.org/10.5281/zenodo.25465347). Theorem 2 reports the sharper bound $`\ell(A)\lt53/46\approx1.152174`$ for every infinite $`B_3`$ set. For a finite set the lower limit is zero. Theorem 1 gives a quantitative relation between the lower and upper limits of $`A(N)/N^{1/h}`$ for every infinite $`B_h`$ set with odd $`h\ge3`$. We cite this unrefereed preprint as external literature. We have not independently verified its proofs or rebuilt the reported Lean 4 development (mathlib v4.37.0).
+
 ## Result
 
 A set $`A\subset\mathbb N`$ is a $`B_3`$ set if $`a+b+c=d+e+f`$ with elements of $`A`$ implies that the multisets $`\{a,b,c\}`$ and $`\{d,e,f\}`$ are equal. Let $`A(N)=|A\cap[1,N]|`$ and
@@ -16,7 +18,7 @@ The lower limit is finite, since $`A(N)^3\le27(3N+1)`$.
 
 **Theorem 2.** For every $`B_3`$ set $`A`$, $`\ell(A)\le59/50`$.
 
-Theorem 2 follows from Theorem 1 and $`T\ge107/125`$. Equivalently, $`A(N)<\frac{59}{50}N^{1/3}`$ for infinitely many $`N`$; and if $`A(N)\ge cN^{1/3}`$ for all large $`N`$, then $`c^3(T^2+\frac12)\le2`$. The number $`T`$ is the area under the curve $`s^3+t^3=1`$ in the unit square.
+Theorem 2 follows from Theorem 1 and $`T\ge107/125`$. The proof also yields $`A(N)<\frac{59}{50}N^{1/3}`$ for infinitely many $`N`$; and if $`A(N)\ge cN^{1/3}`$ for all large $`N`$, then $`c^3(T^2+\frac12)\le2`$. The number $`T`$ is the area under the curve $`s^3+t^3=1`$ in the unit square.
 
 ## How the bound arises
 
@@ -29,7 +31,7 @@ Numerically $`T\approx0.8833`$; the bound $`T\ge107/125=0.856`$ used for Theorem
 
 ## Formal verification
 
-Lean proves both theorems for every $`B_3`$ set, finite or infinite, with the definitions of the formal statement of the problem in formal-conjectures: the sum of a multiset of three elements determines the multiset, and the lower limit is the `liminf` of $`|A\cap[1,N]|/N^{1/3}`$ along the natural numbers, with $`T`$ written as an interval integral. It also proves the counting bound, the two lower bounds, the area estimates, the finiteness of the lower limit and the forms without the lower limit. Problem 41 and its record, Parobek's bounds and O'Bryant's sentence on odd $`h`$ are cited and lie outside Lean, as does the bound $`1.5155`$, our computation from the constants of White and of Rechnitzer.
+Lean proves both theorems for every $`B_3`$ set, finite or infinite, with the definitions of the formal statement of the problem in formal-conjectures: the sum of a multiset of three elements determines the multiset, and the lower limit is the `liminf` of $`|A\cap[1,N]|/N^{1/3}`$ along the natural numbers, with $`T`$ written as an interval integral. It also proves the counting bound, the two lower bounds, the area estimates, the finiteness of the lower limit and the forms without the lower limit. Problem 41 and its record, Parobek's bounds, Voskresenskii's estimates and O'Bryant's sentence on odd $`h`$ are cited and lie outside Lean, as does the bound $`1.5155`$, our computation from the constants of White and of Rechnitzer.
 
 [The bound ℓ³(T² + 1/2) ≤ 2](lean/BThreeLowerLimit/Main.lean#L253 "BThreeLowerLimit.main") · [The bound ℓ ≤ 59/50](lean/BThreeLowerLimit/Main.lean#L289 "BThreeLowerLimit.main_numeric") · [Few sums in windows for a B3 set](lean/BThreeLowerLimit/Counting.lean#L254 "BThreeLowerLimit.moments_upper") · [The lower sum of the area](lean/BThreeLowerLimit/Profile.lean#L14 "BThreeLowerLimit.area_le")
 
