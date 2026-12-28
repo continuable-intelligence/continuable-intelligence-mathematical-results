@@ -4,6 +4,10 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 28 December 2026
 
+### Reuse and permissions
+
+We added a rights notice for the Lean code, papers, guides, illustrations and catalogue. It explains how to request permission and preserves existing licences and third-party rights. Thank you to Daniel Ari Friedman for raising the question.
+
 ### Foguel–Hankel estimates
 
 In the [Foguel–Hankel paper](problems/foguel-hankel-car-bound/foguel-hankel-car-bound.pdf#page=6) we now derive a sharper estimate from [Éric Ricard’s thesis, pp. 70–72](https://www.imj-prg.fr/theses/pdf/eric_ricard.pdf#page=70). With our normalization, his weighted matrix estimate gives $`B`$. We explain the extension to contractive families and the resulting similarity bound $`B+\sqrt{1+B^2}`$. This argument appears in a separate remark. The existing Lean theorem still proves $`2B+\sqrt{1+4B^2}`$. We have updated the guide and the list of further questions. We thank Daniel Ari Friedman for pointing us to Ricard’s earlier estimate.
