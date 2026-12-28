@@ -233,8 +233,8 @@ end Decomp
 
 open Decomp
 
-/-- The hypotheses of `main` hold jointly (the identity matrix), in the telescope form the gate
-reads; the same object as `statement_witness`. -/
+/-- The identity matrix satisfies all hypotheses of `main`.
+This is the example used in `statement_witness`. -/
 theorem main_witness : ∃ M : Matrix (Fin 6) (Fin 6) ℝ,
     ∃ (_ : ∃ v : Fin 6 → ℝ, M = Matrix.circulant v) (_ : M ∈ copositive 6) (_ : ∀ i, M i i = 1),
       True :=
@@ -246,6 +246,9 @@ theorem main : Statement := by
   rintro M ⟨v, rfl⟩ hM hd
   have he := eq_family v hM.1 hd
   rw [he] at hM ⊢
-  exact ⟨2, circ6_mem_parrilo_two _ _ _ hM⟩
+  exact circ6_mem_parrilo_two _ _ _ hM
+
+/-- The existential form of Laurent-Vargas Question 5.1 for circulant matrices. -/
+theorem main_exists : ExistenceStatement := fun M hc hM hd => ⟨2, main M hc hM hd⟩
 
 end CirculantCopositiveSix

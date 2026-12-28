@@ -23,9 +23,9 @@ Parrilo's cone `K_n^(r)` is the set of real symmetric `n × n` matrices `M` such
 cyclic distance two (the order `0, 2, 4, 1, 3` gives the usual form with `-1` next to the
 diagonal). `borderedHorn b` is the 6 × 6 matrix `[[H, b], [bᵀ, 1]]`; its diagonal is all ones.
 
-`Statement` is the affirmative answer to Question 5.1 for the matrices of the question whose leading
-5 × 5 principal submatrix is the Horn matrix; the last row and column `(b, 1)` are free. The
-restriction to this family is ours; the rest of the quantifier prefix is the source's.
+`Statement` gives the uniform level `r = 1` for copositive matrices with leading Horn block
+and last row and column `(b, 1)`. `ExistenceStatement` is the corresponding restriction of
+the affirmative answer to Question 5.1.
 -/
 
 set_option autoImplicit false
@@ -66,9 +66,14 @@ def borderedHorn (b : Fin 5 → ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
        1,  -1,  -1,   1,   1, b 4;
      b 0, b 1, b 2, b 3, b 4,   1]
 
+/-- Every copositive bordered Horn matrix `[[H, b], [bᵀ, 1]]` lies in `K_6^{(1)}`.
+The level is independent of `b`. -/
+def Statement : Prop :=
+  ∀ b : Fin 5 → ℝ, borderedHorn b ∈ copositive 6 → borderedHorn b ∈ parrilo 6 1
+
 /-- Question 5.1 of arXiv:2205.05381v1, affirmative form, for the bordered Horn matrices: every
 `M = [[H, b], [bᵀ, 1]] ∈ COP_6` lies in `K_6^{(r)}` for some `r`. -/
-def Statement : Prop :=
+def ExistenceStatement : Prop :=
   ∀ b : Fin 5 → ℝ, borderedHorn b ∈ copositive 6 → ∃ r : ℕ, borderedHorn b ∈ parrilo 6 r
 
 end BorderedHornSix

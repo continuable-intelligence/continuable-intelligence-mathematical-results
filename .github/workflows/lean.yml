@@ -180,6 +180,20 @@ jobs:
                   except (subprocess.SubprocessError, KeyError, ValueError, TypeError):
                       print("Could not recover further groups. Unverified projects remain in the plan.")
 
+              # Begin PR build lookup
+              try:
+                  evidence = json.loads(subprocess.check_output(
+                      ["python3", "-I", "-B", "scripts/lean_receipts.py"], text=True, timeout=180))
+                  current_inputs = dict(inventory("HEAD"))
+                  for sha, run, attempt, jobs in evidence:
+                      for project, inputs in inventory(sha):
+                          job = jobs.get(str(project))
+                          if job and inputs == current_inputs.get(project) and inputs not in verified:
+                              print(f"Built at {sha} in run {run}, attempt {attempt}, job {job}: {project}")
+                              verified[inputs] = project
+              except (subprocess.SubprocessError, KeyError, ValueError, TypeError):
+                  print("Incomplete pull request history. Keep projects without evidence in the build.")
+              # End PR build lookup
           # One entry per Lake root, including both copies of ExactUnbalanceEight.
           # Reserve swap once per group. Where possible, wait for cache cleanup
           # before measuring the disk space available for the largest certificates.

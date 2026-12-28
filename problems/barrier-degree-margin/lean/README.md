@@ -64,9 +64,19 @@ linear barrier works at every margin), and the witnesses.
   and Zamani, the exponential barriers of Kong, He, Song, Hung and Gu (Theorem 1), and the estimates of Coman and Poletsky
   (Theorem 1.1, Corollary 1.3).
 
-### Reading of the source
-* The comparisons in the remark of Section 1: no source found that asks for a lower bound of the degree in terms of the margin;
-  the mechanism of Theorem 2 is that of Ahmadi and Parrilo; the estimate of Coman and Poletsky is the analogue for the complex disc
+* Zhao, Zhao and Gan, [arXiv:2612.07542v1](https://arxiv.org/abs/2612.07542v1) (4 December 2026),
+  Theorem 1. With fixed structural bounds, safety under additive disturbances of radius `ε` gives
+  polynomial barriers of degree `O(1/ε)` at radius `ε/2`. Their examples attain that order in the worst
+  case in discrete and continuous time. Proposition 6 treats planar discrete-time contracting rotations.
+* The same authors, [arXiv:2612.03890v1](https://arxiv.org/abs/2612.03890v1) (2 December 2026),
+  Theorem 2. For fixed overshoot greater than one, the worst-case minimum degree of strict polynomial
+  Lyapunov functions on a ball is exponential in the Lipschitz-to-decay ratio in two specified regimes
+  of dimension and field degree.
+
+### Comparison with the literature
+* In our formulation of 11 December 2026, `δ` changes `unsafeArc` while the continuous-time field stays
+  fixed. There is no additive disturbance. The lower bound uses only the signs in `Separates`.
+* The mechanism of Theorem 2 is that of Ahmadi and Parrilo. The estimate of Coman and Poletsky is the analogue for the complex disc
   of the estimate behind Proposition 6.
 
 ### Scope
@@ -75,5 +85,5 @@ linear barrier works at every margin), and the witnesses.
   set are the next questions, stated in "Further questions".
 
 ### Argued in the note
-* That for irrational `lam` the number `lam` and the arc `U_δ` are not rational or semialgebraic data (last sentence of the remark
-  of Section 1).
+* For irrational `lam` the coefficient `lam` is not rational and the unsafe arc `U_δ` is not
+  semialgebraic. The comparison after the proofs explains the latter point outside Lean.

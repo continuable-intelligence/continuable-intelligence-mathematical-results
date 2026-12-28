@@ -1,6 +1,10 @@
 # Gaps and distribution of dense Golomb rulers
 
-We prove Conjecture 4.1 of Carter, O'Bryant and Tao on the largest gap and the uniform distribution of dense Golomb rulers exactly as they posed it in the form of their Theorems 2.4 and 2.5, for each fixed strong WT-triple, with the constants $`\sqrt8`$ of those theorems replaced by $`2`$. Their paper [On the diameter and distribution of Sidon sets, Conjecture 4.1](https://arxiv.org/abs/2610.36207v1) proves the bounds with $`\sqrt{8\beta(\alpha+\upsilon)}`$ and $`\sqrt{8\alpha\beta}`$ and suspects that a variant of the argument saves the factor $`\sqrt2`$. The constants $`C`$ below depend on the triple; uniformity in the triple is the next question.
+How large can a gap be in a dense Golomb ruler, and how far can a mark lie from the position predicted by even spacing? Carter, O'Bryant and Tao ask in [Conjecture 4.1](https://arxiv.org/abs/2610.36207v2) whether one can replace $`\sqrt8`$ by $`2`$ in the leading coefficients of Theorems 2.4 and 2.5. For positions this change occurs inside an outer square root.
+
+I. O. Bado obtained the largest-gap bound with additive error $`2`$ and the conjectured positional coefficient for each fixed strong WT-triple, as reported in §1.2 of P. Cintioli's [On the Distribution of Dense Golomb Rulers](https://arxiv.org/abs/2612.00687v1). Cintioli proved the uniform form in Corollary 1.7. His first version appeared on 1 December 2026, before this record was published on 4 December 2026. The [third version](https://arxiv.org/abs/2612.00687v3) is dated 16 December 2026. For fixed $`\gamma,b`$, the same positional error constant and threshold work for every strong WT-triple and every $`0<\delta\le 1/2`$.
+
+We give an independent proof in Lean for each fixed strong WT-triple. Our statements allow the constants to depend on the triple. They apply without a size threshold.
 
 ## Result
 
@@ -20,19 +24,21 @@ For an integer $`\gamma\ge1`$, a finite set $`A`$ of integers is a $`\gamma`$-Go
 
 where the last root is $`0`$ if $`b>2\sqrt{\alpha\beta}`$.
 
-The error in Theorem 1 is $`O(1)`$ rather than $`O(k)`$, and no lower bound on $`k`$ is assumed. For Sidon sets and the triple $`(1,1,1)`$ (with $`w=1_{[0,1]}`$, $`t=1_{[-1,2]}`$) the gaps are at most $`(2\sqrt2-b)k^{3/2}+O(1)`$.
+Conjecture 4.1 allows a gap error of $`O_{\gamma,b}(k)`$. The original Theorem 2.5 has additive error $`2`$ above a threshold with the larger leading coefficient. Here the error in Theorem 1 is constant for every size. For Sidon sets and the triple $`(1,1,1)`$ (with $`w=1_{[0,1]}`$, $`t=1_{[-1,2]}`$) the gaps are at most $`(2\sqrt2-b)k^{3/2}+O(1)`$.
 
 ## How the proof works
 
-- **One Cauchy–Schwarz inequality.** For a width $`h`$, cut a random window $`w`$ into cells $`c_d(z)=\int_{dh}^{(d+1)h}w(x-z)\,dx`$. A $`\gamma`$-Golomb ruler has $`\int(\sum_{a\in A}c_a)^2\le(k-\gamma)h^2\|w\|_2^2+\gamma h`$, because each nonzero difference occurs at most $`\gamma`$ times. If a random table $`T`$ has $`\mathbb E[(w*T)(x)]\ge m(a)`$ on the cell of each $`a`$, Cauchy–Schwarz gives $`h(\sum m(a))^2\le((k-\gamma)h\beta+\gamma)\,\mathbb E\|T\|_2^2`$.
-- **A table for two intervals.** If the ruler lies in $`[0,N_1)\cup[N_2,N)`$, take a table for each interval and their maximum; its square is at most the sum of the squares, so the cost is the total length plus one excess $`\alpha+\upsilon`$. Applied with the largest gap as the hole between the two intervals and $`h=\gamma\mu/(\beta k^{3/2})`$, $`\mu=\sqrt{\beta(\alpha+\upsilon)}`$, this gives Theorem 1.
+- **One Cauchy–Schwarz inequality.** For $`k\ge\gamma`$ and width $`h>0`$, cut a random window $`w`$ into cells $`c_d(z)=\int_{dh}^{(d+1)h}w(x-z)\,dx`$. A $`\gamma`$-Golomb ruler has $`\int(\sum_{a\in A}c_a)^2\le(k-\gamma)h^2\|w\|_2^2+\gamma h`$, because each nonzero difference occurs at most $`\gamma`$ times. If a nonnegative random table $`T`$ and nonnegative weights $`m(a)`$ satisfy $`\mathbb E[(w*T)(x)]\ge m(a)`$ on the cell of each $`a`$, Cauchy–Schwarz gives $`h(\sum m(a))^2\le((k-\gamma)h\beta+\gamma)\,\mathbb E\|T\|_2^2`$.
+- **A table for two intervals.** Split the ruler at a largest gap into intervals $`[0,N_1)`$ and $`[N_2,N)`$ after translating the first mark to zero. The square of the maximum of the two tables is at most the sum of their squares. The excess cost is at most $`\alpha+\upsilon`$ if at least one interval has length at least $`\sigma/h`$. Use $`\mu=\sqrt{\beta(\alpha+\upsilon)}`$ and $`h=\gamma\mu/(\beta k^{3/2})`$. If both intervals are shorter, the estimate with excess $`2\upsilon`$ bounds $`k`$. This case and $`k<\gamma`$ are covered by the additive constant.
 - **A lifted table for the distribution.** Raising the table by a factor $`1+\theta`$ to the left of $`a_\ell`$ weights the first $`\ell`$ elements more; optimizing $`\theta`$ bounds the deficit $`\frac{\ell}{k}a_k-a_\ell`$, and the same for the reflected ruler $`a_k-A`$ bounds the excess: Theorem 2.
 
 The whole proof applies the Cauchy–Schwarz inequality once, with one random table for the union of two intervals.
 
 ## Formal verification
 
-Lean proves both theorems as stated, with the random pair of a strong WT-triple given by jointly measurable functions on an arbitrary probability space (a finite list with probabilities, as in the source, is a special case), the integrals as lower Lebesgue integrals and the elements of the ruler indexed from $`0`$. It also proves every lemma: the cells and the basic inequality, the tables, the lifted table, the cut and two-interval inequalities and the deficit bound, and that $`(1,1,1)`$ is a strong WT-triple. Outside Lean, cited from the literature: the constants of the source, its best triple with $`2\sqrt{\alpha\beta}<1.88607`$ and its diameter bound, and Cilleruelo's and Riblet's earlier bounds for Sidon sets. Cited, not read: Cilleruelo's Corollary 6 and the uniform distribution result of Erdős and Freud, as reported by Carter, O'Bryant and Tao. Reading of the source: that the theorems are Conjecture 4.1 for a fixed triple, in the form of Theorems 2.4 and 2.5. Argued in the note: that for $`b\ge1.88607`$ the hypothesis fails for large $`k`$, by the diameter bound of the source with its best triple, and the gap bound for Sidon sets with error $`O(k)`$ from Riblet's work.
+Lean proves Theorems 1 and 2 and Lemmas 3–9. The proofs use jointly measurable random functions on a probability space and lower Lebesgue integrals. Finite random pairs are a special case. Lean indexes the marks from $`0`$ and also verifies the strong WT-triple $`(1,1,1)`$.
+
+The comparisons with Bado (2026, cited through Cintioli, §1.2, reference 1) and Cintioli ([arXiv:2612.00687v1](https://arxiv.org/abs/2612.00687v1), Corollary 1.7) are outside Lean. Carter, O'Bryant and Tao give a triple with $`2\sqrt{\alpha\beta}<1.88607`$ and a diameter bound. The note explains why these exclude large rulers under our diameter hypothesis for $`b\ge1.88607`$ and derives the Sidon gap estimate with error $`O(k)`$ from Riblet's work. It cites Cilleruelo's earlier bounds and reports his Corollary 6 and the distribution result of Erdős and Freud through Carter, O'Bryant and Tao.
 
 [The largest gap](lean/GolombRuler/Main.lean#L398 "GolombRuler.main_gap") · [Uniform distribution](lean/GolombRuler/Main.lean#L361 "GolombRuler.main_distribution") · [The basic inequality](lean/GolombRuler/Kernel.lean#L245 "GolombRuler.basic") · [Two intervals, one table](lean/GolombRuler/Finite.lean#L67 "GolombRuler.two_tables")
 

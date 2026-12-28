@@ -20,6 +20,8 @@ For example, in $`H_5`$ take all-right coordinates $`(1,2,4)`$ and all-left coor
 
 Lean proves the distance characterization, the existence of a shortest lifted route and the worked example. It also verifies examples on $`H_{2k}`$ with a target at distance $`k`$ and at least $`2^k-1`$ configurations strictly closer. The operation count after sorting is the written algorithm analysis.
 
+**Shared Lean code.** The weighted walk definitions and lemmas at the start of `TokenSlidingDistances/Model` also appear in `WalkModel` in the [arborescence](../arborescence-exchange-distances/), [vertex-cover kernel](../vertex-cover-reconfiguration-kernel/) and [binary-tree minor](../binary-tree-minors-in-bipartite-doubles/) projects. The shared block describes walks and their exact cost.
+
 [Shortest interval walk for the given half-graph endpoints](lean/TokenSlidingDistances/Shortest/CompleteHalfGraphShortest.lean#L31) · [Nine-slide example](lean/TokenSlidingDistances/ExampleH5.lean#L134)
 
 [Guide](GUIDE.pdf) · [Research note](token-sliding-distances.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)

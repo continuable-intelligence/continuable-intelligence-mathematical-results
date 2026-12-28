@@ -18,6 +18,8 @@ This answers the contractive Hilbert-space case of van Neerven and Veraar’s qu
 
 Lean proves both factorizations and constructs the example excluding exact reflexive factorization. The exact path construction takes $`J(s)x`$ to the path $`r\mapsto T(\max(r,s),s)x`$ and uses evaluation at $`t`$ for $`Q(t)`$; it only needs the identity diagonal, continuity and contractivity. The obstruction uses translated vectors of fixed norm on $`L^2(\mathbb R)`$ that converge weakly to zero. Reflexivity of a putative exact intermediate space and continuity of its outputs would force them to converge in norm.
 
+**Shared Lean code.** This proof shares `FiniteKernel`, `ChronologicalGram` and `Counterexample/Projection` with the [unitary dilation criterion](../unitary-evolution-dilations/) under renamed Lean namespaces. The unitary project extends the common code in `KernelFeatures` and in three further counterexample modules.
+
 [Source question](https://doi.org/10.1098/rsta.2019.0622)
 
 ## Files and verification

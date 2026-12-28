@@ -1,6 +1,6 @@
 # A continuous path of passive projections with divergent products
 
-R. Dahya asked whether products with time-dependent passive monitoring converge along self-similar systems of partitions (arXiv:2501.16314v6, §7.4, Problem 7.5). The directed set of finite partitions, ordered by refinement, admits a counterexample already for identity evolution on $`\mathbb C^2`$. [Source paper](https://arxiv.org/abs/2501.16314v6)
+R. Dahya asked whether products with time-dependent passive monitoring converge along self-similar systems of partitions ([arXiv:2501.16314v6](https://arxiv.org/abs/2501.16314v6), §7.4, Problem 7.5). The directed set of finite partitions, ordered by refinement, admits a counterexample already for identity evolution on $`\mathbb C^2`$. [Source paper](https://arxiv.org/abs/2501.16314v6)
 
 Set $`\theta(0)=0`$ and $`\theta(t)=t^{1/4}\cos(\pi/t)`$ for $`0\lt t\le1`$. Project orthogonally onto $`u_t=(\cos\theta(t),\sin\theta(t))`$. These rank-one projections are norm-continuous and passive for identity evolution. For any partition, the chronological product sends $`u_0`$ to $`u_1`$ times the product of the cosines of successive angle increments.
 

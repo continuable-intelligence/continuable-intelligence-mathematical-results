@@ -51,7 +51,7 @@ and its consequence for the original sphere.
 
 ### Reading of the source
 
-- The dual description in Section 3.2 of Goel, Hess, and Kuhlmann (arXiv:2411.06468) asks for an explicit moment interpretation of the cones C_i^∨ (first paragraph).
+- The dual description in Section 3.2 of Goel, Hess, and Kuhlmann ([arXiv:2411.06468](https://arxiv.org/abs/2411.06468)) asks for an explicit moment interpretation of the cones C_i^∨ (first paragraph).
 - The prefix condition is the first-seven-coordinate condition in the definition of V_i in that paper, and C_4 = G(P) (Section 1.1 and Section 1.2, first paragraph).
 - The four homogenized chart equations are the quadratic forms q_i = Z_0 Z_{n+i} − Z_{s_i} Z_{t_i}, i = 1, …, 4, whose dehomogenizations q_i(1, Z_1, …, Z_k) define the affine charts K_i of Goel, Hess, and Kuhlmann (Adv. Geom. 2024); for ternary sextics they are Z_0Z_3 − Z_1², Z_0Z_4 − Z_1Z_2, Z_0Z_5 − Z_2² and Z_0Z_6 − Z_1Z_3 (paragraph after Theorem 1).
 - The relation p_3 p_5 = p_4^2 already appears in the level-three description of Goel, Hess, and Kuhlmann (Adv. Geom. 2024), Section 3 (paragraph after Theorem 1).

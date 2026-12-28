@@ -1,8 +1,8 @@
 # bcmp-k10-reset-uniformisation
 
-`BCMPK10.Statement`: reset at top-priority edges. For finite types of directions `D` and states `Q`, every `k : ℕ`, every prioritized game `G` with `k + 1` priorities on a tree-like arena (Definition 18 of arXiv:2611.10136v1, with any sets `W i`), every player `pl`, every memory type `M` and every strategy with memory `S` of `pl` (Section 4.1 of arXiv:2611.10136v1) that wins `G`, there is a map `μ` from positions to memory states such that `resetAt S μ` wins `G`. The strategy `resetAt S μ` has the same memory type, initial memory state and choice as `S`; after an edge `e` of top priority its memory is `μ (target e)`, after any other edge it is updated as in `S`. The statement is ours.
+`BCMPK10.Statement`: reset at top-priority edges. For finite types of directions `D` and states `Q`, every `k : ℕ`, every prioritized game `G` with `k + 1` priorities on a tree-like arena (Definition 18 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), with any sets `W i`), every player `pl`, every memory type `M` and every strategy with memory `S` of `pl` (Section 4.1 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1)) that wins `G`, there is a map `μ` from positions to memory states such that `resetAt S μ` wins `G`. The strategy `resetAt S μ` has the same memory type, initial memory state and choice as `S`; after an edge `e` of top priority its memory is `μ (target e)`, after any other edge it is updated as in `S`. The statement is ours.
 
-* `BCMPK10/Games.lean`: the game notions of arXiv:2611.10136v1 (Definitions 1, 10 and 18, strategies with memory of Section 4.1).
+* `BCMPK10/Games.lean`: the game notions of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (Definitions 1, 10 and 18, strategies with memory of Section 4.1).
 * `BCMPK10/Statement.lean`: `resetAt`, `Statement`.
 * `BCMPK10/Basic.lean`: histories along plays (`hist_succ`, `endPos_hist_succ`, `src_eq_endPos`, `hist_isHistory`), the node of the end of a history (`endPos_node`, `map_dir_eq_of_endPos`), `branch_congr`; σ-histories of any player (`IsSigmaHistory`, `isSigmaHistory_nil`, `isSigmaHistory_snoc`, `isSigmaHistory_take`); finiteness of the histories of one length and of those ending at one position (`histories_finite`, `histories_endPos_finite`); profiles `prof` and their order (`lexLt_iff`, `prof_le_snoc`, `prof_lt_snoc`).
 * `BCMPK10/LexLimit.lean`: lexicographically nondecreasing sequences in `ℕ → Bool` converge pointwise (`lex_limit`), with infinitely many `true` in the limit when they increase strictly infinitely often (`infinite_true_of_frequently_lt`).
@@ -72,7 +72,7 @@ Unnumbered sentences of the note that are ours:
 | Section 2, after `def:land`: `μ_S` is defined at every position and `S_{μ_S}` resets at every top edge | `BCMPK10.muLand`, `BCMPK10.resetAt_resetsAtTop`, `BCMPK10.resetAt_update_top` |
 | Section 2, after `def:land`: a variant that keeps `δ` when `H_top(y)` is empty is not needed; at every top edge of a play consistent with `S_{μ_S}` the set `H_top` of its target is nonempty | `BCMPK10.Htop_nonempty_of_top`, `BCMPK10.muLand_wins` |
 | Section 2, after `def:land`: the value of `μ_S` at the other positions is never read; precisely, a map `μ` that agrees with `μ_S` wherever `H_top(y)` is nonempty gives the same memories along every play consistent with `S_{μ_S}`, and the play is consistent with `S_μ`; `δ_μ` reads `μ` only at targets of top edges | `BCMPK10.reset_memory_eq_of_agree`, `BCMPK10.consistent_of_agree`, `BCMPK10.resetAt_update_top`, `BCMPK10.resetAt_update_of_ne` |
-| Section 4, remark: Proposition 10 has the form of Proposition 23 of arXiv:2611.10136v1 | `BCMPK10.resetAt_memory_one` |
+| Section 4, remark: Proposition 10 has the form of Proposition 23 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) | `BCMPK10.resetAt_memory_one` |
 | Section 5, after `prop:o1`: Theorem 5 keeps the memory set; the next question in words; between two edges of priority 3 the memory is updated by `δ` | `BCMPK10.Statement`, `BCMPK10.questionO1_iff_resetsAtTop`, `BCMPK10.reset_memory_some` |
 
 Sanity facts:
@@ -85,12 +85,14 @@ Sanity facts:
 
 ## Outside the Lean project
 
+**Source versions.** Proposition 28 and Lemma 29 in [LICS 2026, LIPIcs 380, pp. 21:1–21:24, 9 July 2026](https://doi.org/10.4230/LIPIcs.LICS.2026.21) correspond to Proposition 41 and Lemma 42 in [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (6 November 2026). The authors explain on p. 4 that two memory states suffice for the original family. The arXiv revision changes the transitions and the number of states. Its game `G_s` has `2s+1` states per tree node in place of `2s`. The arXiv version also corrects the topological claim in Remark 25 and the proof of Proposition 26.
+
 ### Cited from the literature
 * Definition 10 (p. 9), the sentences on strategies and strategies with memory of Section 4.1 (pp. 9-10), Conjecture 19 and Remark 20
   (p. 15) of M. Bojańczyk, A. Casares, S. Manthe, P. Parys, *Automata for MSO over Infinite Trees with Quantification over Borel Sets of
-  Branches*, arXiv:2611.10136v1, quoted in Section 1 of the note; Definition 1, Item 1 (p. 3) is used in Section 2 of the note, and
+  Branches*, [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), quoted in Section 1 of the note; Definition 1, Item 1 (p. 3) is used in Section 2 of the note, and
   Definition 18 (p. 14) in Sections 1 to 3 and in the proof of Lemma 20.
-* Proposition 23 (p. 16), Proposition 24 (p. 17) and Case (3) of the proof of Proposition 24 (pp. 18-19) of arXiv:2611.10136v1, quoted
+* Proposition 23 (p. 16), Proposition 24 (p. 17) and Case (3) of the proof of Proposition 24 (pp. 18-19) of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), quoted
   in the remark of Section 4 of the note: the histories of lexicographically maximal profile, their monotone convergence, the strict
   improvement infinitely often and Kőnig's lemma on the branch.
 * S. Manthe, *Decidability in Borel Monadic Logic*, Dissertation, Universität Bonn, 2026 (hdl:20.500.11811/14650): Definition 3.4.3(c)
@@ -101,27 +103,27 @@ Sanity facts:
 * Kőnig's lemma from Mathlib: `exists_seq_forall_proj_of_forall_finite` (`Mathlib/Order/KonigLemma.lean`), library use in
   `BCMPK10.konig_play`.
 
-### Reading of arXiv:2611.10136v1
-* That Definitions 1, 10 and 18 and Section 4.1 of arXiv:2611.10136v1 are formalised in `BCMPK10/Games.lean` (Definitions 10
+### Reading of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1)
+* That Definitions 1, 10 and 18 and Section 4.1 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) are formalised in `BCMPK10/Games.lean` (Definitions 10
   and 18 and Section 4.1 as read in the items below).
 * That Lemmas 15, 16 and 19 of the note (`BCMPK10.topProf_lt_succ`, `BCMPK10.lex_limit`,
   `BCMPK10.infinite_true_of_frequently_lt`, `BCMPK10.exists_play_of_infinite_top`) use the mechanism of Case (3) of the proof of
-  Proposition 24 of arXiv:2611.10136v1 (pp. 18-19): the chosen history extended by the next move is a candidate for the next
+  Proposition 24 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (pp. 18-19): the chosen history extended by the next move is a candidate for the next
   choice, so the profiles do not decrease, and they increase strictly at a top edge (Lemma 15); they converge to a limit with
   infinitely many occurrences of the top priority (Lemma 16); Kőnig's lemma gives a play on the same branch (Lemma 19). In that proof a history is
   chosen at every position at which the memory says "yes", by the profile of both priorities; in the note it is chosen only at a
   top edge, by the top profile (remark of Section 4 of the note).
-* Definition 10 of arXiv:2611.10136v1 speaks of "a directed graph `(V, Λ, E)`"; the games here are on tree-like arenas (positions
-  `D^* × Q`, every edge goes to a child, Definition 1, Item 1 of arXiv:2611.10136v1), with finite `D` and `Q`; the binary tree of
-  Definitions 1 and 18 of arXiv:2611.10136v1 is `D = Bool`.
-* "a strategy for Eve (for Adam, the concept is defined symmetrically) with memory `M`" (Section 4.1 of arXiv:2611.10136v1, pp. 9-10) is
+* Definition 10 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) speaks of "a directed graph `(V, Λ, E)`"; the games here are on tree-like arenas (positions
+  `D^* × Q`, every edge goes to a child, Definition 1, Item 1 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1)), with finite `D` and `Q`; the binary tree of
+  Definitions 1 and 18 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) is `D = Bool`.
+* "a strategy for Eve (for Adam, the concept is defined symmetrically) with memory `M`" (Section 4.1 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), pp. 9-10) is
   read as `BCMP.MemStrategy` for either player, with an update that reads complete edges of both players; the reset reads the target
   of the edge.
-* "a strategy that wins against every strategy of the opponent" (Section 4.1 of arXiv:2611.10136v1, p. 9) is read as
+* "a strategy that wins against every strategy of the opponent" (Section 4.1 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), p. 9) is read as
   `BCMP.Game.IsWinning`: every play from the initial position consistent with the strategy is won.
-* Definition 18 of arXiv:2611.10136v1 asks for Borel sets `W_1, …, W_k`; the theorem holds for arbitrary sets, so no condition on `W`
+* Definition 18 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) asks for Borel sets `W_1, …, W_k`; the theorem holds for arbitrary sets, so no condition on `W`
   is imposed in `Statement`; `G_alt(n)` keeps the Borel condition (`BCMP.PrioritizedGame.IsBorel` in `BCMPK10.InGalt`).
-* "uses at most `c_{n,k}` memory states" (Remark 20 of arXiv:2611.10136v1, p. 15) is read as `BCMP.WinsWithMemoryBound`.
+* "uses at most `c_{n,k}` memory states" (Remark 20 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), p. 15) is read as `BCMP.WinsWithMemoryBound`.
 
 ### Reading of Manthe's thesis
 * That Lemmas 15, 16 and 19 of the note also use the mechanism of the proof of Proposition 3.4.1 of S. Manthe, *Decidability in

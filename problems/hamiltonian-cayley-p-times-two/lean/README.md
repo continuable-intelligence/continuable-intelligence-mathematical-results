@@ -1,4 +1,4 @@
-# Hamiltonian cycles in Cayley graphs on P × Z₂ for odd p-groups: the Lean project
+# Hamiltonian cycles in Cayley graphs on P × Z₂ for odd p-groups with |P′| ≤ p² and exp(P′) dividing p
 
 ## Build
 
@@ -47,6 +47,8 @@ reduction of the general case is `statement_iff_noLiftRemainderMin : Statement �
 * `JointCoverAt`: a target labelling of voltage `≠ 1` with a family of one-cycle switched labellings whose edge counts
   cover it a number `M` of times, `p ∤ M`.
 * `WreathC3` is the wreath product `C3 ≀ C3` in coordinates `(v₀, v₁, v₂, k)` over `ZMod 3`.
+
+**Shared Lean code.** The [Witte project](../../witte-pgroup-hamiltonian/) reuses `CayleyPGroupTimesTwo.layer_hamiltonian` and `main_pgroup` from `Witte.lean`. The files `Words`, `Sanity`, `BurnsideBasis/Maximal` and `BurnsideBasis/Frattini` match exactly. The modules `Statement`, `FactorGroup`, `Parity` and `Witte` differ only in comments. The product theorem `allCayleyHamiltonian_of_small_commutator` and the reduction `statement_iff_noLiftRemainderMin` are specific to this project.
 
 ## Numbered statements and declarations
 

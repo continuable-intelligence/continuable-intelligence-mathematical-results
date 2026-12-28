@@ -44,6 +44,8 @@ a parallel-edge cycle.
 
 ### Cited from the literature
 
+The numbered Goel references to Section 7 below concern [arXiv:2610.40863v2](https://arxiv.org/abs/2610.40863v2). A separate source is Dave Goel, “Integer and modular flow reconfiguration: the moduli up to six, chords, and large moduli”, [hexagon:2611.00521v1](https://hexagonmath.org/2611.00521v1). The author dates the first version to 23 October 2026. Hexagon posted v1 on 16 November 2026, before this record appeared on 2 December. Goel describes the work as largely AI-generated under his supervision. We cite this unrefereed preprint without independent verification of its proofs.
+
 - Goel, Lemma 7.2: the boundary-preserving rounding lemma (paragraph after Proposition 1).
 - Goel, Lemmas 7.5–7.6: direct lifting for modular steps of signed value one or two (paragraph after Proposition 1).
 - Esperet et al., Theorem 2.3 (Tutte's lifting theorem; also Goel, Lemma 7.3) and Lemma 5.5 (connected lift fibers) (last paragraph of Section 2).
@@ -51,12 +53,13 @@ a parallel-edge cycle.
 ### Reading of the source
 
 - Esperet, Hendrey, Lagoutte, Marseloo, Norin and Steiner ask whether connectedness of the nowhere-zero Z_k-flow reconfiguration graph implies connectedness of the nowhere-zero integer k-flow reconfiguration graph, Problem 2.6 (first paragraph).
-- The lift form F = r − ky with y ∈ {0,1}^E and By = Br/k is the residue representation of Goel, Lemma 7.3; Proposition 1 extends Goel's direct lifting analysis of Lemmas 7.5–7.6 to arbitrary c (Section 1).
+- The lift form F = r − ky with y ∈ {0,1}^E and By = Br/k is the residue representation of Goel, Lemma 7.3. For arbitrary c, Goel’s Hexagon Lemma 3.3 already gives the equivalent cut criterion. In the integral circulation test, requiring y = 1 on H yields inequality (2), and requiring y = 0 on L yields (3). Proposition 1 proves the binary selector version.
 - Goel proves the small-modulus connectivity implication, Proposition 7.7, using connected lift fibers, Esperet et al., Lemma 5.5 (paragraph after Proposition 1).
 
 ### Scope
 
-- The next question is the general connectivity implication for k ≥ 6 (last paragraph of Section 2).
+- In the Hexagon preprint, Theorems 1.1(a) and 2.1 give the component bijection for every finite multigraph when 2 ≤ k ≤ 6. Theorem 18.1 adds k = 8, 9, 12, 16, 18, 36. Our detour at k = 6 is consistent with this correspondence. The Lean project checks the local obstruction and two moves. It does not establish the general component bijection.
+- For k ≥ 7 outside those six additional moduli, does modular connectivity imply integer connectivity on every finite graph? Theorem 1.1(b)–(c) also treats particular graph classes and graph-dependent ranges of k.
 
 ### Argued in the note
 

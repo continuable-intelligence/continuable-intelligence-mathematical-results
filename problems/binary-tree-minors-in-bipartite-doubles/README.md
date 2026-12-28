@@ -16,6 +16,8 @@ If the generating doubles exclude the same rooted binary tree on $`t\ge2`$ verti
 
 Lean checks the minor construction, monotonicity for doubles, the vertex-separation identity, the excluded-forest width bound and the reconfiguration estimates. The note identifies their connections with Kinnersley’s and Seymour’s results. Sharpness at $`t-1`$ concerns the two sides of a generating double. The $`2t-3`$ conclusion covers arbitrary equal-size independent sets in its induced subgraphs. The broader conjecture concerns all hereditary graph classes.
 
+**Shared Lean code.** The `ResidualFlow` library shares eight files with the [vertex-cover kernel project](../vertex-cover-reconfiguration-kernel/) and extends `FlowCutTest`. Several flow and search proofs also appear under a different namespace in the [arborescence study](../arborescence-exchange-distances/). `WalkModel` shares its weighted walks with the [token-sliding study](../token-sliding-distances/).
+
 [Reconfiguration bound on induced subgraphs in Lean](lean/DoubleTreeMinors/TarWidth.lean#L101) · [Exact side buffer and pathwidth](lean/DoubleTreeMinors/Tar.lean#L125)
 
 [Guide](GUIDE.pdf) · [Research note](binary-tree-minors-in-bipartite-doubles.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)

@@ -3,6 +3,14 @@
 This Lean project accompanies the note "Depth two and depth three on a ball of polynomial radius"
 by SOTA PROJECT.
 
+[Zhu and Ren, arXiv:2612.41251v1](https://arxiv.org/abs/2612.41251v1) (24 December 2026,
+Theorems 2.1 and 3.1) give the optimal Euclidean support-radius orders for exponential
+depth-two versus depth-three ReLU separation at sufficiently small fixed mean squared error
+for globally 1-Lipschitz targets in `[0,1]`. The orders are `Θ(√d)` among product laws and
+`Θ(d)` among uniform cubes. Their Table 1 cites this study. Our `Cd³` theorem for the uniform
+ball is independent of that later work and makes no optimality claim. This project does
+not formalize their results.
+
 ## Build
 
 Install [Elan](https://github.com/leanprover/elan) and run from this directory.
@@ -22,7 +30,7 @@ type `RidgeDepthSeparation.Statement`, and `RidgeDepthSeparation.ridge_main`, of
 
 ## Formal scope
 
-Networks, depth and width follow arXiv:2608.23877v2. `uniformBall d R` is the uniform probability law
+Networks, depth and width follow [arXiv:2608.23877v2](https://arxiv.org/abs/2608.23877v2). `uniformBall d R` is the uniform probability law
 on the closed ball of radius `R` of `ℝ^d`. The squared error is the Bochner integral of `(N - f)²`;
 the integrand is integrable for every network of depth two and for all square integrable ridge
 functions (`integrable_network_error`, `integrable_ridge_error`).
@@ -61,9 +69,11 @@ Definitions and further facts used in the text:
 | Section 3, dilation | `RidgeDepthSeparation.ridge_bound_scale`, `RidgeDepthSeparation.lipschitz_scale` |
 | Section 3, networks of depth two as sums of ridge functions | `RidgeDepthSeparation.network_bound_of_ridge_bound` |
 
+**Shared Lean code.** The shared code with the [Gaussian ridge study](../../gaussian-ridge-approximation/) uses the namespaces `GaussianRidge` and `RidgeDepthSeparation`. `Energy` includes the argument of `Oscillation`, starting with `integral_sin_sq_half`. `Density` includes `exists_measurable_profile` from `Profile`. Both longer modules continue with additional results.
+
 Not claimed in Lean:
 
-* the remark of the note on earlier work, and any statement about the literature;
+* comparisons with earlier and later work, and any statement about the literature;
 * a support radius bounded by an absolute constant, or depths other than two and three;
 * one constant `C` for all `A`;
 * bounds on the weights of the network of depth three;

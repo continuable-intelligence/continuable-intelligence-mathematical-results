@@ -22,8 +22,8 @@ The entry point is `IsoholonomicMixed.lean`. The main theorem is `IsoholonomicMi
 ## Formal scope
 
 For `l ≥ 2` no question asking when the mixed-state bound is tight was found in the sources read
-(arXiv:2506.10215v4 proves tightness for `N ≥ 2n`); the formulation is ours. For `l = 1` the question of
-arXiv:2404.05844, Section IV, was answered earlier (see "Cited from the literature" below).
+([arXiv:2506.10215v4](https://arxiv.org/abs/2506.10215v4) proves tightness for `N ≥ 2n`); the formulation is ours. For `l = 1` the question of
+[arXiv:2404.05844](https://arxiv.org/abs/2404.05844), Section IV, was answered earlier (see "Cited from the literature" below).
 
 States on `ℂ^N` with distinct positive eigenvalues `p_j` of multiplicities `m_j`, `n = ∑ m_j`, are
 `state p E = ∑ p_j E_j E_jᴴ` with mutually orthogonal orthonormal frames. `IsHorizontalLoop` is a
@@ -56,11 +56,13 @@ Further checks: `IsoholonomicMixed.exists_frames` (frame families exist for `N �
 `IsoholonomicMixed.statement_witness` (the hypotheses are satisfiable), `IsoholonomicMixed.state_posSemidef`,
 `IsoholonomicMixed.state_trace`, `IsoholonomicMixed.isoBoundSq_one`.
 
+**Shared Lean code.** `IsoholonomicMixed/Spectrum.lean` adapts the spectral angle, unit-interval logarithm and associated matrix arguments in `Isoholonomic/Frames/IsoholonomicSpectrum.lean` from the [minimum-length project](../../isoholonomic-exact-minimum/).
+
 ## Outside the Lean project
 
 ### Cited from the literature
 * The isoholonomic inequality, its sharpness for `N ≥ 2n` and the existence of horizontal lifts, from Sönnerborn
-  (arXiv:2506.10215), and the case `l = 1` in arXiv:2404.05844, in the remark after Corollary 2.
+  ([arXiv:2506.10215](https://arxiv.org/abs/2506.10215)), and the case `l = 1` in [arXiv:2404.05844](https://arxiv.org/abs/2404.05844), in the remark after Corollary 2.
 * The answer for `l = 1` (`N - n ≥ rank (Γ - 1)`), with
   the exact least length, the two-mode form of the curves of equality and their Gram matrices, from the note "The shortest loop
   with prescribed holonomy" (github.com/headllesslulu/shortest-holonomy-loops, 8 November 2026) and from our earlier work [E]
@@ -69,7 +71,7 @@ Further checks: `IsoholonomicMixed.exists_frames` (frame families exist for `N �
   form and the Gram matrices are from the note of 8 November 2026.
 
 ### Reading of the source
-* That (2) and (3) of Theorem 1 were not found in the literature for `l ≥ 2`, and that in versions 1 to 3 of arXiv:2506.10215
+* That (2) and (3) of Theorem 1 were not found in the literature for `l ≥ 2`, and that in versions 1 to 3 of [arXiv:2506.10215](https://arxiv.org/abs/2506.10215)
   the announcement of the tightness result speaks of the holonomy group while the proof there and version 4 speak of the gauge
   group, in the remark after Corollary 2.
 

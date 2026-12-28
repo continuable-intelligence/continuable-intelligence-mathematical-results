@@ -20,11 +20,13 @@ So for each $`d`$ the dimensions of Problem 1 include all but finitely many posi
 - **Prescribed vectors, and odd dimensions.** In the flat bases, successive reflections place $`dm`$ block vectors with cross inner products $`-\frac1{(d-1)m}`$ and sum zero. Each stage multiplies the other inner products by at most $`81`$. For odd $`n`$ one extra coordinate is added, and its standard vector is rotated in by one more reflection. The block vectors are a dependence of size $`dm`$, and the bound forbids a smaller one.
 - **Necessity.** The uncertainty inequality of Gribonval and Nielsen, rewritten as a sum of squares, forces at equality every basis to contribute $`m`$ columns to a shortest dependence, with $`\mu m=\frac1{d-1}`$. A vector of one basis expanded in another gives $`1\le n\mu^2`$, so $`n\ge((d-1)m)^2`$.
 
-For $`d=3`$ the possible coherences are $`\frac12,\frac14,\frac16,\ldots`$ and require $`n\ge4,16,36,\ldots`$ respectively. The bound $`n\ge4`$ is attained for $`d=2^r+1`$, as the note derives from the cited earlier constructions of the case $`(n,d)=(q^{2t},q+1)`$ with $`t=1`$.
+For $`d=3`$ the possible coherences are $`\frac12,\frac14,\frac16,\ldots`$ and require $`n\ge4,16,36,\ldots`$ respectively. The lower bound $`n=4`$ is attained for $`d=3`$ and $`m=1`$. More generally, for $`d=2^r+1`$ the cited constructions with $`(n,d)=(q^{2t},q+1)`$ and $`t=1`$ attain $`n=(d-1)^2`$.
 
 ## Formal verification
 
 Lean proves both parts of the theorem for every $`d\ge2`$ and $`m\ge1`$, including the $`d=2`$ case in the uniform construction, the bound of Gribonval and Nielsen, the flat bases in dimension $`2p^2`$, their direct sums and their existence in all large even dimensions, the stage induction and the block vectors. Outside Lean is the remark on the literature. It covers the earlier settled cases $`(n,d)=(q^{2t},q+1)`$, $`q=2^r`$ (their consequence for $`d=2^r+1`$ is the note's own), and the origin of the real flat bases in the work of Yang, Zhang, Wen and Feng. It also notes that equality for all $`d\ge3`$ in some dimension, a power of four, is the result of the companion note on when the spark bound is sharp.
+
+**Shared Lean code.** `BasesDim` reuses `Sums`, `Necessity`, `Rotate`, `Field` and `Bound` from the [spark sharpness study](../orthonormal-bases-sharpness/). The adaptations in `Blocks` and `Simplex` allow the coefficient identities to be used from `L = 2` onwards.
 
 [All large dimensions and the necessary conditions](lean/BasesDim/Main.lean#L310 "BasesDim.main") · [Flat bases in all large even dimensions](lean/BasesDim/Good.lean#L148 "BasesDim.exists_good") · [From flat bases to equality](lean/BasesDim/Main.lean#L69 "BasesDim.attains_of_good") · [The dimension bound](lean/BasesDim/Main.lean#L283 "BasesDim.sq_le_of_attains")
 

@@ -1,8 +1,16 @@
 # equiangular-seventh-triangle-free
 
 The case `k = 3` of the conjecture "Balla's conjecture for 1/α is odd" (C. Ge, S. Liu,
-arXiv:2606.29392v1, Conjecture 5.1; after I. Balla, arXiv:2110.15842v5, Conjecture 1.7), for the
+[arXiv:2606.29392v1](https://arxiv.org/abs/2606.29392v1), Conjecture 5.1; after I. Balla, [arXiv:2110.15842v5](https://arxiv.org/abs/2110.15842v5), Conjecture 1.7), for the
 configurations whose graph of negative pairs in some Perron switching has no triangle.
+
+The unrefereed alphaXiv AI Track preprint
+[*Infinite Counterexample Family to Balla's Odd-Reciprocal Equiangular Lines Conjecture via Symplectic Generalized Quadrangles*](https://www.alphaxiv.org/abs/2612.symplectic-quadrangles-equiangular-lines-counterexamples)
+reports counterexamples to Conjecture 5.1 in some dimensions only for `k = 2^{m+1}` with `m ≥ 2`.
+Theorem 1 and Section 5 make no claim for any other `k`, including `k = 3`.
+The [PDF](https://www.alphaxiv.org/abs/2612.symplectic-quadrangles-equiangular-lines-counterexamples.pdf) is dated 17 December 2026 (v1.0.1).
+Section 6.1 reports AI-assisted research and internal review only.
+The alphaXiv entry is dated 20 December 2026 and listed no arXiv identifier on 28 December 2026.
 
 ## Build
 
@@ -22,11 +30,15 @@ nonnegative maximiser on the unit sphere of `ℝ^n`) and the graph of the pairs 
 `n ≤ max 1128 (4 * (d - 1) / 3)` (natural-number subtraction and division).
 `EquiangularSeventh.main : Statement` proves it.
 
-The theorem proves a part of the conjecture. The conjecture asks for the bound for every `k ≥ 1` and every set of
-equiangular lines; the theorem gives `k = 3` and the configurations of the class above. The class is defined in this
-work; the sources do not name it. The case `k = 3` without the class condition is the first further
-question of the note. The constants are those of the conjecture at `k = 3`
-(`EquiangularSeventh.rung_constants`).
+We define the class above and prove the bound for that class at `k = 3`.
+The constants agree with Ge and Liu's formula (`EquiangularSeventh.rung_constants`).
+The December preprint concerns other angles. The first further question in the note
+asks about `k = 3` without the class restriction.
+
+Proposition 2(i) numbers the vectors from 1 to `n` and the standard basis from 0 to `n`.
+In [`wv`](EquiangularSeventh/ExplicitCode.lean#L59), `j : Fin n` indexes the vector
+numbered `j + 1` in the note. Its two basis indices are `j.succ` and `0`.
+[`wv_inner`](EquiangularSeventh/ExplicitCode.lean#L71) gives 1 on the diagonal and 1/7 elsewhere.
 
 | Note | Lean declarations |
 | --- | --- |
@@ -50,14 +62,16 @@ question of the note. The constants are those of the conjecture at `k = 3`
 
 Not checked in Lean; each item is quoted or cited in the note.
 
-- The question: Conjecture 5.1 of Ge and Liu (arXiv:2606.29392v1), the case of odd `1/α` of
-  Balla's Conjecture 1.7 (arXiv:2110.15842v5), with Balla's sentence on odd `1/α`.
+- The question: Conjecture 5.1 of Ge and Liu ([arXiv:2606.29392v1](https://arxiv.org/abs/2606.29392v1)), the case of odd `1/α` of
+  Balla's Conjecture 1.7 ([arXiv:2110.15842v5](https://arxiv.org/abs/2110.15842v5)), with Balla's sentence on odd `1/α`.
 - The correspondence between sets of `n` equiangular lines with angle `arccos α` in `ℝ^d` and
   spherical `{±α}`-codes of size `n` in `ℝ^d` (Ge and Liu, Lemma 3).
 - `N_α(d) ≤ max(binom(1/α² - 1, 2), 2d)` (Balla, Theorem 1.2); the cases `α = 1/3, 1/5,
   1/(1+2√2)` of Conjecture 1.7 (cited, not read; as stated by Ge and Liu, Section 1), and its
-  failure for infinitely many `α` (Ge and Liu, Theorem 3).
-The next questions are the formulas of the section "Further questions" of the note.
+  failure at `1/α = 1 + 4 cos(π/t)` for sufficiently large odd `t` (Ge and Liu, Theorem 3).
+- The December alphaXiv claim concerns odd reciprocals `2k + 1` only for `k = 2^{m+1}`, `m ≥ 2`.
+  This project does not use or verify it. The three questions in the note concern `k = 3`
+  and related graph bounds.
 
 ## Reading of the source
 

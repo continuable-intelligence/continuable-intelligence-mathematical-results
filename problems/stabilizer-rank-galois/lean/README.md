@@ -27,8 +27,8 @@ eigenvector of the Pauli operators `Z^v X^u` with `(u, v)` in an `m`-dimensional
 with `ψ` in their complex span. `magic m` is the `m`-th tensor power of `|0⟩ + e^{iπ/4} |1⟩`.
 `Statement` says that `stabRank (magic m) = m` for `m = 2, 3, 4`.
 
-The state is the edge (H-type) orbit of the stabilizer octahedron, called T in arXiv:2106.07740 and H
-in arXiv:1506.01396, 2106.03214 and 2605.28586. It is not the face state, called T in 2605.28586, whose
+The state is the edge (H-type) orbit of the stabilizer octahedron, called T in [arXiv:2106.07740](https://arxiv.org/abs/2106.07740) and H
+in [arXiv:1506.01396](https://arxiv.org/abs/1506.01396), [2106.03214](https://arxiv.org/abs/2106.03214) and [2605.28586](https://arxiv.org/abs/2605.28586). It is not the face state, called T in [2605.28586](https://arxiv.org/abs/2605.28586), whose
 stabilizer rank at four copies is three.
 
 | Note | Lean declarations |
@@ -69,9 +69,9 @@ Not claimed in Lean:
   copies of `T`;
 * any value or bound for five or more copies;
 * any statement about the literature. The values were known before: they are the rows `n = 2, 3, 4` of a
-  conjecture of Bravyi, Smith and Smolin (arXiv:1506.01396v1). The value at `m = 2` is elementary; at
+  conjecture of Bravyi, Smith and Smolin ([arXiv:1506.01396v1](https://arxiv.org/abs/1506.01396v1)). The value at `m = 2` is elementary; at
   `m = 3, 4` the decompositions come from a numerical search (Bravyi, Smith, Smolin) and the lower bounds
-  from enumeration of stabilizer states (the stabrank repository; for `m = 4` also arXiv:2605.28586v1);
+  from enumeration of stabilizer states (the stabrank repository; for `m = 4` also [arXiv:2605.28586v1](https://arxiv.org/abs/2605.28586v1));
 * that the proof does not enumerate. The proof here does not list stabilizer states, but this is a
   property of the proof and not a part of `Statement`.
 

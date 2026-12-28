@@ -20,24 +20,42 @@ The entry point is `FoguelHankel.lean`. The main theorem is `FoguelHankel.main`,
 
 ## Formal scope
 
-The read sentence kept open (Pisier 1996, Section 4: "It is unclear how sharp this
-estimate is asymptotically") concerns all polynomially bounded `T` in `M_N`; the theorem covers one class, the general sentence is
-the next question, and the formulation for this class is ours. Known, for the infinite CAR family: for infinite `B` the
-operator is not similar to a contraction, with the lower constant `1/2` (Davidson and Paulsen 1997,
-p. 160-161; Pisier, p. 10; the next display of p. 161 and Remark 3.6 print the bound without `1/2`,
-the displays before it give `1/2`; the argument uses only the constant `1/2`, and the stronger form is the next question), and the growth `sqrt(log)` of a lower bound (Davidson and Paulsen, Remark
-3.6; Pisier, Theorem 4.5); for finite `B` it is similar to a contraction (Badea and Beckermann,
-arXiv:1302.0546, after Ricard 2002, not read; also Clouâtre, arXiv:1302.6170, Theorem 6.1, and Badea,
-arXiv:math/0501154, Section 6; the review Zbl 1014.47006 of Ricard 2002 says "A full solution is given
-in the present paper"; before that under stronger conditions: Badea and Paulsen,
-arXiv:math/0501150, Badea, arXiv:math/0102160, Corollary 5.6). The similarity and the operator
-`[j α_{i+j-1} C_{i+j-1}]` are from Davidson and Paulsen, p. 163, and Badea and Paulsen, Theorem 2.2. In
-the scalar case they rest on Bourgain's factorization lemma (1986; cited, not read; as stated by Davidson and Paulsen, p. 163). No
-explicit constant for the sufficiency was found in the sources read. Davidson and Paulsen, p. 168-169,
-also ask for which operator space structures on `ℓ²` finite `B` gives a bounded
-`[(j+1) α_{i+j} T(e_{i+j})]`, in particular for `MAX(ℓ²)`; for the row, column and OH structures
-Davidson and Paulsen state it. `gamma_le` and `exists_gamma` are stated for the families with
-`‖∑ b_k C_k‖ ≤ ‖b‖₂`, not for maps `T`; whether Ricard 2002 has this is undetermined (unread).
+Pisier’s question about the sharpness of Bourgain’s estimate concerns all polynomially bounded matrices.
+This project gives quantitative estimates for one class. For the infinite CAR family the similarity
+criterion is known. [Badea and Beckermann, §107.5, Example 6](https://arxiv.org/abs/1302.0546v1)
+give finiteness of `B` as the criterion. C. Badea (Zbl 1014.47006) credits
+[É. Ricard, *On a Question of Davidson and Paulsen*, J. Funct. Anal. 192 (2002), 283–294](https://doi.org/10.1006/jfan.2001.3899) with the full answer to the similarity question.
+[Chalmoukis and Stylogiannis, Theorem 4.1](https://arxiv.org/abs/2005.01660v2) state Ricard’s related scalar
+Hankel multiplier theorem. See also Clouâtre, [arXiv:1302.6170](https://arxiv.org/abs/1302.6170), Theorem 6.1,
+and Badea, [arXiv:math/0501154](https://arxiv.org/abs/math/0501154), Section 6. Earlier sufficient conditions appear in Badea and Paulsen,
+[arXiv:math/0501150](https://arxiv.org/abs/math/0501150), and Badea, [arXiv:math/0102160](https://arxiv.org/abs/math/0102160), Corollary 5.6.
+
+Davidson and Paulsen (pp. 160–161) and Pisier (p. 10) give the factor `1/2` in the lower bound.
+The later display on p. 161 and Remark 3.6 of Davidson and Paulsen omit this factor. The proof here
+uses `1/2`. The square-root logarithmic growth is already in Remark 3.6 and Pisier’s Theorem 4.5.
+The operator `[j α_{i+j−1} C_{i+j−1}]` and similarity argument appear in Davidson and Paulsen,
+p. 163, and Badea and Paulsen, Theorem 2.2. We cite Bourgain’s scalar factorization lemma through
+Davidson and Paulsen, p. 163. Their Remark 4.12 asks about operator space structures on `ℓ²`.
+
+The search of 24 November 2026 did not locate an explicit upper constant in the texts consulted.
+We claim no priority for the formulation, the weighted Hankel bound, the similarity estimates or
+the dyadic bounds. The formal argument uses `IsRow`, the scalar coefficient inequality below.
+For `B₂ = ∑_{k≥0} (k+1)² |α_k|²` we have `√B₂ = B`. The sum denoted by `B` in Davidson and
+Paulsen’s Theorem 3.1 starts at `k = 1` and equals `B² − |α₀|²`.
+
+`gamma_le` bounds the squared norm of a finite section of `W[i,j] = (j+1) α_{i+j} C_{i+j}`
+by four times the truncated energy. In `exists_gamma`, `G[i,0] = 0` and `G[i,j+1] = W[i,j]`
+for indices in range. The norm bound `2B` on `G` yields the similarity bound in `upper`
+under `Fits L α`. The weighted operator norm and the cost of similarity are different quantities.
+
+On 28 December 2026 we checked [Ricard’s thesis, §3.1.2, pp. 70–72](https://www.imj-prg.fr/theses/pdf/eric_ricard.pdf#page=70).
+Proposition 3.1.3 gives `√(2B₂)` with the CAR anticommutator `2δᵢⱼI`. Dividing those generators
+by `√2` gives the normalization in `IsCAR` on the active indices and the bound `√B₂ = B`.
+The remark on p. 72 mentions `max(ℓ²)` but its scalar inequality lacks the square inside the sum.
+The [comparison in the record](../README.md#formal-verification) derives `‖W‖ ≤ B` under `IsRow`
+from Ricard’s proof. In particular it also covers families extended by zero outside a finite set.
+With `Fits L α` this gives `B + √(1 + B²)` by the argument of `similar_of_gamma`.
+These stronger estimates are outside the Lean project.
 
 `Idx L` are the indices below `L : ℕ∞`, `Seq L H` is `ℓ²` of them with values in `H`, `Pair L H` the
 Hilbert sum of two copies. `IsFoguelHankel C α R` says that `R = [[S^*, Y], [0, S]]` with
@@ -80,32 +98,29 @@ says:
 * The sources of Section 1 (remark "the sources"): Pisier's sentence of 1996 and his Theorem 4.5,
   Theorem 3.1 of Davidson and Paulsen, the lower bound with the factor `1/2` in their proof (p. 160-161) and
   in Pisier's proof of his Corollary 1.2 (p. 10), their Remarks 3.2, 3.6 and 4.12 and the similarity of
-  p. 163, Bourgain's factorization lemma (cited, not read; as stated by Davidson and Paulsen, p. 163), Badea's
+  p. 163, Bourgain's factorization lemma (via Davidson and Paulsen, p. 163), Badea's
   Corollary 5.6, Theorems 2.2 and 2.3 of Badea and Paulsen,
   the criterion for finite `B` in Badea and Beckermann, in Clouâtre's Theorem 6.1 and in Badea (2005),
-  Ricard's theorem (cited, not read; as stated by Chalmoukis and Stylogiannis), and the review Zbl 1014.47006.
+  Ricard's scalar multiplier theorem as stated by Chalmoukis and Stylogiannis, and the review Zbl 1014.47006.
 * That the infinite CAR family is `ℓ²`-contractive (called well known by Pisier, p. 9, and by Davidson and
   Paulsen, p. 157); `FoguelHankel.IsCAR.isRow` covers CAR matrices on a finite set.
 * The attribution of the bound `B/2`, the growth `log(m+1)^{1/2}`, the choice `α_{2^k-1} = 2^{-k}` and the
   similarity by means of `ΓD` to Davidson and Paulsen, Pisier, and Badea and Paulsen (remark "relation to
   the sources").
 
-### Reading of the source
-* That the `B` of Davidson and Paulsen is the square of ours, summed from `k = 1`; that the displays before
-  the next display of p. 161 give the factor `1/2`; that the choice of `lem:order` (c) differs from theirs by
-  the factor `√3/2`; that for the infinite CAR family the criterion is known; that the formulation of the
-  question for this class is ours and was not read as a question in the sources.
-* The record of the search (remarks "the sources" and "relation to the sources"): no explicit constant for
-  the sufficiency, and after Pisier's sentence of 1996 neither a theorem that settles it nor a bound of an
-  order strictly between `√(ln N)` and `ln N`, in the sources read; Ricard 2002 was not read.
+### Comparing the arguments
+* The lower-bound proof in Davidson and Paulsen includes the zeroth coefficient through the
+  terms `k² |α_{k−1}|²` for `k ≥ 1`. Lemma 12(c) of the note scales their dyadic coefficients by `√3/2`.
+* The relationship to the operators of Remark 4.12 is explained in Section 5 of the note.
 
 ### Scope
 * Polynomial boundedness of `R` for finite `A`, and the relation of `A` to the polynomial bound, are the next
   question.
 * Polynomially bounded matrices outside this class (Pisier's sentence) are the next question.
-* The sharpness of the constants `2`, `1/2`, `8`, `√3/4` is a further question.
+* Are the lower factors `1/2` and `√3/4` in Theorem 1(b) and (d) sharp?
 * Finite length with `α_{L-1} ≠ 0` is the next case.
 * The lower bound of Davidson and Paulsen without the factor `1/2` (the next display on p. 161 and their Remark 3.6):
   the argument of the note uses only the constant `1/2`, and the stronger form is the next question (Section 1).
-* The theorems concern `ℓ²`-contractive families; operator space structures, and the maps `T` of Remark 4.12 of
-  Davidson and Paulsen, are the next question (remark "relation to the sources").
+* The proof uses `ℓ²`-contractive families. Each contraction `T` on `ℓ²` with values in the bounded
+  operators on `H` gives such a family by `C_k = T(e_k)`. Conversely the coefficient inequality gives
+  a contraction on finitely supported sequences which extends by density. This comparison is outside Lean.

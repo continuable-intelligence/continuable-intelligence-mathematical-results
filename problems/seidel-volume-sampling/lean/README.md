@@ -23,7 +23,7 @@ type `SeidelVolumeSampling.Statement`, and `SeidelVolumeSampling.main_R42`, of t
 ## Formal scope
 
 `x k lam` and `y k lam` are formulas (15) and (16) of Problem 4.7 in Amsel et al.,
-arXiv:2602.05394v3, for positive `lam : Fin n → ℝ` and real orthogonal matrices. `Statement` is the
+[arXiv:2602.05394v3](https://arxiv.org/abs/2602.05394v3), for positive `lam : Fin n → ℝ` and real orthogonal matrices. `Statement` is the
 conjunction of `EqualErrors`, `EqualityCase`, `SeidelCase`, `SimpleSpectra` and `SeidelSimpleSpectra`, all
 for `k = n - 2`; `StatementR42` says that `6 / (3 + √5)` is the least upper bound of `y_2 / x_2`.
 
@@ -57,6 +57,10 @@ The hypotheses of the five parts of `Statement` are satisfiable
 Attribution. The lower bound `R_{4,2} ≥ 6 / (3 + √5)`, the exact value of `x_2` at spectra with two double
 values, and `x_1 = y_1` for all positive spectra are due to S. Holden (OpenProblemsInNLA, TR-03).
 `TwoLevel` proves what is used of the first two; the case `n = 3` of `SimpleSpectra` is a case of the third.
+
+[The Blank Beyond, Theorem 1.1, 28 November 2026](https://doi.org/10.5281/zenodo.24876046) gives a strict inequality for each positive spectrum in dimension four, with an optimal uniform constant. The present proof uses a rotation and five polynomial inequalities to establish the least upper bound.
+
+**Shared Lean code.** The [two-column project](../../two-column-equality/) shares seven `SeidelVolumeSampling` modules with this project. They include `Mean`, `Spectra` and `Main`, whose `SeidelVolumeSampling.main` covers the case of n − 2 columns. The proof of the sharp ratio in dimension four uses additional modules here. The companion adds `TwoColumnEquality.main` for two columns when n ≥ 5.
 
 Not claimed in Lean:
 

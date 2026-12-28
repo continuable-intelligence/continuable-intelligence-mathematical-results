@@ -2,7 +2,7 @@
 
 Goel, Hess and Kuhlmann ask how duals of their intermediate cones of forms relate to sparse homogeneous moments. Fix a lexicographic cutoff and restrict to the span of the retained monomial products. Write $`M_i`$ for the data represented there by positive measures with integrable retained products, and $`E_i`$ for the data extending to the dual intermediate cone $`C_i^*`$.
 
-For every cutoff and degree under consideration, $`M_i\subseteq E_i`$ and $`\overline{M_i}=\overline{E_i}`$. If the retained monomials have no common zero on the unit sphere, then $`M_i=E_i`$. The note gives an independent proof of the known closure identity.
+For every $`d\ge 1`$ and every prefix in decreasing lexicographic order, $`M_i\subseteq E_i`$ and $`\overline{M_i}=\overline{E_i}`$. The note gives an independent proof of this known closure identity. The retained monomials have no common zero on the unit sphere exactly when the entire list is retained. At this full cutoff, $`M_i=E_i`$ follows directly from the section identity.
 
 Two examples distinguish strict inclusion from failure of closedness. For ternary octics at level seven the proof constructs a functional with rational retained values in $`E_7\setminus M_7`$. For ternary sextics at level four it gives a boundary limit proving that both $`M_4`$ and $`E_4`$ fail to be closed.
 
@@ -10,7 +10,11 @@ Two examples distinguish strict inclusion from failure of closedness. For ternar
 
 Let $`P`$ be the cone of nonnegative forms of degree $`2d`$, $`S_i`$ the span of retained degree-$`d`$ monomial products, and $`r_i`$ restriction to $`S_i`$. Then $`M_i=r_i(P^*)`$ and $`E_i=r_i(C_i^*)`$. Positive measures need only integrate the retained products. Finite atomic representations and homogeneity allow the nonzero atoms to be moved to the unit sphere with rescaled masses.
 
-For either full cone $`K`$, testing a restricted functional identifies its polar with $`K\cap S_i`$. Thus the equality $`C_i\cap S_i=P\cap S_i`$ gives the closure identity by dualizing again. The proof of that section equality establishes density of real parametrized points in the real projective prefix variety. On each exposed face, the lattice of exponent differences is a direct summand of the ambient integer lattice. This allows the coordinate ratios on the face to extend to multiplicative parameters and realizes the boundary point as a limit. When the retained squares have sum bounded below by $`\delta\gt 0`$ on the sphere, a functional $`L`$ bounds the total representing mass by $`L(h)/\delta`$, where $`h`$ is that sum. This compactness gives closedness and hence equality.
+Testing restrictions gives $`E_i^*=C_i^{\ast\ast}\cap S_i`$ and $`M_i^*=P\cap S_i`$. Since $`C_i\subseteq C_i^{\ast\ast}\subseteq P`$, the section identity $`C_i\cap S_i=P\cap S_i`$ makes these duals equal. Dualizing again gives equality of closures. The proof of the section identity establishes density of real parametrized points in the real projective prefix variety. On each exposed face, the lattice of exponent differences is a direct summand of the ambient integer lattice. This allows the coordinate ratios on the face to extend to multiplicative parameters and realizes the boundary point as a limit.
+
+**The last coordinate.** At the last coordinate unit vector $`e_n`$, only $`x_n^d`$ is nonzero among degree-$`d`$ monomials. It comes last, so every shorter prefix has a common zero there. The full list contains all pure powers, which cannot vanish together on the sphere. Every degree-$`2d`$ monomial factors into two of degree $`d`$. Thus at the full cutoff $`S_i`$ is the whole space of degree-$`2d`$ forms, the section identity gives $`C_i=P`$ and the dual images agree. The test alone does not classify equality at shorter cutoffs.
+
+For the full prefix the sum $`h`$ of retained squares has minimum $`\delta\gt 0`$ on the sphere. A measure on the sphere representing $`L`$ then has mass at most $`L(h)/\delta`$. This bound also gives closedness of $`M_i`$ by compactness. For each shorter prefix $`h(e_n)=0`$.
 
 ## Two boundary examples
 
@@ -22,7 +26,7 @@ At sextic level four, atoms at $`(t,0,1)`$ with masses $`t^{-2}`$ converge in re
 
 ## Check the proof
 
-[Sparse moment extension theorem](lean/SparseMomentExtension/ExactExtension.lean#L16).
+[Sparse moment extension theorem](lean/SparseMomentExtension/ExactExtension.lean#L16) · [Section identity](lean/SparseMomentExtension/LexSection.lean#L142) · [Inclusion and equality of closures](lean/SparseMomentExtension/LexRestriction.lean#L106) · [Last-coordinate test](lean/SparseMomentExtension/LastPure.lean#L67) · [All products retained](lean/SparseMomentExtension/LastPure.lean#L134) · [Full-prefix equality](lean/SparseMomentExtension/LastPure.lean#L163) · [Mass bound on the sphere](lean/SparseMomentExtension/MassBound.lean#L89) · [Closedness for the full prefix](lean/SparseMomentExtension/MassBound.lean#L134) · [Rational octic gap](lean/SparseMomentExtension/ExactExtension.lean#L33) · [Sextic nonclosedness](lean/SparseMomentExtension/ExactExtension.lean#L46)
 
 The default build target is `SparseMomentExtension`. Elan selects Lean 4.33.1 from the supplied toolchain file, and Lake uses the dependency revisions in the manifest. With Git and Elan installed, run from this problem directory.
 

@@ -19,3 +19,4 @@ name = "QubitMubBlocks"
 
 [[lean_lib]]
 name = "QubitMub"
+globs = ["QubitMub.+"]

@@ -60,14 +60,14 @@ Definitions and further facts used in the text:
 ## Outside the Lean project
 
 ### Cited from the literature
-* Monshizadeh, Zhang and Camlibel (arXiv:1403.4868): zero forcing characterizes controllability for all symmetric matrices with
+* Monshizadeh, Zhang and Camlibel ([arXiv:1403.4868](https://arxiv.org/abs/1403.4868)): zero forcing characterizes controllability for all symmetric matrices with
   a given graph and an arbitrary diagonal, Proposition 2(a), and their note that for the class of Proposition 2(c) "the converse
-  does not hold in general"; the survey arXiv:2610.09787v2, Section 4, on Laplacian dynamics; in the remark after Theorem 3.
-* Goldberg and Berman (arXiv:1307.2198), zero forcing for sign patterns and its variant with branching, and Mousavi, Haeri
-  and Mesbahi (arXiv:1908.05732, Theorem 3); in the remark after Theorem 3.
+  does not hold in general"; the survey [arXiv:2610.09787v2](https://arxiv.org/abs/2610.09787v2), Section 4, on Laplacian dynamics; in the remark after Theorem 3.
+* Goldberg and Berman ([arXiv:1307.2198](https://arxiv.org/abs/1307.2198)), zero forcing for sign patterns and its variant with branching, and Mousavi, Haeri
+  and Mesbahi ([arXiv:1908.05732](https://arxiv.org/abs/1908.05732), Theorem 3); in the remark after Theorem 3.
 * Goldberg and Berman, Theorem 7.1 (for trees the signed and the classical zero forcing number and the maximal nullity agree),
   the numbers `3` and `4` for the octahedron and the unbounded difference for hypercubes; sufficient conditions of Park et al.
-  (arXiv:2205.05275); the conditions announced by Tsatsomeros and by Hartung, Reissig and Svaricek; in the remark after
+  ([arXiv:2205.05275](https://arxiv.org/abs/2205.05275)); the conditions announced by Tsatsomeros and by Hartung, Reissig and Svaricek; in the remark after
   Theorem 3.
 
 ### Reading of the source
@@ -75,7 +75,7 @@ Definitions and further facts used in the text:
   Mousavi, Haeri and Mesbahi (Theorem 3), that only the abstracts of the papers of Tsatsomeros and of Hartung, Reissig and Svaricek were read, and that the search
   of 24 November 2026 found neither necessity for symmetric weighted Laplacians nor graphs with a bounded number of leaders and
   unbounded zero forcing number; in the remark after Theorem 3.
-* That a figure of arXiv:2209.07236 presents the graph of Proposition 4(b), without edges among the `a_i` and among the `b_j`, as
+* That a figure of [arXiv:2209.07236](https://arxiv.org/abs/2209.07236) presents the graph of Proposition 4(b), without edges among the `a_i` and among the `b_j`, as
   strongly structurally controllable from one side for Laplacian dynamics; in the remark after Proposition 4.
 
 ### Argued in the note

@@ -1,9 +1,9 @@
 # Cayley graphs of finite p-groups are Hamiltonian: a Lean formalization of Witte's theorem
 
 Lean formalization of a published theorem. The theorem is D. Witte's (J. Combin. Theory Ser. B 40
-(1986) 107-112), taken in the undirected form of Ghaderpour and Morris (arXiv:1111.6216v1,
+(1986) 107-112), taken in the undirected form of Ghaderpour and Morris ([arXiv:1111.6216v1](https://arxiv.org/abs/1111.6216v1),
 Proposition 3.1). The proof follows the cyclic-layer lemma of Maghsoudi, Marušič and Miraftab
-(arXiv:2611.13415v1, Lemma 2.4 and Corollary 2.6). This is not a new result and not a solution of an
+([arXiv:2611.13415v1](https://arxiv.org/abs/2611.13415v1), Lemma 2.4 and Corollary 2.6). This is not a new result and not a solution of an
 open question.
 
 ## Build
@@ -20,8 +20,7 @@ libraries are built:
 
 - `WittePGroupHamiltonian`: `Statement.lean` (the definitions and the statement), `Sanity.lean`
   (satisfiability and boundaries), `Main.lean` (`main : Statement`).
-- `CayleyPGroupTimesTwo`: six modules copied byte for byte from our Lean work on the problem of
-  Morris on `P × ℤ₂` (label words, the cyclic-layer lemma, `main_pgroup`). All six are in the
+- `CayleyPGroupTimesTwo`: six modules for the problem of Morris on `P × ℤ₂` (label words, the cyclic-layer lemma, `main_pgroup`). All six are in the
   import closure of `Witte.lean`, which proves `main_pgroup`: it imports `Parity` and `Sanity`;
   `Parity` imports `FactorGroup`; `FactorGroup` imports `Words`; `Words` and `Sanity` import
   `Statement`. `CayleyPGroupTimesTwo.Statement` (the open problem of Morris on `P × ℤ₂`) and
@@ -46,8 +45,9 @@ the bound `3 ≤ |P|`: on one or two vertices no simple graph has a Hamiltonian 
 is the condition `p^n ≥ 3` of Theorem 1.1 of Maghsoudi, Marušič and Miraftab. Witte's own paper was
 not read; its theorem is taken as these two papers state it.
 
-`main` is the copied theorem `CayleyPGroupTimesTwo.main_pgroup`, whose type `PGroupStatement` is
-`Statement` after unfolding definitions. The step that the source paper takes from the literature
+**Shared Lean code.** The [product-group study](../../hamiltonian-cayley-p-times-two/) supplies all six `CayleyPGroupTimesTwo` modules. `Words` and `Sanity` match byte for byte, as do `BurnsideBasis/Maximal` and `BurnsideBasis/Frattini`. The files `Statement`, `FactorGroup`, `Parity` and `Witte` differ only in comments. Both trees contain `CayleyPGroupTimesTwo.layer_hamiltonian`. Here `WittePGroupHamiltonian.main` directly invokes `CayleyPGroupTimesTwo.main_pgroup` for the undirected p-group theorem. Its type `PGroupStatement` is `Statement` after unfolding definitions.
+
+The step that the source paper takes from the literature
 (the Burnside basis theorem, Lemma 2.3 there) is replaced by `BurnsideBasis.exists_hom_ker_eq`,
 proved here.
 
@@ -73,16 +73,16 @@ These are cited in the note in unnumbered remarks and are not checked in Lean.
   Proposition 3.1, and by Maghsoudi, Marušič and Miraftab, Corollary 2.6; ScienceDirect refused
   access to the text with HTTP 403 on 11 December 2026; missing: Witte's own statement and
   hypotheses).
-- E. Ghaderpour, D. W. Morris, arXiv:1111.6216v1: Proposition 3.1 (the sentence formalized),
+- E. Ghaderpour, D. W. Morris, [arXiv:1111.6216v1](https://arxiv.org/abs/1111.6216v1): Proposition 3.1 (the sentence formalized),
   Notation 2.1 (the Cayley graph), Theorems 1.1 and 1.2 ("nontrivial"), Remark 1.3(3), and the
-  mention in Section 3A of D. Witte, Discrete Math. 38 (1982), Thm. 6.1 (Witte's 1982 paper cited,
+  mention in Section 3A of D. Witte, [Discrete Math. 38 (1982)](https://doi.org/10.1016/0012-365X%2882%2990174-1), Thm. 6.1 (Witte's 1982 paper cited,
   not read, as named there; ScienceDirect refused access with HTTP 403 on 11 December 2026).
-- F. Maghsoudi, D. Marušič, B. Miraftab, arXiv:2611.13415v1: Theorem 1.1 (every connected
+- F. Maghsoudi, D. Marušič, B. Miraftab, [arXiv:2611.13415v1](https://arxiv.org/abs/2611.13415v1): Theorem 1.1 (every connected
   vertex-transitive graph of order `p^n ≥ 3` has a Hamiltonian cycle; "The condition p^n ≥ 3
   excludes only K2"), Section 1 (the folklore conjecture), Definition 2.1, Lemma 2.3 (the Burnside
   basis theorem, stated without proof), Lemma 2.4 and its proof (the route of the Lean proof),
   Claim 2.5 (not used), Corollary 2.6.
-- K. Kutnar, D. Marušič, D. W. Morris, J. Morris, P. Šparl, arXiv:1009.5795v3, Definition 1.1 (the
+- K. Kutnar, D. Marušič, D. W. Morris, J. Morris, P. Šparl, [arXiv:1009.5795v3](https://arxiv.org/abs/1009.5795v3), Definition 1.1 (the
   same Cayley graph; quoted in `Statement.lean`).
 - D. W. Morris, *Hamiltonian cycles in some easy Cayley graphs*, slides, UCLA, February 2015, slide
   6: "∃ ham cycle when r = 1 [Witte, 1986]" and the open problem "Find ham cycle when r = 2 (and

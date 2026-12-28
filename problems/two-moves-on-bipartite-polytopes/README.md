@@ -1,6 +1,6 @@
 # Shortest routes of at most two edges on bipartite independent-set polytopes
 
-Cardinal and coauthors ask about the complexity of shortest paths in independent-set polytopes on general bipartite and distance-hereditary graphs. This note decides the threshold of two polytope edges for every bipartite graph. Longer shortest routes and the distance-hereditary class are beyond this result. [Source paper, §6](https://arxiv.org/abs/2604.24132v2)
+J. Cardinal, K. Mann, A. Suzuki, T. Suzuki, Y. Tamura and X. Zhou ask about the complexity of shortest paths in independent-set polytopes on general bipartite and distance-hereditary graphs. This note decides the threshold of two polytope edges for every bipartite graph. Longer shortest routes and the distance-hereditary class are beyond this result. [Source paper, §6](https://arxiv.org/abs/2604.24132v2)
 
 ## Result
 

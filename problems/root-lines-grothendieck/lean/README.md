@@ -21,12 +21,19 @@ definitions and the statements are in `RootLines/Statement.lean`.
 
 ## Formal scope
 
-This answers, as posed, the sentence of arXiv:2611.22893v1, Section 4.1, on the ratio of the family
+This is an independent proof of the ratio in [Section 4.1](https://arxiv.org/abs/2611.22893v1) for the family
 `F_{k(k-1)}`. `Statement` says for every `k ≥ 3`: signs give at most `k(k-1)(2k-3)/3` on `P - (2/3) I`,
 equal signs attain it, unit vectors of any `ℝ^d` give at most `k(k-1)(3k-5)/3`, the lines attain it in
 dimension `k`, and the ratio of the two suprema is `(3k-5)/(2k-3)`. `StatementParameter` says that for
-every `k ≥ 8` some `t > 2/3` gives a larger ratio for `P - t I`; it is our statement and answers no question
-of the source, and for `k = 8` it negates a sentence of arXiv:2409.03739v4, Section III.B.
+every `k ≥ 8` some `t > 2/3` gives a larger ratio for `P - t I`.
+
+Sebastian Pokutta’s [Lemmata note](https://lemmata.iol.berlin/fishburn-reeds-classical-bound) (22 November 2026, revised 29 November)
+predates this record of 11 December. His [`Lemmata.FishburnReedsClassicalBound.fixed_shift`](https://github.com/ZIB-IOL/lemmata/blob/7ef78a67b09046bc2adc6dd978eeb8e3f29efe0a/lean/Lemmata/FishburnReedsClassicalBound/Main.lean)
+gives the same exact values up to a factor of six, for all `k ≥ 2`.
+The [companion analysis](https://lemmata.iol.berlin/fishburn-reeds-classical-bound/shifts) shows that `t = 1` improves the ratio for every `k ≥ 7`,
+already contradicting [Section III.B](https://arxiv.org/abs/2409.03739v4) for seven and eight.
+It finds optimal shifts `4/3, 6/5, 4/3, 14/11` for `k = 7, 8, 9, 10` respectively.
+Those optimizers are outside the scope of `RootLines.main_parameter`.
 
 | Note | Lean declarations |
 | --- | --- |

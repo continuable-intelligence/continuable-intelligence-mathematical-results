@@ -1,7 +1,7 @@
 # Subdivided trees that are not e-positive
 
 This Lean project accompanies the note of the same title by SOTA PROJECT. The conjecture is from
-S. Dahlberg, A. She and S. van Willigenburg, arXiv:1901.02468.
+S. Dahlberg, A. She and S. van Willigenburg, [arXiv:1901.02468](https://arxiv.org/abs/1901.02468).
 
 ## Build
 

@@ -15,7 +15,7 @@ lake build BCMPK5
 ## Modules
 
 * `BCMPK5/Games.lean`: tree-like arenas on `D^*` for a type `D` of directions, strategies with memory, prioritized
-  games (Definitions 1, 10 and 18 and Section 4.1 of arXiv:2611.10136v1, with page references in the docstrings).
+  games (Definitions 1, 10 and 18 and Section 4.1 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), with page references in the docstrings).
 * `BCMPK5/Statement.lean`: `BinarySimulation`, `Prop41Binary` and `Statement := BinarySimulation ∧ Prop41Binary`, with the
   sentences of the paper they formalise quoted in the docstrings.
 * `BCMPK5/Code.lean`: block codes of the directions, the decoding of branches and of nodes.
@@ -24,7 +24,7 @@ lake build BCMPK5
 * `BCMPK5/Memory.lean`: strategies with memory move between `G` and the binary game with the same memory type.
 * `BCMPK5/Main.lean`: `binarySimulation`, `prop41Binary` and `main : Statement`.
 * `BCMPK5/Bound.lean`: the block length `max 1 ⌈log₂ |D|⌉`, the class `B_alt(n)` and the memory bound at `2s + 1`.
-* `BCMPK5/K2/*.lean`: the Lean modules of the accompanying note on `G_s` (namespace `BCMPK2`), with the import lines
+* `BCMPK5/K2/*.lean`: the Lean modules of the [accompanying note](../../bcmp-k2-gs-memory/) on `G_s` (namespace `BCMPK2`), with the import lines
   renamed to this project.
 * `BCMPK5/Sanity.lean`: degenerate data, the class carried by the pullback clause, a check that the existential of
   `BinarySimulation` is not met by one fixed game, the instance `s = 0` of `Prop41Binary`, and the model of the telescope.
@@ -98,14 +98,16 @@ and `W = ∅` to the binary game (`BCMPK5.pullback_class`).
 
 ## Outside the Lean project
 
+**Source versions.** Proposition 28 and Lemma 29 in [LICS 2026, LIPIcs 380, pp. 21:1–21:24, 9 July 2026](https://doi.org/10.4230/LIPIcs.LICS.2026.21) correspond to Proposition 41 and Lemma 42 in [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (6 November 2026). The authors explain on p. 4 that two memory states suffice for the original family. The arXiv revision changes the transitions and the number of states. Its game `G_s` has `2s+1` states per tree node in place of `2s`. The arXiv version also corrects the topological claim in Remark 25 and the proof of Proposition 26.
+
 ### Cited from the literature
 * Definition 18, Conjecture 19, the sentence of Section 5.3 on the simulation over the binary tree, Proposition 41 with the
   phrases on the game `G_s` and the parenthesis "(Actually, Eve can win using s + 1 memory states.)", and Lemma 42 of
-  arXiv:2611.10136v1 (pp. 14, 15, 27-28, 29-30), quoted in Section 1. Definition 18 is formalised in `BCMPK5/Games.lean`,
+  [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (pp. 14, 15, 27-28, 29-30), quoted in Section 1. Definition 18 is formalised in `BCMPK5/Games.lean`,
   the sentence of Section 5.3 as `BCMPK5.BinarySimulation`, Proposition 41 on the binary tree as `BCMPK5.Prop41Binary`.
 * The remark of Section 1: two sentences of Section A14 of the file `PAPER-VS-FORMALIZATION.md` among the ancillary files of
-  arXiv:2611.10136v1, quoted.
-* `def:gs`: the game `G_s` of arXiv:2611.10136v1, p. 29; `thm:gs` is the main theorem of the accompanying note on `G_s`, proved
+  [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), quoted.
+* `def:gs`: the game `G_s` of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), p. 29; `thm:gs` is the main theorem of the accompanying note on `G_s`, proved
   in `BCMPK5/K2`.
 
 ### Reading of the source
@@ -119,7 +121,7 @@ and `W = ∅` to the binary game (`BCMPK5.pullback_class`).
   `b − 1` intermediate levels, `⌈log₂ |D|⌉ − 1` for `|D| ≥ 2` (`BCMPK5.max_one_clog`).
 * "a tree with branching `2 · s`" (p. 29): the game of Proposition 41 in the paper is on the tree with `2s` directions; a
   prioritized Borel game of Definition 18 is on `2^*` with finite `Q`.
-* The Lean formalisation in the ancillary files of arXiv:2611.10136v1 was read to compare meaning and for the remark of
+* The Lean formalisation in the ancillary files of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) was read to compare meaning and for the remark of
   Section 1; no code from it was copied.
 
 ### Scope

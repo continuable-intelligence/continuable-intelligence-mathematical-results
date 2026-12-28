@@ -1,6 +1,8 @@
 # Minimal realizations of a switched linear system with a known switching signal
 
-We prove, in a precise form stated by us, that the dimensions of a minimal realization of a switched linear system with jumps, mode-dependent state dimensions and a fixed switching signal are unique: an explicit formula gives the least dimension of every mode, and one realization attains these numbers in all modes at once. The problem comes from a list of open problems drawn from the research literature. Hossain and Trenn write that "it is not clear that the sequence of reduced state dimensions is unique for a minimal realization", and they believe that their reduction, which uses only the mode sequence, is minimal for almost all switching times. [Source paper, §2.1 and §6](https://doi.org/10.1016/j.automatica.2023.111065)
+We prove, in a precise form stated by us, that the dimensions of a minimal realization of a switched linear system with jumps, mode-dependent state dimensions and a fixed switching signal are unique: an explicit formula gives the least dimension of every mode, and one realization attains these numbers in all modes at once. Hossain and Trenn write that "it is not clear that the sequence of reduced state dimensions is unique for a minimal realization", and they believe that their reduction, which uses only the mode sequence, is minimal for almost all switching times. [Source paper, §2.1 and §6](https://doi.org/10.1016/j.automatica.2023.111065)
+
+[M. Engelaar’s thesis](https://fse.studenttheses.ub.rug.nl/25519/) studies a related formulation with free initial states and componentwise minimality. The result below concerns the fixed switching signal and the input–output map specified here.
 
 ## Result
 
@@ -34,6 +36,8 @@ d_k=\bigl[\dim(P_k+\mathcal U_k)-\dim(\mathcal R_k+\mathcal U_k)\bigr]+\bigl[\di
 **Theorem 2.** Let $`0\le\alpha_k\lt \beta_k`$ and fix $`s_0`$. A system that is a realization for all signals with $`\tau_k\in(\alpha_k,\beta_k)`$ has at least $`\overline d_k`$ states in mode $`k`$, where $`\overline d_k`$ is the dimension that the reduction of Hossain and Trenn keeps in mode $`k`$. Some system with exactly $`\overline d_k`$ states is a realization for all signals.
 
 Always $`d_k\le\overline d_k`$ and $`d_k\le n_k`$. For one switch $`d_k=\overline d_k`$ for all dwell times, so the belief of Hossain and Trenn holds there for all switching times. In their Example 19, with two switches, $`(d_0,d_1,d_2)=(1,2,1)`$ if $`\cos\tau_1\ne0`$ and $`(1,1,1)`$ if $`\cos\tau_1=0`$, while the reduction keeps $`\overline d_1=3`$; so for a fixed signal it is not minimal for any signal of that example.
+
+In [Example 19, p. 7](https://stephantrenn.net/wp-content/uploads/2024/02/HossTren23a.pdf#page=7), Hossain and Trenn state that their reduction is minimal for $`\tau_1\ne k\pi/2`$. Under their fixed-signal Definition 1, $`\tau_1=\pi/4`$ already contradicts this claim. The middle mode needs only two states. In fact, its minimum drops to one precisely at $`\tau_1=(2j+1)\pi/2`$ for integers $`j\ge0`$, and the reduction always keeps three. The [direct calculation](../fixed-signal-realization/) gives the full reduced profile $`(1,3,1)`$ from equations (11)–(12), since the final unobservable space is the plane $`\ker C_2`$. Failure at every fixed signal also refutes the separate conjecture in §6 about almost all switching times. Theorem 2 concerns a single realization required to work throughout an open box.
 
 ## How the proof works
 

@@ -8,3 +8,4 @@ import CoprimeDensity.Seven
 import CoprimeDensity.Eight
 import CoprimeDensity.Covering
 import CoprimeDensity.Sanity
+import CoprimeDensity.CompleteEight

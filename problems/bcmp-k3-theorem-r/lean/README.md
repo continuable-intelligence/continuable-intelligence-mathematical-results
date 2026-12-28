@@ -2,7 +2,7 @@
 
 `BCMPK3.Statement := LemmaY1 ∧ TheoremR`: the phantom-drift reduction and the reduction theorem for prioritized games with three priorities in which `W1 = 2^ω` and `W2 = ∅` (labels `0, 1, 2` = priorities `1, 2, 3`), on a tree with finite directions `D` and finite states `Q`; `W3` is arbitrary and the initial position is arbitrary.
 
-* `BCMPK3/Games.lean`: the game notions of arXiv:2611.10136v1, Definitions 10 and 18, strategies with memory).
+* `BCMPK3/Games.lean`: the game notions of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), Definitions 10 and 18, strategies with memory).
 * `BCMPK3/Statement.lean`: transducers `Transducer` and `Transducer.run`; σ-histories `IsSigmaHistory`; `Hset`; profiles `prof`; the order `LexLt` and the key `histKey = (prof 2, prof 1)`; the representative `rep` (`Classical.epsilon` of a greatest element); the strategy `sigmaT` with memory `M`; `IsPhantomDrift`; `LemmaY1`, `TheoremR`, `Statement`.
 * `BCMPK3/Sanity.lean`: `LexLt` unfolded; the choice of `σ_T` is independent of the value of `Classical.epsilon` (fallback edge without a greatest σ-history, `σ` on a greatest σ-history otherwise); no transducer over an empty memory; Theorem R at `c = 0`; a model of all hypotheses (`statement_witness`).
 
@@ -73,29 +73,31 @@ Some further facts:
 
 ## Outside the Lean project
 
+**Source versions.** Proposition 28 and Lemma 29 in [LICS 2026, LIPIcs 380, pp. 21:1–21:24, 9 July 2026](https://doi.org/10.4230/LIPIcs.LICS.2026.21) correspond to Proposition 41 and Lemma 42 in [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (6 November 2026). The authors explain on p. 4 that two memory states suffice for the original family. The arXiv revision changes the transitions and the number of states. Its game `G_s` has `2s+1` states per tree node in place of `2s`. We cite Proposition 26 in the arXiv version, which corrects its proof and the topological claim in Remark 25.
+
 ### Cited from the literature
 * S. Manthe, Decidability in Borel Monadic Logic, Dissertation, Universität Bonn, 2026, quoted in the remark of Section 1: Definition
   3.4.3 (p. 67: the set `H(x)` of histories consistent with `σ_0`, the `p`-profile, item (c) the `p`-maximizing order), the proof of
   Proposition 3.4.1 (p. 67: the lexicographic order of the `≤_p`, higher priorities first, and the strategy that plays `σ_0(h)` for a
   minimal `h ∈ H(x)`, with the convergence of the chosen histories), Remark 3.4.4 (p. 68: Kőnig's lemma in place of the tie-break) and
   Remark 3.4.18 (p. 70: three priorities).
-* Definition 18 (p. 14) and Conjecture 19 (p. 15) of arXiv:2611.10136v1, quoted in Section 1; Definitions 1, 10 and 18 are formalised in
+* Definition 18 (p. 14) and Conjecture 19 (p. 15) of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), quoted in Section 1; Definitions 1, 10 and 18 are formalised in
   `BCMPK3/Games.lean`, and Conjecture 19 is stated there as `BCMP.Conjecture19`.
 * The remark of Section 1: the sentence of Section 5.2.2 (p. 19) on three priorities; the choice of a history with a lexicographically
   maximal profile and the replay of `σ` after it in the proof of Proposition 24 (pp. 17–19), with its monotone convergence of profiles and
   Kőnig's lemma; the `p`-profile and the worst history of the proof of Proposition 26 (pp. 20–21); the content of the ancillary Lean files
-  of arXiv:2611.10136v1 on Proposition 26 (replay after a selected worst history, a Kőnig argument over histories with prescribed
+  of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) on Proposition 26 (replay after a selected worst history, a Kőnig argument over histories with prescribed
   profiles, profiles encoded as natural numbers).
 * Kőnig's lemma for inverse systems of finite nonempty sets: Mathlib, `Mathlib/Order/KonigLemma.lean`,
   `exists_seq_forall_proj_of_forall_finite` (library use in `BCMPK3.konig_play`).
 
 ### Reading of the source
 * That the mechanism of choosing a history and replaying the winning strategy after it is taken from Manthe's thesis and from
-  arXiv:2611.10136v1; ours are the restriction of the choice to histories with the same position and the same transducer state
+  [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1); ours are the restriction of the choice to histories with the same position and the same transducer state
   (`Hset`, `sigmaT`), the statements `LemmaY1` and `TheoremR`, and their proofs here.
-* That the proof of Proposition 24 of arXiv:2611.10136v1 uses the same mechanism as the proof of Proposition 3.4.1 of Manthe's
+* That the proof of Proposition 24 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) uses the same mechanism as the proof of Proposition 3.4.1 of Manthe's
   thesis (remark of Section 1).
-* The Lean formalisation in the ancillary files of arXiv:2611.10136v1 was read for the remark of Section 1 and to compare the notions of
+* The Lean formalisation in the ancillary files of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) was read for the remark of Section 1 and to compare the notions of
   arena, play, strategy and memory; no code from it was copied.
 
 ### Argued in the note

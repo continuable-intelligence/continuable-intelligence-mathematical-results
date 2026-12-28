@@ -1,4 +1,4 @@
-# The exact quantum query complexity of EXACT^n_{k,l} for every gap: the Lean projects
+# Toward the exact quantum query complexity of EXACT at every gap
 
 Three Lake projects, each built on its own with Lean 4 (`leanprover/lean4:v4.33.1`, pinned in `lean-toolchain`) and Mathlib
 (pinned in `lake-manifest.json`). The numbering below is that of the note.
@@ -16,7 +16,7 @@ lake build
 ## Entry points
 
 * `ExactQueryAllGaps/ExactQueryAllGaps.lean`: the query model and `ExactQueryAllGaps.Statement`, Conjecture 1 of Ambainis, Iraids
-  and Nagaj (arXiv:1608.02374v2) for every gap `d = l - k ≥ 2`, with checks of the definitions.
+  and Nagaj ([arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2)) for every gap `d = l - k ≥ 2`, with checks of the definitions.
 * `ExactUnbalanceEight/ExactUnbalanceEight.lean`: `ExactUnbalanceEight.main : ExactUnbalanceEight.Statement`, the conjecture at the
   gap `d = 8` for all `n` and `k` (Theorem 3).
 * `ExactGapFamilyTwo/ExactGapFamilyTwo.lean`: the lower bound for every gap (Theorem 2), the kernel calculus (Definition 4,
@@ -40,9 +40,13 @@ lake build
   holds iff `(Σ_i χ x i)^2 = d^2`. `U χ f m T` and `R χ f m γ T`: the main routine and the subroutine of the recursion of
   Ambainis, Iraids and Nagaj on every set `A` of `m` variables carrying the whole sum; `next d m γ` is their constant.
 * `Prom χ f d j b`, `BaseYb`, `BaseY`: the promise problem `s_B ≠ 0` and the sum part of the block law; `BaseG`: the base `G(d)`
-  of the top step; `V`: the invariant of the recursion of Yao and Ye (arXiv:2303.10935v5, Lemma 2); `BaseESD`, `BaseESDAll`: the
+  of the top step; `V`: the invariant of the recursion of Yao and Ye ([arXiv:2303.10935v5](https://arxiv.org/abs/2303.10935v5), Lemma 2); `BaseESD`, `BaseESDAll`: the
   degree-two rows `ESD_k(m; a)`; `sep`, `mobA`, `mobB`: the separatrix and the coefficients of the linear form of `next`;
   `tailP`, `tailS`, `tailK`, `tailW`, `tailQ`: the closed form of the chain from `γ = 0`.
+
+**Shared Lean code.** The subproject `ExactUnbalanceEight` contains all 25 Lean files of the [gap-eight proof](../../exact-query-unbalance-eight/) unchanged. Its `ExactUnbalanceEight.main` is Theorem 3 here and Theorem 1 there. The reduction for even gaps uses `ExactGapFamilyTwo.column_onset`, which leaves a finite set of promise problems for each such gap.
+
+The separate projects for [gap 4](../../exact-query-unbalance-four/), [gap 5](../../exact-query-unbalance-five/), [gap 6](../../exact-query-unbalance-six/) and [gap 7](../../exact-query-unbalance-seven/) prove the exact query count for all `k + d ≤ n`. For Section 5, item 3, set `p = ⌊d/2⌋ + j` with `j ≥ 0` in `U_even` or `U_odd` of each `Chain.lean`. The pairs `(2p,p+1)`, `(2p+1,p+2)`, `(2p,p+2)` and `(2p+1,p+3)` respectively give `U(d+2j,d+j-1)` in every sign model. These proofs live in the four companion projects.
 
 ## Numbered statements
 
@@ -79,3 +83,21 @@ lake build
 The modules `Base8.lean` to `Base32.lean` of `ExactUnbalanceEight` and the certificate modules of `ExactGapFamilyTwo` hold exact
 rational data; the Gram blocks of the former are written in LDL form. The data were located with floating-point semidefinite programs and completed exactly over the
 rationals; no floating-point number enters a proof, and the Lean kernel checks every identity and inequality on the exact data.
+
+## Related bounds outside the Lean projects
+
+[Xu, Xue, Zhang and Wu, arXiv:2612.09507v1](https://arxiv.org/abs/2612.09507v1) (6 December 2026, Theorem 3.8 and Corollary 3.11)
+and [Ye, Huang, Li and Zheng, arXiv:2612.12924v1](https://arxiv.org/abs/2612.12924v1) (8 December 2026, Theorem 1.1 and Corollary 1.2)
+prove `Q_E(f) ≥ ⌊N/2⌋` for every nonconstant symmetric partial Boolean function on `N` whole Hamming layers.
+The second preprint acknowledges the independent, concurrent proofs on page 3.
+Its Theorem 1.3 characterizes equality for odd `N ≥ 3` with a single accepting layer.
+The total function in Conjecture 1 has two accepting layers.
+For a total function on `n` bits, `N = n + 1`, so `Q_E(f) ≥ ⌈n/2⌉`, attained by parity.
+This answers the general question of Ambainis, Iraids and Nagaj since `D(f) = n ≤ 2 Q_E(f)`.
+Neither preprint proves Conjecture 1 for EXACT, stated here as `ExactQueryAllGaps.Statement`.
+
+Xu and coauthors also prove `Q_E(f) = Θ(δ)` for symmetric partial Boolean functions (Main Theorem 3.1).
+Here `δ` is the least degree of a real polynomial matching the promised labels and taking values in `[0,1]`
+at every integer weight from `0` to `n`. We reserve `d` for the gap `l − k`.
+Their Main Theorem 4.1 concerns nonconstant symmetric total Boolean functions given by weight circuits with `n` in binary.
+For each fixed `0 < ε < 1/2`, finding an integer interval of width at most `(1/2 − ε)n` containing `Q_E(f)` is NP-hard.

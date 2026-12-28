@@ -74,9 +74,9 @@ satisfiable).
 ### Cited from the literature
 * The theorem of Kamowitz on operators with arbitrary spectrum, and the sentence "four points lie on a circle
   or a line exactly when their cross-ratio is real". That the two norms are equal for all `X` exactly for
-  four points on a circle or a line is known: H. Kamowitz, Pacific J. Math. 20 (1967), dimension four;
-  R. L. Moore and G. Weiss, Canad. J. Math. 35 (1983); A. B. Aleksandrov and V. V. Peller,
-  arXiv:1611.01593v1 (remarks "the sources" and "the value one").
+  four points on a circle or a line is known: H. Kamowitz, [Pacific J. Math. 20 (1967)](https://doi.org/10.2140/pjm.1967.20.65), dimension four;
+  R. L. Moore and G. Weiss, [Canad. J. Math. 35 (1983)](https://doi.org/10.4153/CJM-1983-029-9); A. B. Aleksandrov and V. V. Peller,
+  [arXiv:1611.01593v1](https://arxiv.org/abs/1611.01593v1) (remarks "the sources" and "the value one").
 * The other sources of Section 1 (remark "the sources"): Proposition 1 and Lemma 5 of Moore and Weiss, that
   three points lie on a line or a circle, the definition of commutator Lipschitz functions and Theorem
   3.1.10 of Aleksandrov and Peller.

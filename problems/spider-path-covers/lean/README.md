@@ -1,7 +1,7 @@
 # A quadratic number of slides for k-path vertex covers of spiders
 
 This Lean project accompanies the note "A quadratic number of slides for k-path vertex covers of
-spiders" by SOTA PROJECT. The question is from D. A. Hoang, arXiv:2610.31261v1,
+spiders" by SOTA PROJECT. The question is from D. A. Hoang, [arXiv:2610.31261v1](https://arxiv.org/abs/2610.31261v1),
 Section 6.
 
 ## Build

@@ -3,7 +3,7 @@
 `BCMPK11.Statement`: Eve's memory bounded by the number of last landings of a winning strategy, and at
 most `|Q|` memory states on 3-public games. The statement is ours; the game notions are those of
 M. Bojańczyk, A. Casares, S. Manthe, P. Parys, *Automata for MSO over Infinite Trees with Quantification
-over Borel Sets of Branches*, arXiv:2611.10136v1 (Definitions 1, 10 and 18, the strategies with memory of
+over Borel Sets of Branches*, [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (Definitions 1, 10 and 18, the strategies with memory of
 Section 4.1).
 
 Class: prioritized games with three priorities on a tree `D^*` (finite `D`, finite `Q`), `W_1 = 2^ω`,
@@ -19,7 +19,7 @@ Class: prioritized games with three priorities on a tree `D^*` (finite `D`, fini
 
 Modules.
 
-* `BCMPK11/Games.lean`: the game notions of arXiv:2611.10136v1.
+* `BCMPK11/Games.lean`: the game notions of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1).
 * `BCMPK11/K3/`: transducers, the strategies `σ_T`, phantom-drift plays and Lemma Y.1 (`BCMPK3.LemmaY1`,
   proved as `BCMPK3.lemmaY1`), copied from the Lean project of the accompanying note on Theorem R (same
   authors), which is "the note" in the docstrings of these modules.
@@ -110,11 +110,13 @@ Sanity facts:
 
 ## Outside the Lean project
 
+**Source versions.** Proposition 28 and Lemma 29 in [LICS 2026, LIPIcs 380, pp. 21:1–21:24, 9 July 2026](https://doi.org/10.4230/LIPIcs.LICS.2026.21) correspond to Proposition 41 and Lemma 42 in [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (6 November 2026). The authors explain on p. 4 that two memory states suffice for the original family. The arXiv revision changes the transitions and the number of states. Its game `G_s` has `2s+1` states per tree node in place of `2s`. The arXiv version also corrects the topological claim in Remark 25 and the proof of Proposition 26.
+
 ### Cited from the literature
 * Definition 18 (p. 14), the paragraph on the information available to the players, Conjecture 19 and
   Remark 20 (p. 15), and the sentence on strategies with memory of Section 4.1 (pp. 9-10) of
   M. Bojańczyk, A. Casares, S. Manthe, P. Parys, *Automata for MSO over Infinite Trees with Quantification
-  over Borel Sets of Branches*, arXiv:2611.10136v1, quoted in Section 1 of the note; Definition 1, Item 1
+  over Borel Sets of Branches*, [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), quoted in Section 1 of the note; Definition 1, Item 1
   (p. 3) and Definition 10 (p. 9) are used in Section 2 of the note.
 * S. Manthe, *Decidability in Borel Monadic Logic*, Dissertation, Universität Bonn, 2026: Definition 3.2.1
   (p. 61, finite memory), the opening sentence of Section 3.4.3, Definition 3.4.12 and the paragraph after
@@ -126,19 +128,19 @@ Sanity facts:
   Theorem R, and Proposition 14, Definition 2 and Lemma 6 of the accompanying note on the residual index
   (same authors): their Lean modules are copied into `BCMPK11/K3/` and `BCMPK11/K8/` and proved there.
 
-### Reading of arXiv:2611.10136v1
-* That Definitions 1, 10 and 18 and Section 4.1 of arXiv:2611.10136v1 are formalised in `BCMPK11/Games.lean` (as read in the
+### Reading of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1)
+* That Definitions 1, 10 and 18 and Section 4.1 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) are formalised in `BCMPK11/Games.lean` (as read in the
   items below).
-* The class `G_alt(n)` and Question O1 are ours. The classes of Definitions 1 and 18 of arXiv:2611.10136v1 are on the binary tree
+* The class `G_alt(n)` and Question O1 are ours. The classes of Definitions 1 and 18 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) are on the binary tree
   `2^*`; the theorems are proved for every finite set of directions `D`, and the class `G_alt(n)` is the
   case `D = Bool` (`InGalt`).
 * Borelness of `W_3` is not used: the theorems hold for every set `W_3`.
-* Definition 10 of arXiv:2611.10136v1 allows any initial position; the theorems hold for every initial position, and landings
+* Definition 10 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) allows any initial position; the theorems hold for every initial position, and landings
   are read along histories from it, so a landing at a node above the node of the initial position never
   counts (`landing_below`).
-* "uses at most `c_{n,k}` memory states" (Remark 20 of arXiv:2611.10136v1, p. 15) is read as `BCMP.WinsWithMemoryBound`: a finite
+* "uses at most `c_{n,k}` memory states" (Remark 20 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), p. 15) is read as `BCMP.WinsWithMemoryBound`: a finite
   memory set `M` with `|M| ≤ c` and a winning strategy with memory `M`, with memory updates that read the
-  edges of both players ("finite state transducers reading the edges in the game", arXiv:2611.10136v1, p. 9).
+  edges of both players ("finite state transducers reading the edges in the game", [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), p. 9).
 
 ### Reading of Manthe's thesis
 * That the landing transducer `landingT` (`T_L` of Section 4 of the note) keeps the component for priority 3 of the memory of
@@ -146,7 +148,7 @@ Sanity facts:
   last occurrence of `p`"), read as the target of the last edge of priority 3, and the initial position before the first one.
 * Ours, as stated in the remark of Section 1 of the note: the bound of Theorem 3 of the note by the number of values of that
   component over the σ-histories at a position, for an arbitrary winning strategy, through Theorem 5 (Lemma Y.1) of the
-  accompanying note on Theorem R; the memory of Section 4.1 of arXiv:2611.10136v1; the bound `|Q|` on 3-public games, with no
+  accompanying note on Theorem R; the memory of Section 4.1 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1); the bound `|Q|` on 3-public games, with no
   hypothesis on external or internal games.
 
 ### Scope

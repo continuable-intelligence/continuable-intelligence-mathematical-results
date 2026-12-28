@@ -1,10 +1,10 @@
 # bcmp-k8-residual-index
 
-`BCMPK8.Statement`: the residual-index theorem. For every game `G` on a tree-like arena (Definition 1, Item 1 of arXiv:2611.10136v1), with the strategies and memory of Definition 10 and Section 4.1 (directions, states and labels of any types, any winning condition), every player `pl` and every `k : ℕ`, `pl` wins `G` with at most `k` memory states iff `pl` has a winning strategy `σ` whose residual index `ι_σ(v)` is at most `k` at every position `v`. The statement is ours.
+`BCMPK8.Statement`: the residual-index theorem. For every game `G` on a tree-like arena (Definition 1, Item 1 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1)), with the strategies and memory of Definition 10 and Section 4.1 (directions, states and labels of any types, any winning condition), every player `pl` and every `k : ℕ`, `pl` wins `G` with at most `k` memory states iff `pl` has a winning strategy `σ` whose residual index `ι_σ(v)` is at most `k` at every position `v`. The statement is ours.
 
-The arena is the tree-like arena of the game module (Definition 1, Item 1 of arXiv:2611.10136v1: positions `D^* × Q`, edges to children); `D`, `Q` and `Λ` are arbitrary types.
+The arena is the tree-like arena of the game module (Definition 1, Item 1 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1): positions `D^* × Q`, edges to children); `D`, `Q` and `Λ` are arbitrary types.
 
-* `BCMPK8/Games.lean`: the game notions of arXiv:2611.10136v1 (Definitions 1, 10 and 18, strategies with memory of Section 4.1).
+* `BCMPK8/Games.lean`: the game notions of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (Definitions 1, 10 and 18, strategies with memory of Section 4.1).
 * `BCMPK8/Statement.lean`: end positions of continuations `endFrom` and paths `IsPathFrom` from a position; `endPos_append`; σ-histories `IsSigmaHistory` for any player; the residual `residual σ h`; the residuals `residuals σ v` at a position and the residual index `residualIndex σ v` (`Set.encard`, in `ℕ∞`); `Statement`.
 * `BCMPK8/Shift.lean`: the forward direction (`forward`); reading a continuation that starts with an edge (`endFrom_cons`, `isPathFrom_cons`); the shift of a residual by one edge (`shift`) and `residual_append_singleton` (the residual after `h ++ [e]` is the shift of the residual after `h`).
 * `BCMPK8/Backward.lean`: histories and memory along plays; `isSigmaHistory_snoc`; `nonempty_embedding_of_encard_le`; the strategy `build` with memory `Fin k` (codes `enc`, decoding `dec`, choice `chooseEdge`); the invariant `build_invariant`; `build_consistent`; the backward direction `backward`; `main : Statement`.
@@ -64,7 +64,7 @@ Unnumbered sentences of the note that are ours:
 
 | Note | Lean declarations |
 | --- | --- |
-| Section 1, after the quotations: Theorem 3 and Corollary 4 in words; a prioritized game (Definition 18 of arXiv:2611.10136v1) is a game of Definition 10 of arXiv:2611.10136v1 whose arena is tree-like (Definition 1, Item 1 of arXiv:2611.10136v1), so Theorem 3 applies to it; Proposition 15 on `G_alt(n)` | `BCMPK8.main`, `BCMPK8.leastMemory_eq`, `BCMP.PrioritizedGame.toGame`, `BCMPK8.questionO1_iff` |
+| Section 1, after the quotations: Theorem 3 and Corollary 4 in words; a prioritized game (Definition 18 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1)) is a game of Definition 10 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) whose arena is tree-like (Definition 1, Item 1 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1)), so Theorem 3 applies to it; Proposition 15 on `G_alt(n)` | `BCMPK8.main`, `BCMPK8.leastMemory_eq`, `BCMP.PrioritizedGame.toGame`, `BCMPK8.questionO1_iff` |
 | Section 2, after `def:residual`: the admissible continuations depend on the end position only, so residuals at one position are equal iff they agree on every path from it that ends at a position of `P` | `BCMPK8.residual_eq_iff` |
 | Section 2, after `def:residual`: a position reached by no σ-history has index `0` | `BCMPK8.residualIndex_eq_zero` |
 | Section 2, after `def:residual`: `ι_σ(v_0) ≥ 1` | `BCMPK8.residualIndex_init_pos`, `BCMPK8.isSigmaHistory_nil` |
@@ -81,18 +81,20 @@ Sanity facts:
 
 ## Outside the Lean project
 
+**Source versions.** Proposition 28 and Lemma 29 in [LICS 2026, LIPIcs 380, pp. 21:1–21:24, 9 July 2026](https://doi.org/10.4230/LIPIcs.LICS.2026.21) correspond to Proposition 41 and Lemma 42 in [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (6 November 2026). The authors explain on p. 4 that two memory states suffice for the original family. The arXiv revision changes the transitions and the number of states. Its game `G_s` has `2s+1` states per tree node in place of `2s`. The arXiv version also corrects the topological claim in Remark 25 and the proof of Proposition 26.
+
 ### Cited from the literature
 * Definition 10 (p. 9), the sentences on strategies, strategies with memory, finite-memory and memoryless strategies of Section 4.1
   (pp. 9-10), Conjecture 19 and Remark 20 (p. 15) of M. Bojańczyk, A. Casares, S. Manthe, P. Parys, *Automata for MSO over Infinite
-  Trees with Quantification over Borel Sets of Branches*, arXiv:2611.10136v1, quoted in Section 1 of the note; Definition 1, Item 1
+  Trees with Quantification over Borel Sets of Branches*, [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), quoted in Section 1 of the note; Definition 1, Item 1
   (p. 3) is used in Sections 1 and 2 of the note, and Definition 18 (p. 14) in Sections 1 and 5.
 * Definition 1 (the strategy `s^h` after a history `h`) and Observation 2, Item 4 (the strategy `s^h` of a finite-memory strategy
   is finite-memory, by restarting the implementation from the memory after `h`) of S. Le Roux, A. Pauly, *Extending Finite Memory
-  Determinacy to Multiplayer Games*, arXiv:1602.08912v2, quoted in the remark after Lemma 6 of the note.
+  Determinacy to Multiplayer Games*, [arXiv:1602.08912v2](https://arxiv.org/abs/1602.08912v2), quoted in the remark after Lemma 6 of the note.
 * Cardinal arithmetic from Mathlib: `Cardinal.le_def`, `Cardinal.mk_fin`, `Cardinal.toENat_le_natCast` (library use in
   `BCMPK8.nonempty_embedding_of_encard_le`).
 
-### Reading of arXiv:2611.10136v1
+### Reading of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1)
 * That Definitions 1, 10 and 18 and Section 4.1 are formalised in `BCMPK8/Games.lean` (Definitions 1 and 10 and Section 4.1 as read
   in the items below).
 * Definition 10 speaks of "a directed graph `(V, Λ, E)`"; the games of this project are on tree-like arenas (positions `D^* × Q`, every
@@ -108,9 +110,9 @@ Sanity facts:
 * "uses at most `c_{n,k}` memory states" (Remark 20, p. 15) is read as `BCMP.WinsWithMemoryBound`: a finite memory set `M` with
   `|M| ≤ k` and a winning strategy with memory `M`.
 
-### Reading of arXiv:1602.08912v2
+### Reading of [arXiv:1602.08912v2](https://arxiv.org/abs/1602.08912v2)
 * That `lem:memres` (`BCMPK8.residual_toStrategy`) uses the same restart of the memory as the proof of Observation 2, Item 4 of
-  arXiv:1602.08912v2, which starts the strategic implementation from the memory reached after `h` (remark after Lemma 6 of the
+  [arXiv:1602.08912v2](https://arxiv.org/abs/1602.08912v2), which starts the strategic implementation from the memory reached after `h` (remark after Lemma 6 of the
   note).
 
 ### Scope

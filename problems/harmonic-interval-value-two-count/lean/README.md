@@ -16,10 +16,9 @@ The first run needs network access for the toolchain, the dependencies and the c
 toolchain is pinned in `lean-toolchain` and the dependencies in `lake-manifest.json`.
 
 The entry point is `HarmonicTwoCount.lean`; the definitions and the statements are in
-`HarmonicTwoCount/Statement.lean`. The second library `HarmonicIntervalTwo` is an earlier formalization by the
-authors (the note "Intervals whose harmonic sum and a unit fraction add up to two"), copied unchanged: the files
-`HarmonicIntervalTwo.lean` and `HarmonicIntervalTwo/*.lean`. Some declarations of `HarmonicTwoCount` are adapted from
-an earlier formalization by the authors (the note "Harmonic intervals and the continued fraction of sinh(1)/6").
+`HarmonicTwoCount/Statement.lean`.
+
+**Shared Lean code.** All nine Lean files of [HarmonicIntervalTwo](../../harmonic-interval-value-two/) are included unchanged, namely `HarmonicIntervalTwo.lean` and the eight files `HarmonicIntervalTwo/*.lean`. That library proves finiteness for each fixed gcd bound. In `HarmonicTwoCount`, `Window` reuses `gcd_eq` and `length_eq` from [HarmonicSecondFloor](../../harmonic-interval-second-floor/) and `Conv` adapts its continued-fraction argument to coth(1). The theorem `main_explicit` bounds the count for each endpoint cutoff without a gcd restriction.
 
 ## Formal scope
 
@@ -70,7 +69,9 @@ Further facts used in the text:
 * The sentence of Erdős and Graham (p. 34 of "Old and new problems and results in combinatorial number theory"), quoted
   in Section 1.
 * The formal variant `erdos_288.variants.i2_card_eq_1` of formal-conjectures (`FormalConjectures/ErdosProblems/288.lean`,
-  commit 9dcbeca), quoted in Section 1 and in the question of Section 6.
+  commit 9dcbeca), discussed in Sections 1 and 6.
+* Ao Yuan and Qikai Gao study the [singleton case](https://github.com/AOZHIER/erdos-288-log-bounds), allowing the two intervals to overlap. In [v0.2.0-preprint](https://doi.org/10.5281/zenodo.25405572) (19 December 2026) they give a finiteness argument. Their Lean 4 theorem `singleton_finite_harmonic` in [v0.3.0](https://doi.org/10.5281/zenodo.25532621) (22 December 2026) proves finiteness of all triples $`0\le x\lt b`$, $`c\ge1`$ with $`H_b-H_x+1/c\in\mathbb Z`$, where $`H_j=\sum_{i=1}^{j}1/i`$. Putting $`x=a-1`$ and $`c=k`$ gives the closed-interval statement `erdos_288.variants.i2_card_eq_1`, proved explicitly in [v0.3.1](https://doi.org/10.5281/zenodo.25552148) (23 December 2026, 04:39 UTC). This covers all integer totals at once, including $`2`$.
+* The separate paper and exact computation of 25 December 2026 give $`b\lt29{,}050{,}000`$ in [v0.4.0](https://doi.org/10.5281/zenodo.25619559) and $`b\lt10{,}000{,}000`$ in [v0.5.0](https://doi.org/10.5281/zenodo.25630013). They classify the six triples $`(x,b,c)`$ for the plus sign. The triples $`(0,1,1),(0,2,2),(0,3,6)`$ have total $`2`$ and $`(1,2,2),(1,3,6),(2,6,20)`$ have total $`1`$. For total $`2`$ the triples $`(a,b,k)`$ are $`(1,1,1),(1,2,2),(1,3,6)`$, giving exactly $`[1,1]`$, $`[1,2]`$ and $`[1,3]`$. The classification has no end-to-end Lean proof in these releases. This Lean project checks neither external result.
 * The bounds of J. He with OpenAI Codex agents (github.com/jasonjche/erdos-288, commit 9d532440, 17 December 2026;
   unrefereed private drafts): Theorem A and Section 9 of `results/logarithmic-count/note.tex`, and Section 1 of
   `results/logarithmic-count/companions/interpolation.pdf` (the bound `O(log B log log B)`, the bound
@@ -89,7 +90,7 @@ Further facts used in the text:
 * The expansion `coth 1 = [1; 3, 5, 7, ...]`, attributed to Lambert, in the remark after Lemma 3: cited, not read; its
   years and pages as listed in reference [2] of M. Waldschmidt's outline
   (swc-math.github.io/aws/2008/08WaldschmidtOutline.pdf: "17 (1761), 1768, p. 265-322").
-* Fatou's theorem as quoted by A. Dujella ("Continued fractions and RSA with small secret exponent", arXiv:cs/0402052v1,
+* Fatou's theorem as quoted by A. Dujella ("Continued fractions and RSA with small secret exponent", [arXiv:cs/0402052v1](https://arxiv.org/abs/cs/0402052v1),
   p. 4), and Legendre's criterion in Mathlib (`Real.exists_rat_eq_convergent`), in the remark after Lemma 6. Fatou's
   paper: cited, not read, as cited by Dujella.
 
@@ -109,6 +110,5 @@ Further facts used in the text:
   many; so the claim, if correct, gives the finiteness of `solutions`.
 
 ### Scope
-* Whether the set `rung2Set` is finite is the next question; by `solutions_finite_of_rung2` a positive answer gives the
-  finiteness of `solutions`. Finiteness at every fixed value is claimed by another method (remark after Theorem 2).
-* Beyond it: the formal variant `erdos_288.variants.i2_card_eq_1` for every integer value of the sum.
+* Is `rung2Set` finite? By `solutions_finite_of_rung2` a positive answer gives finiteness of `solutions`. The implication gives no converse.
+* The [external Lean proof](https://doi.org/10.5281/zenodo.25552148) of `erdos_288.variants.i2_card_eq_1` settles singleton finiteness for every integer total. It leaves the index question above separate.

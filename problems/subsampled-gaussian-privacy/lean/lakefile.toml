@@ -19,3 +19,4 @@ name = "SubsampledGaussian"
 
 [[lean_lib]]
 name = "Ehrhard"
+globs = ["Ehrhard.+"]

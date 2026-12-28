@@ -17,19 +17,23 @@ The entry point is `ZamesFalbDiscrete.lean`. The main theorem is `ZamesFalbDiscr
 
 `ZamesFalbDiscrete.main` proves `Statement`: there is no real sequence `m : ℤ → ℝ` with `m_j ≤ 0` for
 `j ≠ 0`, `∑_j m_j` convergent and `∑_j m_j ≥ 0` (a doubly hyperdominant Toeplitz multiplier,
-arXiv:2210.14992v1, Section 2.4) such that `Re {M(e^{iω}) (G1(e^{iω}) - 1/2)} < 0` for every `ω ∈ [0, 2π]`,
-where `M(e^{iω}) = ∑_j m_j e^{-iωj}` and `G1(z) = (1.1 z + 0.6)/(z^2 + 1.8 z + 0.9)` (arXiv:2210.14992v1,
-Section 4; arXiv:2607.23599v1, Example 2). The note takes this condition as the O'Shea-Zames-Falb test for
-nonlinearities with slope in `[0, 2]`: the frequency condition of Conjecture 1 of arXiv:2112.07456v1 for the plant
-after the loop transform `G ↦ G - 1/κ` (arXiv:2607.23599v1, Section 2.2).
+[arXiv:2210.14992v1](https://arxiv.org/abs/2210.14992v1), Section 2.4) such that `Re {M(e^{iω}) (G1(e^{iω}) - 1/2)} < 0` for every `ω ∈ [0, 2π]`,
+where `M(e^{iω}) = ∑_j m_j e^{-iωj}` and `G1(z) = (1.1 z + 0.6)/(z^2 + 1.8 z + 0.9)` ([arXiv:2210.14992v1](https://arxiv.org/abs/2210.14992v1),
+Section 4; [arXiv:2607.23599v1](https://arxiv.org/abs/2607.23599v1), Example 2). The note takes this condition as the O'Shea-Zames-Falb test for
+nonlinearities with slope in `[0, 2]`: the frequency condition of Conjecture 1 of [arXiv:2112.07456v1](https://arxiv.org/abs/2112.07456v1) for the plant
+after the loop transform `G ↦ G - 1/κ` ([arXiv:2607.23599v1](https://arxiv.org/abs/2607.23599v1), Section 2.2).
 
-The authors of arXiv:2210.14992v1 (Section 4) state without proof, on the evidence of a
-linear program with `N = 5`, that no multiplier exists for `κ > 1.86`; `Statement` proves the case `κ = 2`
+For `N = 5`, Kharitenko and Scherer report that no multiplier exists for `κ > 1.86` in
+[arXiv:2210.14992v1, Section 4](https://arxiv.org/abs/2210.14992v1) and for `κ > 1.8408` in the
+[journal article, Section F, p. 4855](https://doi.org/10.1109/TAC.2024.3362859). `Statement` proves the case `κ = 2`
 (plant `G1 - 1/2` after the loop transform), for linear time-invariant multipliers only. Conjecture 1 of
-arXiv:2112.07456v1, whose necessity direction that paper calls the Carrasco conjecture (Section 3), is not answered
+[arXiv:2112.07456v1](https://arxiv.org/abs/2112.07456v1), whose necessity direction that paper calls the Carrasco conjecture (Section 3), is not answered
 here. Section 1 there says that the Carrasco conjecture "would thus be disproved if one could find an LTI system
 that cannot be characterised by any OZF multiplier but can be characterised by a nonlinear multiplier we
-proposed"; the note reads the second half as robust stability of the same loop, which is not part of `Statement`. The zero-excess class of arXiv:2112.07456v1, Definition 4,
+proposed"; the note reads the second half as robust stability of the same loop, which is not part of `Statement`.
+The [companion proof of `G1AbsExact.main`](../../g1-stability-and-zames-falb/lean/G1Window/G1AbsExact/Main.lean)
+establishes this stability separately for the zero-initial-state loop and scalar static nonlinearities
+with `φ(0) = 0` and slopes in `[0, 2]`, since `2 < 73/34`. The zero-excess class of [arXiv:2112.07456v1](https://arxiv.org/abs/2112.07456v1), Definition 4,
 is not used: a sequence with `∑_j m_j = 0` fails the strict inequality for every plant (its transfer function at `ω = 0` is `0`; `ZamesFalbDiscrete.zeroExcess_fails`).
 
 The certificate (weights `21/25`, `4/25` at `2π/5`, `4π/5`) was found by a floating-point maximisation over
@@ -62,15 +66,17 @@ copies from our note on two frequencies that exclude a Zames-Falb multiplier; th
 ### Cited from the literature
 * Conjecture 1 and the name Carrasco conjecture for its necessity direction (Section 3), Definition 4 and the route
   to a disproof in Section 1: Su, Seiler, Carrasco, Khong,
-  arXiv:2112.07456v1 (Automatica 150 (2023), 110872).
+  [arXiv:2112.07456v1](https://arxiv.org/abs/2112.07456v1) (Automatica 150 (2023), 110872).
 * The class of doubly hyperdominant Toeplitz multipliers (Section 2.4), the plant and the numerical claim that no
   multiplier exists for `κ > 1.86` (`N = 5`, Section 4), the exactness question (Section 6) and the frequency
-  certificate of Theorem 11 (Proposition 1 of Zhang, Carrasco and Heath, arXiv:2008.11975) with the
-  unbiasedness condition (Section 5.2): Kharitenko and Scherer, arXiv:2210.14992v1 (IEEE TAC 69 (2024)).
+  certificate of Theorem 11 (Proposition 1 of Zhang, Carrasco and Heath, [arXiv:2008.11975](https://arxiv.org/abs/2008.11975)) with the
+  unbiasedness condition (Section 5.2): Kharitenko and Scherer, [arXiv:2210.14992v1](https://arxiv.org/abs/2210.14992v1).
+* For the same plant and `N = 5`, the published numerical example gives `κ > 1.8408` for nonexistence.
+  See Kharitenko and Scherer, [IEEE Transactions on Automatic Control 69(7), 4851–4858 (2024), Section F, p. 4855](https://doi.org/10.1109/TAC.2024.3362859).
 * The frequency certificate with arbitrary frequencies (Theorem 4, p. 5), its specialisation Proposition 1, and the
   class `M_odd` of multipliers for odd nonlinearities (Definition 4, p. 3): Zhang, Carrasco and Heath,
-  arXiv:2008.11975v2 (IEEE TAC, doi:10.1109/TAC.2021.3095418).
-* The loop transform `G ↦ G - 1/κ` (Section 2.2), the bound `1.8408` attributed to Kharitenko-Scherer, and
+  [arXiv:2008.11975v2](https://arxiv.org/abs/2008.11975v2) (IEEE TAC, [doi:10.1109/TAC.2021.3095418](https://doi.org/10.1109/TAC.2021.3095418)).
+* The loop transform `G ↦ G - 1/κ` (Section 2.2) and
   the claimed robust stability of `G1` against slope-restricted nonlinearities in `[0, 2]` with rational
   certificates (Example 2, Appendix A), stated there to disprove Carrasco's conjecture: Kharitenko,
-  arXiv:2607.23599v1.
+  [arXiv:2607.23599v1](https://arxiv.org/abs/2607.23599v1).

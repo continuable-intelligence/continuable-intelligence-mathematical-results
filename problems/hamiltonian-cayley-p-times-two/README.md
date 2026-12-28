@@ -1,11 +1,11 @@
-# Hamiltonian cycles in Cayley graphs on P × Z₂ for odd p-groups: commutator subgroups of exponent p and order at most p², and an exact reduction of the general case
+# Hamiltonian cycles in Cayley graphs on P × Z₂ for odd p-groups with |P′| ≤ p² and exp(P′) dividing p
 
 In his talk *Hamiltonian cycles in some easy Cayley graphs* (UCLA, February 2015, slide 6), D. W. Morris writes a finite
 nilpotent group as G = P₁ × ⋯ × P_r with |P_i| a prime power, recalls that a Hamiltonian cycle exists when r = 1 (Witte,
 1986), and states: "Open Problem. Find ham cycle when r = 2 (and |P₂| = Z₂)." So the question is: for every odd prime p,
 every finite p-group P and every generating set S of P × Z₂, does the Cayley graph Cay(P × Z₂; S) have a Hamiltonian cycle?
 When the commutator subgroup P' is cyclic, the answer is yes by Ghaderpour and Morris ([arXiv:1111.6216](https://arxiv.org/abs/1111.6216), Theorem 1.2). This
-package answers a case of the authors' question: the answer is yes when P' has exponent p and order at most p², which beyond
+package answers a case of the authors' question: the answer is yes when P' has exponent dividing p and order at most p², which beyond
 the cyclic case is the case P' ≅ C_p × C_p. For all other P it proves that the full assertion is equivalent to its
 restriction to irredundant generating sets without a *central lift* (a Hamiltonian cycle of a quotient by a central subgroup
 of prime order that lifts through the Factor Group Lemma), and it proves structure theorems for that remainder: switches
@@ -16,7 +16,7 @@ has no input on the wreath product C₃ ≀ C₃. Everything is checked in Lean 
 
 The theorems proved here, numbered as in the note (`hamiltonian-cayley-p-times-two.pdf`):
 
-* **Theorem 5** (`allCayleyHamiltonian_of_small_commutator`): for every odd prime p and every finite p-group P whose commutator subgroup P' has order at most p² and exponent p, every connected Cayley graph on P × Z₂ with at least three vertices has a Hamiltonian cycle; beyond P' cyclic this is the case P' ≅ C_p × C_p.
+* **Theorem 5** (`allCayleyHamiltonian_of_small_commutator`): for every odd prime p and every finite p-group P whose commutator subgroup P' has order at most p² and exponent dividing p, every connected Cayley graph on P × Z₂ with at least three vertices has a Hamiltonian cycle; beyond P' cyclic this is the case P' ≅ C_p × C_p.
 * **Theorems 4 and 7** (`statement_iff_residual`, `statement_iff_noLiftRemainderMin`, `pow_three_le_card_commutator`): the full assertion is equivalent to its restriction to irredundant generating sets that admit no central lift, outside the class of Theorem 5; in that remainder P' is cyclic or |P'| ≥ p³.
 * **Theorem 9** (`forall_eq_inv_of_sameFibre`): for K ≤ Φ(P) normal and S an irredundant generating set, two distinct labels of S ∪ S⁻¹ in one coset of K × 1 are an odd label and its inverse.
 * **Propositions 10 to 13** (`ec2_flat_of_invariant_stratum`, `centralLift_of_pairing`, `not_faithful_of_fibrePotential_level`, `exists_factorVolt_ne_of_label`): labellings invariant under a stratum translation carry voltage 1; a one-cycle labelling pairing nonzero with the voltage cochain gives a central lift; the voltage cochain is never a potential; labellings with bijective successor map and voltage ≠ c exist.
@@ -27,7 +27,7 @@ The theorems proved here, numbered as in the note (`hamiltonian-cayley-p-times-t
 
 Proved again on the way, with credit: the Factor Group Lemma (Lemma 1; Kutnar, Marušič, Morris, Morris and Šparl,
 [arXiv:1009.5795](https://arxiv.org/abs/1009.5795), Corollary 2.8; Ghaderpour and Morris, [arXiv:1111.6216](https://arxiv.org/abs/1111.6216), (2.4)), Witte's theorem for p-groups (Theorem 2;
-D. Witte, J. Combin. Theory Ser. B 40 (1986), with the proof of Maghsoudi, Marušič and Miraftab, [arXiv:2611.13415](https://arxiv.org/abs/2611.13415)), the
+D. Witte, [J. Combin. Theory Ser. B 40 (1986)](https://doi.org/10.1016/0095-8956%2886%2990068-7), with the proof of Maghsoudi, Marušič and Miraftab, [arXiv:2611.13415](https://arxiv.org/abs/2611.13415)), the
 standard closed cases (Lemma 3), the Factor Group Lemma in voltage form (Proposition 6) and the classical lemma that a
 noncyclic normal subgroup of a p-group, p odd, contains a normal subgroup C_p × C_p (Theorem 8; D. Gorenstein, *Finite
 Groups*, Theorem 5.4.10).
@@ -101,6 +101,8 @@ label x ∈ S is odd when x₂ = ζ.
 
 ## Formal verification
 
+**Shared Lean code.** The [formalization of Witte’s theorem](../witte-pgroup-hamiltonian/) reuses the cyclic-layer lemma `CayleyPGroupTimesTwo.layer_hamiltonian` and the proof `main_pgroup` for finite p-groups. Here the product with the group of order two requires additional arguments, including the small-commutator theorem and the reduction of the remaining cases.
+
 | Statement | What it says | Lean declaration |
 |---|---|---|
 | Lemma 1 | Factor Group Lemma: a periodic word that is a Hamiltonian cycle of a quotient and whose period product generates the kernel gives a Hamiltonian cycle | [`factor_group_lemma`](lean/CayleyPGroupTimesTwo/FactorGroup.lean#L70), [`factor_group_lemma_hasHamiltonianCycle`](lean/CayleyPGroupTimesTwo/FactorGroup.lean#L112) |
@@ -132,7 +134,7 @@ talk slides, UCLA, February 2015 (the question); E. Ghaderpour and D. W. Morris,
 and P. Šparl, [arXiv:1009.5795](https://arxiv.org/abs/1009.5795) (Definition 1.1, Corollary 2.8, the Factor Group Lemma; Theorem 1.2 for the orders 2p, 2p²,
 2p³); F. Lehner, F. Maghsoudi and B. Miraftab, [arXiv:2607.14440](https://arxiv.org/abs/2607.14440) (Theorem 1.1, the same orders); F. Maghsoudi, D. Marušič
 and B. Miraftab, [arXiv:2611.13415](https://arxiv.org/abs/2611.13415) (Lemma 2.4, Corollary 2.6, the proof of Witte's theorem); D. Gorenstein, *Finite Groups*,
-Theorem 5.4.10. Witte's theorem (D. Witte, J. Combin. Theory Ser. B 40 (1986) 107–112) is cited through Maghsoudi, Marušič
+Theorem 5.4.10. Witte's theorem (D. Witte, [J. Combin. Theory Ser. B 40 (1986) 107–112](https://doi.org/10.1016/0095-8956%2886%2990068-7)) is cited through Maghsoudi, Marušič
 and Miraftab.
 
 [Guide](GUIDE.pdf) · [Research note](hamiltonian-cayley-p-times-two.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)

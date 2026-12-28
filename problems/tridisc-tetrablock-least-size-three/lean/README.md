@@ -32,7 +32,7 @@ attains its maximum modulus (`IsClosedBoundary`).
 
 **The sets `Γ_n`.** `GammaN.symmetrizeN n z` is `(e₁(z), …, e_n(z))`, where `e_k` is the unnormalized elementary symmetric
 polynomial `MvPolynomial.esymm (Fin n) ℂ k` evaluated at `z` (`e₁ = ∑ zᵢ`, `e₂ = ∑_{i<j} z_i z_j`, …, `e_n = ∏ zᵢ`); these are the
-coordinates of S. Pal, arXiv:1712.05707v3. `GammaN.closedSymmetrizedPolydisc n` is `Γ_n = π_n(𝔻̄ⁿ)`, the image of the closed unit
+coordinates of S. Pal, [arXiv:1712.05707v3](https://arxiv.org/abs/1712.05707v3). `GammaN.closedSymmetrizedPolydisc n` is `Γ_n = π_n(𝔻̄ⁿ)`, the image of the closed unit
 polydisc, and `GammaN.symmetrizedPolydisc n` is `G_n = π_n(𝔻ⁿ)`; `Γ_n` is compact and is the closure of `G_n`, and the
 distinguished boundary of `G_n` lies in `Γ_n`. `GammaN.gammaFailureSizes n` is the set of sizes `k` for which some commuting
 `n`-tuple of `k × k` complex matrices, acting on `ℂ^k` with the Euclidean norm, has `Γ_n` as a spectral set and not as a complete
@@ -134,13 +134,11 @@ triple of `m × m` matrices has `Γ₃`, respectively `Ē`, as a spectral set an
   is not a failure witness, `(4, 0, 0) ∉ Γ₃`, `(1, 0, 0) ∉ E`, `tridiscMatrices ≠ 0`, and the hypotheses of `Statement` are
   satisfiable, `main_telescope`).
 
-No third-party code is copied or adapted. The project depends on Lean 4 and Mathlib (Apache License 2.0), pinned by
-`lean-toolchain` and `lake-manifest.json`; the one-variable Schwarz lemma and the spectral theory of normal operators used here are
-Mathlib's.
+**Shared Lean code.** Under `TridiscTetrablockParrott`, the `Tridisc` and `Tetra` branches reuse `YesNormal`, `YesBlock`, `YesCalculus` and `YesSpectrum` from [TetrablockParrott](../../tetrablock-parrott-four-by-four/) with renamed namespaces. `Tetra` also reuses `YesClosure`. Parts of `Statement`, `Sanity`, both `YesMain` and `YesSpectral` modules and `Tridisc/YesSchur` adapt that development. The operator calculus, joint spectra, `schwarz_pick`, `hasDerivAt_eval`, `quotDeriv` and `dilates_of_extension` draw on the [pentablock project](../../pentablock-rational-dilation/). The project depends on Lean 4 and Mathlib (Apache License 2.0), pinned by `lean-toolchain` and `lake-manifest.json`. The one-variable Schwarz lemma and spectral theory of normal operators come from Mathlib.
 
 The matrices `A`, the point `e = (−4 + 3i)/5` of Proposition 18 and the split of the proof of `Tridisc.reduce_real` were located by
 semidefinite programming in floating point, and the rows `a′` by an exact rational computation guided by Theorem 2.8 and Lemma 3.1 of
-arXiv:2609.37698v1; no floating-point number is used in a proof. The constants of Theorem 1 come from Proposition 21 and Lemma 20:
+[arXiv:2609.37698v1](https://arxiv.org/abs/2609.37698v1); no floating-point number is used in a proof. The constants of Theorem 1 come from Proposition 21 and Lemma 20:
 with `y = n²|t₁|²`, `D²(1 − α²|t₁|² − β²|t₂|²) ≥ (n − 2)⁴ y(1 − y)`, and `α²/n² + 4β²/n² = 1` while `c² n² > 1`; for `¬ 3 ∣ n`,
 `κ = 1/(1 + D_n)` makes `(1 − κ²)(1 − e) + κ²(1 + D_n e)² ≤ 1` for `e ∈ [0, 1]`, and the test vector gives `‖F(T)‖² ≥ 1 + (c − 1)κ²`. Every inequality
 is checked by the Lean kernel in exact arithmetic.
@@ -151,7 +149,7 @@ is checked by the Lean kernel in exact arithmetic.
 
 Dilations are asked for polynomials (monomials) only, the joint spectrum is taken relative to all bounded operators, and `bG_n`
 is the smallest closed boundary for the functions continuous on `Γ_n` and holomorphic on `G_n`; each choice makes a dilation
-easier to have, and the distinguished boundary of S. Pal, arXiv:1712.05707v3, Section 2.3 (`π_n(𝕋ⁿ)`, by Costara's theorem as cited
+easier to have, and the distinguished boundary of S. Pal, [arXiv:1712.05707v3](https://arxiv.org/abs/1712.05707v3), Section 2.3 (`π_n(𝕋ⁿ)`, by Costara's theorem as cited
 there) lies in `bG_n`. The proofs of the dilation clauses use only that the joint spectrum lies in `Γ_n`. So the tuples of
 Theorem 1 have no `Γ_n`-unitary dilation in the sense of Definition 5.1 there. For a commuting normal tuple the joint spectrum used
 here equals the set of character values of the generated C*-algebra (`TridiscTetrablockParrott.Tridisc.jointSpectrum_eq_jointSpectrumIn_star`),
@@ -161,20 +159,20 @@ which lies in the Taylor spectrum (a standard fact, not checked in Lean).
 
 * Example 5.11 ("Whether every Γn-contraction consisting of commuting matrices dilates to a Γn-unitary or not remains an open
   problem"), Definition 5.1, Section 2.3 and the definitions of spectral set, complete spectral set and distinguished boundary;
-  Holbrook's theorem and Costara's theorem, as cited there: S. Pal, arXiv:1712.05707v3.
+  Holbrook's theorem and Costara's theorem, as cited there: S. Pal, [arXiv:1712.05707v3](https://arxiv.org/abs/1712.05707v3).
 * The claim that rational dilation fails on `Γ₃`, with an infinite-dimensional example (Section 7; the arXiv record carries the
   comment "Incomplete"); success on the closed symmetrized bidisc (Agler and Young) and failure on the closed tridisc (Parrott),
-  as cited there: S. Pal, arXiv:1610.00425v2.
+  as cited there: S. Pal, [arXiv:1610.00425v2](https://arxiv.org/abs/1610.00425v2).
 * Theorem 0.1 (existence of some `n` and `A₁, A₂, A₃ ∈ M_n` with the Parrott triple `[[0, A_j], [0, 0]]` spectral but not
   completely spectral for the closed tetrablock), Arveson's theorem as recalled in the Introduction, the definitions, the tetrablock
   (0.1) (of A. A. Abouhajar, M. C. White and N. J. Young, J. Geom. Anal. 17 (2007), as cited there), Theorem 2.8 and Lemma 3.1:
-  S. Mandal and S. K. Ray, arXiv:2609.37698v1.
-* Corollary 6.8: R. Gupta, G. Misra and S. K. Ray, arXiv:2305.13270v3. An explicit `4 × 4` Parrott triple for the closed tridisc:
-  A. Gupta, S. Mandal, A. Pal and B. Paul, arXiv:2612.09935v1. The hexablock and the pentablock: S. Pal and N. Tomar,
-  arXiv:2612.14194v1.
-* Schur's algorithm, of which `Tridisc.schur_three` is the beginning (I. Schur, J. Reine Angew. Math. 147 (1917); classical).
-* R. Meyer, Adjoining a unit to an operator algebra, J. Operator Theory 46 (2001), 281-288, Theorem 4.1; T. Bhattacharyya and
-  G. Misra, arXiv:math/0505251v2. B. Paul, arXiv:2609.39711v1, Theorem 1.6. Not used in the Lean proof.
+  S. Mandal and S. K. Ray, [arXiv:2609.37698v1](https://arxiv.org/abs/2609.37698v1).
+* Corollary 6.8: R. Gupta, G. Misra and S. K. Ray, [arXiv:2305.13270v3](https://arxiv.org/abs/2305.13270v3). An explicit `4 × 4` Parrott triple for the closed tridisc:
+  A. Gupta, S. Mandal, A. Pal and B. Paul, [arXiv:2612.09935v1](https://arxiv.org/abs/2612.09935v1). The hexablock and the pentablock: S. Pal and N. Tomar,
+  [arXiv:2612.14194v1](https://arxiv.org/abs/2612.14194v1).
+* Schur's algorithm, of which `Tridisc.schur_three` is the beginning (I. Schur, [J. Reine Angew. Math. 147 (1917)](https://doi.org/10.1515/crll.1917.147.205); classical).
+* R. Meyer, Adjoining a unit to an operator algebra, [J. Operator Theory 46 (2001), 281-288](https://www.theta.ro/jot/archive/2001-046-002/2001-046-002-004.pdf), Theorem 4.1; T. Bhattacharyya and
+  G. Misra, [arXiv:math/0505251v2](https://arxiv.org/abs/math/0505251v2). B. Paul, [arXiv:2609.39711v1](https://arxiv.org/abs/2609.39711v1), Theorem 1.6. Not used in the Lean proof.
 
 ### Argued in the note
 
@@ -187,4 +185,4 @@ which lies in the Taylor spectrum (a standard fact, not checked in Lean).
 
 ### Reading of the source
 
-* The size `n` of Theorem 0.1 of S. Mandal and S. K. Ray, arXiv:2609.37698v1, is not determined there.
+* The size `n` of Theorem 0.1 of S. Mandal and S. K. Ray, [arXiv:2609.37698v1](https://arxiv.org/abs/2609.37698v1), is not determined there.

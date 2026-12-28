@@ -21,7 +21,7 @@ The entry point is `ExactUnbalanceEight.lean`. The main theorem is `ExactUnbalan
 
 ## Formal scope
 
-This settles the case `l - k = 8` of Conjecture 1 of arXiv:1608.02374v2, for all `n`, `k`: the least
+This settles the case `l - k = 8` of Conjecture 1 of [arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2), for all `n`, `k`: the least
 number of queries of an exact quantum algorithm for `EXACT^n_{k,k+8}` is `max {n - k, k + 8} - 1`.
 Both bounds are proved; the lower bound is Theorem 5 of that paper, proved again for every gap `d`.
 
@@ -51,15 +51,20 @@ up to 130 variables, and uses the envelope `γ_m ≤ 2 / (m + 53)` from 130 vari
 | Section 1, the model | `ExactUnbalanceEight.phase`, `ExactUnbalanceEight.finalState`, `ExactUnbalanceEight.ComputesExactly`, `ExactUnbalanceEight.weight`, `ExactUnbalanceEight.exactFn`, `ExactUnbalanceEight.Statement` |
 | checks of the definitions | `ExactUnbalanceEight.statement_witness`, `ExactUnbalanceEight.exactFn_eight_const`, `ExactUnbalanceEight.exactFn_values`, `ExactUnbalanceEight.exactFn_top`, `ExactUnbalanceEight.exactFn_zero_left` |
 
+**Shared Lean code.** The [companion project](../../exact-query-all-gaps/) includes these 25 Lean files unchanged in its `ExactUnbalanceEight` subproject. Both records use `ExactUnbalanceEight.main` for gap eight. The separate `ExactGapFamilyTwo` project there proves finite reductions for even gaps of at least four.
+
 ## Outside the Lean project
 
 ### Cited from the literature
+
+Anonymous, Rational certificates for the exact quantum query complexity of nine open cases of `EXACT_{k,l}^n` (Ambainis-Iraids-Nagaj conjecture), version 1.0.0, 20 October 2026, [Zenodo 10.5281/zenodo.23509172](https://doi.org/10.5281/zenodo.23509172).
+
 * The question (remark of Section 1): the definition of `EXACT^n_{k,l}` and Conjecture 1 quoted from
-  arXiv:1608.02374v2, and the results of that paper for `d ∈ {2, 3}`, the lower bound for all `d` and the
-  upper bound for `d ≥ 4`; Theorem 2 of arXiv:2303.10935v5 (Yao and Ye: the case `k = 0` and the case
-  `k = 1`, `l = n - 1`); the nine triples of the anonymous note (Zenodo 10.5281/zenodo.23509172), whose
+  [arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2), and the results of that paper for `d ∈ {2, 3}`, the lower bound for all `d` and the
+  upper bound for `d ≥ 4`; Theorem 2 of [arXiv:2303.10935v5](https://arxiv.org/abs/2303.10935v5) (Yao and Ye: the case `k = 0` and the case
+  `k = 1`, `l = n - 1`); the nine triples of [the anonymous Zenodo note](https://doi.org/10.5281/zenodo.23509172), whose
   gaps are 4, 5 and 6.
-* A Lean 4 formalization of arXiv:2303.10935v5, including its Theorem 2 (`ExactKL.theorem_kl`: the cases
+* A Lean 4 formalization of [arXiv:2303.10935v5](https://arxiv.org/abs/2303.10935v5), including its Theorem 2 (`ExactKL.theorem_kl`: the cases
   `k = 0` and `(k, l) = (1, n - 1)`), in the repository github.com/google-deepmind/formal-papers-2023,
   folder `arxiv/2303.10935`, commit `1e0b6083` (7 December 2026); read as text, the project neither
   built nor run (remark of Section 1).
@@ -67,16 +72,16 @@ up to 130 variables, and uses the envelope `γ_m ≤ 2 / (m + 53)` from 130 vari
   query complexity of EXACT^n_{k,k+4}", "... EXACT^n_{k,k+5}", "... EXACT^n_{k,k+6}" and
   "... EXACT^n_{k,k+7}"), each proved in its own Lean project (remark of Section 1).
 * The semidefinite characterization of exact query algorithms by Barnum, Saks and Szegedy (cited, not read;
-  as quoted in Lemma 1 of the anonymous note) (remark "sources").
+  as quoted in Lemma 1 of [the anonymous Zenodo note](https://doi.org/10.5281/zenodo.23509172)) (remark "sources").
 
 ### Reading of the source
 * The identification of the notion of a solved kernel with the primal side of the semidefinite
-  characterization of Barnum, Saks and Szegedy as quoted in Lemma 1 of the anonymous note, of the
+  characterization of Barnum, Saks and Szegedy as quoted in Lemma 1 of [the anonymous Zenodo note](https://doi.org/10.5281/zenodo.23509172), of the
   properties `R` and `U` with the states of the subroutine and of the main
-  routine of arXiv:1608.02374v2, of Lemma `lem:recursion` (a), (b) with its Lemmas 4 and 5, of the padding
+  routine of [arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2), of Lemma `lem:recursion` (a), (b) with its Lemmas 4 and 5, of the padding
   with its Lemma 3, and of `prop:lower` with its Theorem 5 (remark "sources").
 * The case `k = 1`, `l = n - 1` of Yao and Ye at `d = 8` is the triple `(10, {1, 9})`, and none of the
-  nine triples of the anonymous note has `d = 8` (remark of Section 1).
+  nine triples of [the anonymous Zenodo note](https://doi.org/10.5281/zenodo.23509172) has `d = 8` (remark of Section 1).
 
 ### Scope
 * The gaps `d ≥ 9` are the next question (remark "the next question"): for a gap `d`, starting

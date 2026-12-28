@@ -1,7 +1,7 @@
 # Wilmshurst's value is exceeded by at least two in the column m = 2 when n ≡ 2 (mod 4)
 
 The family `ε z^n + q + conj q` and its reduction to `n` lines through the origin are E. Lundberg's, *The valence of
-harmonic polynomials viewed through the probabilistic lens*, arXiv:2201.00788v2, Section 3, (3.1)-(3.6) (there with
+harmonic polynomials viewed through the probabilistic lens*, [arXiv:2201.00788v2](https://arxiv.org/abs/2201.00788v2), Section 3, (3.1)-(3.6) (there with
 `ε > 0`). This Lean project proves that for every `n ≥ 3` with `n ≡ 2 (mod 4)` one member `ε z^n + q + conj q` of the
 family, with `q = (w²/4) z² + w z + 1/2`, `w = exp(iπ/(8n))`, and real `ε` small of a suitable sign, has a finite zero set
 of at least `3n + 2` points.
@@ -39,7 +39,7 @@ least `wilmshurst n 2 + 2 = 3n + 2` points (`ValenceAtLeast n 2 (wilmshurst n 2 
 multiplicity (`Set.ncard`). At `n = 6` the bound is `20` points (`hyp_witness`).
 
 The question is Wilmshurst's conjecture `N(n, m) = 3n − 2 + m(m − 1)`, in the form
-`N_F ≤ 3n − 2 + m(m − 1)` of Lee, Lerario and Lundberg (arXiv:1308.6474v1, Section 1). `Statement` gives
+`N_F ≤ 3n − 2 + m(m − 1)` of Lee, Lerario and Lundberg ([arXiv:1308.6474v1](https://arxiv.org/abs/1308.6474v1), Section 1). `Statement` gives
 `N(n, 2) ≥ 3n + 2 > 3n`, so the conjecture fails at the pairs `(n, 2)` with `n ≡ 2 (mod 4)`. It is a lower bound
 only: it does not say that `3n + 2` is the value of `N(n, 2)`, and it says nothing about other `n`.
 
@@ -66,28 +66,28 @@ Axioms of `WilmshurstColumnTwo.main`: `propext`, `Classical.choice`, `Quot.sound
 ## Outside the Lean project
 
 ### Cited from the literature
-* The definition of `N(n, m)` and Wilmshurst's conjecture `N(n, m) = 3n − 2 + m(m − 1)` (Lundberg, arXiv:2201.00788v2,
+* The definition of `N(n, m)` and Wilmshurst's conjecture `N(n, m) = 3n − 2 + m(m − 1)` (Lundberg, [arXiv:2201.00788v2](https://arxiv.org/abs/2201.00788v2),
   Section 1); the bound `N_F ≤ 3n − 2 + m(m − 1)` and the conjecture `N_− ≤ m(n − 1)` for the orientation-reversing
   zeros, which they show implies `N_F ≤ 2m(n − 1) + n` when `F` has no singular zeros (Lee, Lerario, Lundberg,
-  arXiv:1308.6474v1, Section 1 and appendix); that conjecture in the form `N(n, m) ≤ 2m(n − 1) + n` as stated in
-  arXiv:2201.00788v2, Section 4.1.
-* The family `ε z^n + q + conj q` and its restriction to the `n` lines `Im z^n = 0` (arXiv:2201.00788v2, Section 3,
+  [arXiv:1308.6474v1](https://arxiv.org/abs/1308.6474v1), Section 1 and appendix); that conjecture in the form `N(n, m) ≤ 2m(n − 1) + n` as stated in
+  [arXiv:2201.00788v2](https://arxiv.org/abs/2201.00788v2), Section 4.1.
+* The family `ε z^n + q + conj q` and its restriction to the `n` lines `Im z^n = 0` ([arXiv:2201.00788v2](https://arxiv.org/abs/2201.00788v2), Section 3,
   (3.1)-(3.6)); the Descartes bound `n(m + 2)` for that family (Section 4.1) and the problem of choosing `q`
   deterministically (Section 4.2); Theorem 1.1 (`N(n, m) ≥ ⌈n √m⌉`) and Remark 2.
 * Earlier counterexamples to Wilmshurst's conjecture for `m = n − 3`, `m = n − 2`, in certified finite cases and for
   fixed `m > 9` and large `n`; Wilmshurst's `n²` bound and the case `m = n − 1` (Wilmshurst; cited, not read); the
   case `m = 1` (Khavinson, Świątek; Geyer's proof of the Crofoot-Sarason conjecture; cited, not read); all as cited
-  in arXiv:2201.00788v2, Section 1 and Remark 2.
+  in [arXiv:2201.00788v2](https://arxiv.org/abs/2201.00788v2), Section 1 and Remark 2.
 * Theorems 2 (`3n − 2` roots) and 3 (`m² + m + n` roots) and the caption of Figure 3 (12 roots at `(4, 2)`, 15 at
-  `(5, 2)`, for parameters chosen by hand in pictures of two curves): Khavinson, Lee, Saez, arXiv:1508.04439v2.
-* Footnote 1 ("For (n, m) = (4, 2) the maximal valence achieved so far is 12"): Lee, Saez, arXiv:1512.03793v1
+  `(5, 2)`, for parameters chosen by hand in pictures of two curves): Khavinson, Lee, Saez, [arXiv:1508.04439v2](https://arxiv.org/abs/1508.04439v2).
+* Footnote 1 ("For (n, m) = (4, 2) the maximal valence achieved so far is 12"): Lee, Saez, [arXiv:1512.03793v1](https://arxiv.org/abs/1512.03793v1)
   (Comput. Methods Funct. Theory 17 (2017)).
 * Lower bounds `n_1 + 2(n_2 + … + n_k)` for regular harmonic polynomials in alternating patterns whose associated real
   polynomials each have two distinct positive zeros: Gao, Liu, Anal. Math.
-  Phys. (2026), doi:10.1007/s13324-026-01276-6 (abstract).
+  Phys. (2026), [doi:10.1007/s13324-026-01276-6](https://doi.org/10.1007/s13324-026-01276-6) (abstract).
 * The bound `(4m + 1)n − 5m` for polynomials in `z` and `conj z` of bidegree `(n, m)` with finitely many zeros: Lundberg,
-  Rosen, Zhang, arXiv:2611.13278v1, Theorem 1.1.
+  Rosen, Zhang, [arXiv:2611.13278v1](https://arxiv.org/abs/2611.13278v1), Theorem 1.1.
 
 ### Reading of the source
-* arXiv:1508.04439v2 (Section 2.3 and the caption of Figure 3): the counts 12 at `(4, 2)` and 15 at `(5, 2)` are
+* [arXiv:1508.04439v2](https://arxiv.org/abs/1508.04439v2) (Section 2.3 and the caption of Figure 3): the counts 12 at `(4, 2)` and 15 at `(5, 2)` are
   read from the pictures of the curves `Γ_T` and `Γ_S`; we found no proof of these counts in the paper.

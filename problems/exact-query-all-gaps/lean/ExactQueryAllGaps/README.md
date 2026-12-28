@@ -1,6 +1,6 @@
 # ExactQueryAllGaps
 
-The query model and Conjecture 1 of Ambainis, Iraids and Nagaj (arXiv:1608.02374v2) for every gap `d = l - k ≥ 2`, `ExactQueryAllGaps.Statement`, with checks of the definitions.
+The query model and Conjecture 1 of Ambainis, Iraids and Nagaj ([arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2)) for every gap `d = l - k ≥ 2`, `ExactQueryAllGaps.Statement`, with checks of the definitions.
 
 ## Build
 

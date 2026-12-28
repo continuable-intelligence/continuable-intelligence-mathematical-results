@@ -21,7 +21,7 @@ The entry point is `ExactUnbalanceFive.lean`. The main theorem is `ExactUnbalanc
 
 ## Formal scope
 
-This settles the case `l - k = 5` of Conjecture 1 of arXiv:1608.02374v2, for all `n`, `k`: the least
+This settles the case `l - k = 5` of Conjecture 1 of [arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2), for all `n`, `k`: the least
 number of queries of an exact quantum algorithm for `EXACT^n_{k,k+5}` is `max {n - k, k + 5} - 1`.
 Both bounds are proved; the lower bound is Theorem 5 of that paper, proved again for every gap `d`.
 
@@ -51,19 +51,20 @@ are computed exact points without a formula. The chain uses the envelope
 ## Outside the Lean project
 
 ### Cited from the literature
+
+Anonymous, Rational certificates for the exact quantum query complexity of nine open cases of `EXACT_{k,l}^n` (Ambainis-Iraids-Nagaj conjecture), version 1.0.0, 20 October 2026, [Zenodo 10.5281/zenodo.23509172](https://doi.org/10.5281/zenodo.23509172).
+
 * The question (remark of Section 1): the definition of `EXACT^n_{k,l}` and Conjecture 1 quoted from
-  arXiv:1608.02374v2, the results of that paper for `d ∈ {2, 3}`, the lower bound for all `d` and the upper
-  bound for `d ≥ 4`, the cases of Yao and Ye, and the nine certificates of the anonymous note.
-* Conjecture 1 for `d = 4` and all `n`, `k`: our earlier work [SO] ("The exact quantum query complexity of
+  [arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2), the results of that paper for `d ∈ {2, 3}`, the lower bound for all `d` and the upper
+  bound for `d ≥ 4`, the cases of Yao and Ye, and the nine certificates of [the anonymous Zenodo note](https://doi.org/10.5281/zenodo.23509172).
+* Conjecture 1 for `d = 4` and all `n`, `k`: the companion [proof](../../exact-query-unbalance-four/) [SO] ("The exact quantum query complexity of
   EXACT^n_{k,k+4}"), proved in its own Lean project (remark of Section 1).
 * The semidefinite characterization of exact query algorithms by Barnum, Saks and Szegedy (cited, not read; as quoted
-  in Lemma 1 of the anonymous note) (remark "sources" at the end).
+  in Lemma 1 of [the anonymous Zenodo note](https://doi.org/10.5281/zenodo.23509172)) (remark "sources" at the end).
 
 ### Reading of the source
-* The record of the literature search of 26 November 2026 (remark of Section 1): no proof for an infinite family with
-  `d = 5` other than `k = 0` and `l = n` was found.
 * The identification of the properties `R` and `U` with the states of the subroutine and of the main routine
-  of arXiv:1608.02374v2, of Lemma `lem:recursion` (a), (b) with its Lemmas 4 and 5, of the padding with its
+  of [arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2), of Lemma `lem:recursion` (a), (b) with its Lemmas 4 and 5, of the padding with its
   Lemma 3, and of `prop:lower` with its Theorem 5 (remark "sources").
 
 ### Argued in the note
@@ -71,6 +72,6 @@ are computed exact points without a formula. The chain uses the envelope
   Section 1).
 
 ### Scope
-* The gaps `d ≥ 6` are the next question (remark "sources").
+* The companion proofs for [gap 6](../../exact-query-unbalance-six/), [gap 7](../../exact-query-unbalance-seven/) and [gap 8](../../exact-query-unbalance-eight/) establish the same formula for every `n,k` with `k + d ≤ n` at those gaps. The range left by these proofs is `d ≥ 9`.
 * A formula for the base points as functions of `m` and `d`, which with a bound for the chain of each `d`
   would give every odd `d`, is the next question (remark "the data").

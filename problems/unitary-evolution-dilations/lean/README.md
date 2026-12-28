@@ -24,7 +24,7 @@ the main declarations are:
 | `hasUnitaryDilation_of_finiteDimensional` | Every such contractive family on a finite-dimensional Hilbert space has a dilation. The dilation space may be infinite-dimensional. |
 | `exists_finiteDimensional_unitaryDilation_iff` | A strongly continuous evolution family on a finite-dimensional Hilbert space admits a unitary evolution dilation with a fixed isometric embedding into a finite-dimensional space exactly when all its transitions are unitary. |
 | `unitary_of_finiteDimensional_dilation` | A unitary evolution dilation with a finite-dimensional space forces unitary transitions for any Hilbert source admitting the embedding. |
-| `exists_contractive_evolutionFamily_without_unitaryDilation` | For every positive time horizon, the explicit translation and projection family on Lebesgue `L²(ℝ)` gives a counterexample to Problem 7.4 of [arXiv:2501.16314v4](https://arxiv.org/html/2501.16314v4#S7.SS2). |
+| `exists_contractive_evolutionFamily_without_unitaryDilation` | For every positive time horizon, the explicit translation and projection family on Lebesgue `L²(ℝ)` gives a counterexample to the question in [arXiv:2501.16314v4, §7.2, Problem 7.4](https://arxiv.org/html/2501.16314v4#S7.SS2), omitted in versions 5 and 6. |
 | `adjoint_stronglyContinuousOn_of_unitary`, `adjoint_continuousOn_of_hasUnitaryDilation`, `chronologicalGram_posSemidef`, `featureFlip_mem_unitary`, `continuous_featureFlip` | Necessity through the unitary adjoint identity; positivity of the reflected kernel on finite grids; the self-adjoint unitaries W_t and their strong continuity (proof of Theorem 1). |
 | `isEvolutionFamily`, `isContractiveOn`, `T_sot`, `adjoint_T_zero`, `norm_le_adjoint_T`, `adjoint_not_continuousOn` | The translation and projection family composes, is contractive and jointly strongly continuous, and its final-time adjoint slice is discontinuous at zero (Section 2). |
 
@@ -36,17 +36,19 @@ the listed theorems, the sufficiency construction, the kernel positivity
 lemma, and the witness specification. It allows only `propext`,
 `Classical.choice`, and `Quot.sound`.
 
+**Shared Lean code.** The `EvolutionDilation` and `UnitaryDilation` namespaces in this project and the [approximate dilation study](../../evolution-dilations/) contain matching `FiniteKernel`, `ChronologicalGram` and `Counterexample/Projection` modules up to renaming. The unitary project adds code to `KernelFeatures` and `Counterexample/{IncomingFamily,Translation,Witness}`. Both `Evolution` files define `Delta`, `IsEvolutionFamily` and `IsContractiveOn`.
+
 ## Outside the Lean project
 
 ### Cited from the literature
 - The convex-linear extension of Dugundji extends continuous orbit functions from a compact image to the compact group (Section 3, paragraph after Theorem 3).
 
 ### Reading of the source
-- Problem 7.4 of Dahya, arXiv:2501.16314v4, Section 7.2, asks for a representation T(t, s) = r*U(t, s)r with a fixed linear isometry r and a strongly continuous unitary evolution family U (Section 1, first paragraph).
-- The adjoint condition parallels the strong-* condition in Dahya's second free-dilation theorem, arXiv:2501.16314v6, Theorem 1.12; the ambient-space criterion extends the obstruction of Mielke, Peletier and Zimmer, Appendix C.1, for stationary contraction semigroups (paragraph after Theorem 1; paragraph after Corollary 2).
-- Theorem 3 gives the conclusions of Dahya, arXiv:2508.07511v3, Theorem 1.8(a)–(b), on compact intervals under the strong-continuity assumption of his Remark 6.2, and the corresponding conclusions of his Theorem 1.9 (Section 3, first paragraph).
-- The channel dilation model is that of Dahya, arXiv:2508.07511v3, Theorem 1.7(c) and Remark 6.4; the geometric-growth conditions are his Definitions 1.5–1.6; Theorem 5 is a negative answer to the indivisible fixed-environment counterpart of his Theorem 1.9 and Remark 6.4 (Section 4).
-- Dahya's Choi–Cholesky construction, arXiv:2603.19444v2, Theorem 1.2 and Remarks 1.3 and 3.2, gives a Borel choice of dilation and discusses a continuous choice; Shirokov showed that pointwise trace-norm convergence need not admit strongly convergent unitary lifts (Strong convergence of quantum channels, Section 6.2, Corollary 3) and gave criteria for sequences that admit them (Strong* convergence of quantum channels, Theorem 1) (Section 4.3, first paragraph).
+- Dahya's Problem 7.4 in [version 4, Section 7.2](https://arxiv.org/abs/2501.16314v4) of 4 August 2025 asks for a representation T(t, s) = r*U(t, s)r with a fixed linear isometry r and a strongly continuous unitary evolution family U (Section 1, first paragraph). In [version 5](https://arxiv.org/abs/2501.16314v5) and [version 6](https://arxiv.org/abs/2501.16314v6), Section 7.2 concerns partition systems and the question no longer appears.
+- The adjoint condition parallels the strong-* condition in Dahya's second free-dilation theorem, [arXiv:2501.16314v6](https://arxiv.org/abs/2501.16314v6), Theorem 1.12; the ambient-space criterion extends the obstruction of Mielke, Peletier and Zimmer, Appendix C.1, for stationary contraction semigroups (paragraph after Theorem 1; paragraph after Corollary 2).
+- Theorem 3 gives the conclusions of Dahya, [arXiv:2508.07511v3](https://arxiv.org/abs/2508.07511v3), Theorem 1.8(a)–(b), on compact intervals under the strong-continuity assumption of his Remark 6.2, and the corresponding conclusions of his Theorem 1.9 (Section 3, first paragraph).
+- The channel dilation model is that of Dahya, [arXiv:2508.07511v3](https://arxiv.org/abs/2508.07511v3), Theorem 1.7(c) and Remark 6.4; the geometric-growth conditions are his Definitions 1.5–1.6; Theorem 5 is a negative answer to the indivisible fixed-environment counterpart of his Theorem 1.9 and Remark 6.4 (Section 4).
+- Dahya's Choi–Cholesky construction, [arXiv:2603.19444v2](https://arxiv.org/abs/2603.19444v2), Theorem 1.2 and Remarks 1.3 and 3.2, gives a Borel choice of dilation and discusses a continuous choice; Shirokov showed that pointwise trace-norm convergence need not admit strongly convergent unitary lifts (Strong convergence of quantum channels, Section 6.2, Corollary 3) and gave criteria for sequences that admit them (Strong* convergence of quantum channels, Theorem 1) (Section 4.3, first paragraph).
 
 ### Scope
 - The next question is the divisible case under geometric growth (paragraph after Theorem 4).

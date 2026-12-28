@@ -26,7 +26,8 @@ with `c, C > 0`. `Regular f`: `SameOrder` of `∫ t in 1..x, f t / t` and `f`. `
 `c (x log x)^(1/h) ≤ f x ≤ C x` for `x ≥ x₀`. `Prescribes A b f`: the counting function
 `#{k ∈ A | 1 ≤ k ≤ x}` and `rep A b ⌊x⌋₊` are of the order of `f x` and `f x ^ h / x`.
 `Statement`: for every `h ≥ 3` there is a continuous `f` with `InRange h f` and `Regular f` such that
-`¬ Prescribes A b f` for all positive `b` and all `A`. No axioms beyond `propext`,
+`¬ Prescribes A b f` for every `b : Fin h → ℕ` with `0 < b i` for every `i` and every `A : Set ℕ`.
+The proof of `PrescribedRates.main` uses the explicit witness `PrescribedRates.fOf h`. No axioms beyond `propext`,
 `Classical.choice` and `Quot.sound` are used.
 
 | Note | Lean declarations |

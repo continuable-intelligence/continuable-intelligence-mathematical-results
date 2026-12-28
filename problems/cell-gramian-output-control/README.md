@@ -1,6 +1,6 @@
 # Finite-amplitude output reachability on a fixed quantum-control grid
 
-Yaegashi, Sato and Ohki study input allocation using a linearized response and Gramian-based channel weights in *Controllability-Based Input Allocation in Quantum Systems* (arXiv:2610.38415). This note asks how large a change in the measured outputs of the nonlinear Schrödinger evolution can be reached exactly when the channels, time grid and amplitude bounds are fixed. [Source paper](https://arxiv.org/html/2610.38415v1).
+Yaegashi, Sato and Ohki study input allocation using a linearized response and Gramian-based channel weights in *Controllability-Based Input Allocation in Quantum Systems* ([arXiv:2610.38415](https://arxiv.org/abs/2610.38415)). This note asks how large a change in the measured outputs of the nonlinear Schrödinger evolution can be reached exactly when the channels, time grid and amplitude bounds are fixed. [Source paper](https://arxiv.org/html/2610.38415v1).
 
 Let $`G_{\mathrm{cell}}\succeq wI`$ with $`w\gt 0`$ for the selected channels. The note computes an amplitude cap $`b_*`$ from the right inverse of the cell response and a quadratic remainder constant $`C`$ from the Hamiltonians, observables and time horizon. For every $`0\le r\le b_*`$ satisfying $`r-Cr^2/w\ge0`$, every output displacement of Euclidean norm at most $`r-Cr^2/w`$ is achieved by an admissible cellwise-constant control perturbation.
 
@@ -15,6 +15,8 @@ A three-qubit example exhibits two top-ranked channels whose joint action leaves
 ## Formal scope
 
 Lean proves the ball inclusion for the actual Schrödinger dynamics, the variance bounds, and the explicit three-qubit example. For $`C\gt 0`$ the best radius delivered by this estimate uses $`r=\min\{b_*,w/(2C)\}`$. The source’s allocation criterion and its numerical experiments motivate the question. Applying the result to a particular experimental grid requires numerical bounds on its own cell averages and Gramian.
+
+**Shared Lean code.** This project and the studies of [Kalman–Bucy filter](../low-rank-kalman-bucy/) and [Oja flow](../oja-subspace-tracking/) share the proof of existence of a fundamental solution for linear systems with integrable coefficients. The modules `FundamentalSolution` and `FundSol` use different project namespaces.
 
 [Reachable output ball for fixed-cell controls in Lean](lean/QuantumOutputControl/FixedCellReachability.lean#L119) · [Exact within-cell variance identity](lean/QuantumOutputControl/MeshGramian.lean#L146)
 

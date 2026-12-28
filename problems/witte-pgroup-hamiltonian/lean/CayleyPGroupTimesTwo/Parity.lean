@@ -9,7 +9,7 @@ set_option autoImplicit false
 `G = P × ℤ₂`, `π = Prod.fst : G → P`, `z = (1, ζ)` the central involution. For every finite group
 `P` (no `p`-group hypothesis is used in this file):
 
-* **R2** `parity_lift`: a Hamiltonian label word `t` of `Cay(P; ·)` with lifts `(t i, c i)` in
+* `parity_lift`: a Hamiltonian label word `t` of `Cay(P; ·)` with lifts `(t i, c i)` in
   `S ∪ S⁻¹` whose second coordinates multiply to `ζ` (an odd number of odd lifts) gives a
   Hamiltonian label word of `mulCayley S` on `P × ℤ₂`: the doubled lift `(s_1, ..., s_n)^2`
   (through the Factor Group Lemma with `φ = π`, `ker π = 1 × ℤ₂`).
@@ -83,7 +83,7 @@ theorem card_ker_fst (P : Type) [Group P] [Finite P] :
   rw [card_prod_C2, mul_comm] at h
   exact (Nat.eq_of_mul_eq_mul_left Fintype.card_pos h).symm
 
-/-- **R2 (parity reduction).** A Hamiltonian label word `t` of a Cayley graph on `P` with lifts
+/-- **Parity reduction.** A Hamiltonian label word `t` of a Cayley graph on `P` with lifts
 `(t i, c i) ∈ S ∪ S⁻¹` whose parities multiply to `ζ` gives a Hamiltonian label word of
 `mulCayley S` on `P × ℤ₂` (the lifted word repeated twice). -/
 theorem parity_lift {P : Type} [Group P] [Fintype P] (S : Set (P × C2)) (t : ℕ → P)

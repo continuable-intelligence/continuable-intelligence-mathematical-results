@@ -18,7 +18,9 @@ The Lean project verifies the even-moment bound, the tail estimate and both quan
 
 ## Files and verification
 
-[Guide](GUIDE.pdf) · [Research note](common-compact-support.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md) · [Uniform scalar support theorem in Lean](lean/CommonMomentSupport.lean#L278)
+[Guide](GUIDE.pdf) · [Research note](common-compact-support.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)
+
+[Uniform support for every finite representing measure of every vector](lean/CommonMomentSupport.lean#L172 "CommonMomentSupport.all_representing_measures_supported") · [Equivalent moment conditions for self-adjoint operators](lean/CommonMomentSupport.lean#L243 "CommonMomentSupport.representsScalarMoments_iff_complex") · [Common support for the chosen family with complex diagonal moments](lean/CommonMomentSupport.lean#L278 "CommonMomentSupport.common_support_of_nonmeagre_complex")
 
 With Git and Elan installed, run the following commands from this directory. Elan selects Lean 4.33.1 from the project’s toolchain file. Lake uses the Mathlib revision recorded in the dependency manifest.
 

@@ -1,4 +1,4 @@
-# The two-paving parameters of triangular matrices tend to one
+# The two-paving supremum for nonzero strictly upper triangular complex matrices tends to one
 
 This Lean project accompanies the note "The two-paving parameters of triangular matrices tend to one"
 by SOTA PROJECT.

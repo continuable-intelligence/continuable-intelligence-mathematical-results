@@ -24,6 +24,8 @@ For $`n=5`$ the base is $`S_4`$ bordered by $`\gamma`$. Every pair has $`2B_{ab}
 
 Lean proves the theorem for every $`n\ge5`$, the equality criterion, the error formula, the inverse-function step, the Krylov criterion, the Seidel lemmas and both parity cases. It also proves that the supremum defining $`x_k`$ is attained and that the errors of $`\mathop{\mathrm{diag}}\nolimits (1,\ldots,5)`$ differ. The quotation of the question, the relation to earlier work and the literature search are outside Lean. The earlier work includes Holden's $`x_1=y_1`$, the report's $`x_{n-1}=y_{n-1}`$, the case $`k=n-2`$ of a companion note in this collection and Mandal–Mehatari on Seidel spectra of threshold graphs.
 
+**Shared Lean code.** The project reuses seven Lean files of the [Seidel study](../seidel-volume-sampling/), including the equality criterion for the worst matrix at a given spectrum. That study constructs simple positive spectra giving equality for n − 2 columns. Here the number of columns stays at two for every dimension n ≥ 5.
+
 [Equality for two columns, every n ≥ 5](lean/TwoColumnEquality/Main.lean#L222 "TwoColumnEquality.main") · [From a base matrix to a spectrum](lean/TwoColumnEquality/Base.lean#L66 "TwoColumnEquality.exists_of_base") · [Even sizes](lean/TwoColumnEquality/Main.lean#L76 "TwoColumnEquality.even_case") · [Odd sizes](lean/TwoColumnEquality/Main.lean#L188 "TwoColumnEquality.odd_case")
 
 [Guide](GUIDE.pdf) · [Research note](two-column-equality.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)

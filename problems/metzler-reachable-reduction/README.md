@@ -1,6 +1,6 @@
 # Positive reachable reduction for continuous-time Metzler systems
 
-Cortese, Grigoletto, Ticozzi and Ferrante asked how to extend their reachable-space reduction to continuous-time systems with a general Metzler generator (arXiv:2406.11696v4, §V). Let $`A`$ have nonnegative off-diagonal entries, let $`B,C`$ be entrywise nonnegative, and let the columns of $`V`$ form a basis of the reachable space of $`(A,B)`$, of dimension $`q\gt 0`$. [Source paper](https://arxiv.org/abs/2406.11696v4)
+Cortese, Grigoletto, Ticozzi and Ferrante asked how to extend their reachable-space reduction to continuous-time systems with a general Metzler generator ([arXiv:2406.11696v4](https://arxiv.org/abs/2406.11696v4), §V). Let $`A`$ have nonnegative off-diagonal entries, let $`B,C`$ be entrywise nonnegative, and let the columns of $`V`$ form a basis of the reachable space of $`(A,B)`$, of dimension $`q\gt 0`$. [Source paper](https://arxiv.org/abs/2406.11696v4)
 
 A nonnegative reachable retraction exists exactly when a selector $`S`$ of $`q`$ rows makes $`SV`$ invertible and $`V(SV)^{-1}`$ entrywise nonnegative. In that case $`J=V(SV)^{-1}`$ and $`E=S`$ give $`EJ=I_q`$. The reduced generator $`D=EAJ`$ is Metzler and the reduction preserves the impulse response exactly,
 

@@ -46,6 +46,8 @@ The original physical radii, oscillatory shear and transverse
 exit are proved with the original time dependence. The compression
 proof uses the principal-frame representation.
 
+**Shared Lean code.** `OjaSubspaceTracking/FundSol.lean` shares its proof code with `QuantumOutputControl/FundamentalSolution.lean` in the [quantum control](../../cell-gramian-output-control/) project and `LowRankFiltering/FundamentalSolution.lean` in the [Kalman–Bucy filter](../../low-rank-kalman-bucy/) project. The namespaces and explanatory comments differ. The common declarations include `absolutelyContinuousOnInterval_of_dist_le` and `exists_fundamentalSolution`.
+
 ## Outside the Lean project
 
 ### Cited from the literature

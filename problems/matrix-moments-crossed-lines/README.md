@@ -1,6 +1,8 @@
 # The matrix truncated moment problem on two crossing lines
 
-We prove a precise form, stated by us, of the matrix-valued truncated moment problem on the curve $`xy=0`$: for $`q\times q`$ moments of degree $`2k`$ on the union of the two axes, a finitely atomic representing measure exists exactly when the moment matrix is positive semidefinite and its kernel is closed under multiplication by $`x`$ and by $`y`$, and for a positive definite moment matrix the least total rank of the masses is $`(2k+1)q`$ plus the excess over $`q`$ of the dimensions of the kernels of two block Hankel matrices. The problem comes from a list of open problems drawn from the research literature. Zalar and Zobovič state the aim "to apply the resulting theory to bivariate matricial truncated moment problems on suitable algebraic curves, thereby extending results known in the scalar setting" [Related setting, Section 1](https://arxiv.org/abs/2608.28227v1); no sentence asking for the curve $`xy=0`$ was read, and the statements here are ours. For $`q=1`$ the problem was solved by Curto and Fialkow [Scalar case, Theorems 1.1 and 3.1](https://arxiv.org/abs/math/0507069v1).
+Which lists of complex $`q\times q`$ matrix moments of degree $`2k`$ come from finitely many positive semidefinite masses on the two axes $`xy=0`$? We prove an existence criterion for every size and degree. For positive definite moment matrices we also determine the minimum total rank.
+
+Zalar and Zobovič state the aim "to apply the resulting theory to bivariate matricial truncated moment problems on suitable algebraic curves, thereby extending results known in the scalar setting" [Related setting, Section 1](https://arxiv.org/abs/2608.28227v1). We formulate the problem for the two axes. Curto and Fialkow treat the [scalar case, Theorems 1.1 and 3.1](https://arxiv.org/abs/math/0507069v1) for $`k\ge2`$.
 
 ## Result
 
@@ -22,6 +24,8 @@ and its total rank is $`\sum\mathrm{rank}\,A_l+\sum\mathrm{rank}\,B_l`$. A vecto
 
 and it is attained. For $`q=k=1`$, $`S_0=2`$, $`a_1=b_1=0`$, $`a_2=b_2=1`$ the least total rank is $`4`$ while $`\mathrm{rank}\,M=3`$; for $`S_0=1`$, $`a_1=0`$, $`a_2=b_1=b_2=1`$ the matrix $`M`$ is positive semidefinite and there is no representation.
 
+**Singular matrices.** Theorem 1 of the [companion paper](../matrix-moments-least-rank/), published in the same release on 11 December 2026, gives the attained minimum $`\mathrm{rank}\,M+e`$ for every positive semidefinite $`M`$ recursive along both axes. This covers all solvable data, including singular matrices. The excess $`e`$ is computed from block Hankel kernels and their pairings. In the companion's Proposition 4 the matrix is singular of rank four and $`e=0`$.
+
 ## How the proof works
 
 - **One line.** If vectors $`Y_{i,p}`$ have the Gram matrix $`(H_{i+j})`$ and the shift $`Y_{i,p}\mapsto Y_{i+1,p}`$ ($`i\lt k`$) is well defined on their span, then it is symmetric there and extends to a symmetric operator $`S`$ of the whole finite-dimensional space ($`K+K^*-PK`$ with $`K=TP`$); an orthonormal eigenbasis of $`S`$ gives rank-one masses with the moments $`H_j`$.
@@ -33,6 +37,8 @@ and it is attained. For $`q=k=1`$, $`S_0=2`$, $`a_1=b_1=0`$, $`a_2=b_2=1`$ the l
 ## Formal verification
 
 Lean proves both theorems for all sizes $`q`$ and degrees $`2k`$, including zero, with the moment matrix, the representations and the recursiveness defined literally as above (positive semidefinite complex masses at real points of the axes, points not necessarily distinct, the least total rank stated with `IsLeast`). It proves every lemma and proposition of the note and the two examples. Outside Lean are the remarks: the quoted aim of Zalar and Zobovič; the solution for $`q=1`$, $`k\ge2`$ by Curto and Fialkow and the second proof of Bhardwaj and Zalar, whose splitting the proof follows; the one-line matrix problem of Bakonyi and Woerdeman (cited, not read; as quoted by Zalar and Zobovič, Theorem 2.12); the note's argument that for $`q=1`$ Theorem 2 gives $`2k+1`$ or $`2k+2`$ atoms, the latter exactly when both Hankel matrices are singular, which by our reading is Remark 6.3 of Bhardwaj and Zalar; and the record that no criterion for general $`q`$ on $`xy=0`$ was found in a search of 24 November 2026.
+
+For the singular case see the separate [CrossRank.Statement](../matrix-moments-least-rank/lean/CrossRank/Statement.lean) and [CrossRank.main](../matrix-moments-least-rank/lean/CrossRank/Main.lean). Theorem 2 here assumes positive definiteness.
 
 [Existence criterion on the two axes](lean/CrossMoments/Main.lean#L382 "CrossMoments.main") · [Least total rank for a positive definite moment matrix](lean/CrossMoments/RankMain.lean#L10 "CrossMoments.main_rank") · [The example with least total rank four](lean/CrossMoments/Sanity.lean#L69 "CrossMoments.least_four") · [The example without a representation](lean/CrossMoments/Sanity.lean#L142 "CrossMoments.not_represented")
 

@@ -39,8 +39,7 @@ All declarations are in the `BorelVisibility` namespace.
 - winning_controller_iff_chromatic_le states the threshold for the general
   conflict graph directly. measurable_address_report_stream checks the
   measurability of every stream of finite-address reports.
-- full_address_positional_win proves that the positional echo wins
-  on every legal infinite path following that move.
+- [`full_address_positional_win`](BorelVisibility.lean#L650) assumes a legal infinite path whose echo bits follow `positionalBit`. On that path it proves the equivalence between priority two recurring infinitely often and the echo matching the challenge infinitely often.
 
 The module `BorelVisibility.Bitwise` verifies the following results.
 
@@ -52,9 +51,9 @@ The module `BorelVisibility.Bitwise` verifies the following results.
 - `measurable_restricted_report_stream` checks measurability of the
   specified report stream. `BitController.chooseFromReport_eq_requestAt`
   identifies the echo decision from the public report and current state.
-- `completedFullAddressBit_legal` and `completedFullAddressBit_wins`
-  verify legality of the positional choice on the completed tree and
-  its winning condition on every path from the root that follows it.
+- [`completedFullAddressBit`](BorelVisibility/Bitwise.lean#L1133) gives a total positional policy. It chooses the fixed zero child at an address with no original legal child.
+- [`completedFullAddressBit_legal`](BorelVisibility/Bitwise.lean#L1144) proves that the move is legal at every address in the completed tree.
+- [`completedFullAddressBit_wins`](BorelVisibility/Bitwise.lean#L1155) assumes a nonempty symbol alphabet and a compatible observation for every symbol. Every path from the root following the policy at Eve’s echo moves satisfies the winning condition.
 
 | Note | Lean declarations |
 | --- | --- |

@@ -2,6 +2,8 @@
 
 We prove a precise form, stated by us, of the question in which matrix sizes the nuclear norm conjecture of Gunasekar, Woodworth, Bhojanapalli, Neyshabur and Srebro holds: for all measurements and all positive definite initialisations it is true for symmetric $`n\times n`$ matrices when $`n\le2`$ and false for every $`n\ge3`$. The conjecture says that gradient flow on a symmetric factorisation, started at $`\alpha X_{\mathrm{init}}`$ with $`\alpha\to0`$, tends to a feasible matrix of least nuclear norm whenever the limits exist and fit the measurements [Source paper, §3](https://arxiv.org/abs/1705.09280v1). Gunasekar et al. prove it for commuting measurements and $`X_{\mathrm{init}}=I`$, and Li, Luo and Lyu refute it by a matrix completion problem of size four [Counterexample](https://arxiv.org/abs/2012.09839v2); so three is the least size in which it fails. We read no source that asks for the least size.
 
+The [study of measurement counts and matrix completion](../nuclear-bias-pairs/) gives a size-three counterexample with $`X_{12}=X_{13}=3`$ and $`X_{23}=1`$. For general symmetric measurements in size three, the minimum number needed for a counterexample is two.
+
 ## Result
 
 Let $`A_1,\dots,A_m`$ be symmetric real $`n\times n`$ matrices, $`y\in\mathbb R^m`$, $`\langle A,X\rangle=\mathop{\mathrm{tr}}\nolimits (AX)`$, and

@@ -19,11 +19,11 @@ other tools named below.
 ## Formal scope
 
 `x`, `y`, `error`, `conj`, `bestError`, `samplingMean` are the definitions of the case `k = n - 2`,
-word for word (arXiv:2602.05394v3, Section 4.2, Problem 4.7, formulas (15) and (16)); the bridges
+word for word ([arXiv:2602.05394v3](https://arxiv.org/abs/2602.05394v3), Section 4.2, Problem 4.7, formulas (15) and (16)); the bridges
 `x_eq_source`, `y_eq_source`, `error_eq_source`, `conj_eq_source` are `rfl`.
 
 `Statement` says: for every `n ≥ 5` there is `lam : Fin n → ℝ` with all `lam i > 0`, `lam` injective
-and `x 2 lam = y 2 lam`. Neither arXiv:2602.05394v3 nor entry TR-03 of OpenProblemsInNLA asks whether
+and `x 2 lam = y 2 lam`. Neither [arXiv:2602.05394v3](https://arxiv.org/abs/2602.05394v3) nor entry TR-03 of OpenProblemsInNLA asks whether
 `x_k = y_k` holds at some spectrum of distinct numbers; the question for `k = 2` and the exact statement are ours.
 
 Notation of the note and Lean: `e_m(λ)` is `SeidelVolumeSampling.e m lam`; `Π` is `Pair n`; `B(u)` is `Bm u` (entries `ent u`); `s` is `ee c u`;
@@ -56,9 +56,9 @@ Further facts used in the text:
 
 The hypothesis `5 ≤ n` of `Statement` is satisfiable (`TwoColumnEquality.statement_witness`).
 
-Attribution. The definitions and the Lean proofs of `x_le_y`, `x_eq_y_iff`, `threshold_spectrum`,
-`threshold_coordinate` come from our earlier Lean project of the case `k = n - 2`, copied file by file. The
-simplicity of the spectrum of `S_m` is due to S. Mandal and R. Mehatari (arXiv:2101.03364, Section 3, Theorems 3.2-3.4);
+**Shared Lean code.** Seven `SeidelVolumeSampling` modules are identical to those of the [companion study](../../seidel-volume-sampling/), including `Mean`, `Spectra` and `Main`. These files supply the definitions and the proofs of `x_le_y`, `x_eq_y_iff`, `threshold_spectrum` and `threshold_coordinate`. The shared `SeidelVolumeSampling.main` treats n − 2 columns. Here `TwoColumnEquality.main` constructs equality for two columns in every dimension n ≥ 5.
+
+Attribution. The simplicity of the spectrum of `S_m` is due to S. Mandal and R. Mehatari ([arXiv:2101.03364](https://arxiv.org/abs/2101.03364), Section 3, Theorems 3.2-3.4);
 `x_{n-1} = y_{n-1}` for all spectra is in the source report; `x_1 = y_1` for all spectra and
 `R_{n,k} > 1` for `2 ≤ k ≤ n - 2` are in S. Holden's submissions (OpenProblemsInNLA, TR-03).
 

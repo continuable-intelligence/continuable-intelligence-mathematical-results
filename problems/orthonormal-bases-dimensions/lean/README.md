@@ -1,7 +1,7 @@
 # Dimensions of unions of orthonormal bases with extremal spark
 
 This Lean project accompanies the note "Dimensions of unions of orthonormal bases with extremal spark" by SOTA PROJECT. The
-question is Problem 1 of T. Zhang and G. Ge, arXiv:2401.15571.
+question is Problem 1 of T. Zhang and G. Ge, [arXiv:2401.15571](https://arxiv.org/abs/2401.15571).
 
 ## Build
 
@@ -28,13 +28,15 @@ with different indices. `Attains n d μ` says that some union of `d` orthonormal
 | Note | Lean declarations |
 | --- | --- |
 | `thm:main` | `BasesDim.main`, `BasesDim.sq_le_of_attains`, `BasesDim.exists_of_attains`, `BasesDim.blocks_inequality`, `BasesDim.uncertainty` |
-| sentence on `d = 2` | `BasesDim.attains_two` |
+| repeated basis, `d = 2` and `m = 1` | `BasesDim.attains_two` |
 | `lem:sum` | `BasesDim.Good.sum`, `BasesDim.Good.add`, `BasesDim.Good.mul` |
 | `lem:prime` | `BasesDim.good_prime`, `BasesDim.good_of_field`, `BasesDim.exists_no_root`, `BasesDim.quad_eq_zero`, `BasesDim.quad_add`, `BasesDim.polar_eq_zero`, `BasesDim.norm_esum`, `BasesDim.norm_inner_vec`, `BasesDim.orthonormal_vec` |
 | `lem:even` | `BasesDim.exists_good` |
 | `prop:stage` | `BasesDim.Stage.step`, `BasesDim.Stage.iterate`, `BasesDim.refl_eq`, `BasesDim.abs_coeff_le`, `BasesDim.abs_inner_simplex_le`, `BasesDim.abs_inner_refl_le` |
 | `lem:blocks` | `BasesDim.sum_bcoef_mul`, `BasesDim.sum_bcoef`, `BasesDim.sum_abs_bcoef` |
 | `prop:good` | `BasesDim.attains_of_good`, `BasesDim.attains_of_blocks`, `BasesDim.le_coherence_mul_card` |
+
+**Shared Lean code.** The [BasesSharp project](../../orthonormal-bases-sharpness/) and `BasesDim` share `Sums`, `Necessity`, `Rotate`, `Field` and `Bound` up to namespace renaming. The coefficient lemmas in `Blocks` and `Simplex` relax `3 ≤ L` to `2 ≤ L`. `Stage` also adapts parts of `BasesSharp/Main`.
 
 ## Outside the Lean project
 

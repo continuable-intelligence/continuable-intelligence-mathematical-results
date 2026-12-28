@@ -14,6 +14,8 @@ Let $`D=(V,A)`$ be a finite nonempty digraph whose strongly connected components
 
 The Lean development constructs the components, implements the quotient search, verifies shortest-path reconstruction and bounds charged probes. Edmonds’s rooted packing criterion and the super-root construction are identified with the source paper in the note. The result gives polynomial time for each fixed component-size bound. The general problem with unbounded component size and $`k\gt 1`$ remains outside this theorem.
 
+**Shared Lean code.** `ArborescenceDistances` shares flow and search proofs with the [vertex-cover kernel](../vertex-cover-reconfiguration-kernel/) and [binary-tree minor](../binary-tree-minors-in-bipartite-doubles/) projects. Only the vertex-cover project also shares the three cost modules. The weighted walks of `WalkModel` also appear in the [token-sliding study](../token-sliding-distances/).
+
 [Probe bound for the search on an input digraph in Lean](lean/ArborescenceDistances/Timing.lean#L97) · [Additivity of factor distances](lean/ArborescenceDistances/Distance.lean#L160)
 
 [Guide](GUIDE.pdf) · [Research note](arborescence-exchange-distances.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)

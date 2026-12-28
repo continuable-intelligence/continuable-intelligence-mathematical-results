@@ -96,9 +96,8 @@ eigenvalues" (files `FourPointDefs.lean`, `FourPointScalar.lean`, `FourPointUppe
   of Lemma 7.4 is not.
 
 ### Scope
-* The value of `c₅` is the next question; the theorem states the bracket `(1 + √33) / 4 ≤ c₅ ≤ 2`.
-* Whether `(1 + √33) / 4` is also an upper bound for the eigenvalues `0, 1, -1, i√3, -i√3` is the next
-  question.
+* For the single spectrum `S = {0, ±1, ±i√3}`, the [triangular bipyramid study](../../bipyramid-fuglede/) proves that `t = (1 + √33) / 4` is the least constant valid across all orders (`BipyramidFuglede.least`). Order five already requires `t` (`BipyramidFuglede.le_of_mem_five`).
+* For all spectra with at most five points, this project proves `t ≤ c₅ ≤ 2`. Whether `c₅ = t` remains a separate question.
 * Least constants for six or more eigenvalues, for pairs `(A, B)`, and in other unitarily invariant norms are
   further questions.
 * Points at infinity are the next step; fractional linear maps are applied where they are finite.

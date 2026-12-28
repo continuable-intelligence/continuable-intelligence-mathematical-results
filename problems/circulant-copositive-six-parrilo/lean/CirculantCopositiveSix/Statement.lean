@@ -13,9 +13,9 @@ Parrilo's cone `K_n^(r)` is the set of real symmetric `n × n` matrices `M` such
 `(∑ xᵢ²)^r · ∑ Mᵢⱼ xᵢ² xⱼ²` is a sum of squares of real polynomials. The definitions below are those
 of the package `copositive-hierarchy-strictness`, copied verbatim.
 
-`Statement` is the affirmative answer to Question 5.1 for the matrices of the question that are
-moreover circulant (`Matrix.circulant v i j = v (i - j)`, indices in `ℤ/6`). The restriction to
-circulant matrices is ours; the rest of the quantifier prefix is the source's.
+`Statement` gives the uniform level `r = 2` for circulant matrices with an all-ones diagonal
+(`Matrix.circulant v i j = v (i - j)`, indices in `ℤ/6`). `ExistenceStatement` is the corresponding
+restriction of the affirmative answer to Question 5.1.
 -/
 
 set_option autoImplicit false
@@ -39,9 +39,15 @@ def copositive (n : ℕ) : Set (Matrix (Fin n) (Fin n) ℝ) :=
 def parrilo (n r : ℕ) : Set (Matrix (Fin n) (Fin n) ℝ) :=
   {M | M.IsSymm ∧ IsSumSq (sqNorm n ^ r * biquadratic M)}
 
+/-- Every circulant `M ∈ COP_6` with an all-ones diagonal lies in `K_6^{(2)}`.
+The level is independent of `M`. -/
+def Statement : Prop :=
+  ∀ M : Matrix (Fin 6) (Fin 6) ℝ, (∃ v : Fin 6 → ℝ, M = Matrix.circulant v) →
+    M ∈ copositive 6 → (∀ i, M i i = 1) → M ∈ parrilo 6 2
+
 /-- Question 5.1 of arXiv:2205.05381v1, affirmative form, for circulant matrices: every circulant
 `M ∈ COP_6` with an all-ones diagonal lies in `K_6^{(r)}` for some `r`. -/
-def Statement : Prop :=
+def ExistenceStatement : Prop :=
   ∀ M : Matrix (Fin 6) (Fin 6) ℝ, (∃ v : Fin 6 → ℝ, M = Matrix.circulant v) →
     M ∈ copositive 6 → (∀ i, M i i = 1) → ∃ r : ℕ, M ∈ parrilo 6 r
 

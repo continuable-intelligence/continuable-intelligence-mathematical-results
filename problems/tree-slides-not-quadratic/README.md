@@ -1,6 +1,8 @@
 # Cubic slide distances for k-path vertex covers of trees
 
-We answer the question of D. A. Hoang exactly as he posed it: for no fixed $`k\ge3`$ do $`O(n^2)`$ token slides suffice between reachable $`k`$-path vertex covers of trees with $`n`$ vertices. For every $`k\ge3`$ and $`p\ge1`$ there are a tree with at most $`34kp`$ vertices and a reachable pair that needs at least $`p^3`$ slides, while $`18n^3`$ slides suffice for every $`k\ge2`$ on every tree, so for each $`k\ge3`$ the least exponent is $`3`$. The problem comes from a list of open problems drawn from the research literature; the question is read in Section 6 of Hoang's paper, which writes: "It remains open whether $`O(n^2)`$ slides suffice for every fixed $`k\geq 3`$." [Source paper, §6](https://arxiv.org/abs/2610.31261v1)
+We answer the question of D. A. Hoang exactly as he posed it: for no fixed $`k\ge3`$ do $`O(n^2)`$ token slides suffice between reachable $`k`$-path vertex covers of trees with $`n`$ vertices. For every $`k\ge3`$ and $`p\ge1`$ there are a tree with at most $`34kp`$ vertices and a reachable pair that needs at least $`p^3`$ slides, while $`18n^3`$ slides suffice for every $`k\ge2`$ on every tree, so for each $`k\ge3`$ the least exponent is $`3`$. The question is read in Section 6 of Hoang's paper, which writes: "It remains open whether $`O(n^2)`$ slides suffice for every fixed $`k\geq 3`$." [Source paper, §6](https://arxiv.org/abs/2610.31261v1)
+
+[D. A. Hoang, A. Suzuki and T. Yagita](https://arxiv.org/abs/1911.03026v2) give the exact distance on paths by summing the displacements of the tokens in order. The bounds here concern trees with branching.
 
 ## Result
 

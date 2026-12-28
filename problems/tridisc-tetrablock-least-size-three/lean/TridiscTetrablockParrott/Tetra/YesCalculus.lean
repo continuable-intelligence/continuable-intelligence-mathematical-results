@@ -1,7 +1,7 @@
 import TridiscTetrablockParrott.Tetra.Shape
 
 /-!
-# The polynomial calculus of a commuting tuple
+# Polynomial calculus from `pentablock-rational-dilation` via `tetrablock-parrott-four-by-four`
 -/
 
 set_option autoImplicit false

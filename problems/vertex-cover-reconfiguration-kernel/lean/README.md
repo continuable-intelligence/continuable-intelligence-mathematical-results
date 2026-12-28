@@ -54,6 +54,8 @@ augmentation algorithm. `kernelWork_poly` gives its polynomial operation
 bound. `SubdividedClique.subdividedClique_exact_sizes` verifies the
 sizes in the subdivided-clique example.
 
+**Shared Lean code.** `ResidualFlow` and the [binary-tree minor project](../../binary-tree-minors-in-bipartite-doubles/) have identical `WalkModel`, `AugmentFlow`, `BreadthSearch`, `BreadthTrace`, `CutFlow`, `CutGrowth`, `Distance` and `FlowWalk` files. The latter project extends `FlowCutTest`. The [arborescence project](../../arborescence-exchange-distances/) shares flow and search proofs under `ArborescenceDistances`, including `ResidualSearchCost` and parts of `ResidualCutCost` and `SearchCost`. The `WeightedWalk` definitions in `WalkModel` also appear in [TokenSlidingDistances](../../token-sliding-distances/) in `Model`.
+
 ## Outside the Lean project
 
 ### Cited from the literature

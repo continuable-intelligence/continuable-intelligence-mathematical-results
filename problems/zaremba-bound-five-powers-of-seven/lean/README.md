@@ -150,9 +150,7 @@ residues to every power of seven, and the emptiness of tower systems `ZarembaSev
 * The convergent descent of a translate pair whose upper member is a square, not used by the numbered statements: Legendre's criterion in prefix form, near cuts, Thue's lemma at 7^4, the cells of the descent, the middle law at the inner Stern-Brocot points, Moebius transducers: `ConvergentCut.lean`, `DescentWindow.lean`, `NearCut.lean`, `BandFourNear.lean`, `HeadCongruence.lean`, `CutCells.lean`, `HeckeCells.lean`, `HeckeClasses.lean`, `HeckeLetters.lean`, `DualWindowCells.lean`, `FoldFractionGap.lean`, `FoldJunctionGap.lean`, `MiddleSemiconvergent.lean`, `MiddleSixteen.lean`, `MiddleFourTwoWindow.lean`, `ContinuantFibonacci.lean`, `MoebiusLetters.lean`, `MoebiusNormalWalk.lean`.
 * Insertions of two letters, not used by the numbered statements: the norm forms in Z[sqrt 2] and Z[sqrt 15], root laws, parity, first letters, the irrationality of the two rotation angles, the seven-adic square root of 15 and its digits: `InsertionPairs.lean`, `InsertionRoots.lean`, `InsertionPairRows.lean`, `InsertionPairParity.lean`, `InsertionPairRootForm.lean`, `InsertionPairRootFifteen.lean`, `InsertionPairLetterLaw.lean`, `InsertionPairLetterFifteen.lean`, `InsertionPairFirstLetters.lean`, `InsertionPairTwoPlaces.lean`, `InsertionPairIrrational.lean`, `InsertionPairRelationCycle.lean`, `LevelStepTransducer.lean`, `RootDigits.lean`, `RootDigitRuns.lean`, `FormOrbitDigits.lean`.
 
-The module [`ZarembaSeven/Words.lean`](ZarembaSeven/Words.lean) shares the source of the earlier
-[powers of ten](../../zaremba-powers-of-ten/README.md) and [two-seven family](../../zaremba-two-seven-family/README.md)
-modules. Only the import and namespace differ. The project has no build dependency on either package.
+**Shared Lean code.** The module [`ZarembaSeven/Words.lean`](ZarembaSeven/Words.lean) reproduces the `Words` modules of the [powers of ten](../../zaremba-powers-of-ten/README.md) and [two-seven family](../../zaremba-two-seven-family/README.md) projects with just the import and namespace renamed. `Doubling` shares `StartA`, `StartB`, `EndA`, `EndB` and parts of the folding argument with their `Fold` modules. The project has no build dependency on either package.
 
 The middle-word wall (`middle_word_wall`) follows a statement written for the prime
 eleven in the README of the repository Svyable/zaremba-fold (commit 907cc4821c05), read as text; its code was not used. The classical-fold obstruction
@@ -178,16 +176,16 @@ come from Mathlib.
   The authors describe this as an unrefereed computation without formal verification or a priority claim.
   It includes exponent 75 at bound five. `fold_seventy_five_iff` characterizes the shaped-fold construction,
   and `zaremba_seventy_five_of_translate` takes a translate pair as a hypothesis.
-* Z. Wang, Hexagon preprint 2612.03262v1 (17 December 2026), Theorem 1, reports bound five through odd part 73.
+* Z. Wang, Hexagon preprint [2612.03262v1](https://hexagonmath.org/2612.03262v1) (17 December 2026), Theorem 1, reports bound five through odd part 73.
 * J. Bourgain and A. Kontorovich, [Remark 1.17](https://arxiv.org/abs/1107.3776), on congruence obstructions.
-* T. Tanaka, Hexagon preprint 2612.05671v1 (2026), Definition 2.3 and Lemma 2.5, on pair folding at bound four.
+* T. Tanaka, Hexagon preprint [2612.05671v1](https://hexagonmath.org/2612.05671v1) (2026), Definition 2.3 and Lemma 2.5, on pair folding at bound four.
 
 * T. B. Hughes, *Zaremba's Conjecture at Bound 5 for Powers of 7 through Odd Part 41 and Exponents 43 and 86*, Edition 9
   (2026), mathdiscoveries.org: the question (Conjecture 5, item 2), the doubling (Proposition 4), the classical folds and the
   twisted fold (Lemma 3), and Theorem 1 (bound 5 for every exponent with odd part at most 41, and for the exponents 43 and 86).
-* T. Correia, Zenodo, doi:10.5281/zenodo.24867026, v2.0 (2026), record description: witnesses for the odd parts 43 and 45.
-* E. Dubno, *Zaremba's conjecture for geometric sequences: an algorithm*, Amer. Math. Monthly 131 (2024), 530–535, arXiv:2310.11279.
-* T. Komatsu, *On a Zaremba's conjecture for powers*, Sarajevo J. Math. 1 (2005), 9–13, Zbl 1068.11004 (cited as in Hughes, Edition 9).
+* T. Correia, Zenodo, [doi:10.5281/zenodo.24867026](https://doi.org/10.5281/zenodo.24867026), v2.0 (2026), record description: witnesses for the odd parts 43 and 45.
+* E. Dubno, *Zaremba's conjecture for geometric sequences: an algorithm*, Amer. Math. Monthly 131 (2024), 530–535, [arXiv:2310.11279](https://arxiv.org/abs/2310.11279).
+* T. Komatsu, *On a Zaremba's conjecture for powers*, [Sarajevo J. Math. 1 (2005), 9–13](https://doi.org/10.5644/SJM.01.1.02), Zbl 1068.11004 (cited as in Hughes, Edition 9).
 * The README of the repository Svyable/zaremba-fold at commit 907cc4821c05 (2026).
 * J.-P. Serre, *Abelian ℓ-adic representations and elliptic curves*, W. A. Benjamin, 1968, Ch. IV, §3.4, Lemma 3: the lifting
   lemma for closed subgroups of `SL2 (ℤ_p)`, `p ≥ 5`, of which `sl2_cover_pow` is a finite-level form.

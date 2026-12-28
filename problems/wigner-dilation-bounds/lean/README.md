@@ -38,6 +38,8 @@ where an explicit qualified name is given.
 | Hausdorff convergence simultaneously at every fixed positive matrix level | `ae_half_gue_matrixRange_hausdorff` |
 | The bounds (4) for any sequence with the three displayed scalar limits | `matrix_dilation_constant_limit_bounds` |
 
+**Shared Lean code.** Under renamed namespaces, `WignerDilation/Support` and `Isoholonomic/Frames` in the [minimum-length project](../../isoholonomic-exact-minimum/) share `CircleDifferentiation`, `CircleParseval`, `LatticeCost`, `MatrixFourier`, `MatrixTracePairing`, `MinimumGramFactor`, `PositiveMoments` and `SpectralGap`. `WignerDilation/OperatorProofs/Support` also shares `CircleFrames`, `FrameEnergy` and `PositiveMatrixGeometry` with that project. Its separate `Isoholonomic/LinearAlgebra` modules connect it to the [competitive spectral radius project](../../dominated-competitive-spectral-radius/).
+
 ## Outside the Lean project
 
 ### Cited from the literature

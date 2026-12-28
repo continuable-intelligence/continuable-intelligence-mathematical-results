@@ -46,11 +46,14 @@ Further facts used in the text:
 | Section 5, bounds for `s`, size of `4 ^ n` | `HarmonicRegion.limitErr_bounds`, `HarmonicRegion.pow_large`, `HarmonicRegion.dens_le_of_window` |
 | Section 5, the checker | `HarmonicRegion.chk`, `HarmonicRegion.win`, `HarmonicRegion.winAt`, `HarmonicRegion.cert`, `HarmonicRegion.serL`, `HarmonicRegion.serD` |
 
+**Shared Lean code.** `HarmonicRegion` and [HarmonicSecondFloor](../../harmonic-interval-second-floor/) share `Coth`, `Quality` and `Integrals` up to namespace renaming. `Delta` and `Identities` also contain parts of their namesakes in `HarmonicSecondFloor`. `Sharp` changes the hypothesis of `err_sharp` to `8192 ≤ a`. `Asymptotic`, `Ratio` and `Valuation` also share proof blocks.
+
 ## Outside the Lean project
 
 ### Cited from the literature
-* The sentence of Erdős and Graham (p. 34 of "Old and new problems and results in combinatorial number theory") and the record
-  of Problem 288 on erdosproblems.com as open, quoted in the remark after Theorem 2.
+* Erdős and Graham, *Old and new problems and results in combinatorial number theory*, p. 34, and [Problem 288](https://www.erdosproblems.com/288), discussed in the remark after Theorem 2.
+* Ao Yuan and Qikai Gao study the [singleton case](https://github.com/AOZHIER/erdos-288-log-bounds), allowing the two intervals to overlap. Their Lean 4 theorem `singleton_finite_harmonic` in [v0.3.0](https://doi.org/10.5281/zenodo.25532621) (22 December 2026) proves finiteness of all triples $`0\le x\lt b`$, $`c\ge1`$ with $`H_b-H_x+1/c\in\mathbb Z`$, where $`H_j=\sum_{i=1}^{j}1/i`$. Putting $`x=a-1`$ and $`c=k`$ gives the closed-interval statement `erdos_288.variants.i2_card_eq_1`, proved explicitly in [v0.3.1](https://doi.org/10.5281/zenodo.25552148) (23 December 2026, 04:39 UTC). This covers all integer totals at once, including $`2`$.
+* The separate paper and exact computation of 25 December 2026 give $`b\lt29{,}050{,}000`$ in [v0.4.0](https://doi.org/10.5281/zenodo.25619559) and $`b\lt10{,}000{,}000`$ in [v0.5.0](https://doi.org/10.5281/zenodo.25630013). They classify the six triples $`(x,b,c)`$ for the plus sign. The triples $`(0,1,1),(0,2,2),(0,3,6)`$ have total $`2`$ and $`(1,2,2),(1,3,6),(2,6,20)`$ have total $`1`$. For total $`1`$ this gives exactly $`[2,2]`$, $`[2,3]`$ and $`[3,6]`$ without a range restriction. The classification has no end-to-end Lean proof in these releases. This Lean project checks neither external result.
 * The bound `O(log log X)` for the number of pairs with `b ≤ X` and the convergents of `sinh 1 / 6` for all but finitely many
   pairs: our note [so2] ("Harmonic intervals and the continued fraction of sinh(1)/6"), proved in its own Lean project
   (`HarmonicSecondFloor.main`, `HarmonicSecondFloor.main_convergent`), quoted in the remark after Theorem 2; the relation to the

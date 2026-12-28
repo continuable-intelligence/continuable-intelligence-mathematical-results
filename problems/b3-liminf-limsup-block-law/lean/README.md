@@ -1,5 +1,7 @@
 # A block law between the lower and upper limits of the counting function of a B3 set
 
+This Lean project accompanies the note by SOTA PROJECT.
+
 ## Build
 
 Install [Elan](https://github.com/leanprover/elan) and run from this directory.
@@ -27,9 +29,12 @@ are the lower and upper limits of `|A ∩ [1, N]| / N ^ (1/3)`; `blockProfile r 
 Axioms of both: `propext`, `Classical.choice`, `Quot.sound`.
 
 The question in the sources is Erdős Problem 41 (is `l = 0` for every infinite `B₃` set?).
-O'Bryant (arXiv:2607.23795v2, Section 5.2) announces for a Part III a bound of the lower limit in terms of the
-upper limit for odd `h`, without a formula; Part III is not posted. No read source asks for the block law or for
-the divergence of `S_I(1)`; both statements are ours. The law is empty at `l = 0` (`law_of_lowerLimit_eq_zero`):
+O'Bryant ([arXiv:2607.23795v2](https://arxiv.org/abs/2607.23795v2), Section 5.2) announces for a Part III a bound of the lower limit in terms of the
+upper limit for odd `h`, without a formula there. We formulate the block sum and the two statements.
+In a [later preprint](https://doi.org/10.5281/zenodo.25465347) (21 December 2026, after this note's
+11 December 2026 release), Voskresenskii reports a different quantitative relation for odd `h ≥ 3`
+and the sharper `l < 53/46` for infinite `B₃` sets. See the external literature below.
+The law is empty at `l = 0` (`law_of_lowerLimit_eq_zero`):
 it constrains only sets with `l > 0` and says nothing about whether `l = 0`.
 
 `HelmStatement` (`l = 0 ∨ l < L`) and `not_tendsto_ratio` are Helm's theorem (1996): a Lean formalization of a
@@ -50,18 +55,26 @@ published theorem, credited to Helm, not a result of this work. `Extras.lean` ad
 
 ## Cited from the literature
 
-These are cited in the note in unnumbered remarks and are not checked in Lean.
+The following comparisons are outside this Lean project.
 
+- Aleksei Voskresenskii, “Upper Bounds, Coupling Laws, and First-Moment Barriers for Lower Densities of Infinite $`B_{2k+1}`$ Sets and Sidon Sequences (Erdős Problems 41 and 1191)”, Zenodo, DOI [10.5281/zenodo.25465347](https://doi.org/10.5281/zenodo.25465347), 21 December 2026,
+  after this note's 11 December 2026 release. Theorem 2 reports `liminf A(N)/N^(1/3) < 53/46 ≈ 1.152174`
+  for every infinite `B₃` set. Finite sets have lower limit zero. Theorem 1 gives a quantitative relation
+  between the lower and upper limits of `A(N)/N^(1/h)` for infinite `B_h` sets at every odd `h ≥ 3`.
+  This unrefereed preprint is outside this Lean project. We have not independently verified the proofs
+  or rebuilt the reported Lean 4 development (mathlib v4.37.0). The author lists the exclusion
+  of a positive limit in Theorem 1(b) among the formal results. That list does not include the full
+  quantitative inequality in Theorem 1(a) or the bound in Theorem 2.
 - T. F. Bloom, erdosproblems.com/41 (page last edited 6 April 2026): the question.
 - formal-conjectures, `FormalConjectures/ErdosProblems/41.lean` at 8f228f29: `erdos_41`, `NtupleCondition`.
-- K. O'Bryant, arXiv:2607.23795v2, Section 5.2, p. 24: the announced Part III bound of the lower limit in terms
+- K. O'Bryant, [arXiv:2607.23795v2](https://arxiv.org/abs/2607.23795v2), Section 5.2, p. 24: the announced Part III bound of the lower limit in terms
   of the upper limit for odd `h` and `d = 1`.
-- M. Helm, J. Number Theory 58 (1996) 124-129 (no `B₃` sequence has `A(x) ~ α x^(1/3)` with `α > 0`, and one
+- M. Helm, [J. Number Theory 58 (1996) 124-129](https://doi.org/10.1006/jnth.1996.0069) (no `B₃` sequence has `A(x) ~ α x^(1/3)` with `α > 0`, and one
   with positive lower limit oscillates between dense stretches and long runs of nearly empty intervals; Lemma 1
   counts triples in windows by the distinct values `a + b - c`), and Progr. Math. 139 (1996) 465-469 (the
-  two-sided count `S^(N)`) (Helm, cited, not read, as cited by Parobek, Introduction and Section 5; the full
-  texts were refused, 403). Helm's abstract of the J. Number Theory paper, as quoted in K. O'Bryant, A complete
-  annotated bibliography of work related to Sidon sequences, arXiv:math/0407117v1, entry [80]: no sequence
+  two-sided count `S^(N)`) (as cited by Parobek, Introduction and Section 5).
+  Helm's abstract of the J. Number Theory paper, as quoted in K. O'Bryant, A complete
+  annotated bibliography of work related to Sidon sequences, [arXiv:math/0407117v1](https://arxiv.org/abs/math/0407117v1), entry [80]: no sequence
   with `A(n) ~ α n^(1/3)` is a `B₃` sequence.
 - L. Parobek, github.com/doublegate/Erdos_41 at 7dc0a52ffe: `b3_liminf` paper (liminf ≤ 3^(1/3) in Lean,
   ≤ 1.199856; Lemma 1, the distinct values a_i + a_j - a_k; Section 5, Helm's two-sided count `S^(N)` and the
@@ -75,13 +88,13 @@ These are cited in the note in unnumbered remarks and are not checked in Lean.
   e8aabf84 (sets with positive upper limit and lower limit 0).
 - laughingbear, github.com/laughingbear/erdos-sidon-liminf-lean at d5263990e0: Lean proof of the Sidon case
   `erdos_41.variants.pairwise`.
-- G. Wang, W. Yang, arXiv:2611.01871v2: infinite `B₃` sets with positive upper limit and lower limit 0 (Wang and
-  Yang, cited, not read, as cited by Parobek and jeanfelixM).
+- G. Wang, W. Yang, [arXiv:2611.01871v2](https://arxiv.org/abs/2611.01871v2): infinite `B₃` sets with positive upper limit and lower limit 0 (Wang and
+  Yang, as cited by Parobek and jeanfelixM).
 - Our earlier note on the lower limit of a `B₃` set (`l ≤ 59/50`).
 
 ## Argued in the note
 
-Stated in the remarks of Section 1 and in the proof of the corollary; not checked in Lean.
+The attributions and comparisons in Sections 1, 3 and 5 lie outside Lean.
 
 - That the corollary `l = 0 ∨ l < L` (`HelmStatement`) is Helm's theorem; it gives his form
   (`not_tendsto_ratio`), since a ratio `A(N)/N^(1/3)` tending to `α > 0` has `l = L = α`.
@@ -90,10 +103,6 @@ Stated in the remarks of Section 1 and in the proof of the corollary; not checke
   theorem of `typical-scales.md` under positive lower limit.
 - That the block law improves neither `l ≤ 3^(1/3)` and `l ≤ 1.199856` (Parobek) nor `l ≤ 59/50` (our earlier
   note).
-
-## Reading of the source
-
-- That O'Bryant's announcement gives no formula, and that his arXiv listing of 11 December 2026 shows no
-  Part III; we do not know whether the block law agrees with the announced bound.
-- That none of the texts of dhhjejjd read (the README and 18 notes) states an inequality between the lower and
-  the upper limit.
+- The formula for `φ_h` follows from Voskresenskii's logarithmic estimate. It bounds the lower limit
+  for actual sets. The admissible region `Λ(L)` obtained from the block inequalities alone and the specific
+  higher-order block sums in Section 5 are separate questions.

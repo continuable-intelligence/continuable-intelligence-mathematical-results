@@ -25,6 +25,8 @@ That pair cost equals the area of intervals in $`[0,1]`$ containing both phases.
 
 Lean establishes the attained minimum at fixed initial frame for differentiable lifts with continuously differentiable projection, including the exact threshold $`N\ge 2n-k`$ for $`k=\dim\ker(\Gamma-I)`$. At $`N=n`$ horizontality forces the identity gate. The note gives the smooth periodic attainment statement and the separate minimization over scalar representatives for projective holonomy. Its comparison with earlier Stiefel control constructions is documented in the formalization notes.
 
+**Shared Lean code.** The [Gaussian matrix dilation study](../wigner-dilation-bounds/) shares proofs in eleven circle and frame modules with `Isoholonomic/Frames`, including `CircleParseval` and `PositiveMoments`. The [competitive spectral radius study](../dominated-competitive-spectral-radius/) shares three different modules with `Isoholonomic/LinearAlgebra`, including `SpectralApproximation`.
+
 [Attained minimum for a prescribed gate in Lean](lean/Isoholonomic/Frames/ExactMinimum/ExactLengthLower.lean#L91)
 
 [Guide](GUIDE.pdf) · [Research note](isoholonomic-exact-minimum.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)

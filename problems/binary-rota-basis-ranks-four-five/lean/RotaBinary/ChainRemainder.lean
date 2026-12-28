@@ -14,7 +14,7 @@ the hypothesis of the chain law, so every basis in row `i0` is then placed
 (`codimTwoChain_of_mulVec`).
 
 At order six the frames outside the remainder `RemainderSix` (a common three-space, a flag
-`2 < 4 < 6`, three rows equal to one basis) are placed by the laws of the topic
+`2 < 4 < 6`, three rows equal to one basis) are covered by the placement theorem
 (`exists_columnNormal_of_not_remainderSix`). Removing the frames with a chain at some row leaves
 `ChainRemainderSix`, and `R2' 5` is exactly the placement of its members
 (`r2'_five_iff_chainRemainderSix`). The fixed member `complementTransvectionFrame` of the remainder

@@ -4,6 +4,8 @@ SOTA PROJECT · [Research note](../g1-stability-and-zames-falb.pdf) · [Guide](.
 
 The two projects each include the common plant and loop definitions. They build in separate directories. `G1Window` contains the entire proof of the absolute-stability margin as well as the proof for the window tests. `G1Odd` contains the odd multiplier, the exact time-domain stability proof and the comparison with the linear class.
 
+**Shared Lean code.** The `G1Window` project reuses 18 files of the [earlier stability proof](../../g1-absolute-stability-interval/) unchanged. Its `G1AbsStability/StrictLMI.lean` contains the same `G1AbsStability.robustlyStable_of_cert9`. Here `G1AbsExact/Family/Lower.lean` applies it throughout `107/50 ≤ κ < 73/34`. Eleven of the 18 files also occur in `G1Odd`, which has its own proof for odd nonlinearities.
+
 - [Absolute stability](G1Window/G1AbsExact/Statement.lean) quantifies over all real slope bounds. At zero the only nonlinearity is zero. For a negative bound the class is empty.
 - [Window tests](G1Window/G1Window/Statement.lean) use a strict dissipation inequality, positive semidefinite storage of trace one and a decomposition on each ordering cone. A window has positive length. The supremum of an empty feasible set is zero.
 - [Odd feedback](G1Odd/G1OddZamesFalb/Statement.lean) requires a positive slope bound. The multiplier has coefficients of absolute sum at most one and zero coefficient at lag zero in the subtracted sequence.

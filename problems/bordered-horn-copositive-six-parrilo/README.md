@@ -1,6 +1,6 @@
 # Ten inequalities for copositive bordered Horn matrices
 
-[Laurent and Vargas, Question 5.1](https://arxiv.org/abs/2205.05381v1) ask whether every copositive $`6\times6`$ matrix with unit diagonal belongs to some level of Parrilo’s sum-of-squares hierarchy. We study matrices obtained by adjoining a row and column to the [Horn matrix](https://arxiv.org/abs/2109.12876v1).
+[Laurent and Vargas, Question 5.1](https://arxiv.org/abs/2205.05381v1) ask whether every copositive $`6\times6`$ matrix with unit diagonal belongs to some level of Parrilo’s sum-of-squares hierarchy. We study matrices obtained by adjoining a row and column to the [Horn matrix](https://arxiv.org/abs/2109.12876v1). The restriction of Question 5.1 to this family is ours.
 
 ## Our contribution
 
@@ -72,14 +72,17 @@ M_b=(1-s)\,M_0+\tfrac{s+t-u}{2}\,M_{v'}+\tfrac{s-t+u}{2}\,M_v
 
 ## Formal verification
 
-Lean proves the equivalences for every real border and checks the polynomial identities in six variables. The explicit level-one certificate gives the existence statement in the question for this family.
+In Lean, `main : Statement` proves $`M_b\in\mathcal K_6^{(1)}`$ for every real border $`b`$ with $`M_b\in\mathrm{COP}_6`$. The corollary `main_exists : ExistenceStatement` gives the existential form of Question 5.1 for this family. Lean also proves the equivalences and checks the polynomial identities in six variables.
+
+**Shared Lean code.** This proof reuses the Horn matrix, cone definitions and sum-of-squares lemmas from the [strictness study](../copositive-hierarchy-strictness/) and the addition and scaling lemmas from the [circulant study](../circulant-copositive-six-parrilo/). The ten border inequalities and level-one certificate here concern the bordered Horn family.
 
 Lean proves every numbered statement in the paper using only `propext`, `Classical.choice` and `Quot.sound`. The [formalization notes](lean/README.md) give the full correspondence.
 
 | Statement | What it says | Lean declaration |
 | --- | --- | --- |
-| Theorem 1 | Level one suffices for every copositive border | [`Main.lean:17`](lean/BorderedHornSix/Main.lean#L17 "BorderedHornSix.main_explicit") `main_explicit` |
-| Theorem 1 | Existence of a level | [`Main.lean:33`](lean/BorderedHornSix/Main.lean#L33 "BorderedHornSix.main") `main` |
+| Theorem 1 | Level one suffices for every copositive border | [`Main.lean:33`](lean/BorderedHornSix/Main.lean#L33 "BorderedHornSix.main") `main` |
+| Theorem 1 | Level one with the hypotheses written out | [`Main.lean:17`](lean/BorderedHornSix/Main.lean#L17 "BorderedHornSix.main_explicit") `main_explicit` |
+| Consequence of Theorem 1 | Existence of a level for each copositive border | [`Main.lean:36`](lean/BorderedHornSix/Main.lean#L36 "BorderedHornSix.main_exists") `main_exists` |
 | Theorem 2 | Exact test by ten linear inequalities | [`Extras.lean:45`](lean/BorderedHornSix/Extras.lean#L45 "BorderedHornSix.copositive_iff_mem_borderPoly") `copositive_iff_mem_borderPoly` |
 | Theorem 2 | Equivalence with level-one membership | [`Extras.lean:51`](lean/BorderedHornSix/Extras.lean#L51 "BorderedHornSix.copositive_iff_mem_parrilo_one") `copositive_iff_mem_parrilo_one` |
 | Corollary 3 | Simultaneous permutation of rows and columns | [`Extras.lean:57`](lean/BorderedHornSix/Extras.lean#L57 "BorderedHornSix.perm_mem_parrilo_one") `perm_mem_parrilo_one` |

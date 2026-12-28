@@ -55,5 +55,14 @@ formal power series.
 - At r = 1 the factorization of Section 3 is Example 4 of Benvenuti–Farina up to a factor of eight (Section 3, first paragraph).
 - The zero-diagonal certificate at a = 1, together with Bocci–Carlini–Rapallo, Theorem 3.1, already gives persistence for a sufficiently close to one (paragraph after Theorem 3).
 
+### Earlier classification
+
+Kevin Fathi’s [working paper](https://doi.org/10.5281/zenodo.24047297) ([v1, 8 Nov 2026](https://doi.org/10.5281/zenodo.24047298), [v8, 19 Nov 2026](https://doi.org/10.5281/zenodo.24356987)) predates the checks on 27 November and the first publication of this record on 2 December 2026. We cite these deposits as unrefereed work. The following numbers refer to the v8 companion *Positive Realization. Structural Methods and Exact Minimum Problems*.
+
+- Theorem 68.1 treats nonnegative degree-three responses with a positive real pole and a conjugate pair of nonreal poles of no larger modulus. Theorem 78.4 gives the critical test (78.5). Our boundary moments are positive multiples of those three quantities, with factors 1, 3/2 and 9/4. Remark 78.5 identifies the normal form (I + 2P)/3 up to permutation and diagonal similarity.
+- Proposition 77.2 and Theorem 78.1 give the F_r transition with q = r². At q = 1/3, substituting (1, 1 + 3a, 1) in (78.5) gives 4/9 − 2a ≥ 0 and the G_{r,a} threshold a = 2/9. The same classification and normal form appear in v1, Proposition 25.2, Theorems 26.1 and 26.4 and Remark 26.5.
+- The companion matrix used here is the case μ = −q of v8 Theorem 79.1. Section 77 notes that positive rescaling preserves positive order. The factorization in the proof of Theorem 11.1 also specializes to the cosine response.
+
 ### Scope
-- At the boundary r^2 = 1/3, Theorem 1 gives the sharp coefficient test (paragraph after Theorem 3, last sentence).
+
+Lean starts from the reduced denominator for Theorem 1, with no advance sign assumption on the response. The project also verifies the all-block nonnegative-rank bound for F_r, the Sperner certificate for rank and order four for G_{r,a}, the strictly positive witness, exact minimality of the literal Markov companions and rescaling of both orders and finite Hankel ranks. The literature comparison is outside Lean.

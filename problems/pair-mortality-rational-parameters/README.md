@@ -2,6 +2,8 @@
 
 Fix a rational $`2\times2`$ matrix $`H`$ with four nonzero entries. Only finitely many rational parameters $`\rho`$ make the pair $`A_\rho,B_H`$ below mortal, meaning that some nonempty word in the two matrices equals zero. We give explicit bounds on the absolute value and denominator of every such $`\rho`$.
 
+[O. Bournez and M. Branicky, Problem 14](https://www.lix.polytechnique.fr/~bournez/load/Chapitre-Mortality.pdf) describe matrix mortality in low dimensions. We formulate a parameter problem for the family $`\{A_\rho,B_H\}`$ by fixing $`H`$ and varying $`\rho`$. The general decision problem for pairs of matrices lies outside this result.
+
 ## Our contribution
 
 - **An orbit criterion and short witnesses.** For invertible $`H`$ we reduce mortality to the vanishing of one entry along a two-dimensional orbit. We also give two sufficient conditions for mortality that apply to singular $`H`$ as well (Part I, Theorem 1, `main` in `PairMortalityOrbit`).
@@ -9,6 +11,10 @@ Fix a rational $`2\times2`$ matrix $`H`$ with four nonzero entries. Only finitel
 - **A finite set of candidates.** An invariant cone over the reals rules out large $`\lvert\rho\rvert`$. Combining this with the denominator bound proves finiteness for every $`H`$ with four nonzero entries, including rank-one matrices (Part II, Theorem 1 and Lemma 9, `finite_mortal`, `not_mortal_of_large`).
 
 The orbit reduction uses the factorization identity of J. Cassaigne, V. Halava, T. Harju and F. Nicolas ([Lemma 6](https://arxiv.org/abs/1404.0644v3)). The technique of a common invariant defined by valuations appears for a fixed finite family in the work of Quartz, Shevchenko, De Sterck and Liu ([Section 5.1](https://arxiv.org/abs/2611.06562v1)).
+
+**Mortality in dimension two.** The question about arbitrary finite families of $`2\times2`$ integer matrices was open in the 1999 account and in [Cassaigne et al., Section 5.1](https://arxiv.org/abs/1404.0644v3) (2014). In their [preprint of 4 November 2026, Theorem 1.1 and Corollary 1.2](https://arxiv.org/abs/2611.06562v1), Quartz, Shevchenko, De Sterck and Liu prove that mortality is undecidable for families of exactly 5,799 distinct $`2\times2`$ integer matrices. They fix 5,798 nonsingular matrices and vary one rank-one matrix. This settles the general problem $`M_2`$, called Mortality(2) by Bournez and Branicky.
+
+The result does not decide $`M_3(2)`$ (mortality for pairs of rational $`3\times3`$ matrices), $`R_2(2)`$ (whether two $`2\times2`$ matrices generate a product with a zero in its upper-right corner), or mortality for the family $`\{A_\rho,B_H\}`$ studied here. In the notation of [Cassaigne et al., Section 1.2](https://arxiv.org/abs/1404.0644v3), the number in parentheses bounds the number of generators. Clearing denominators scales each product by a nonzero factor, so integer and rational inputs give equivalent decision problems.
 
 ## Result
 

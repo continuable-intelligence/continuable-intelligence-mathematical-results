@@ -20,6 +20,8 @@ Classical crown reductions for vertex cover supply the matching construction. Th
 
 Lean verifies the output graph of a residual-augmentation matching implementation, a polynomial operation bound, and both path equivalences for every length budget. The written direct proof of token-jumping preservation has its own formal counterpart, so it does not require the cited conversion from addition–removal distance.
 
+**Shared Lean code.** The `ResidualFlow` library shares eight files with the [binary-tree minor study](../binary-tree-minors-in-bipartite-doubles/). Several flow and search proofs and parts of the cost analysis also appear under a different namespace in the [arborescence study](../arborescence-exchange-distances/). `WalkModel` shares its weighted walks with the [token-sliding study](../token-sliding-distances/).
+
 [Joint kernel for both reconfiguration rules](lean/VertexCoverKernel/Kernel.lean#L255) · [Correctness of the computed kernel](lean/VertexCoverKernel/ConstructKernel.lean#L24)
 
 [Guide](GUIDE.pdf) · [Research note](vertex-cover-reconfiguration-kernel.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)

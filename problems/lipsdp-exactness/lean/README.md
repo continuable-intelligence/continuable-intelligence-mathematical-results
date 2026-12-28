@@ -21,7 +21,7 @@ The entry point is `LipSDPExactness.lean`. The main theorem is `LipSDPExactness.
 
 ## Formal scope
 
-The semidefinite program is the one of arXiv:1906.04893v2, Theorem 2, with the diagonal multipliers
+The semidefinite program is the one of [arXiv:1906.04893v2](https://arxiv.org/abs/1906.04893v2), Theorem 2, with the diagonal multipliers
 of Section 2.5 (LipSDP-Neuron) and slopes in `[0, 1]`. `certifiedBounds W` is the set of the numbers
 `√ρ` over the feasible pairs. `Balanced W` says that the weights become nonnegative after changing
 signs of input coordinates, hidden neurons and output coordinates. For every depth, all widths and

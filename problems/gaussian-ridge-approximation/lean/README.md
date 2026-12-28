@@ -72,10 +72,12 @@ Definitions and further facts used in the text:
 | Section 5, the target and neurons are square integrable | `GaussianRidge.memLp_sine`, `GaussianRidge.memLp_neuron` |
 | Section 5, zeros of the polynomial | `GaussianRidge.exists_roots` |
 
+**Shared Lean code.** The shared code with the [depth-separation study](../../ridge-depth-separation/) uses the namespaces `GaussianRidge` and `RidgeDepthSeparation`. `Energy` includes the argument of `Oscillation`, starting with `integral_sin_sq_half`. `Density` includes `exists_measurable_profile` from `Profile`. Both longer modules continue with additional results.
+
 ## Outside the Lean project
 
 ### Cited from the literature
-* Theorems 1.1 and 1.3 of Bortolotto, Ganacim and Oliveira (arXiv:2610.28800v1), quoted in Section 1, and
+* Theorems 1.1 and 1.3 of Bortolotto, Ganacim and Oliveira ([arXiv:2610.28800v1](https://arxiv.org/abs/2610.28800v1)), quoted in Section 1, and
   their bound `K_d ≤ 2^(-d/2)` for even `d` (remark "comparison").
 * Corollary 2 of Vybíral; Theorem 4 of Konovalov, Leviatan and Maiorov on the ball; the Gaussian measure in the
   plane in Donoho and Johnstone (remark "earlier work").

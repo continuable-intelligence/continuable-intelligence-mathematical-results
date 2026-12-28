@@ -54,7 +54,7 @@ mass q, the function F_n of Theorem 1.
 
 - The payoffs and simultaneous moves are those of Hansen, Ibsen-Jensen and Neyman, Sections 2.3 and 4 (Section 1, first paragraph).
 - The fixed-horizon countdown p_i = 1/(n+1) is the known policy of Hansen, Ibsen-Jensen and Neyman, Section 1 (end of Section 1).
-- Hansen, Ibsen-Jensen and Neyman's asymptotic result concerns one fixed policy on an unbounded range of horizons; their public-memory theorem (arXiv:2505.02623, Theorem 2) concerns fixed policies with a bounded public memory alphabet; their recall question (Section 5.2) concerns growing suffixes (paragraph after Theorem 3).
+- Hansen, Ibsen-Jensen and Neyman's asymptotic result concerns one fixed policy on an unbounded range of horizons; their public-memory theorem ([arXiv:2505.02623](https://arxiv.org/abs/2505.02623), Theorem 2) concerns fixed policies with a bounded public memory alphabet; their recall question (Section 5.2) concerns growing suffixes (paragraph after Theorem 3).
 
 ### Scope
 

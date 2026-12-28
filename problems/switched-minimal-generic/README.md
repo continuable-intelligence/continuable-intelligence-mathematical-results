@@ -1,6 +1,6 @@
 # The minimal dimensions of a switched linear system for almost all switching times
 
-We prove, in a precise form stated by us, a dichotomy for the switching-time reduction of Hossain and Trenn: for every switched linear system with jumps the dimensions of the minimal realizations are the same numbers for almost all switching signals, so the reduction is minimal for almost all signals, or for almost all signals it is not minimal. The problem comes from a list of open problems drawn from the research literature. Hossain and Trenn write that they "believe, that our method results in a minimal realization for almost all switching times, however, a definite answer to this question is still ongoing research". [Source paper, §6](https://doi.org/10.1016/j.automatica.2023.111065)
+We prove, in a precise form stated by us, a dichotomy for the switching-time reduction of Hossain and Trenn: for every switched linear system with jumps the dimensions of the minimal realizations are the same numbers for almost all switching signals, so the reduction is minimal for almost all signals, or for almost all signals it is not minimal. Hossain and Trenn write that they "believe, that our method results in a minimal realization for almost all switching times, however, a definite answer to this question is still ongoing research". [Source paper, §6](https://doi.org/10.1016/j.automatica.2023.111065)
 
 ## Result
 
@@ -15,6 +15,8 @@ with $`x_k\in\mathbb R^{n_k}`$ and zero initial value. A realization for the sig
 **Theorem.** For every system there are numbers $`g_0,\dots,g_m`$ such that for almost all signals the minimal realizations have the dimensions $`(g_0,\dots,g_m)`$. Consequently either $`(\overline d_0,\dots,\overline d_m)`$ are the dimensions of the minimal realizations for almost all signals, or for almost all signals no minimal realization has them, and some realization has a smaller total dimension.
 
 More precisely, there is a real analytic function $`f\ne0`$ on $`\mathbb R^m`$ such that the minimal dimensions are $`(g_k)`$ whenever $`f(s_1,\dots,s_m)\ne0`$, and they depend on $`\tau_1,\dots,\tau_{m-1}`$ only. The two cases exclude each other. For one switch the first case holds. For Example 19 of Hossain and Trenn the second case holds, and some signals have minimal dimensions below the generic $`(g_0,g_1,g_2)=(1,2,1)`$. So "almost all" cannot be replaced by "all" in the first assertion.
+
+The last sentence of [Example 19, p. 7](https://stephantrenn.net/wp-content/uploads/2024/02/HossTren23a.pdf#page=7) asserts minimality for $`\tau_1\ne k\pi/2`$. Yet at $`\tau_1=\pi/4`$ the fixed-signal minimum in the middle mode is two and the reduction keeps three. The [fixed-signal formula](../switched-minimal-realization/) gives a minimum of one exactly at the positive odd multiples of $`\pi/2`$, and two everywhere else. Thus the reduction fails to be minimal for every signal in this example. This also disproves the separate conjecture in §6 that it is minimal for almost all switching times.
 
 ## Why the dimensions are generic
 

@@ -46,7 +46,16 @@ the outer one, which is the maximum with zero.
 `CrossRank/Solvable.lean` has the fact that the hypotheses hold exactly for the data with a
 representing measure (`represented_iff`). `CrossRank/Sanity.lean` has the case of a positive definite
 moment matrix (`least_of_posDef`) and a singular instance with `q = 2`, `k = 1` where the least total
-rank is four, the rank of the moment matrix (`least_singular`).
+rank is four, the rank of the moment matrix ([`CrossRank.least_singular`](CrossRank/Sanity.lean#L279)). The excess is zero.
+
+The proof of [`CrossRank.exists_four`](CrossRank/Sanity.lean#L168) takes `u = (1, 0)` and `v = (1, 1)`.
+It places `u u*` at `x = ±1` and `(3/2) v v*` at `y = ±√(2/3)`.
+Its type asserts `∃ N, HasTotalRank 1 massS momA momB N ∧ N ≤ 4`.
+It proves the upper bound by checking the moments, positivity and a rank bound of one for each mass.
+The minimum in `least_singular` makes the upper bound sharp. Neither statement names the masses.
+
+For positive definite `M` the proof of [`CrossRank.least_of_posDef`](CrossRank/Sanity.lean#L87)
+specializes the general theorem with `L_x = L_y = 0`, `n_x = dim ker A`, `n_y = dim ker B` and `r = q`.
 
 | Note | Lean declarations |
 | --- | --- |
@@ -60,6 +69,7 @@ rank is four, the rank of the moment matrix (`least_singular`).
 | `prop:solv` | `CrossRank.represented_iff`, `CrossRank.necessity` |
 | `cor:posdef` | `CrossRank.least_of_posDef` |
 | `prop:example` | `CrossRank.least_singular`, `CrossRank.massS`, `CrossRank.momA`, `CrossRank.momB` |
+| Remark after Proposition 4 | `CrossRank.exists_four` (construction in the proof) |
 | the definitions | `CrossRank.Mon`, `CrossRank.moment`, `CrossRank.momentMatrix`, `CrossRank.HasTotalRank`, `CrossRank.mulX`, `CrossRank.mulY`, `CrossRank.RecursiveX`, `CrossRank.RecursiveY`, `CrossRank.shifted`, `CrossRank.core`, `CrossRank.polyX`, `CrossRank.polyY`, `CrossRank.kerShifted`, `CrossRank.kerBoth`, `CrossRank.pairing`, `CrossRank.perpPart`, `CrossRank.rho`, `CrossRank.nullX`, `CrossRank.nullY`, `CrossRank.dimX`, `CrossRank.dimY`, `CrossRank.excess`, `CrossRank.Statement` |
 
 ## Outside the Lean project
@@ -67,10 +77,8 @@ rank is four, the rank of the moment matrix (`least_singular`).
 ### Cited from the literature
 * The case `q = 1`, where the total rank is the number of atoms, treated by Curto and Fialkow (Theorem 3.1) and by Bhardwaj
   and Zalar (Remark 6.3), quoted in the first remark of Section 1.
-* The criterion for the existence of a measure and the least total rank for a positive definite moment matrix from our
-  earlier note on these moments ("The matrix truncated moment problem on two crossing lines"), proved in its own Lean
-  project, quoted in the first remark of Section 1; here they are also `represented_iff` and `least_of_posDef`.
-* Theorem 2.7.6 of Bakonyi and Woerdeman (cited, not read; as quoted by Zalar and Zobovič, arXiv:2608.28227v1, Theorem
+* The [companion paper](../../matrix-moments-crossed-lines/) proves the existence criterion and the positive definite rank formula in its own Lean project. Here these are `represented_iff` and `least_of_posDef`.
+* Theorem 2.7.6 of Bakonyi and Woerdeman (cited, not read; as quoted by Zalar and Zobovič, [arXiv:2608.28227v1](https://arxiv.org/abs/2608.28227v1), Theorem
   2.12), named in the first remark of Section 1.
 
 ### Reading of the source
@@ -81,11 +89,8 @@ rank is four, the rank of the moment matrix (`least_singular`).
   Zobovič.
 
 ### Scope
-* Real symmetric masses (the matrices are complex Hermitian) and infinitely supported measures are the next questions.
+* This project treats finite lists of complex Hermitian masses. The real symmetric version for real data and measures with infinite support are separate questions.
 
 ### Argued in the note
 * Section 1, the paragraph before the statement: the comparison of Theorem 1 for `q = 1`, where the total rank is the
   number of atoms, with Theorem 3.1 of Curto and Fialkow and Remark 6.3 of Bhardwaj and Zalar.
-* The second remark of Section 1: for a positive definite moment matrix `L_x = L_y = 0`, `n_x = dim ker A`, `n_y = dim ker B`
-  and `r = q`, so that Corollary 3 follows from Theorem 1. (The measure of total rank `4` in the same remark is the one
-  constructed in `CrossRank.exists_four`.)

@@ -32,7 +32,7 @@ says:
 Items 1-3 are parts (a)-(c) of Theorem 1 of the note (where the coefficient `a` is written `a'`, and
 `c`, `d` are written `γ`, `δ`). The upper bound is an explicit factorisation of the Schur multiplier
 `conj(a_i - a_j) / (a_i - a_j)` through `ℂ⁵` with weights (`Certificate.lean`), fed to the bound of a
-Schur multiplier by its Haagerup tensor norm (Aleksandrov and Peller, arXiv:1611.01593v1, Section 2.3,
+Schur multiplier by its Haagerup tensor norm (Aleksandrov and Peller, [arXiv:1611.01593v1](https://arxiv.org/abs/1611.01593v1), Section 2.3,
 p. 41), proved here in block form for any complete family of orthogonal projections of a Hilbert space
 (`Haagerup.lean`); the spectral projections of `A` give the block form (`Upper.lean`). The lower bound,
 the fractional linear invariance and the conjugation invariance are copied, file by file, from the Lean

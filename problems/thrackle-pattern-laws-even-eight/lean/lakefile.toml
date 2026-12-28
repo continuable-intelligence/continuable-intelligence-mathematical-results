@@ -19,3 +19,4 @@ name = "ConwayThrackle"
 
 [[lean_lib]]
 name = "CurveIndex"
+globs = ["CurveIndex.+"]

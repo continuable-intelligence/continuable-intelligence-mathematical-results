@@ -1,6 +1,6 @@
 # Exact stability margins and Zames–Falb multipliers for G₁
 
-How steep can a static nonlinearity be before a feedback loop loses stability? [Seiler and Carrasco, Section I](https://arxiv.org/abs/2009.02468v1) ask how to compute the maximal stability interval. We formulate and answer this question for the discrete-time plant $`G_1(z)=(1.1z+0.6)/(z^2+1.8z+0.9)`$ with the positive feedback convention and uniform gain of [Kharitenko and Scherer, Sections 2.2 and 4](https://arxiv.org/abs/2210.14992v1). [Kharitenko, Example 2](https://arxiv.org/abs/2607.23599v1) reports a numerical value of $`2.1466`$ at window lengths five and six and instability from $`2.1471`$ onward. The exact threshold is $`73/34`$. Requiring odd symmetry raises it by $`1/34`$.
+How steep can a static nonlinearity be before a feedback loop loses stability? [Seiler and Carrasco, Section I](https://arxiv.org/abs/2009.02468v1) ask how to compute the maximal stability interval. We formulate and answer three questions about the stability margin, finite window tests and odd nonlinearities for the discrete-time plant $`G_1(z)=(1.1z+0.6)/(z^2+1.8z+0.9)`$ with the positive feedback convention and uniform gain of [Kharitenko and Scherer, Sections 2.2 and 4](https://arxiv.org/abs/2210.14992v1). [Kharitenko, Example 2](https://arxiv.org/abs/2607.23599v1) reports a numerical value of $`2.1466`$ at window lengths five and six and instability from $`2.1471`$ onward. The exact threshold is $`73/34`$. Requiring odd symmetry raises it by $`1/34`$.
 
 ## Our contribution
 
@@ -27,6 +27,8 @@ Let $`\kappa_N`$ be the supremum of positive slope bounds certified by [Khariten
 SOTA PROJECT · [Guide](GUIDE.pdf) · [Research note](g1-stability-and-zames-falb.pdf) · [Lean projects](lean/) · [Formalization notes](lean/README.md)
 
 Lean proves all 29 numbered statements. Each row links to a principal declaration. The rational matrix checks use exact arithmetic in the Lean kernel.
+
+**Shared Lean code.** The [earlier two-sided bound](../g1-absolute-stability-interval/) and `G1Window` share 18 identical Lean files. The certificate theorem `G1AbsStability.robustlyStable_of_cert9` used at 107/50 there also applies to the family of certificates here. This family proves stability up to, but excluding, 73/34.
 
 | Statement | What it says | Lean declaration |
 | --- | --- | --- |

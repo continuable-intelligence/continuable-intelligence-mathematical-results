@@ -18,13 +18,22 @@ Part (a) refutes the "only if" direction. Part (b) refutes the "if" direction ev
 - **An unobservable tail.** In $`\Sigma^1`$ the double integrator is active on $`(-\infty,1)`$ with a free initial state. For $`u=0`$ the solution $`\xi(r)=(r-1,1)`$ reaches $`\xi_0(1^-)=0`$, so mode 2 starts at $`0`$. Its output is $`0`$ at all times, as for the zero solution, with different states.
 - **System (b).** Two scalar modes with $`A_k=B_k=D_k=0`$, $`C_k=1`$ and $`J_1=0`$. Each mode outputs its state, so $`\Sigma^0`$ and $`\Sigma^1`$ are observable. The second state is always $`0`$, and dropping it leaves the same input-output pairs. So the dimensions $`(1,0)`$ suffice.
 
-The note adds attributions. The thesis refutes Conjectures 5.4.1 and 5.4.4 by examples, and for $`l=1`$ its Example 5.4.3 already contradicts the "if" part with the printed range. It has no example against the "only if" part, and none against the "if" part with the range $`0\le i\le l`$. Modes without states, used in (a), are allowed by Remark 2.4.6 (iii) of the thesis.
+Engelaar’s Example 5.4.3 (pp. 44–45) refutes the “if” direction for the printed range. With one switch, that range tests only the full system. Both systems in the example are observable and have the same input-output pairs. System 1 has a scalar final mode, so System 2, with three states in that mode, is nonminimal.
+
+Including the last tail changes the test. In System 2 the final mode has $`A=\mathrm{diag}(1,0,0)`$ and $`C=(1,0,0)`$. With zero input, the constant states $`0`$ and $`(0,1,0)`$ give the same output in that tail. Thus System 2 fails the extra observability condition. In part (b) both tails are observable.
+
+The thesis also gives counterexamples to Conjectures 5.4.1 and 5.4.4. Remark 2.4.6 (iii) allows modes without states, as used in part (a).
 
 ## Formal verification
 
 Lean defines fixed switched systems with finitely many switching times, the integrated solution formula of the thesis (Lemma 2.4.12), realizations, minimality, observability and tails. It proves both parts of the theorem, the dimension lower bounds $`n_1\ge2`$ and $`n_2\ge1`$ for every realization of system (a), and the realization of system (b) with dimensions $`(1,0)`$. In Lean the inputs may also have discontinuities accumulating at $`-\infty`$. The remark of the note that quotes the thesis and the neighbouring example of Hossain and Trenn for the zero initial state are not part of the formal proof.
 
-[Both directions of the conjecture fail](lean/SwitchedObservability/Main.lean#L600 "SwitchedObservability.main") · [System (a) is minimal](lean/SwitchedObservability/Main.lean#L437 "SwitchedObservability.sysA_minimal") · [Its tail is not observable](lean/SwitchedObservability/Main.lean#L449 "SwitchedObservability.sysA_tail_not_observable") · [System (b) is not minimal](lean/SwitchedObservability/Main.lean#L594 "SwitchedObservability.sysB_not_minimal")
+The type of `main` quantifies the number of switches and the systems existentially. Both examples in the proof have one input, one output and the same sequence of switching times.
+
+[Two existential counterexamples](lean/SwitchedObservability/Main.lean#L600 "SwitchedObservability.main") · [Switching times](lean/SwitchedObservability/Main.lean#L14 "SwitchedObservability.times")
+
+- **Two switches.** [System (a)](lean/SwitchedObservability/Main.lean#L73 "SwitchedObservability.sysA") · [Dimensions (0, 2, 1)](lean/SwitchedObservability/Sanity.lean#L36 "SwitchedObservability.sysA_dimensions") · [Minimality of system (a)](lean/SwitchedObservability/Main.lean#L437 "SwitchedObservability.sysA_minimal") · [The unobservable tail after one switch](lean/SwitchedObservability/Main.lean#L449 "SwitchedObservability.sysA_tail_not_observable")
+- **One switch.** [System (b) with two scalar modes](lean/SwitchedObservability/Main.lean#L504 "SwitchedObservability.sysB") · [Observability of the full system and its tail](lean/SwitchedObservability/Main.lean#L527 "SwitchedObservability.sysB_observable") · [Reduced dimensions (1, 0)](lean/SwitchedObservability/Main.lean#L513 "SwitchedObservability.dimC") · [The smaller realization](lean/SwitchedObservability/Main.lean#L545 "SwitchedObservability.sysC_realization") · [Failure of minimality for system (b)](lean/SwitchedObservability/Main.lean#L594 "SwitchedObservability.sysB_not_minimal")
 
 [Guide](GUIDE.pdf) · [Research note](switched-observability-conjecture.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)
 

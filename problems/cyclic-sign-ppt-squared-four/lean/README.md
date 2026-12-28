@@ -20,7 +20,7 @@ The entry point is `CyclicSignPPT.lean`. The main theorem is `CyclicSignPPT.main
 
 ## Formal scope
 
-This settles the case of dimension four of the sentence of arXiv:2501.04786v2, Section VII, on the
+This settles the case of dimension four of the sentence of [arXiv:2501.04786v2](https://arxiv.org/abs/2501.04786v2), Section VII, on the
 PPT squared conjecture for channels with cyclic sign covariance.
 
 `Statement` says: for all linear maps `Φ, Ψ` of the complex `4 × 4` matrices that are covariant
@@ -58,11 +58,11 @@ family that grows with a parameter is evaluated.
 ## Outside the Lean project
 
 ### Cited from the literature
-* The remark on the question: the sentence of arXiv:2501.04786v2, Section VII, and its Definition IV.1; Conjecture 5.1
-  of arXiv:2011.03809 and its theorem for the diagonal unitary covariant maps; the theorem of Nechita and Park
-  (arXiv:2403.03667v2); the conjecture for all maps in `d ≤ 3` (arXiv:1807.01266, arXiv:1807.03636); the
-  sentence and the sufficient condition of arXiv:2609.32979v1.
-* The numerical evidence of arXiv:2011.03809 on factor width greater than two (named in this README; the note does not
+* The remark on the question: the sentence of [arXiv:2501.04786v2](https://arxiv.org/abs/2501.04786v2), Section VII, and its Definition IV.1; Conjecture 5.1
+  of [arXiv:2011.03809](https://arxiv.org/abs/2011.03809) and its theorem for the diagonal unitary covariant maps; the theorem of Nechita and Park
+  ([arXiv:2403.03667v2](https://arxiv.org/abs/2403.03667v2)); the conjecture for all maps in `d ≤ 3` ([arXiv:1807.01266](https://arxiv.org/abs/1807.01266), [arXiv:1807.03636](https://arxiv.org/abs/1807.03636)); the
+  sentence and the sufficient condition of [arXiv:2609.32979v1](https://arxiv.org/abs/2609.32979v1).
+* The numerical evidence of [arXiv:2011.03809](https://arxiv.org/abs/2011.03809) on factor width greater than two (named in this README; the note does not
   quote it).
 
 ### Reading of the source
@@ -70,20 +70,19 @@ family that grows with a parameter is evaluated.
   made.
 
 ### Scope
-* The theorem makes no statement against the numerical evidence of arXiv:2011.03809 on factor width greater than two.
-* The PPT squared conjecture for all maps in `d = 4`, and for all DOC maps in `d = 4` (Conjecture 5.1 of
-  arXiv:2011.03809 at `d = 4` is larger: `A, B, C` need not be circulant), is the next question.
-* The key open problem of arXiv:2501.04786v2, Section VII (the cone of circulant TCP vectors, criteria for
+* The theorem makes no statement against the numerical evidence of [arXiv:2011.03809](https://arxiv.org/abs/2011.03809) on factor width greater than two.
+* In the cited literature the question on `M4(C)` remains open both for unrestricted PPT pairs and for diagonal orthogonal covariant (DOC) pairs. In the DOC class the matrices `A, B, C` need not be circulant.
+* In two unrefereed preprints Gulati, Nechita and Park report a counterexample to Singh and Nechita, Conjecture 5.1, with two PPT DOC channels in dimension 22,950. [Hexagon 2612.04934v2, Theorem A](https://hexagonmath.org/pdf/2612.04934v2) (20 December 2026) is the source cited in [arXiv:2612.34631v1, §6](https://arxiv.org/abs/2612.34631v1) (21 December 2026). The [Hexagon record](https://hexagonmath.org/2612.04934v2) describes the text as primarily AI-generated. These are external claims. The example does not treat cyclic sign covariance.
+* The key open problem of [arXiv:2501.04786v2](https://arxiv.org/abs/2501.04786v2), Section VII (the cone of circulant TCP vectors, criteria for
   membership), in full and in part, is a further question.
 * The cyclic sign case for `d ≥ 5` is the next question.
-* The theorem is not derived from the unrestricted conjecture (false in dimension `10`) and makes no statement about
-  it.
+* For unrestricted maps, [OpenAI, *Entanglement with zero distillable secret key in local dimension ten*](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Entanglement-with-zero-distillable-secret-key-in-local-dimension-ten-September-27-2026/paper.pdf), unrefereed GitHub preprint dated 27 September 2026, gives two PPT maps on `M10(C)` without a trace condition whose composition is not entanglement breaking (Theorem 1.2). Theorem 1.3 gives one trace-preserving PPT channel on `M21(C)` whose square is not entanglement breaking. Neither result concerns the dimension-four cyclic sign theorem or enters its proof.
 * The theorem is about compositions: a single PPT map of the class need not be entanglement breaking
   (`prop:witness`, `Witness.lean`).
 * The theorem is on linear maps and contains channels.
 
 ### Argued in the note
 * That the cyclic sign case `d ≤ 3` is known and not new: it is contained in the conjecture for all maps in `d ≤ 3`, proved
-  in arXiv:1807.01266 and arXiv:1807.03636 (remark on the question).
+  in [arXiv:1807.01266](https://arxiv.org/abs/1807.01266) and [arXiv:1807.03636](https://arxiv.org/abs/1807.03636) (remark on the question).
 * The remark at the end of Section 4: the proof gives a decomposition into products of vectors supported on at most two
   indices and of vectors of the form `(1, t, 1, t)` with phases.

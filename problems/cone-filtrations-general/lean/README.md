@@ -21,7 +21,7 @@ on the points whose coordinates in `M` are the values of the monomials of `M` at
 other coordinates being free; for `d ≥ 1` it is the set of the real points of the Zariski closure `W(M)`
 of these points (`ConeFiltrations.realPoints_eq_zeroLocus`). `cone M` is the set of the forms of degree
 `2 d` with a Gram matrix whose quadratic form is nonnegative on `realPoints M`. The construction follows
-arXiv:2411.06468v1, Sections 1 and 3.3, where it is made in projective space for initial segments of a
+[arXiv:2411.06468v1](https://arxiv.org/abs/2411.06468v1), Sections 1 and 3.3, where it is made in projective space for initial segments of a
 monomial order; for an arbitrary `M` the sets are ours.
 
 `Statement`: for every finite `σ` and every `d`,
@@ -33,7 +33,7 @@ monomial order; for an arbitrary `M` the sets are ours.
 4. for a symmetric `A` and a set `M₂`: a symmetric `Q` vanishing at every point `(x^α)_α` with `A + Q`
    nonnegative on `realPoints M₂` exists iff `gram A = ∑ h_k ^ 2 + gram B` as in 3 for `M₂`.
 
-The statement is ours. Clause 4 restates the existence question of Open Problem 5 of arXiv:2411.06468v1 ("When does there exist ...")
+The statement is ours. Clause 4 restates the existence question of Open Problem 5 of [arXiv:2411.06468v1](https://arxiv.org/abs/2411.06468v1) ("When does there exist ...")
 for `W_2 = W(M_2)`: the existence of `q'` is equivalent to a decomposition of the Gram form of `q`; the question "When" is the next question. The hypothesis of Open
 Problem 5 that `q` is locally PSD on `W_1(R)` is not used. The next questions: a dual (moment) form of the
 criterion, Open Problem 6 for a general `W_0`, membership tests (Open Problem 1), and which inclusions of a filtration
@@ -59,6 +59,6 @@ Checks of the definitions: `ConeFiltrations.cone_nonneg`, `ConeFiltrations.cone_
 
 ## Cited from the literature
 
-- The kernel of the Gram map is the set of quadratic forms vanishing on `V(P^n)` (Goel, Hess and Kuhlmann, arXiv:2411.06468v1, display (1.2)).
-- Open Problems 5 and 6 of arXiv:2411.06468v1, Section 3.3, quoted in the note.
-- The two steps of the proof of Theorem 3.5 of arXiv:2401.03813v1: a vanishing diagonal entry in a free coordinate forces its row to vanish, and the free coordinate `j(f)` is removed by completing the square.
+- The kernel of the Gram map is the set of quadratic forms vanishing on `V(P^n)` (Goel, Hess and Kuhlmann, [arXiv:2411.06468v1](https://arxiv.org/abs/2411.06468v1), display (1.2)).
+- Open Problems 5 and 6 of [arXiv:2411.06468v1](https://arxiv.org/abs/2411.06468v1), Section 3.3, quoted in the note.
+- The two steps of the proof of Theorem 3.5 of [arXiv:2401.03813v1](https://arxiv.org/abs/2401.03813v1): a vanishing diagonal entry in a free coordinate forces its row to vanish, and the free coordinate `j(f)` is removed by completing the square.

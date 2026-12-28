@@ -1,7 +1,7 @@
 # Wilmshurst's value 3n is attained in the column m = 2
 
 The family `ε z^n + q + conj q` and its reduction to `n` lines through the origin are E. Lundberg's, *The valence of
-harmonic polynomials viewed through the probabilistic lens*, arXiv:2201.00788v2, Section 3, (3.1)-(3.6) (there with
+harmonic polynomials viewed through the probabilistic lens*, [arXiv:2201.00788v2](https://arxiv.org/abs/2201.00788v2), Section 3, (3.1)-(3.6) (there with
 `ε > 0`). This Lean project proves that for every `n ≥ 3` one member `ε z^n + q + conj q` of the family, with
 `q = (w²/4) z² + w z + 1/2`, `w = exp(iπ/(8n))`, and real `ε` small of a suitable sign, has a finite zero set of at least
 `3n` points.
@@ -34,7 +34,7 @@ The first run needs network access for the toolchain, the dependencies and the c
 multiplicity (`Set.ncard`).
 
 The question is Wilmshurst's equality `N(n, m) = 3n − 2 + m(m − 1)` for the maximum valence
-`N(n, m) = max |{z : p(z) + conj(q(z)) = 0}|` (arXiv:2201.00788v2, Section 1). `Statement` is its lower half
+`N(n, m) = max |{z : p(z) + conj(q(z)) = 0}|` ([arXiv:2201.00788v2](https://arxiv.org/abs/2201.00788v2), Section 1). `Statement` is its lower half
 `N(n, 2) ≥ 3n` in the column `m = 2` for every `n ≥ 3`; it does not determine `N(n, 2)`. At `n = 3` the value is
 `9 = n²`, the known case `m = n − 1` (`wilmshurst_pred`).
 
@@ -61,27 +61,27 @@ Axioms of `HarmonicValenceTwo.main`: `propext`, `Classical.choice`, `Quot.sound`
 ## Outside the Lean project
 
 ### Cited from the literature
-* The definition of `N(n, m)` and Wilmshurst's conjecture `N(n, m) = 3n − 2 + m(m − 1)` (Lundberg, arXiv:2201.00788v2,
+* The definition of `N(n, m)` and Wilmshurst's conjecture `N(n, m) = 3n − 2 + m(m − 1)` (Lundberg, [arXiv:2201.00788v2](https://arxiv.org/abs/2201.00788v2),
   Section 1); the bound `N_F ≤ 3n − 2 + m(m − 1)` and the conjecture `N_− ≤ m(n − 1)` for the orientation-reversing
   zeros, which they show implies `N_F ≤ 2m(n − 1) + n` when `F` has no singular zeros (Lee, Lerario, Lundberg,
-  arXiv:1308.6474v1, Section 1 and appendix); that conjecture in the form `N(n, m) ≤ 2m(n − 1) + n` as stated in
-  arXiv:2201.00788v2, Section 4.1.
-* The family `ε z^n + q + conj q` and its restriction to the `n` lines `Im z^n = 0` (arXiv:2201.00788v2, Section 3,
+  [arXiv:1308.6474v1](https://arxiv.org/abs/1308.6474v1), Section 1 and appendix); that conjecture in the form `N(n, m) ≤ 2m(n − 1) + n` as stated in
+  [arXiv:2201.00788v2](https://arxiv.org/abs/2201.00788v2), Section 4.1.
+* The family `ε z^n + q + conj q` and its restriction to the `n` lines `Im z^n = 0` ([arXiv:2201.00788v2](https://arxiv.org/abs/2201.00788v2), Section 3,
   (3.1)-(3.6)); the Descartes bound `n(m + 2)` for that family (Section 4.1) and the problem of choosing `q`
   deterministically (Section 4.2); Theorem 1.1 (`N(n, m) ≥ ⌈n √m⌉`) and Remark 2.
 * Wilmshurst's finiteness and `n²` bound, the sharp case `m = n − 1` (Wilmshurst; Bshouty, Hengartner, Suez; cited,
   not read), the case `m = 1` (Khavinson, Świątek; Geyer's proof of the Crofoot-Sarason conjecture; cited, not read),
   and the counterexamples for `m = n − 3`, `m = n − 2` and in certified finite cases, all as cited in
-  arXiv:2201.00788v2, Section 1.
+  [arXiv:2201.00788v2](https://arxiv.org/abs/2201.00788v2), Section 1.
 * Theorems 2 (`3n − 2` roots) and 3 (`m² + m + n` roots) and the caption of Figure 3 (12 roots at `(4, 2)`, 15 at
-  `(5, 2)`, for parameters chosen by hand in pictures of two curves): Khavinson, Lee, Saez, arXiv:1508.04439v2.
-* Footnote 1 ("For (n, m) = (4, 2) the maximal valence achieved so far is 12"): Lee, Saez, arXiv:1512.03793v1
+  `(5, 2)`, for parameters chosen by hand in pictures of two curves): Khavinson, Lee, Saez, [arXiv:1508.04439v2](https://arxiv.org/abs/1508.04439v2).
+* Footnote 1 ("For (n, m) = (4, 2) the maximal valence achieved so far is 12"): Lee, Saez, [arXiv:1512.03793v1](https://arxiv.org/abs/1512.03793v1)
   (Comput. Methods Funct. Theory 17 (2017)).
 * A condition for exactly 9 zeros of `z³ + a conj(z)² + b z + 1`: Gao, Liu, Anal. Math. Phys. (2026),
-  doi:10.1007/s13324-026-01276-6 (abstract).
+  [doi:10.1007/s13324-026-01276-6](https://doi.org/10.1007/s13324-026-01276-6) (abstract).
 * The bound `(4m + 1)n − 5m` for polynomials in `z` and `conj z` of bidegree `(n, m)` with finitely many zeros: Lundberg,
-  Rosen, Zhang, arXiv:2611.13278v1, Theorem 1.1.
+  Rosen, Zhang, [arXiv:2611.13278v1](https://arxiv.org/abs/2611.13278v1), Theorem 1.1.
 
 ### Reading of the source
-* arXiv:1508.04439v2 (Section 2.3 and the caption of Figure 3): the counts 12 at `(4, 2)` and 15 at `(5, 2)` are
+* [arXiv:1508.04439v2](https://arxiv.org/abs/1508.04439v2) (Section 2.3 and the caption of Figure 3): the counts 12 at `(4, 2)` and 15 at `(5, 2)` are
   read from the pictures of the curves `Γ_T` and `Γ_S`; we found no proof of these counts in the paper.

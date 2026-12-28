@@ -1,6 +1,6 @@
 # Tracking a moving dominant subspace by Oja’s flow
 
-K. Ohki’s frame-tracking theorem assumes a constant eigenframe Gram matrix (arXiv:2607.29034v1, §3). This note treats tracking of the leading $`r`$-dimensional subspace when the Gram matrix can vary. [Source paper](https://arxiv.org/abs/2607.29034v1)
+K. Ohki’s frame-tracking theorem assumes a constant eigenframe Gram matrix ([arXiv:2607.29034v1](https://arxiv.org/abs/2607.29034v1), §3). This note treats tracking of the leading $`r`$-dimensional subspace when the Gram matrix can vary. [Source paper](https://arxiv.org/abs/2607.29034v1)
 
 Suppose a continuous complex matrix has an invertible $`C^1`$ eigenframe $`\Psi`$ with uniformly bounded frame, inverse and derivative, and a uniform real-part spectral gap $`g\gt 0`$. In leading/trailing block coordinates for $`K=\Psi^{-1}\Psi'`$, let $`b`$ bound $`\lVert K_{21}\rVert_F`$ and $`k`$ bound the other three block norms. Choose a graph radius $`R\gt 0`$ and a flow parameter $`\varepsilon\gt 0`$ with $`\mu=g/\varepsilon-k(2+R)\gt 0`$ and $`b\lt \mu R`$.
 
@@ -24,6 +24,8 @@ Inside the ball a scalar comparison gives the displayed exponential bound. Apply
 ## Formal scope
 
 The code checks the global trajectory, chart reconstruction, invariant radius and physical principal-angle estimate. With exact initial alignment the angle sine is at most $`\kappa b/\mu`$, of order $`\varepsilon`$ for fixed frame bounds and gap, where $`\kappa=\sup_t\|\Psi(t)\|_{\rm op}\|\Psi(t)^{-1}\|_{\rm op}`$. The conclusion controls the column space, allowing rotations of the frame within that space. The note explains uniqueness for the Oja initial-value problem and illustrates the role of eigenframe conditioning with nonnormal examples.
+
+**Shared Lean code.** This project and the studies of [quantum control](../cell-gramian-output-control/) and [Kalman–Bucy filter](../low-rank-kalman-bucy/) share the proof of existence of a fundamental solution for linear systems with integrable coefficients. The modules `FundamentalSolution` and `FundSol` use different project namespaces.
 
 [Uniform tracking theorem in Lean](lean/OjaSubspaceTracking/UniformTracking.lean#L106)
 

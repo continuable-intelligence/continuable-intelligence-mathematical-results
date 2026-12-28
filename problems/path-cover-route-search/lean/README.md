@@ -2,7 +2,7 @@
 
 This Lean project accompanies the note "A counted program for token sliding routes between
 k-path vertex covers of trees" by SOTA PROJECT. The question is from D. A. Hoang,
-arXiv:2610.31261v1, Section 6, first sentence.
+[arXiv:2610.31261v1](https://arxiv.org/abs/2610.31261v1), Section 6, first sentence.
 
 ## Build
 
@@ -117,7 +117,7 @@ ticks, plus the one walk of U7. This reading is not checked in Lean. No machine 
 a Turing machine of Mathlib) and no step semantics of a programming language is used; a theorem
 about such a semantics would make the model a theorem. The source counts "unit-cost array
 accesses, arithmetic operations on integer labels and counts, and reads and writes of slide
-records" (arXiv:2610.31261v1, Section 5.4); a tick covers a bounded bundle of such actions.
+records" ([arXiv:2610.31261v1](https://arxiv.org/abs/2610.31261v1), Section 5.4); a tick covers a bounded bundle of such actions.
 
 The input is `n`, the table `adj`, `k` and the two lists; `n ≥ 1` follows from `G.IsTree`.
 `Nodup` of the lists is used for the cost bound only. For a graph that is not a tree nothing is
@@ -156,6 +156,8 @@ with `S'` on `t`. `Kan B t q S` says that `S` agrees with the canonical state `K
 vertices of `t`. `comps F t` lists the components of `t` without `F`, each rooted at its vertex
 nearest to the root of `t`. Labels in comments such as `Node K3` or `T4` number the steps of the
 proof.
+
+**Shared Lean code.** The [TreeSlides project](../../tree-slides-not-quadratic/) supplies the proofs in `RouteSearch/Basic` and the modules `FillC`, `PackedC`, `InvariantC`, `RootedC` and `RerootC`, which correspond to `Fill`, `Packed`, `Invariant`, `Rooted` and `Reroot`. `MainC` corresponds to `Upper`. The namespaces and some imports differ. `Slides` and `Reroot` also adapt parts of `Packed` and `Reroot`.
 
 ## Outside the Lean project
 

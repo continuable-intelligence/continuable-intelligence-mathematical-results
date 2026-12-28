@@ -1,6 +1,6 @@
 # A criterion for unitary dilation of contractive evolution families
 
-Dahya asks whether a single fixed embedding can realize every jointly strongly continuous contractive evolution on a Hilbert space as a compression of a strongly continuous unitary evolution. The criterion below gives the exact additional continuity forced by this representation. [Source paper, §7.2](https://arxiv.org/abs/2501.16314v4)
+In [Problem 7.4 of arXiv:2501.16314v4, §7.2](https://arxiv.org/abs/2501.16314v4), Dahya asked whether every jointly strongly continuous contractive evolution family on a Hilbert space admits a unitary dilation with an isometric embedding fixed for the entire family. The question appears in the 4 August 2025 version. Versions 5 and 6 omit it and use §7.2 for partition systems.
 
 ## Result
 
@@ -18,6 +18,8 @@ For every $`b\gt 0`$, translations and a half-line projection on $`L^2(\mathbb R
 ## Formal verification
 
 Lean verifies the Hilbert-space criterion in both directions, its equivalent joint strong-adjoint formulation and the explicit counterexample. It checks existence for finite-dimensional sources and the characterization of when the dilation space can also be finite-dimensional. The formal proof of kernel positivity uses a norm decomposition. In the research note, the bidiagonal Gram identity gives a second proof of positivity. The note also establishes continuous Banach-space and unital C*-algebra dilation results and constructs a smooth indivisible family of unitary channels that admits no continuous unitary evolution dilation in the fixed-environment model.
+
+**Shared Lean code.** This proof shares `FiniteKernel`, `ChronologicalGram` and `Counterexample/Projection` with the [approximate dilation study](../evolution-dilations/) under renamed Lean namespaces. This project extends the common code in `KernelFeatures` and in three further counterexample modules.
 
 [Unitary dilation criterion via continuous adjoint slices](lean/UnitaryDilation/Criterion.lean#L188) · [Translation counterexample](lean/UnitaryDilation/Counterexample/Witness.lean#L153)
 

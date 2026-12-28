@@ -60,6 +60,8 @@ Some further facts used in the text:
 | Section 2, remark on the boundary: outside a finite set every pair is `K`-local | `HarmonicComparable.localization` |
 | Section 7, last paragraph: `erdos_288` is finite iff `Q K` is finite for some `K`, and then for every `K` | `HarmonicComparable.finite_iff_exists_Q`, `HarmonicComparable.finite_Q_of_finite`, `HarmonicComparable.Q`, `HarmonicComparable.SolSet`, `HarmonicComparable.localForm_mem`, `HarmonicComparable.pairLow_mem`, `HarmonicComparable.pairLow_injOn`, `HarmonicComparable.sum_pairLow`, `HarmonicComparable.pairLow`, `HarmonicComparable.pairHigh` |
 
+**Shared Lean code.** `HarmonicComparable/Connected.lean` copies the two parts of [Theorem 1 on connected unions](../../harmonic-interval-connected/) into the `HarmonicComparable` namespace. It proves `StatementConnected` by `connected_finite` and `StatementTwo` by `two_finite`. The modules `Bound`, `Valuation` and `Transfer` carry over with the same renaming. `Main.lean` uses `two_finite` for the intersecting branch and `disjoint_bound` for the disjoint branch of the comparable-endpoint theorem.
+
 ### Cited from the literature
 * The question in the words of Erdős and Graham (1980, p. 34), of erdosproblems.com/288, and the statement
   `erdos_288` of formal-conjectures (commit f606af1), quoted in Section 1.
@@ -78,7 +80,19 @@ Some further facts used in the text:
   contribution below every fixed negative power of `b`).
 * Left to Solve, agent notes of 1 and 2 December 2026 on `Erdos288.erdos_288.variants.i2_card_eq_1`: the
   localization for a single upper element.
-* J. Lim and S. Steinerberger, arXiv:2405.11354v3, Theorems 1 and 2, and erdosproblems.com/314 (the exponent 2 is
+* [`jasonjche/erdos-288`](https://github.com/jasonjche/erdos-288), [`MomentCase.lean`](https://github.com/jasonjche/erdos-288/blob/main/results/moment-separation/MomentCase.lean)
+  (note dated 16 December 2026, repository created 17 December). `Erdos288.moment_case` proves finiteness for ordered interval pairs
+  with an integral sum and `100 log log r · log s ≤ (log r)²`, where `r` is the smaller right endpoint and `s` the larger left endpoint.
+  Overlap is allowed. For fixed `K` on `S_K`, both right endpoints and `s` are at most `r^K`, so the inequality holds for large `r`
+  and only finitely many tuples remain for bounded `r`. This implies Theorem 1.
+* Q. Gao and A. Yuan, [`AOZHIER/erdos-288-log-bounds`](https://github.com/AOZHIER/erdos-288-log-bounds).
+  [v0.3.0](https://doi.org/10.5281/zenodo.25532621), 22 December 2026, proves `singleton_finite_harmonic` in Lean.
+  [v0.3.1](https://doi.org/10.5281/zenodo.25552148), 23 December, adds the closed-interval formal-conjectures statement
+  `Erdos288.erdos_288.variants.i2_card_eq_1`. After the 23 December snapshot, [v0.4.0](https://doi.org/10.5281/zenodo.25619559)
+  and [v0.5.0](https://doi.org/10.5281/zenodo.25630013) of 25 December give a written and computational classification.
+  The latter gives `b < 10,000,000`. For `0 ≤ x < b` and `c ≥ 1` the complete list for `H(x+1,b) + 1/c ∈ ℤ` is
+  `(0,1,1), (0,2,2), (1,2,2), (0,3,6), (1,3,6), (2,6,20)`. This list goes beyond the Lean finiteness theorem.
+* J. Lim and S. Steinerberger, [arXiv:2405.11354v3](https://arxiv.org/abs/2405.11354v3), Theorems 1 and 2, and erdosproblems.com/314 (the exponent 2 is
   believed best possible): remark of Section 7.
 * Mathlib, `Mathlib/NumberTheory/Bertrand.lean`: the bound of the factors at primes up to `2n/3` in
   `prod_small_le` is adapted from the proof of `Nat.centralBinom_le_of_no_bertrand_prime`.
@@ -87,6 +101,7 @@ Some further facts used in the text:
 * That the pairs of `erdos_288` are ordered (remark of Section 1).
 * That the statement of scale-separation.md is stronger than Theorem 2 along disjoint solutions, and that Theorem 2 was
   obtained independently of it (kernel proof 2026-12-04) (remark after Theorem 2).
+* The Lean proofs here predate and are independent of the moment and singleton results of 16–25 December 2026.
 * That the conclusion of Lemma 3 appeared earlier in Gupta's lemma, the dates of the merge (as the quoting note says) and
   of the platform record, and the comparison of the two hypotheses (remark after Lemma 3).
 * That Nayak's Theorem 3.2 is stronger than Lemma 5 and his Theorem 7.1 stronger than Lemma 8, that Lemma 9 is his
@@ -101,7 +116,7 @@ Some further facts used in the text:
 * For disjoint pairs Theorem 1 follows from the statement of scale-separation.md (remark after Theorem 2).
 
 ### Next question
-* Is there `K` such that the set of `(c, d, a, B)` with `1 ≤ c ≤ d < a ≤ B`, `2c ≤ d`, `2 (B - a + 1) < d`,
-  `B > d ^ K` and `H(c, d) + H(a, B) ∈ ℕ` is finite? By `localization` and the definition of `LocalForm`, the
-  set of `erdos_288` is finite exactly when this set is finite for some `K`, and then it is finite for every `K`
-  (`finite_iff_exists_Q`, `finite_Q_of_finite`; the set is `Q K`).
+* Is there a fixed `K` such that the set `Q K` of `(c, d, a, B)` with `1 ≤ c ≤ d < a ≤ B`, `2c ≤ d`, `2 (B - a + 1) < d`,
+  `B > d ^ K` and `H(c, d) + H(a, B) ∈ ℕ` is finite?
+
+Finiteness for [pairs separated by a gap](../../harmonic-interval-connected/) is equivalent to `SolSet.Finite` since `connected_finite 2` covers intersecting and adjacent disjoint pairs. For each fixed `K`, `localization K` leaves only finitely many solutions outside `LocalForm K`. The lemma `localForm_mem` places every remaining pair in one of the two ordered images of `Q K`. Thus `finite_iff_exists_Q` reduces the question to finiteness of `Q K` for some fixed `K`. Conversely, `finite_Q_of_finite` gives finiteness for every `K` from `SolSet.Finite`.

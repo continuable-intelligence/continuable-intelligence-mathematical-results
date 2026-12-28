@@ -54,7 +54,7 @@ Definitions and further facts used in the text:
   `X_init = I`, and their grid search over `3 × 3` completion problems with four observed entries; the counterexample of
   size four of Li, Luo and Lyu, and their loss, in which an off-diagonal observation counts twice; the study of completion by
   nonsymmetric factorisations of Bai, Zhao and Zhang.
-* Our earlier work [SO] ("The nuclear norm conjecture for gradient flow holds exactly up to size two"), proved in its own
+* The companion note [SO] ("[The nuclear norm conjecture for gradient flow holds exactly up to size two](../../nuclear-bias-dimension/)"), proved in its own
   Lean project: the conjecture is true for all measurements of size at most two and false for some measurements of every size
   at least three, quoted in the remark of Section 1. The modules of that project used here (the first phase theorem, the case
   of multiples of one matrix, size two) are contained in this Lean project and listed in the tables above.

@@ -15,15 +15,18 @@ The entry point is `BorderedHornSix.lean`. The main theorem is `BorderedHornSix.
 
 ## Formal scope
 
-`BorderedHornSix.main` proves `Statement`: for every `b : Fin 5 → ℝ`, if the `6 × 6` matrix
-`borderedHorn b = [[H, b], [bᵀ, 1]]` lies in `copositive 6` (symmetric and `xᵀ M x ≥ 0` for every `x ≥ 0`), then it
-lies in `parrilo 6 r` for some `r`, where `parrilo n r` is Parrilo's cone `K_n^(r)`: symmetric `M` such that
+`BorderedHornSix.main : BorderedHornSix.Statement` fixes the level at `r = 1`.
+For every `b : Fin 5 → ℝ`, if the `6 × 6` matrix `borderedHorn b = [[H, b], [bᵀ, 1]]` lies in
+`copositive 6` (symmetric and `xᵀ M x ≥ 0` for every `x ≥ 0`), it lies in `parrilo 6 1`.
+Parrilo's cone `parrilo n r` consists of the symmetric `M` such that
 `(∑ xᵢ²)^r · ∑ Mᵢⱼ xᵢ² xⱼ²` is a sum of squares of real polynomials. `H = horn` is the `5 × 5` Horn matrix as
-displayed in M. Laurent and L. F. Vargas, arXiv:2109.12876v1, Example 2.6 (entries `-1` at cyclic distance two).
+displayed in M. Laurent and L. F. Vargas, [arXiv:2109.12876v1](https://arxiv.org/abs/2109.12876v1), Example 2.6 (entries `-1` at cyclic distance two).
 
-This is Question 5.1 of M. Laurent and L. F. Vargas, arXiv:2205.05381v1, Section 5, "Let M ∈ COP6 with an all-ones
+This is Question 5.1 of M. Laurent and L. F. Vargas, [arXiv:2205.05381v1](https://arxiv.org/abs/2205.05381v1), Section 5, "Let M ∈ COP6 with an all-ones
 diagonal. Does it hold that M ∈ ⋃_{r≥0} K6^(r)?", answered affirmatively for the matrices whose leading `5 × 5` block
-is the Horn matrix. The proof gives the level `r = 1` for every member (`main_explicit`).
+is the Horn matrix. The restriction to this family is ours.
+The declaration `main_explicit` gives the same level-one theorem with explicit hypotheses.
+The corollary `main_exists : ExistenceStatement` recovers the existential conclusion with witness `1`.
 On this family copositivity,
 membership in `K_6^(1)` and the linear inequalities `-1 ≤ bⱼ`, `0 ≤ bⱼ + bⱼ₊₂` (indices mod 5) coincide
 (`Extras.lean`).
@@ -37,7 +40,7 @@ result for simultaneous row and column permutations.
 
 | Note | Lean declarations |
 | --- | --- |
-| `thm:main` | `BorderedHornSix.main`, `BorderedHornSix.main_explicit`, `BorderedHornSix.Statement`, `BorderedHornSix.borderedHorn`, `BorderedHornSix.horn`, `BorderedHornSix.copositive`, `BorderedHornSix.parrilo`, `BorderedHornSix.sqNorm`, `BorderedHornSix.biquadratic` |
+| `thm:main` | `BorderedHornSix.main`, `BorderedHornSix.main_explicit`, `BorderedHornSix.Statement`, `BorderedHornSix.main_exists`, `BorderedHornSix.ExistenceStatement`, `BorderedHornSix.borderedHorn`, `BorderedHornSix.horn`, `BorderedHornSix.copositive`, `BorderedHornSix.parrilo`, `BorderedHornSix.sqNorm`, `BorderedHornSix.biquadratic` |
 | `thm:poly` | `BorderedHornSix.borderPoly`, `BorderedHornSix.copositive_iff_mem_borderPoly`, `BorderedHornSix.copositive_iff_mem_parrilo_one`, `BorderedHornSix.mem_parrilo_one_of_mem_borderPoly` |
 | `cor:perm` | `BorderedHornSix.perm_mem_parrilo_one` |
 | `prop:sanity` | `BorderedHornSix.borderedHorn_diag`, `BorderedHornSix.borderedHorn_castSucc`, `BorderedHornSix.borderedHorn_last`, `BorderedHornSix.borderedHorn_isSymm`, `BorderedHornSix.main_witness`, `BorderedHornSix.statement_witness`, `BorderedHornSix.vtx_copositive`, `BorderedHornSix.not_copositive_neg_two`, `BorderedHornSix.main_telescope_witness` |
@@ -62,7 +65,7 @@ result for simultaneous row and column permutations.
   are unit-diagonal matrices in `COP_n` outside every `K_n^(r)`, the theorem (Dickinson, Dür, Gijben and Hildebrand,
   cited, not read; as reported there) that every `5 × 5` copositive matrix with an all-ones diagonal lies in
   `K_5^(1)`, and the Horn matrix lies in `K_5^(1)` and in no Lasserre-type cone: M. Laurent and L. F. Vargas,
-  arXiv:2205.05381v1.
+  [arXiv:2205.05381v1](https://arxiv.org/abs/2205.05381v1).
 * The Horn matrix `H = M_C5 = 2(A_C5 + I) - J` displayed in Example 2.6, `H ∈ K_5^(1)` (Parrilo, cited, not read; as
   reported there) with its unique level-one certificate (2.7), `H ∉ K_5^(0)` (Example 3.4), Theorem 3.2 (the direct
   sum of a copositive matrix outside `K^(0)` and a copositive matrix whose form has a nonzero zero in the nonnegative
@@ -70,7 +73,7 @@ result for simultaneous row and column permutations.
   Question 3.5, Example 3.6 (finitely many zeros on the simplex do not imply membership in `⋃_r K_n^(r)` in general),
   the equivalences (1.7), Lemma 4.7 and Example 4.8 (de Klerk and Pasechnik, cited, not read; as credited there: a
   graph `G` with `α(G) = 2` has `ϑ-rank(G) ≤ 1`, that is `M_G = 2(A_G + I) - J ∈ K^(1)`): M. Laurent and
-  L. F. Vargas, arXiv:2109.12876v1.
+  L. F. Vargas, [arXiv:2109.12876v1](https://arxiv.org/abs/2109.12876v1).
 * Duplication of the last index keeps every level of the hierarchy, in both directions (Lemma 7, proved in Lean
   there): the note "Parrilo's hierarchy over the copositive cone is strict at every step" (SOTA PROJECT), quoted in
   the note's "Further questions" and in the paragraph after `lem:graph`, outside the Lean project.
@@ -82,12 +85,12 @@ result for simultaneous row and column permutations.
   Definition 3.1), Lemma 3.10 (such a matrix that satisfies the sign condition and has at most four zero entries in
   every row lies in `Q_n^(1)`), the inclusion `Q_n^(r) ⊆ K_n^(r)` (Section 1, p. 2), and Remark 3.9 (their argument
   giving such matrices outside every `K_n^(r)` for `n ≥ 7` does not resolve the case `n = 6`): J. Baek and
-  L. F. Vargas, arXiv:2609.01010v2.
+  L. F. Vargas, [arXiv:2609.01010v2](https://arxiv.org/abs/2609.01010v2).
 * Claims, read as text and not used: Theorem 1.4 (i) (for a `5 × 5` matrix `M` and `E = [I_5 | e_5]`,
   `Eᵀ M E ∈ K_6^(r)` if and only if `M ∈ K_5^(r)`, for every `r`) and Theorem 1.4 (ii) (`diag(100 H, 1) ∉ K_6^(1)`) of
-  H. Aguentil, *Paper 10*, Zenodo, doi:10.5281/zenodo.25174131 (2026).
+  H. Aguentil, *Paper 10*, Zenodo, [doi:10.5281/zenodo.25174131](https://doi.org/10.5281/zenodo.25174131) (2026).
 * Theorem 4.3: an extreme copositive `6 × 6` matrix with an all-ones diagonal outside `K_6^(1)`, quoted in the note's
-  introduction: R. Hildebrand and A. Afonin, arXiv:2209.08039v1.
+  introduction: R. Hildebrand and A. Afonin, [arXiv:2209.08039v1](https://arxiv.org/abs/2209.08039v1).
 
 ### Argued in the note
 
@@ -106,9 +109,4 @@ result for simultaneous row and column permutations.
 
 ### Reuse
 
-The definitions `sqNorm`, `biquadratic`, `copositive`, `parrilo`, `horn` and the lemmas `isSumSq_sq`, `isSumSq_C`,
-`isSumSq_sqNorm`, `isSumSq_eval`, `eval_biquadratic`, `eval_sqNorm`, `parrilo_subset_copositive` are copied from the
-Lean project of the published package `copositive-hierarchy-strictness` ("Parrilo's hierarchy over the copositive cone
-is strict at every step"); `biquadratic_add`, `biquadratic_smul`, `parrilo_add`, `parrilo_smul` are copied from the
-Lean project of the published package `circulant-copositive-six-parrilo` ("Circulant 6 x 6 copositive matrices with
-an all-ones diagonal lie in Parrilo's cone K_6^(2)").
+**Shared Lean code.** The [strictness project](../../copositive-hierarchy-strictness/) supplies `sqNorm`, `biquadratic`, `copositive`, `parrilo`, `horn` and the lemmas `isSumSq_sq`, `isSumSq_C`, `isSumSq_sqNorm`, `isSumSq_eval`, `eval_biquadratic`, `eval_sqNorm` and `parrilo_subset_copositive` in `Cone`. The module `ConvexCone` reuses `biquadratic_add`, `biquadratic_smul`, `parrilo_add` and `parrilo_smul` from the [circulant project](../../circulant-copositive-six-parrilo/). The theorem `main_explicit` gives level one for copositive bordered Horn matrices.

@@ -61,18 +61,14 @@ Definitions and further facts used in the text:
 * The results quoted in the remark on the literature (Section 5): the statements of Campaioli, Pollock and Modi;
   the attainable bounds announced by Mai and Yu (abstracts only); the bounds of Larsen, Albash, Magann and Arenz;
   the collision models of Sparaciari et al.; Theorem 8 at `α = ∞` and Corollary 8.1 of Fernández de Bobadilla,
-  Hontarenko, Müller-Rigat and Życzkowski (arXiv:2609.38382v1), the classical case; the lower bound of Gu; the
+  Hontarenko, Müller-Rigat and Życzkowski ([arXiv:2609.38382v1](https://arxiv.org/abs/2609.38382v1)), the classical case; the lower bound of Gu; the
   replacement path in the proof of Theorem 4.3 of Cai, Govindarajan and Junge; the norms treated by Prośniak and
   Życzkowski.
+* The unrefereed preprint [On Lindblad dynamics under normalized generators](https://arxiv.org/abs/2612.31474v1) appeared on 18 December 2026, after our 11 December record and before the 24 December catalogue snapshot. Its authors are the same four as in the classical paper, Alfonso Fernández de Bobadilla, Guillem Müller-Rigat, Mykhailo Hontarenko and Karol Życzkowski. In “Replacer dynamics”, equations (7)–(8) and footnote 1 give the max-relative entropy as the minimum time for time-independent replacer Lindbladians of unit strength (κ = 1). The inverse square root in (8) requires an invertible target as written. We make no priority claim.
 
-### Reading of the source
-* The readings in the remark on the literature: that the normalisations of the cited speed limits do not fix a
-  rate in `L_t = κ_t (Φ_t - id)`; that with `τ = 1` the classical generators are `κ (P - id)` with `P` stochastic
-  and `0 ≤ κ ≤ 1`, so that the classical result is the diagonal case of `thm:main`(a), (b), stated there for all
-  pairs and proved for interior states; the words of the classical authors on the quantum counterpart; and that
-  the announced paper on Lindblad dynamics was not available.
-* The quantum question with this normalisation was not found in the sources cited in the note; its classical case
-  is arXiv:2609.38382v1 (cited there), and the formulation is ours.
+### Reading of the sources
+* The normalisations of the earlier speed limits of Mai and Yu and of Larsen et al. do not fix a rate in `L_t = κ_t (Φ_t - id)`. With `τ = 1` the classical generators are `κ (P - id)` with `P` stochastic and `0 ≤ κ ≤ 1`. The classical result is the diagonal case of `thm:main`(a), (b), stated there for all pairs and proved for interior states.
+* Our formulation in `Statement` covers all states, including singular targets. It gives the reachable set at each finite time for Borel channel families and Borel rates in `[0, 1]`. A constant replacement channel attains the minimum when finite (`ResetSpeedLimit.minTime_attained_constant`). With a free Hamiltonian, `StatementHamiltonian` gives the exact spectral infimum in this model. Equation (11) of the preprint gives a lower bound under a different dissipative constraint. The support criterion for finite time without a Hamiltonian, `supp ρ ⊆ supp σ`, is a written consequence of `Statement` and is not a separate Lean declaration. These literature comparisons are outside Lean.
 
 ### Scope
 * Other normalisations of the generator, general Lindblad generators, bounds on the norm of the Hamiltonian, and

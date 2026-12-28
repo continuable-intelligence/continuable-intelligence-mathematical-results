@@ -26,13 +26,13 @@ The entry point is `TetrablockParrott.lean`. The main theorem is `TetrablockParr
 * has no normal dilation with joint spectrum in the distinguished boundary of the tetrablock (`HasNormalDilation`);
 * has no dilation to the restriction of a commuting normal triple with joint spectrum in `Ē` (`HasDilationIn`).
 
-The tetrablock is `E = {x ∈ ℂ³ : 1 - x₁z - x₂w + x₃zw ≠ 0 for |z|, |w| ≤ 1}` (arXiv:2609.37698v1, (0.1)). The
-spectral and complete spectral sets follow the Introduction of arXiv:2609.37698v1, with the identification
+The tetrablock is `E = {x ∈ ℂ³ : 1 - x₁z - x₂w + x₃zw ≠ 0 for |z|, |w| ≤ 1}` ([arXiv:2609.37698v1](https://arxiv.org/abs/2609.37698v1), (0.1)). The
+spectral and complete spectral sets follow the Introduction of [arXiv:2609.37698v1](https://arxiv.org/abs/2609.37698v1), with the identification
 `M_k(B(H)) = B(Hᵏ)` of its (1.2). Dilations are asked for polynomials only and the joint spectrum is taken relative
 to all bounded operators, so the two negative clauses are at least as strong as the normal `bE`-dilation of the
 source.
 
-The statement is ours. Theorem 0.1 of arXiv:2609.37698v1 states the existence of some `n ∈ ℕ` and `A₁, A₂, A₃ ∈ M_n`
+The statement is ours. Theorem 0.1 of [arXiv:2609.37698v1](https://arxiv.org/abs/2609.37698v1) states the existence of some `n ∈ ℕ` and `A₁, A₂, A₃ ∈ M_n`
 with the spectral and the non-complete clause; the size `n` is not determined there. `Statement` is that sentence
 with `n = 2`. No read source asks for the size. The witness of the proof is
 `TetrablockParrott.witnessA = ((3/4) E₁₂, (3/4) E₂₁, (1/2) I)`; `Statement` itself is an existential.
@@ -77,18 +77,18 @@ commuting normal operators (`YesSpectrum.lean`), `schwarz_pick`, `hasDerivAt_eva
   as cited there), the function `F_ρ` of Theorem 2.6 with `DF_ρ(0) = (B₁, B₂, ρB₃)`, the identification
   `COT₀(Ē) = MIN(ℓ¹₂ ⊕∞ ℂ)` (Theorem 2.8), the formula (2.25), the Parrott-like homomorphism and its calculus
   (3.1)-(3.7), Lemma 3.1 and Theorem 3.2 (a theorem of Paulsen, cited, not read; as stated there):
-  S. Mandal and S. K. Ray, arXiv:2609.37698v1.
+  S. Mandal and S. K. Ray, [arXiv:2609.37698v1](https://arxiv.org/abs/2609.37698v1).
 * A condition on the fundamental operators stated to be necessary for rational dilation of a class of `E`-contractions,
-  and an `E`-contraction violating it, presented as a counterexample: S. Pal, arXiv:1405.4985 (J. Funct. Anal. 269 (2015)).
+  and an `E`-contraction violating it, presented as a counterexample: S. Pal, [arXiv:1405.4985](https://arxiv.org/abs/1405.4985) (J. Funct. Anal. 269 (2015)).
 * An `E`-contraction with a tetrablock-isometric lift that violates "a condition previously thought to be necessary";
-  the question "appears to be unresolved at this time": J. A. Ball and H. Sau, arXiv:1907.10832v1 (J. Funct. Anal. 278 (2020)).
+  the question "appears to be unresolved at this time": J. A. Ball and H. Sau, [arXiv:1907.10832v1](https://arxiv.org/abs/1907.10832v1) (J. Funct. Anal. 278 (2020)).
 * An explicit `4 × 4` Parrott triple for the closed tridisc and the failure of rational dilation on a
   seven-dimensional generalized tetrablock; Remark 6.3 states that no assertion on the ordinary tetrablock is needed:
-  A. Gupta, S. Mandal, A. Pal and B. Paul, arXiv:2612.09935v1.
+  A. Gupta, S. Mandal, A. Pal and B. Paul, [arXiv:2612.09935v1](https://arxiv.org/abs/2612.09935v1).
 * Explicit counterexamples on the hexablock and the pentablock, and the derivation of the failure on the hexablock
-  from Mandal and Ray's theorem: S. Pal and N. Tomar, arXiv:2612.14194v1.
+  from Mandal and Ray's theorem: S. Pal and N. Tomar, [arXiv:2612.14194v1](https://arxiv.org/abs/2612.14194v1).
 
 ### Argued in the note
 * The operator-space form of `prop:witness` (remark after it): by (2.25), Proposition 2.1 and Corollary 2.7 of
-  arXiv:2609.37698v1, (a) says that `e_j ↦ A_j` is a contraction `ℓ¹₂ ⊕∞ ℂ → M₂`, and (b), (c) say that it is
+  [arXiv:2609.37698v1](https://arxiv.org/abs/2609.37698v1), (a) says that `e_j ↦ A_j` is a contraction `ℓ¹₂ ⊕∞ ℂ → M₂`, and (b), (c) say that it is
   not 2-contractive on `MIN(ℓ¹₂ ⊕∞ ℂ)`.

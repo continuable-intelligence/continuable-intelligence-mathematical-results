@@ -45,7 +45,7 @@ The formal identity is for subdivided stars with four arms.
 - Hoang, Suzuki and Yagita prove exact shortest lengths on paths using the sum of sorted token displacements, Section 4.2.1 and Theorem 13; Hoang gives a quadratic local normalization on a properly rooted side, Lemma 5.2; the example quantifies a different cost, the minimum displacement that must be reversed in an arm whose endpoint configurations agree (Relation to previous work).
 
 ### Scope
-- The next question is whether the general quadratic upper bound holds (Crossing accounting, last sentence).
+- For reachable pairs on trees, the [quartic bound](../../tree-path-covers/) is `6n⁴` for `k ≥ 2`. The [cubic bounds](../../tree-slides-not-quadratic/) give `18n³` for `k ≥ 2` and, for each fixed `k ≥ 3`, a matching cubic lower bound. Hence the least exponent is three and the quadratic bound in Hoang’s Section 6 fails for every such `k`. These are existence bounds for routes. They give no algorithm or running time.
 
 ### Argued in the note
 - For every tree, every edge cut and every route, P_e − Q_e = |T ∩ C_e| − |S ∩ C_e| and the length equals D + 2 Σ_e min(P_e, Q_e) (Crossing accounting).

@@ -23,12 +23,13 @@ The entry point is `CenterLocation.lean`; it imports `CenterLocation/Basic.lean`
 | --- | --- |
 | modelProjection_idempotent, modelProjection_not_selfAdjoint, observation_coisometry | The specified model projection is idempotent and oblique, and the observation has orthonormal rows. |
 | proposed_plane | The proposed center subspace is the plane where the second coordinate is zero. |
-| strict_feasibility, compact_fiber, exists_center | Every datum within distance 1/100 of the reference datum has a strictly feasible point, a compact feasible set, and a Chebyshev center. |
+| strict_feasibility, compact_fiber, [`exists_center`](CenterLocation/Basic.lean#L251) | Every datum within distance 1/100 of the reference datum has a strictly feasible point, a compact feasible set, and a Chebyshev center. |
 | first_coordinate_at_datum, second_coordinate_lower | The first coordinate is at least 3/4 at the reference datum. The second coordinate is greater than 1/16 throughout the datum neighborhood. |
-| squared_distance_improves, squared_worstDistance_improves | The upward shift by 1/16 decreases every squared distance and the squared worst distance by more than 1/256. |
-| center_outside_proposed_plane, counterexample | Every center lies outside the proposed plane, throughout the datum neighborhood and in particular at the reference datum. |
-| fixes_orthogonal_of_prior_bound, adjoint_eq_of_priors_eq, prior_ne_distancePrior | In a real Hilbert space, if a projection P is oblique (P* ≠ P), then for every ε > 0 the prior ‖Pf‖ ≤ ε differs from dist(f, ker P) ≤ ε: equality of the two priors for one ε > 0 forces P to fix (ker P)^⊥ pointwise and hence to be self-adjoint. |
-| modelPrior_ne_distancePrior | For the model projection, the point ε e₁ is at distance at most ε from V = ker P while ‖P(ε e₁)‖ = √2 ε, so the two priors differ for every ε > 0. |
+| squared_distance_improves, [`squared_worstDistance_improves`](CenterLocation/Basic.lean#L282) | For a candidate in the proposed plane and data in the closed disc, shifting the candidate up by 1/16 decreases its squared distance to every feasible point and its squared worst-case radius by more than 1/256. |
+| [`center_outside_proposed_plane`](CenterLocation/Basic.lean#L293) | For any datum in the closed disc, a candidate satisfying `IsCenter` lies outside the proposed plane. |
+| [`counterexample`](CenterLocation/Basic.lean#L304) | At the reference datum a center exists and every center lies outside the proposed plane. |
+| fixes_orthogonal_of_prior_bound, adjoint_eq_of_priors_eq, [`prior_ne_distancePrior`](CenterLocation/Prior.lean#L91) | In a real Hilbert space, if a projection P is oblique (P* ≠ P), then for every ε > 0 the prior ‖Pf‖ ≤ ε differs from dist(f, ker P) ≤ ε: equality of the two priors for one ε > 0 forces P to fix (ker P)^⊥ pointwise and hence to be self-adjoint. |
+| [`modelPrior_ne_distancePrior`](CenterLocation/Prior.lean#L101) | For the model projection, the point ε e₁ is at distance at most ε from V = ker P while ‖P(ε e₁)‖ = √2 ε, so the two priors differ for every ε > 0. |
 
 ## Outside the Lean project
 

@@ -1,12 +1,12 @@
 # Borcea's mean deviation conjecture in degree four
 
-How far can a zero of a polynomial be from its nearest critical point? [Khavinson, Pereira, Putinar, Saff and Shimorin, Conjecture 1](https://arxiv.org/abs/1010.5167v2) ask whether this distance is at most the $`p`$-variance of the roots for every real $`p\ge1`$.
+How far can a zero of a polynomial be from its nearest critical point? [Khavinson, Pereira, Putinar, Saff and Shimorin, Conjecture 1](https://arxiv.org/abs/1010.5167v2) ask whether this distance is at most the $`p`$-variance of the roots for every real $`p\ge1`$. We choose to study every root of a complex quartic and, at $`p=1`$, the extreme roots of a polynomial of any degree $`n\ge2`$ with only real roots.
 
 ## Our contribution
 
 We give an independent Lean proof for **every complex quartic**. For each root $`a`$ there is a zero $`\zeta`$ of the derivative with $`\lvert a-\zeta\rvert\le\sigma_1(F)`$. Our proof reduces the geometry of four roots to two cases and certifies the key inequalities with exact rational sums of squares. The power mean inequality then gives the bound for every real $`p\ge1`$.
 
-[Schubr, Theorem 1.3](https://zenodo.org/records/25109672) proves a stronger quartic bound using the circular deviation. [Sendov, Shen and Yuan](https://github.com/Mengxu3/BorceaLean) and [Li](https://doi.org/10.5281/zenodo.25252842) report the mean-deviation bound in all degrees. The accompanying proof is independent of those developments.
+[Schubr, Theorem 1.3](https://zenodo.org/records/25109672) gives the stronger circular-deviation bound for quartics. [Sendov, Shen and Yuan](https://github.com/Mengxu3/BorceaLean), [Li](https://doi.org/10.5281/zenodo.25252843) and [Teng Zhang](https://hexagonmath.org/2612.04066v1) report the mean-deviation bound in every degree $`n\ge2`$. Zhang's preprint “Borcea's variance conjecture for complex polynomials” (hexagon:2612.04066v1, dated 15 December 2026, posted 18 December 2026) deduces the bound for every $`1\le r\le\infty`$ in Theorem 1.4 and gives a different proof of the circular-deviation bound in degree four (Proposition 1.5 and Section 3.2). The accompanying proof is independent of those developments.
 
 ## Result
 
@@ -16,7 +16,7 @@ Let $`F(z)=l\prod_{k=1}^n(z-z_k)`$ be a complex polynomial of degree $`n`$, its 
 \sigma_p(F)=\min_{c\in\mathbb C}\Bigl(\frac1n\sum_{k=1}^n|z_k-c|^p\Bigr)^{1/p},
 ```
 
-so that $`\sigma_1(F)`$ is the least mean distance of the zeros from a centre. With $`h(F,F')=\max_{F(z)=0}\min_{F'(w)=0}|z-w|`$ they state: "Conjecture 1 (Borcea variance conjectures). Let $`F`$ be a polynomial of degree at least two and let $`p\in[1,\infty)`$. Then $`h(F,F')\le\sigma_p(F)`$." Zhang writes it zero by zero, for every zero $`a`$ a critical point $`\zeta`$ with $`|a-\zeta|\le\sigma_p(P)`$, and adds: "Since $`\sigma_p(P)`$ is nondecreasing in $`p`$, the case $`p=1`$ is the strongest form of Conjecture 1.1."
+so that $`\sigma_1(F)`$ is the least mean distance of the zeros from a centre. With $`h(F,F')=\max_{F(z)=0}\min_{F'(w)=0}|z-w|`$ they state: "Conjecture 1 (Borcea variance conjectures). Let $`F`$ be a polynomial of degree at least two and let $`p\in[1,\infty)`$. Then $`h(F,F')\le\sigma_p(F)`$." In his earlier paper on 2-variance, Zhang writes it zero by zero, for every zero $`a`$ a critical point $`\zeta`$ with $`|a-\zeta|\le\sigma_p(P)`$, and adds: "Since $`\sigma_p(P)`$ is nondecreasing in $`p`$, the case $`p=1`$ is the strongest form of Conjecture 1.1."
 
 **Theorem 1 (degree four).** Let $`F\in\mathbb C[z]`$ have degree $`4`$. For every zero $`a`$ of $`F`$ there is a zero $`\zeta`$ of $`F'`$ with $`|a-\zeta|\le\sigma_1(F)`$.
 
@@ -26,7 +26,7 @@ so that $`\sigma_1(F)`$ is the least mean distance of the zeros from a centre. W
 
 The power mean inequality gives $`\sigma_1(F)\le\sigma_p(F)`$. The bound in Theorem 1 is sharp for $`F=z(z-1)^3`$, as the example below shows.
 
-[Zhang, Theorem 1.2](https://arxiv.org/abs/2610.02035v1) proves the bound at $`p=2`$ for every degree. [Yi Taifeng](https://github.com/TaifengYi/borcea-variance) reports the bound for every degree at $`p\ge17/10`$ and for polynomials with at most three distinct roots at $`p\ge1`$. Section 1 of the paper compares the results in detail.
+[Zhang's earlier Theorem 1.2](https://arxiv.org/abs/2610.02035v1) gives the bound for $`p=2`$ in every degree $`n\ge2`$. In [Theorem 1.4 of the December preprint](https://hexagonmath.org/2612.04066v1), each zero has a critical point within $`\sigma_1(F)`$ in every such degree. The same critical point works for all $`1\le r\le\infty`$ by monotonicity of the power means, with $`\sigma_\infty`$ the radius of the smallest enclosing disk. [Yi Taifeng](https://github.com/TaifengYi/borcea-variance) reports the bound for every degree at $`p\ge17/10`$ and for polynomials with at most three distinct roots at $`p\ge1`$. Section 1 of the paper compares the results in detail.
 
 ## How the proof works
 

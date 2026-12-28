@@ -21,7 +21,7 @@ the statements are in `QubitMub/Statement.lean`.
 
 ## Formal scope
 
-`robustness A B` is the incompatibility depolarising robustness of arXiv:1906.00448v5 (Definition 3,
+`robustness A B` is the incompatibility depolarising robustness of [arXiv:1906.00448v5](https://arxiv.org/abs/1906.00448v5) (Definition 3,
 Eq. (2), with the noise (22) of Section III.A): the supremum of the `η ∈ [0, 1]` for which the
 families `η A_i + (1 - η) tr(A_i) 1 / d` and `η B_j + (1 - η) tr(B_j) 1 / d` are the marginals of a
 family of positive semidefinite matrices. `qMUBValue d = (1/2) (1 + √2 / (d + √2))` is the number of
@@ -103,6 +103,8 @@ Known from the source and not claimed as new: dimension two (Section IV.B of the
 Argued in the note from the bound (C12) of the source, outside Lean, and not claimed as new: the pairs without large
 overlaps, the pairs of the two classes which satisfy the condition of `prop:source`(a), and some pairs of `C^3` (large
 overlaps close to `1`); Lean checks only the condition on the right-hand side of (C12) (`QubitMub.le_sourceBound_iff`).
+
+**Shared Lean code.** The [block-diagonal project](../../qubit-mub-blocks/) includes 21 unchanged `QubitMub` modules, including `Statement` and `Main`. Its block construction invokes `QubitMub.jointlyMeasurable_three`. Here `QubitMub.main` treats all pairs in dimension three and `QubitMub.mainEvery` treats two further classes defined by overlap bounds in arbitrary dimension.
 
 Not claimed in Lean:
 

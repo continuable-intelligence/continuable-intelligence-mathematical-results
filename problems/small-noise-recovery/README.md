@@ -1,6 +1,6 @@
 # Recovery at arbitrarily small positive noise
 
-Foucart and Liao ask whether their sufficient condition for optimal recovery from $`\ell_1`$-inaccurate data holds for all sufficiently small noise levels. One fixed four-dimensional instance violates the condition at every $`0\lt \eta\lt 1`$.
+A numerical observation by Foucart and Liao raises a question. Does their sufficient condition for optimal recovery from $`\ell_1`$-inaccurate data hold for all sufficiently small noise levels in every instance? One fixed four-dimensional instance violates the condition at every $`0\lt \eta\lt 1`$.
 
 Take signals in the Euclidean unit ball, observe their first two coordinates with additive noise of $`\ell_1`$ norm at most $`\eta`$, and use the target $`Q=\mathop{\mathrm{diag}}\nolimits(\sqrt{3/2},\sqrt{5/4},1,1)`$. The directional programs select the first decoder, $`y\mapsto Q(y_1/3,y_2,0,0)`$. Its squared worst-case error is $`1+5\eta^2/4`$. Over **all** decoders the minimax squared error is $`1+\eta^2/2`$, attained by the linear map $`y\mapsto Q(y_1/3,y_2/5,0,0)`$.
 
@@ -22,7 +22,7 @@ For the all-decoder lower bound, the states $`\pm(-\eta,0,\sqrt{1-\eta^2},0)`$ p
 
 ## Formal scope and literature
 
-The sufficient condition appears as (36) in the journal and (38) in the preprint. Lean checks the Euclidean model, the attained minima for the zero-report and fixed-decoder programs in both directions, the decoder errors and the all-decoder lower bound. Identifying the concrete directional programs with those in the source uses the notation correspondence set out in the note. [Journal article, §4.1](https://doi.org/10.1016/j.jco.2024.101841) · [First preprint](https://arxiv.org/abs/2401.11112v1)
+In both the journal article and the first preprint, equation (36) defines the constrained regularization map and (37) gives the directional lower bound. The sufficient condition in Theorem 10 is (38). With $`k=1`$, it requires $`M_{21}\le M_{11}`$. Lean checks the Euclidean model, the attained minima for the zero-report and fixed-decoder programs in both directions, the decoder errors and the all-decoder lower bound. Identifying the concrete directional programs with those in the source uses the notation correspondence set out in the note. [Journal article, §4.1](https://doi.org/10.1016/j.jco.2024.101841) · [First preprint](https://arxiv.org/abs/2401.11112v1)
 
 [Guide](GUIDE.pdf) · [Research note](small-noise-recovery.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)
 

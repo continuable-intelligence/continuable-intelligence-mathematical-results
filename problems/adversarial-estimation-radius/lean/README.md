@@ -47,6 +47,11 @@ Some further facts used in the text:
 ## Outside the Lean project
 
 ### Cited from the literature
+* For the dynamical setting with bounded noise and a fixed set of compromised sensors, see Pajic, Weimer, Bezzo, Tabuada, Sokolsky, Lee and Pappas,
+  [Robustness of attack-resilient state estimators](https://doi.org/10.1109/ICCPS.2014.6843720), ICCPS, April 2014. Mo and Murray cite this paper as [19] in
+  [Multi-dimensional state estimation in adversarial environment](https://doi.org/10.1109/ChiCC.2015.7260376), CCC, July 2015, where they study the static minimax problem with a Euclidean noise ball.
+* For subsequent bounds for dynamical estimators based on ℓ₀ and ℓ₁ minimization, see Pajic, Tabuada, Lee and Pappas,
+  [Attack-resilient state estimation in the presence of noise](https://doi.org/10.1109/CDC.2015.7403135), CDC, December 2015.
 * Theorem 2 of Mo and Murray (the largest diameter through the matrices `P_K`), their bound (3), Jung's theorem `r ≤ d/√2` (cited, not read; as used by Mo and Murray), and the
   equilateral triangle with `r = 1/√3`, quoted in the remark of Section 1 and after Theorem 1. Their formula for the diameter is
   proved in Lean as `AdversarialRadius.moMurray_diameter`.

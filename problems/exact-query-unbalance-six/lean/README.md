@@ -21,7 +21,7 @@ The entry point is `ExactUnbalanceSix.lean`. The main theorem is `ExactUnbalance
 
 ## Formal scope
 
-This settles the case `l - k = 6` of Conjecture 1 of arXiv:1608.02374v2, for all `n`, `k`: the least
+This settles the case `l - k = 6` of Conjecture 1 of [arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2), for all `n`, `k`: the least
 number of queries of an exact quantum algorithm for `EXACT^n_{k,k+6}` is `max {n - k, k + 6} - 1`.
 Both bounds are proved; the lower bound is Theorem 5 of that paper, proved again for every gap `d`.
 
@@ -55,33 +55,37 @@ up to 480 variables, and uses the envelope `γ_m ≤ 2 / (m + 20)` from 480 vari
 ## Outside the Lean project
 
 ### Cited from the literature
+
+Anonymous, Rational certificates for the exact quantum query complexity of nine open cases of `EXACT_{k,l}^n` (Ambainis-Iraids-Nagaj conjecture), version 1.0.0, 20 October 2026, [Zenodo 10.5281/zenodo.23509172](https://doi.org/10.5281/zenodo.23509172).
+
 * The question (remark of Section 1): the definition of `EXACT^n_{k,l}` and Conjecture 1 quoted from
-  arXiv:1608.02374v2, and the results of that paper for `d ∈ {2, 3}`, the lower bound for all `d` and the
-  upper bound for `d ≥ 4`; Theorem 2 of arXiv:2303.10935v5 (Yao and Ye: the case `k = 0` and the case
-  `k = 1`, `l = n - 1`); the nine triples of the anonymous note (Zenodo 10.5281/zenodo.23509172), of which
+  [arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2), and the results of that paper for `d ∈ {2, 3}`, the lower bound for all `d` and the
+  upper bound for `d ≥ 4`; Theorem 2 of [arXiv:2303.10935v5](https://arxiv.org/abs/2303.10935v5) (Yao and Ye: the case `k = 0` and the case
+  `k = 1`, `l = n - 1`); the nine triples of [the anonymous Zenodo note](https://doi.org/10.5281/zenodo.23509172), of which
   `(9, {1, 7})` has `d = 6`.
-* A Lean 4 formalization of arXiv:2303.10935v5, including its Theorem 2 (`ExactKL.theorem_kl`: the cases
+* A Lean 4 formalization of [arXiv:2303.10935v5](https://arxiv.org/abs/2303.10935v5), including its Theorem 2 (`ExactKL.theorem_kl`: the cases
   `k = 0` and `(k, l) = (1, n - 1)`), in the repository github.com/google-deepmind/formal-papers-2023,
   folder `arxiv/2303.10935`, commit `1e0b6083` (7 December 2026); its README read as text, the project
   neither built nor run (remark of Section 1).
-* Conjecture 1 for `d = 4` and for `d = 5`, all `n`, `k`: our earlier notes ("The exact quantum query
+* Conjecture 1 for `d = 4` and for `d = 5`, all `n`, `k`: the companion proofs for [gap 4](../../exact-query-unbalance-four/) and [gap 5](../../exact-query-unbalance-five/) ("The exact quantum query
   complexity of EXACT^n_{k,k+4}" and "... EXACT^n_{k,k+5}"), each proved in its own Lean project (remark
   of Section 1).
 * The semidefinite characterization of exact query algorithms by Barnum, Saks and Szegedy (cited, not read;
-  as quoted in Lemma 1 of the anonymous note) (remark "sources").
+  as quoted in Lemma 1 of [the anonymous Zenodo note](https://doi.org/10.5281/zenodo.23509172)) (remark "sources").
 
 ### Reading of the source
 * The identification of the notion of a solved kernel with the primal side of the semidefinite
-  characterization of Barnum, Saks and Szegedy as quoted in Lemma 1 of the anonymous note, of the
+  characterization of Barnum, Saks and Szegedy as quoted in Lemma 1 of [the anonymous Zenodo note](https://doi.org/10.5281/zenodo.23509172), of the
   properties `R` and `U` with the states of the subroutine and of the main
-  routine of arXiv:1608.02374v2, of Lemma `lem:recursion` (a), (b) with its Lemmas 4 and 5, of the padding
+  routine of [arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2), of Lemma `lem:recursion` (a), (b) with its Lemmas 4 and 5, of the padding
   with its Lemma 3, and of `prop:lower` with its Theorem 5 (remark "sources").
-* The identification of the instances `(6, 0)`, `(8, 1)` and `(9, 1)` with cases of Yao and Ye and of the
-  anonymous note (remark after `thm:main`).
+* The identification of the instances `(6, 0)`, `(8, 1)` and `(9, 1)` with cases of Yao and Ye and of
+  [the anonymous Zenodo note](https://doi.org/10.5281/zenodo.23509172) (remark after `thm:main`).
 
 ### Scope
-* The gaps `d ≥ 7` are the next question (remark "the next question"). For `d = 7`: starting subroutines on
-  `7, 9, ..., n_0` variables with a chain that stays in `[0, 1)` from `n_0` on; a floating-point evaluation
+* The companion proofs for [gap 7](../../exact-query-unbalance-seven/) and [gap 8](../../exact-query-unbalance-eight/) establish the same formula for every `n,k` with `k + d ≤ n` at those gaps. The range left by these proofs is `d ≥ 9`.
+* The proof for `d = 7` gives starting subroutines on
+  `7, 9, ..., n_0 = 25` variables with a chain that stays in `[0, 1)` from `n_0` on; a floating-point evaluation
   of the recursion from `γ = 0` up to 20000 variables, outside every proof, stays below 1 from 25 variables
   and not from 23. For even `d`: a formula in `m` and `d` for the starting subroutines, with a bound for
   the chain of each `d`.

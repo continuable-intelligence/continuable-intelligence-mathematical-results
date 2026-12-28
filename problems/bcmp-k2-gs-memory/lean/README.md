@@ -68,14 +68,16 @@ Unnumbered sentences of the note that are ours:
 
 ## Outside the Lean project
 
+**Source versions.** Proposition 28 and Lemma 29 in [LICS 2026, LIPIcs 380, pp. 21:1–21:24, 9 July 2026](https://doi.org/10.4230/LIPIcs.LICS.2026.21) correspond to Proposition 41 and Lemma 42 in [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (6 November 2026). The authors explain on p. 4 that two memory states suffice for the original family. The arXiv revision changes the transitions and the number of states. Its game `G_s` has `2s+1` states per tree node in place of `2s`. The arXiv version also corrects the topological claim in Remark 25 and the proof of Proposition 26.
+
 ### Cited from the literature
 * Definitions 1 and 18, Conjecture 19, Proposition 41, the description and the formal definition of the game `G_s`, the parenthesis
-  "(Actually, Eve can win using s + 1 memory states.)" and Lemma 42 of arXiv:2611.10136v1 (pp. 3, 14, 15, 29, 30), quoted in Section 1.
+  "(Actually, Eve can win using s + 1 memory states.)" and Lemma 42 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (pp. 3, 14, 15, 29, 30), quoted in Section 1.
   Definitions 1, 10 and 18 are formalised in `BCMPK2/Games.lean`, `G_s` in `BCMPK2/Statement.lean`, Conjecture 19 is stated there as
   `BCMP.Conjecture19`, and Lemma 42 is proved as `BCMPK2.lower`.
 * The remark of Section 1: the paper's proof of Lemma 42 by induction on `s` through a
   copy of `G_{s-1}`; the simulation of `C`-branching games on the binary tree (p. 28); and the content of the ancillary Lean files of
-  arXiv:2611.10136v1 (Lemma 42 following the paper's induction, Eve's win with one bit per level, `2^s` states, and the transfer of both
+  [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (Lemma 42 following the paper's induction, Eve's win with one bit per level, `2^s` states, and the transfer of both
   bounds to a binary encoding with more states).
 * The remark of Section 5: the paper's choice function `f : w_1 C^* → M` (p. 30) and its induction hypothesis applied to the fragment
   of `G_s` without the directions `c_{2s-1}`, `c_{2s}`, a game isomorphic to `G_{s-1}` (p. 31), quoted; the note's side of that remark
@@ -86,9 +88,9 @@ Unnumbered sentences of the note that are ours:
 * The parenthesis "(Actually, Eve can win using s+1 memory states.)" of p. 29 comes without a proof in the source; Lemma 42 (p. 30) is
   proved there. This package proves both in Lean; each is a statement of the authors proved here, not a case of
   a question they pose.
-* The Lean formalisation in the ancillary files of arXiv:2611.10136v1 was read to compare the notions of arena, play, strategy, memory and
+* The Lean formalisation in the ancillary files of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) was read to compare the notions of arena, play, strategy, memory and
   Borel set, and for the remark of Section 1; no code from it was copied.
 
 ### Scope
-* The next questions, stated in "Further questions": the memory Eve needs in the simulation of `G_s` on the binary tree quoted in
-  the remark of Section 1, and a computable `c` with the memory property for the classes `G_alt(2, n)`.
+* In the [binary simulation](../../bcmp-k5-binary-simulation/), `BCMPK5.BinarySimulation` preserves the existence of a winning strategy for either player with each memory type. For `s ≥ 1`, `BCMPK5.prop41Binary` applies this to `G_s` with `2s + 1` game states and three priorities. Eve wins with `s + 1` memory states and cannot win with at most `s`. At `s = 0` the proof uses a separate one-state game.
+* The remaining question asks whether a computable `c(n)` bounds Eve’s winning memory throughout `G_alt(2, n)`.
