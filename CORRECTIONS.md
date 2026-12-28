@@ -14,7 +14,7 @@ The build plan now identifies the successful job behind each reused Lake project
 
 ### Reuse and permissions
 
-We added a rights notice for the Lean code, papers, guides, illustrations and catalogue. It explains how to request permission and preserves existing licences and third-party rights. Thank you to Daniel Ari Friedman for raising the question.
+We replaced the initial permission notice with the Apache License 2.0 for our original research materials, catalogue data and website code. Prior permissions and third-party terms remain in effect. Thank you to Daniel Ari Friedman for raising the question.
 
 ### Foguel–Hankel estimates
 

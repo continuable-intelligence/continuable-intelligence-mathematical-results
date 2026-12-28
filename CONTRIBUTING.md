@@ -8,9 +8,10 @@ welcome.
 
 ## Reuse
 
-See the [terms of use](LICENSE) for the scope of permissions. Identify the
-source and applicable licence of any third-party material you contribute.
-For permission requests, use [Contact](https://sotaresearch.org/contact.html).
+We publish our original work under the [Apache License 2.0](LICENSE).
+Please submit only contributions you are entitled to license under these
+terms. Identify the source and applicable licence of any third-party material.
+See [Reuse](REUSE.md) for the scope of the licence and earlier contributions.
 
 ## Reporting errors
 

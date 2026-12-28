@@ -548,9 +548,9 @@ Some earlier guides omit a separate author line on the first page. The author me
 
 ## Reuse and permissions
 
-SOTA PROJECT reserves all applicable rights in its Lean code, papers, guides, illustrations and catalogue. You may cite the research, download the packages and check the proofs locally. The [terms of use](LICENSE) preserve prior permissions and separate licences. Quotations and other third-party material remain subject to their own terms.
+SOTA PROJECT publishes its original Lean code, papers, guides, illustrations, documentation, catalogue data and website code under the [Apache License 2.0](LICENSE). You may use, modify and redistribute these materials, including commercially, under its terms.
 
-For uses that require permission, [contact us](https://sotaresearch.org/contact.html) with the work, version and intended use.
+See [Reuse](REUSE.md) for attribution, existing permissions and third-party materials. The same terms are available on [sotaresearch.org](https://sotaresearch.org/terms.html).
 
 ## To the authors of the questions
 
