@@ -2,6 +2,8 @@
 
 We prove, in a precise form stated by us, that for every $`s\ge1`$ Eve wins the game $`G_s`$ of Bojańczyk, Casares, Manthe and Parys with $`s+1`$ memory states and with no memory of at most $`s`$ states. The authors state without proof that Eve can win $`G_s`$ with $`s+1`$ memory states (a parenthesis in the text of their Proposition 41); we prove it, with the matching lower bound, which is their Lemma 42, proved here by an induction over the levels of $`G_s`$ inside $`G_s`$ itself. Their Conjecture 19, a finite memory bound computable from the numbers of states and priorities, is a statement about all prioritized Borel games; this theorem is about the family $`G_s`$. [Source paper: Proposition 41, Lemma 42 and the game G_s](https://arxiv.org/abs/2611.10136v1)
 
+For $`s\ge1`$ the [binary simulation](../bcmp-k5-binary-simulation/) preserves Eve’s exact memory requirement of $`s+1`$ states, with $`2s+1`$ game states and three priorities. A computable bound for all games in the binary class is a separate question.
+
 ## Result
 
 A prioritized game is played on positions $`(w,q)`$, where $`w`$ is a node of a tree with finitely many child directions and $`q`$ is a state from a finite set $`Q`$; each state belongs to Adam or to Eve, every edge moves to a child and carries a priority. Eve wins an infinite play when its branch lies in $`W_i`$, for $`i`$ the largest priority occurring infinitely often. A strategy of Eve with memory $`M`$ is an initial memory $`m_0`$, an update of the memory on every edge of both players, and a choice of edge at each position of Eve for each memory value.

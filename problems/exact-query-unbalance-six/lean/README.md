@@ -64,7 +64,7 @@ up to 480 variables, and uses the envelope `γ_m ≤ 2 / (m + 20)` from 480 vari
   `k = 0` and `(k, l) = (1, n - 1)`), in the repository github.com/google-deepmind/formal-papers-2023,
   folder `arxiv/2303.10935`, commit `1e0b6083` (7 December 2026); its README read as text, the project
   neither built nor run (remark of Section 1).
-* Conjecture 1 for `d = 4` and for `d = 5`, all `n`, `k`: our earlier notes ("The exact quantum query
+* Conjecture 1 for `d = 4` and for `d = 5`, all `n`, `k`: the companion proofs for [gap 4](../../exact-query-unbalance-four/) and [gap 5](../../exact-query-unbalance-five/) ("The exact quantum query
   complexity of EXACT^n_{k,k+4}" and "... EXACT^n_{k,k+5}"), each proved in its own Lean project (remark
   of Section 1).
 * The semidefinite characterization of exact query algorithms by Barnum, Saks and Szegedy (cited, not read;
@@ -80,8 +80,9 @@ up to 480 variables, and uses the envelope `γ_m ≤ 2 / (m + 20)` from 480 vari
   anonymous note (remark after `thm:main`).
 
 ### Scope
-* The gaps `d ≥ 7` are the next question (remark "the next question"). For `d = 7`: starting subroutines on
-  `7, 9, ..., n_0` variables with a chain that stays in `[0, 1)` from `n_0` on; a floating-point evaluation
+* The companion proofs for [gap 7](../../exact-query-unbalance-seven/) and [gap 8](../../exact-query-unbalance-eight/) establish the same formula for every `n,k` with `k + d ≤ n` at those gaps. The range left by these proofs is `d ≥ 9`.
+* The proof for `d = 7` gives starting subroutines on
+  `7, 9, ..., n_0 = 25` variables with a chain that stays in `[0, 1)` from `n_0` on; a floating-point evaluation
   of the recursion from `γ = 0` up to 20000 variables, outside every proof, stays below 1 from 25 variables
   and not from 23. For even `d`: a formula in `m` and `d` for the starting subroutines, with a bound for
   the chain of each `d`.

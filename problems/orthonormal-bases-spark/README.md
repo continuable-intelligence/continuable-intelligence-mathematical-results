@@ -2,6 +2,8 @@
 
 For every number $`L\ge3`$ of bases we answer the question of Gribonval and Nielsen exactly as they posed it: there are unions of $`L`$ orthonormal bases whose coherence $`M`$ and spark $`Z`$ satisfy $`MZ=1+1/(L-1)`$, over the reals and over the complex numbers, so the value of their bound is attained and not only approached. Gribonval and Nielsen proved $`MZ\ge1+1/(L-1)`$ and wrote that for $`L\ge3`$ it seems open whether $`MZ`$ can be arbitrarily close to this value [Source paper, Lemma 3 and p. 8](https://hal.science/inria-00071943). Shen, Yu, Shen and Li attained it over the reals for $`L=2^r+1`$ in dimension $`(L-1)^2`$ [Prior case L = 2^r + 1, Theorem I.1](https://arxiv.org/abs/2109.07782). We did not find the other values of $`L`$ in a search of 24 November 2026.
 
+This construction treats $`m=1`$ in the [sharpness theorem](../orthonormal-bases-sharpness/). For $`M\lt1/(L-1)`$, equality occurs for some union in some dimension over either field exactly when $`M=1/((L-1)m)`$ for an integer $`m\ge2`$. The [dimension theorem](../orthonormal-bases-dimensions/) gives equality in all sufficiently large real dimensions for each fixed $`L,m`$.
+
 ## Result
 
 A union $`D`$ of $`L`$ orthonormal bases of $`\mathbb R^N`$ or $`\mathbb C^N`$ has coherence $`M(D)`$, the largest modulus of the inner product of two different columns, and spark $`Z(D)`$, the smallest number of linearly dependent columns. For every such union with $`L\ge2`$, $`MZ\ge1+1/(L-1)`$.

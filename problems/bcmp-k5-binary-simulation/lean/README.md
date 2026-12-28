@@ -24,7 +24,7 @@ lake build BCMPK5
 * `BCMPK5/Memory.lean`: strategies with memory move between `G` and the binary game with the same memory type.
 * `BCMPK5/Main.lean`: `binarySimulation`, `prop41Binary` and `main : Statement`.
 * `BCMPK5/Bound.lean`: the block length `max 1 ⌈log₂ |D|⌉`, the class `B_alt(n)` and the memory bound at `2s + 1`.
-* `BCMPK5/K2/*.lean`: the Lean modules of the accompanying note on `G_s` (namespace `BCMPK2`), with the import lines
+* `BCMPK5/K2/*.lean`: the Lean modules of the [accompanying note](../../bcmp-k2-gs-memory/) on `G_s` (namespace `BCMPK2`), with the import lines
   renamed to this project.
 * `BCMPK5/Sanity.lean`: degenerate data, the class carried by the pullback clause, a check that the existential of
   `BinarySimulation` is not met by one fixed game, the instance `s = 0` of `Prop41Binary`, and the model of the telescope.

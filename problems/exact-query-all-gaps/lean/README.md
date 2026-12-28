@@ -46,6 +46,8 @@ lake build
 
 **Shared Lean code.** The subproject `ExactUnbalanceEight` contains all 25 Lean files of the [gap-eight proof](../../exact-query-unbalance-eight/) unchanged. Its `ExactUnbalanceEight.main` is Theorem 3 here and Theorem 1 there. The reduction for even gaps uses `ExactGapFamilyTwo.column_onset`, which leaves a finite set of promise problems for each such gap.
 
+The separate projects for [gap 4](../../exact-query-unbalance-four/), [gap 5](../../exact-query-unbalance-five/), [gap 6](../../exact-query-unbalance-six/) and [gap 7](../../exact-query-unbalance-seven/) prove the exact query count for all `k + d ≤ n`. For Section 5, item 3, set `p = ⌊d/2⌋ + j` with `j ≥ 0` in `U_even` or `U_odd` of each `Chain.lean`. The pairs `(2p,p+1)`, `(2p+1,p+2)`, `(2p,p+2)` and `(2p+1,p+3)` respectively give `U(d+2j,d+j-1)` in every sign model. These proofs live in the four companion projects.
+
 ## Numbered statements
 
 * Definition 1: `ExactQueryAllGaps.Statement` and the query model.

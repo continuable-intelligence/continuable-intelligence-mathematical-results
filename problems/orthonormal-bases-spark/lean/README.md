@@ -61,10 +61,8 @@ Some further facts used in the text:
   for powers of two at once (remark of Section 1).
 
 ### Reading of the source
-* The remark of Section 1: part (a) of Theorem 1 is the reading of the question of Gribonval and Nielsen for every `L ≥ 3`; their
-  wider question of Section 6.3 is the next step.
+* The remark of Section 1: part (a) of Theorem 1 is the reading of the question of Gribonval and Nielsen for every `L ≥ 3`.
 
 ### Scope
-* Equality in the bound with coherence smaller than `1 / (L - 1)` is the next question, stated in "Further questions".
-* The smallest dimension for a given `L` when `L - 1` is not a prime power (over `ℂ`) or not a power of two (over `ℝ`), and
-  Problem 1 of Zhang and Ge, are the next questions, stated in "Further questions".
+* The [sharpness theorem](../../orthonormal-bases-sharpness/) characterises equality for `L ≥ 3` with dimension free. Over each of `ℝ` and `ℂ`, some union attains the bound at coherence `M` exactly when `M = 1/((L - 1)m)` for an integer `m ≥ 1`. Here `m = 1`, and `m ≥ 2` gives exactly the smaller attainable coherences.
+* For each fixed `L,m` the [dimension theorem](../../orthonormal-bases-dimensions/) covers all sufficiently large real dimensions in Problem 1 of Zhang and Ge. At `m = 1` the question of the least dimension remains here when `L - 1` is not a prime power over `ℂ` or not a power of two over `ℝ`.

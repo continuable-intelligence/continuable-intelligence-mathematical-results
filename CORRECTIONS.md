@@ -4,6 +4,16 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Companion results and catalogue summaries
+
+The [exact query study](problems/exact-query-all-gaps/) now links the proofs for gaps four through seven. In each case the companion proof supplies the column statement used in the reduction. For the separate weight-two result, the formula for the query count requires both fixed-weight conditions in Theorem 14.
+
+The [memory study](problems/bcmp-k2-gs-memory/) now distinguishes the exact memory cost of the binary simulation from the question of a computable bound over the whole class. The [spark construction](problems/orthonormal-bases-spark/) links the characterization of equality when dimension may vary. The [nuclear norm study](problems/nuclear-bias-dimension/) now points to the counterexample for three-by-three matrix completion and distinguishes the classification of individual observation patterns.
+
+For [small maximal Sidon sets](problems/small-maximal-sidon-sets/), the paper and guide now identify the field and the nonzero labelled points used in the construction. They distinguish the quotient at parameter four from the separate count in dimensions four and five.
+
+We expanded eleven other catalogue summaries to include missing conclusions and their hypotheses. No theorem or proof changed in these corrections. We thank Daniel Ari Friedman (@docxology) for [the catalogue review](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/113), [the companion references](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/217) and [the correction to the Sidon construction](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/242).
+
 ### What the main theorems prove
 
 The [circulant](problems/circulant-copositive-six-parrilo/) and [bordered Horn](problems/bordered-horn-copositive-six-parrilo/) studies now state the sufficient Parrilo levels directly in their main Lean theorems. Level two suffices for the circulant family and level one for bordered Horn matrices. Both facts were present in the earlier proofs. Each project retains the corresponding existence statement as a corollary.

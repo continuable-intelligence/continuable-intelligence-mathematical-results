@@ -44,7 +44,7 @@ with `μ z = 1 + 1 / (L - 1)`.
 * The results quoted in the remark of Section 1: equality for `L = 2^r + 1` and `M = 2^{-rt}` in prescribed real dimensions by
   Shen, Yu, Shen and Li (Theorems I.1 and I.2), who mention the discussion of tightness by Gribonval and Nielsen, and by Zhang
   and Ge (Theorem 1.4); Problem 1 of Zhang and Ge; the relaxed minimum of Li and Zhong, in which equal block sizes occur.
-* Our earlier work [SO] ("Unions of orthonormal bases with extremal spark"), proved in its own Lean project: the case `m = 1`,
+* The companion note [SO] ("[Unions of orthonormal bases with extremal spark](../../orthonormal-bases-spark/)"), proved in its own Lean project: the case `m = 1`,
   quoted in the remark of Section 1.
 
 ### Reading of the source
@@ -53,5 +53,4 @@ with `μ z = 1 + 1 / (L - 1)`.
   approached, and the equal block sizes of Proposition 4 are those of the relaxed minimum of Li and Zhong.
 
 ### Scope
-* Which dimensions occur for given `L` and coherence, and which dictionaries attain equality, are the next questions, stated in
-  "Further questions".
+* For fixed `L,m` the [dimension theorem](../../orthonormal-bases-dimensions/) gives equality in all sufficiently large real dimensions. A full classification of the possible dimensions and the dictionaries attaining equality remains beyond these results.

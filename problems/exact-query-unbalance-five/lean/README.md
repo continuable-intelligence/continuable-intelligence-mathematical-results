@@ -54,7 +54,7 @@ are computed exact points without a formula. The chain uses the envelope
 * The question (remark of Section 1): the definition of `EXACT^n_{k,l}` and Conjecture 1 quoted from
   arXiv:1608.02374v2, the results of that paper for `d ∈ {2, 3}`, the lower bound for all `d` and the upper
   bound for `d ≥ 4`, the cases of Yao and Ye, and the nine certificates of the anonymous note.
-* Conjecture 1 for `d = 4` and all `n`, `k`: our earlier work [SO] ("The exact quantum query complexity of
+* Conjecture 1 for `d = 4` and all `n`, `k`: the companion [proof](../../exact-query-unbalance-four/) [SO] ("The exact quantum query complexity of
   EXACT^n_{k,k+4}"), proved in its own Lean project (remark of Section 1).
 * The semidefinite characterization of exact query algorithms by Barnum, Saks and Szegedy (cited, not read; as quoted
   in Lemma 1 of the anonymous note) (remark "sources" at the end).
@@ -71,6 +71,6 @@ are computed exact points without a formula. The chain uses the envelope
   Section 1).
 
 ### Scope
-* The gaps `d ≥ 6` are the next question (remark "sources").
+* The companion proofs for [gap 6](../../exact-query-unbalance-six/), [gap 7](../../exact-query-unbalance-seven/) and [gap 8](../../exact-query-unbalance-eight/) establish the same formula for every `n,k` with `k + d ≤ n` at those gaps. The range left by these proofs is `d ≥ 9`.
 * A formula for the base points as functions of `m` and `d`, which with a bound for the chain of each `d`
   would give every odd `d`, is the next question (remark "the data").

@@ -66,4 +66,4 @@ in the note.
   Section 1).
 
 ### Scope
-* The gaps `d ≥ 5` are the next question (Section 1 and remark "sources").
+* The companion proofs for [gap 5](../../exact-query-unbalance-five/), [gap 6](../../exact-query-unbalance-six/), [gap 7](../../exact-query-unbalance-seven/) and [gap 8](../../exact-query-unbalance-eight/) establish the same formula for every `n,k` with `k + d ≤ n` at those gaps. The range left by these proofs is `d ≥ 9`.

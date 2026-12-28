@@ -90,5 +90,5 @@ Unnumbered sentences of the note that are ours:
   Borel set, and for the remark of Section 1; no code from it was copied.
 
 ### Scope
-* The next questions, stated in "Further questions": the memory Eve needs in the simulation of `G_s` on the binary tree quoted in
-  the remark of Section 1, and a computable `c` with the memory property for the classes `G_alt(2, n)`.
+* In the [binary simulation](../../bcmp-k5-binary-simulation/), `BCMPK5.BinarySimulation` preserves the existence of a winning strategy for either player with each memory type. For `s ≥ 1`, `BCMPK5.prop41Binary` applies this to `G_s` with `2s + 1` game states and three priorities. Eve wins with `s + 1` memory states and cannot win with at most `s`. At `s = 0` the proof uses a separate one-state game.
+* The remaining question asks whether a computable `c(n)` bounds Eve’s winning memory throughout `G_alt(2, n)`.

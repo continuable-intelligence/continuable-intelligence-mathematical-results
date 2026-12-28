@@ -2,6 +2,8 @@
 
 For three or more bases we answer the question of Gribonval and Nielsen of when their spark bound is sharp, exactly as they posed it, in the reading "for which numbers of bases and which coherences, the dimension being free". For $`L\ge3`$, some union of $`L`$ orthonormal bases with coherence $`\mu`$ has spark exactly $`(1+\frac1{L-1})\frac1\mu`$ if and only if $`1/((L-1)\mu)`$ is a positive integer, over the reals and over the complex numbers. Gribonval and Nielsen proved the bound [Bound, Lemma 3](https://hal.science/inria-00071943) and wrote in a later report that for unions of three or more bases "it is not known in general when the estimate is sharp". Before, equality was known for $`L=2^r+1`$ and $`\mu=2^{-rt}`$ in prescribed real dimensions [Shen, Yu, Shen and Li](https://arxiv.org/abs/2109.07782). The other pairs $`(L,\mu)`$ were not found in a search of 24 November 2026.
 
+The [extremal spark construction](../orthonormal-bases-spark/) treats $`m=1`$ and gives dimension $`(L-1)^2`$ when $`L-1`$ is a prime power over $`\mathbb C`$ or a power of two over $`\mathbb R`$. For each fixed $`L,m`$, the [dimension theorem](../orthonormal-bases-dimensions/) gives equality in all sufficiently large real dimensions.
+
 ## Result
 
 A union of $`L`$ orthonormal bases of $`\mathbb R^N`$ or $`\mathbb C^N`$ with coherence $`\mu`$, the largest modulus of the inner product of two different columns, has spark $`Z\ge(1+\frac1{L-1})\frac1\mu`$, where the spark is the smallest number of linearly dependent columns.

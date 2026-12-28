@@ -2,6 +2,8 @@
 
 Ambainis, Iraids and Nagaj study the symmetric function $`\mathrm{EXACT}^n_{k,l}`$, which is $`1`$ exactly when an $`n`$-bit input has $`k`$ or $`l`$ ones, and write $`d=l-k`$; their Conjecture 1 reads: "If $`d\ge2`$, then $`Q_E(\mathrm{EXACT}^n_{k,l})=\max\{n-k,l\}-1`$" [A. Ambainis, J. Iraids and D. Nagaj, arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2). They prove it for $`d\in\{2,3\}`$, the lower bound for every $`d\ge1`$ and the upper bound $`\max\{n-k,l\}+1`$ for $`d\ge4`$; Yao and Ye prove the cases $`k=0`$ and $`(k,l)=(1,n-1)`$ [P. Yao and Z. Ye, arXiv:2303.10935v5](https://arxiv.org/abs/2303.10935v5). This package proves laws of the recursion of Ambainis, Iraids and Nagaj that reduce the column of every even gap $`d\ge4`$ to finitely many promise problems, and reduces the family $`k=2`$, $`l=n-2`$ to the fixed-weight rows $`\mathrm{ESD}_2(d;1)`$ and $`\mathrm{ESD}_1(d-2;1)`$ for every $`d\ge9`$. It states the conjecture for every gap as one Lean proposition; the case $`d=8`$, for all $`n`$ and $`k`$, proved in an earlier note of the same authors ([Exact quantum query complexity of EXACT with gap eight, for all n and k](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/7ee92fce9b747dcb22562c5665475d63b4ad2e0e/problems/exact-query-unbalance-eight)), is included with its Lean proof.
 
+The companion proofs of 11 December 2026 settle [gap 4](../exact-query-unbalance-four/), [gap 5](../exact-query-unbalance-five/), [gap 6](../exact-query-unbalance-six/) and [gap 7](../exact-query-unbalance-seven/) for all $`n,k`$ with $`k+d\le n`$. Their column statements supply item 3 of Section 5.
+
 ## Our contribution
 
 Theorems proved here, each checked by the Lean kernel:
@@ -32,7 +34,7 @@ Put $`j=\max\{k,n-l\}`$ and $`m=d+2j`$; then $`\max\{n-k,l\}-1=d+j-1`$, and afte
 
 **Theorem 14 (the family $`k=2`$, $`l=n-2`$).** If the fixed-weight rows $`\mathrm{ESD}_2(d;1)`$ and $`\mathrm{ESD}_1(d-2;1)`$ hold for every $`d\ge9`$, then $`Q_E(\mathrm{EXACT}^n_{2,n-2})=n-3`$ for every $`n\ge6`$; an exact dual certificate refutes the row $`\mathrm{ESD}_1(4;a)`$ at every weight $`a\ge0`$.
 
-Of the two demands of the conjecture, the lower bound holds for every gap in the two halves of Theorem 2, and the matching algorithm is Theorem 3 at $`d=8`$; Section 5 of the note states, for the other gaps, the column statements from which the conjecture follows, each with its opening step.
+Theorem 2 gives the lower bound for every gap. Theorem 3 gives the matching algorithm at $`d=8`$. For $`d\in\{4,5,6,7\}`$ the separate proofs already give $`\mathrm{Col}(d)`$. In each `Chain.lean`, substituting $`p=\lfloor d/2\rfloor+j`$ into `U_even` or `U_odd` gives $`U(d+2j,d+j-1)`$ for every $`j\ge0`$. Section 5 distinguishes these cases from the remaining requirements.
 
 ## How the proof works
 
