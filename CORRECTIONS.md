@@ -4,6 +4,16 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Lifting flows, copositive matrices and powers of seven
+
+In the [flow study](problems/direct-lifts-of-flow-moves/), Goel’s earlier cut criterion gives the same direct-lift test as our binary formulation. A bijection on connected components can still require a detour for a single edge. Our examples have shortest detours of length two, including at modulus six.
+
+For [Parrilo’s hierarchy](problems/copositive-hierarchy-strictness/), we credit the Omega Institute’s earlier public Lean proof of all three assertions. We explain how reindexing the five coordinates reconciles the two sign conventions for the Horn matrix.
+
+The [mixed denominator study](problems/zaremba-two-seven-family/) now cites the results reported by Wang and by SU-sakana for pure powers of seven. Our proof concerns a family of products of powers of two and seven.
+
+We thank Daniel Ari Friedman (@docxology) for identifying these sources. The three Lean projects are unchanged.
+
 ### Threshold functions, ternary forms and densities of additive sets
 
 For [weighted thresholds](problems/threshold-entropy-product-measures/), we now cite Ali Uyar’s later preprint, which reports a constant of 35/4 for the entropy inequality. Our Lean proof gives 1300.

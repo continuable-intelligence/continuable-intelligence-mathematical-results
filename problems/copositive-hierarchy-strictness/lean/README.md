@@ -71,6 +71,14 @@ Definitions and further facts used in the text:
   (arXiv:2608.27743v1) and the archive of their later article.
 * What Gulati, Nechita and Park derive from an affirmative answer to their question (their formula (35) and Dicke
   states).
+* The Omega Institute, [*Every positive Parrilo level on the Horn orbit*, Theorems 1.1 and 1.2](https://github.com/the-omega-institute/trureturing/blob/cc976ad60867f5f3a2e084801b8028b25f50b7ad/Blueprint/D5/S3/QuadraticForms/HornOrbitLevels.md)
+  and [`HornOrbitLevels.lean`](https://github.com/the-omega-institute/trureturing/blob/cc976ad60867f5f3a2e084801b8028b25f50b7ad/D5/S3/QuadraticForms/HornOrbitLevels.lean) in `trureturing`, commit `cc976ad60867f5f3a2e084801b8028b25f50b7ad`,
+  1 December 2026. This earlier public Lean proof is unrefereed. We did not rebuild or check it in this project.
+  [Issue #36580](https://github.com/the-omega-institute/trureturing/issues/36580) reports successful review and CI and identifies a separate registration check.
+  [`HornOrbitLevels.result`](https://github.com/the-omega-institute/trureturing/blob/cc976ad60867f5f3a2e084801b8028b25f50b7ad/D5/S3/QuadraticForms/HornOrbitLevels.lean#L686) gives a rational `t ≥ 1`, hence `a = 1/t` in part (b).
+  Their negative cycle edges correspond to our negative pairs under `i ↦ 2i mod 5`, which fixes coordinate zero.
+  [`HornOrbitLevels.adjacent_strict`](https://github.com/the-omega-institute/trureturing/blob/cc976ad60867f5f3a2e084801b8028b25f50b7ad/D5/S3/QuadraticForms/HornOrbitLevels.lean#L853) gives parts (a) and (c), including level zero.
+  This record appeared on 4 December 2026. The dates do not establish priority.
 
 ### Reading of the source
 * That the condition of Theorem 3.8 of Laurent and Vargas, in terms of `w_i = 1 / d_i`, is the one of `lem:one`, of
