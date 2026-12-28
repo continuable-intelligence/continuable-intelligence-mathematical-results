@@ -1,6 +1,10 @@
 # Harmonic intervals with a unit fraction in a large range
 
-We prove a precise form, stated by us, of the value-one case of a finiteness question of Erdős and Graham in an explicit range: the intervals $`[a,b]`$ of positive integers with $`\log b\le10^{1000}`$ for which $`1/a+\dots+1/b+1/k=1`$ for some integer $`k\ge1`$ are exactly $`[2,2]`$, $`[2,3]`$ and $`[3,6]`$. Erdős and Graham (1980, p. 34) wrote that they could not even show that a harmonic sum over an interval plus $`1/n`$ is an integer only finitely often, the case of [Erdős Problem 288](https://www.erdosproblems.com/288) in which one interval has a single element. The value one and the range are ours; the theorem says nothing about intervals with $`\log b\gt 10^{1000}`$, so whether these intervals are finitely many in all is the next question.
+We determine all positive-integer intervals $`[a,b]`$ with $`\log b\le10^{1000}`$ for which $`\sum_{m=a}^b1/m+1/k=1`$ for some integer $`k\ge1`$. They are exactly $`[2,2]`$, $`[2,3]`$ and $`[3,6]`$. Our proof of 11 December 2026 concerns total one in the singleton case of [Erdős Problem 288](https://www.erdosproblems.com/288), posed by Erdős and Graham (1980, p. 34) for all integer totals.
+
+Ao Yuan and Qikai Gao study the [singleton case](https://github.com/AOZHIER/erdos-288-log-bounds), allowing the two intervals to overlap. Their Lean 4 theorem `singleton_finite_harmonic` in [v0.3.0](https://doi.org/10.5281/zenodo.25532621) (22 December 2026) proves finiteness of all triples $`0\le x\lt b`$, $`c\ge1`$ with $`H_b-H_x+1/c\in\mathbb Z`$, where $`H_j=\sum_{i=1}^{j}1/i`$. Putting $`x=a-1`$ and $`c=k`$ gives the closed-interval statement `erdos_288.variants.i2_card_eq_1`, proved explicitly in [v0.3.1](https://doi.org/10.5281/zenodo.25552148) (23 December 2026, 04:39 UTC). This covers all integer totals at once, including $`2`$.
+
+The separate paper and exact computation of 25 December 2026 give $`b\lt29{,}050{,}000`$ in [v0.4.0](https://doi.org/10.5281/zenodo.25619559) and $`b\lt10{,}000{,}000`$ in [v0.5.0](https://doi.org/10.5281/zenodo.25630013). They classify the six triples $`(x,b,c)`$ for the plus sign. The triples $`(0,1,1),(0,2,2),(0,3,6)`$ have total $`2`$ and $`(1,2,2),(1,3,6),(2,6,20)`$ have total $`1`$. For total $`1`$ this gives exactly $`[2,2]`$, $`[2,3]`$ and $`[3,6]`$ without a range restriction. The classification has no end-to-end Lean proof in these releases. This Lean project checks neither external result.
 
 ## Result
 
@@ -10,7 +14,7 @@ Let $`\mathcal S`$ be the set of pairs $`(a,b)`$ with $`1\le a\le b`$ and $`\sum
 
 **Theorem 2.** The pairs $`(2,2)`$, $`(2,3)`$ and $`(3,6)`$ are in $`\mathcal S`$, with $`k=2`$, $`6`$ and $`20`$.
 
-A public repository of D. Canter lists, for every integer value, the solutions with $`b\le20000`$, found by computer, and those with $`a\gt b/2`$; for the value one it has the same three pairs. Theorem 1 extends the range to $`\log b\le10^{1000}`$. It builds on an earlier note of the same authors, which shows that all but finitely many elements of $`\mathcal S`$ lead to a convergent of $`\frac16\sinh1`$; here every constant of that argument is explicit.
+A public repository of D. Canter lists, for every integer value, the solutions with $`b\le20000`$, found by computer, and those with $`a\gt b/2`$; for the value one it has the same three pairs. Theorem 1 extends the range to $`\log b\le10^{1000}`$. It builds on an earlier note of the same authors, which shows that all but finitely many elements of $`\mathcal S`$ lead to a convergent of $`\frac16\sinh1`$; here every constant of that argument is explicit. The later classification by Gao and Yuan gives the same list for all endpoints, removing the range restriction. Our independent proof retains the explicit certificate for this range.
 
 ## How the range is reached
 
@@ -21,7 +25,7 @@ A public repository of D. Canter lists, for every integer value, the solutions w
 
 ## Formal verification
 
-Lean proves both theorems as stated, with the sum in the rationals and the bound $`10^{1000}\lt \log b`$ in the reals, and every lemma: the divisibility and size bounds, the case of small left ends, the error bounds with explicit constants, the first and second continued fraction, the window and the certificate. The two certificates, the values for $`a=3,\dots,37`$ and the Euclidean algorithm for $`\frac16\sinh1`$, are evaluated by the kernel with `decide +kernel`, and the functions they evaluate are proved correct. The quotations of Erdős and Graham and of the problem page, the results of the earlier note, and the lists of Canter's repository are cited and lie outside Lean.
+Lean proves both theorems as stated, with the sum in the rationals and the bound $`10^{1000}\lt \log b`$ in the reals, and every lemma: the divisibility and size bounds, the case of small left ends, the error bounds with explicit constants, the first and second continued fraction, the window and the certificate. The two certificates, the values for $`a=3,\dots,37`$ and the Euclidean algorithm for $`\frac16\sinh1`$, are evaluated by the kernel with `decide +kernel`, and the functions they evaluate are proved correct. The quotations of Erdős and Graham and of the problem page, the results of the earlier note, and the lists of Canter's repository and the results of Yuan and Gao are external to this Lean project.
 
 **Shared Lean code.** The Lean modules `Coth`, `Quality` and `Integrals` share their proofs with the [continued-fraction study](../harmonic-interval-second-floor/) under a new namespace. `Sharp` adapts the error estimate to the range treated here.
 

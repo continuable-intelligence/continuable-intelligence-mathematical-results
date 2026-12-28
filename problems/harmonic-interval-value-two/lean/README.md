@@ -21,9 +21,9 @@ point is `HarmonicIntervalTwo.lean`; the definitions and the statement are in
 
 The question in the sources is the sentence of Erdős and Graham (1980, p. 34), "we can not
 even show that Σ_{a,b} + 1/n is an integer only a finite number of times", and its formal version
-`erdos_288.variants.i2_card_eq_1` of formal-conjectures: finiteness for all integer values and all intervals. No
-source asks for the value 2 with a bound on `gcd (2 a - 1) (2 b + 1)`; that restriction and the value are ours, so
-the statement answers neither the sentence nor the formal variant.
+`erdos_288.variants.i2_card_eq_1` of formal-conjectures. This project fixes total 2 and bounds `gcd (2 a - 1) (2 b + 1)`.
+The proof here dates to 11 December 2026. Yuan and Gao subsequently proved the unrestricted singleton statement externally,
+using `singleton_finite_harmonic` without either restriction. The local Lean project does not verify their work.
 
 `HarmonicIntervalTwo/Extras.lean` adds statements around `Statement` without changing it: the greatest common
 divisor divides the length, the finiteness at each fixed length, every length with greatest common divisor 1, the
@@ -47,11 +47,13 @@ witnesses.
 
 ## Cited from the literature
 
-These are cited in the note in unnumbered remarks and are not checked in Lean.
+The following citations are outside this Lean project.
 
 - P. Erdős, R. L. Graham, *Old and new problems and results in combinatorial number theory*, 1980, p. 34: the
   question.
-- T. F. Bloom, erdosproblems.com/288: the problem, "still open even if |I_2| = 1".
+- T. F. Bloom, [Problem 288](https://www.erdosproblems.com/288).
+- Ao Yuan and Qikai Gao study the [singleton case](https://github.com/AOZHIER/erdos-288-log-bounds), allowing the two intervals to overlap. Their Lean 4 theorem `singleton_finite_harmonic` in [v0.3.0](https://doi.org/10.5281/zenodo.25532621) (22 December 2026) proves finiteness of all triples $`0\le x\lt b`$, $`c\ge1`$ with $`H_b-H_x+1/c\in\mathbb Z`$, where $`H_j=\sum_{i=1}^{j}1/i`$. Putting $`x=a-1`$ and $`c=k`$ gives the closed-interval statement `erdos_288.variants.i2_card_eq_1`, proved explicitly in [v0.3.1](https://doi.org/10.5281/zenodo.25552148) (23 December 2026, 04:39 UTC). This covers all integer totals at once, including $`2`$.
+- The separate paper and exact computation of 25 December 2026 give $`b\lt29{,}050{,}000`$ in [v0.4.0](https://doi.org/10.5281/zenodo.25619559) and $`b\lt10{,}000{,}000`$ in [v0.5.0](https://doi.org/10.5281/zenodo.25630013). They classify the six triples $`(x,b,c)`$ for the plus sign. The triples $`(0,1,1),(0,2,2),(0,3,6)`$ have total $`2`$ and $`(1,2,2),(1,3,6),(2,6,20)`$ have total $`1`$. For total $`2`$ the triples $`(a,b,k)`$ are $`(1,1,1),(1,2,2),(1,3,6)`$, giving exactly $`[1,1]`$, $`[1,2]`$ and $`[1,3]`$. The classification has no end-to-end Lean proof in these releases. This Lean project checks neither external result.
 - formal-conjectures, `FormalConjectures/ErdosProblems/288.lean` at 8f228f29: `erdos_288.variants.i2_card_eq_1`.
 - D. Canter (Meta Muse), github.com/dcanter64/erdos-288, README at c86b1cf (2026-11-20): claimed classification of
   the singleton case for `a > b/2` and finiteness at each fixed length, for every integer value (AI-produced,

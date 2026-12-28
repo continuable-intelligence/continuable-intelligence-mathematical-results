@@ -4,6 +4,14 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Harmonic intervals
+
+The [comparison of right endpoints](problems/harmonic-interval-comparable/) explains how a subsequent moment estimate implies our first theorem. The [unit fraction study](problems/harmonic-interval-unit-fraction/) credits the earlier arguments posted on Left to Solve.
+
+Gao and Yuan proved finiteness in Lean when one interval consists of a single term. Their subsequent paper and exact computation give six solutions, three for each total. We have updated the [bounded region](problems/harmonic-interval-region/), [two continued fractions](problems/harmonic-interval-second-floor/), [total two](problems/harmonic-interval-value-two/) and [counting](problems/harmonic-interval-value-two-count/) studies. That classification leaves the separate question about square values in shrinking intervals unanswered.
+
+We thank Daniel Ari Friedman (@docxology) for identifying these references and proposing corrections. All Lean statements and proofs in these six studies are unchanged.
+
 ### Earlier results and editions of the sources
 
 The [Golomb ruler study](problems/golomb-ruler-distribution/) gives Lean proofs for a fixed triple. Bado obtained earlier bounds, and Cintioli proved the uniform version before our publication. The [Kuramoto study](problems/kuramoto-four-cluster-saddle/) now distinguishes the algebraic saddle calculation from Huang’s null-basin theorem and cites the sharp connectivity results of Huang and O’Keeffe.

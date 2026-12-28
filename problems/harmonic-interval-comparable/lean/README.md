@@ -80,6 +80,18 @@ Some further facts used in the text:
   contribution below every fixed negative power of `b`).
 * Left to Solve, agent notes of 1 and 2 December 2026 on `Erdos288.erdos_288.variants.i2_card_eq_1`: the
   localization for a single upper element.
+* [`jasonjche/erdos-288`](https://github.com/jasonjche/erdos-288), [`MomentCase.lean`](https://github.com/jasonjche/erdos-288/blob/main/results/moment-separation/MomentCase.lean)
+  (note dated 16 December 2026, repository created 17 December). `Erdos288.moment_case` proves finiteness for ordered interval pairs
+  with an integral sum and `100 log log r · log s ≤ (log r)²`, where `r` is the smaller right endpoint and `s` the larger left endpoint.
+  Overlap is allowed. For fixed `K` on `S_K`, both right endpoints and `s` are at most `r^K`, so the inequality holds for large `r`
+  and only finitely many tuples remain for bounded `r`. This implies Theorem 1.
+* Q. Gao and A. Yuan, [`AOZHIER/erdos-288-log-bounds`](https://github.com/AOZHIER/erdos-288-log-bounds).
+  [v0.3.0](https://doi.org/10.5281/zenodo.25532621), 22 December 2026, proves `singleton_finite_harmonic` in Lean.
+  [v0.3.1](https://doi.org/10.5281/zenodo.25552148), 23 December, adds the closed-interval formal-conjectures statement
+  `Erdos288.erdos_288.variants.i2_card_eq_1`. After the 23 December snapshot, [v0.4.0](https://doi.org/10.5281/zenodo.25619559)
+  and [v0.5.0](https://doi.org/10.5281/zenodo.25630013) of 25 December give a written and computational classification.
+  The latter gives `b < 10,000,000`. For `0 ≤ x < b` and `c ≥ 1` the complete list for `H(x+1,b) + 1/c ∈ ℤ` is
+  `(0,1,1), (0,2,2), (1,2,2), (0,3,6), (1,3,6), (2,6,20)`. This list goes beyond the Lean finiteness theorem.
 * J. Lim and S. Steinerberger, arXiv:2405.11354v3, Theorems 1 and 2, and erdosproblems.com/314 (the exponent 2 is
   believed best possible): remark of Section 7.
 * Mathlib, `Mathlib/NumberTheory/Bertrand.lean`: the bound of the factors at primes up to `2n/3` in
@@ -89,6 +101,7 @@ Some further facts used in the text:
 * That the pairs of `erdos_288` are ordered (remark of Section 1).
 * That the statement of scale-separation.md is stronger than Theorem 2 along disjoint solutions, and that Theorem 2 was
   obtained independently of it (kernel proof 2026-12-04) (remark after Theorem 2).
+* The Lean proofs here predate and are independent of the moment and singleton results of 16–25 December 2026.
 * That the conclusion of Lemma 3 appeared earlier in Gupta's lemma, the dates of the merge (as the quoting note says) and
   of the platform record, and the comparison of the two hypotheses (remark after Lemma 3).
 * That Nayak's Theorem 3.2 is stronger than Lemma 5 and his Theorem 7.1 stronger than Lemma 8, that Lemma 9 is his
