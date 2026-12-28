@@ -28,7 +28,7 @@ quantification over Borel sets of branches*, arXiv:2611.10136v1 (page numbers of
   Fσ sets, then the winner has a strategy that uses memory bounded by a constant that only
   depends on `k` and `m`".
 
-The statement is ours (kind `corrected`): it carries the construction of Remark 25 to three
+We formulate this extension. It carries the construction of Remark 25 to three
 priorities with `W1 = 2^ω`, `W2 = ∅` and to several states. Priority 3 takes the role of
 priority 2 of Proposition 24, and the maximal profile is taken separately for each state `q`.
 

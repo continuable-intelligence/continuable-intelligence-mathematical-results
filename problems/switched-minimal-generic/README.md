@@ -1,6 +1,6 @@
 # The minimal dimensions of a switched linear system for almost all switching times
 
-We prove, in a precise form stated by us, a dichotomy for the switching-time reduction of Hossain and Trenn: for every switched linear system with jumps the dimensions of the minimal realizations are the same numbers for almost all switching signals, so the reduction is minimal for almost all signals, or for almost all signals it is not minimal. The problem comes from a list of open problems drawn from the research literature. Hossain and Trenn write that they "believe, that our method results in a minimal realization for almost all switching times, however, a definite answer to this question is still ongoing research". [Source paper, §6](https://doi.org/10.1016/j.automatica.2023.111065)
+We prove, in a precise form stated by us, a dichotomy for the switching-time reduction of Hossain and Trenn: for every switched linear system with jumps the dimensions of the minimal realizations are the same numbers for almost all switching signals, so the reduction is minimal for almost all signals, or for almost all signals it is not minimal. Hossain and Trenn write that they "believe, that our method results in a minimal realization for almost all switching times, however, a definite answer to this question is still ongoing research". [Source paper, §6](https://doi.org/10.1016/j.automatica.2023.111065)
 
 ## Result
 

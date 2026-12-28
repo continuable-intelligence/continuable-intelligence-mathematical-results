@@ -4,6 +4,14 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Questions, sources and earlier results
+
+The revised question descriptions cite the relevant papers directly and identify formulations introduced here. The [author index](https://sotaresearch.org/invitation.html) now explains its coverage. Six records add missing credits, including the question of Zhang and Ge about dimension and the problem of Bournez and Branicky on matrix mortality.
+
+The [projector cover](problems/borsuk-projectors-eleven/) now opens with the earlier exact certificate for eleven sets. We distinguish Kalai’s conditional proposal in high dimensions, OpenAI’s lower bound in dimension nine and our explicit Lean proof of the upper bound. The [five-point Fuglede study](problems/five-point-fuglede/) makes explicit that adding an eigenvalue gives an admissible bound.
+
+We thank Daniel Ari Friedman (@docxology) for identifying missing references and attributions. All theorem statements and proofs are unchanged.
+
 ### Earlier proofs, normalizations and scope
 
 We now cite Sebastian Pokutta’s earlier proofs for the [Fishburn–Reeds matrices](problems/root-lines-grothendieck/) and the [E₈ Bell matrix](problems/e8-classical-bound/). The catalogue gives the classical and vector values in the same normalization. The Fishburn–Reeds guide distinguishes our explicit improvement from the known optimal shifts in dimensions seven through ten.

@@ -4,6 +4,8 @@ For three or more bases we answer the question of Gribonval and Nielsen of when 
 
 The [extremal spark construction](../orthonormal-bases-spark/) treats $`m=1`$ and gives dimension $`(L-1)^2`$ when $`L-1`$ is a prime power over $`\mathbb C`$ or a power of two over $`\mathbb R`$. For each fixed $`L,m`$, the [dimension theorem](../orthonormal-bases-dimensions/) gives equality in all sufficiently large real dimensions.
 
+[T. Zhang and G. Ge, Problem 1](https://arxiv.org/abs/2401.15571), ask which real dimensions and numbers of bases allow equality. Here the dimension may vary, and we characterize the possible coherences.
+
 ## Result
 
 A union of $`L`$ orthonormal bases of $`\mathbb R^N`$ or $`\mathbb C^N`$ with coherence $`\mu`$, the largest modulus of the inner product of two different columns, has spark $`Z\ge(1+\frac1{L-1})\frac1\mu`$, where the spark is the smallest number of linearly dependent columns.

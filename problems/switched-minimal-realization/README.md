@@ -1,6 +1,8 @@
 # Minimal realizations of a switched linear system with a known switching signal
 
-We prove, in a precise form stated by us, that the dimensions of a minimal realization of a switched linear system with jumps, mode-dependent state dimensions and a fixed switching signal are unique: an explicit formula gives the least dimension of every mode, and one realization attains these numbers in all modes at once. The problem comes from a list of open problems drawn from the research literature. Hossain and Trenn write that "it is not clear that the sequence of reduced state dimensions is unique for a minimal realization", and they believe that their reduction, which uses only the mode sequence, is minimal for almost all switching times. [Source paper, §2.1 and §6](https://doi.org/10.1016/j.automatica.2023.111065)
+We prove, in a precise form stated by us, that the dimensions of a minimal realization of a switched linear system with jumps, mode-dependent state dimensions and a fixed switching signal are unique: an explicit formula gives the least dimension of every mode, and one realization attains these numbers in all modes at once. Hossain and Trenn write that "it is not clear that the sequence of reduced state dimensions is unique for a minimal realization", and they believe that their reduction, which uses only the mode sequence, is minimal for almost all switching times. [Source paper, §2.1 and §6](https://doi.org/10.1016/j.automatica.2023.111065)
+
+[M. Engelaar’s thesis](https://fse.studenttheses.ub.rug.nl/25519/) studies a related formulation with free initial states and componentwise minimality. The result below concerns the fixed switching signal and the input–output map specified here.
 
 ## Result
 

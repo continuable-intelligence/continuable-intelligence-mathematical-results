@@ -2,6 +2,8 @@
 
 Fix a rational $`2\times2`$ matrix $`H`$ with four nonzero entries. Only finitely many rational parameters $`\rho`$ make the pair $`A_\rho,B_H`$ below mortal, meaning that some nonempty word in the two matrices equals zero. We give explicit bounds on the absolute value and denominator of every such $`\rho`$.
 
+[O. Bournez and M. Branicky, Problem 14](https://www.lix.polytechnique.fr/~bournez/load/Chapitre-Mortality.pdf), describe matrix mortality in low dimensions. We study a specific rational family. The general decision problem for pairs of matrices lies outside this result.
+
 ## Our contribution
 
 - **An orbit criterion and short witnesses.** For invertible $`H`$ we reduce mortality to the vanishing of one entry along a two-dimensional orbit. We also give two sufficient conditions for mortality that apply to singular $`H`$ as well (Part I, Theorem 1, `main` in `PairMortalityOrbit`).

@@ -8,7 +8,7 @@ The minimum number of slides is
 2r\bigl(k-\lfloor(k-1)/2\rfloor\bigr)+2.
 ```
 
-The net transport across edge cuts is two. For fixed $`k`$, the distance grows linearly in the tree size. This quantifies the cost of temporary displacements in a family motivated by D. A. Hoang’s question about constructing polynomial-length routes in polynomial time on trees. [Source paper, §6](https://arxiv.org/html/2610.31261v1)
+The net transport across edge cuts is two. For fixed $`k`$, the distance grows linearly in the tree size. For comparison, [D. A. Hoang, A. Suzuki and T. Yagita](https://arxiv.org/abs/1911.03026v2) give the exact distance on paths by summing the displacements of the tokens in order. This example quantifies the cost of temporary displacements in a family motivated by D. A. Hoang’s question about constructing polynomial-length routes in polynomial time on trees. [Source paper, §6](https://arxiv.org/html/2610.31261v1)
 
 ## Why the long arm has to move twice
 

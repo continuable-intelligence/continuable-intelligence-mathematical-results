@@ -1,6 +1,6 @@
 # A polynomial number of slides for k-path vertex covers of trees
 
-We settle the case of D. A. Hoang's first question in which only the length of the routes is asked: between any two reachable $`k`$-path vertex covers of a tree with $`n`$ vertices there is a route of at most $`6n^4`$ token slides, for every $`k\ge2`$, with one constant and one exponent for all $`k`$. Hoang asks in Section 6 of his paper: "It remains open whether TS-sequences of polynomial length between reachable $`k`$-PVCs of trees can be found in polynomial time for every fixed $`k\geq 3`$." Our theorem gives the existence of such routes and no algorithm or running time; the problem comes from a list of open problems drawn from the research literature. [Source paper, §6](https://arxiv.org/abs/2610.31261v1)
+We settle the case of D. A. Hoang's first question in which only the length of the routes is asked: between any two reachable $`k`$-path vertex covers of a tree with $`n`$ vertices there is a route of at most $`6n^4`$ token slides, for every $`k\ge2`$, with one constant and one exponent for all $`k`$. Hoang asks in Section 6 of his paper: "It remains open whether TS-sequences of polynomial length between reachable $`k`$-PVCs of trees can be found in polynomial time for every fixed $`k\geq 3`$." Our theorem gives the existence of such routes and no algorithm or running time. [Source paper, §6](https://arxiv.org/abs/2610.31261v1)
 
 ## Result
 

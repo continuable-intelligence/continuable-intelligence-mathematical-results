@@ -1,10 +1,13 @@
 # The projector set of four-dimensional space is covered by eleven sets of smaller diameter
 
-This Lean project accompanies the note of the same title by SOTA PROJECT. The set and the undetermined value are from
+This Lean project accompanies the note of the same title by SOTA PROJECT. The four-dimensional projector question is from
 OpenAI, *A nine-dimensional counterexample to Borsuk's covering assertion* (23 September 2026), Section 1; the
 definitions of the projectors and of the set are taken from its comparator file `BorsukNine.lean` (repository
 openai/math, commit f5702854, Apache License 2.0), and the
 shape of the cover condition follows it.
+In [Sections 2.3–2.4 of his 2015 survey](https://arxiv.org/abs/1505.04952v1), Gil Kalai proposed
+the full projector set as a high-dimensional counterexample (roughly `d > 70`) conditional on the
+double-cap Conjecture 2.8. The lower bound in dimension nine is due to OpenAI.
 
 ## Build
 
@@ -61,6 +64,8 @@ Definitions and further facts used in the text:
 * The remark on an earlier certificate: the day entry 505 of erdosproblemaday.com (closed 20 October 2026) with an exact
   rational vertex enumeration giving eleven pieces for the same set, and its SAT check of the finite obstruction of
   Theorem 1.1 (verification bundle pw/erdosproblemaday-verification, commit fc14c82).
+* External literature, not checked in Lean. [Kalai, Section 2.4](https://arxiv.org/abs/1505.04952v1),
+  gives a conditional proposal for dimensions roughly above 70 assuming double-cap Conjecture 2.8.
 * The remark of the last section: the 63-dimensional finite counterexample of Grinsztajn (cited, not read; as reported in
   the OpenAI paper); the comment of G. Damásdi of 21 October 2026 on G. Kalai's blog post of that day (read): his report
   that ChatGPT showed every finite subset of the projector set to be 8-colourable, and his argument (the sixteen regions

@@ -2,7 +2,7 @@ import RotaBinary.BlockTriangularArrangement
 import RotaBinary.BridgeMain
 
 /-!
-# The gluing of `R2'` and the topic statement
+# The gluing of `R2'` and the basis conjecture
 
 `RaiseStatement` is the gluing asked of the block-triangular route: `R2'` at `a` and at `b` gives
 `R2'` at `a + b + 1`. At `a = 0` it is the step `R2' b → R2' (b + 1)`, and `R2' 0` holds, so the
@@ -44,7 +44,7 @@ theorem vectorStatement_of_forall_r2' (h : ∀ n, R2' n) : VectorStatement := by
   | zero => exact vectorStatementAt_of_le_two (by norm_num)
   | succ n => exact vectorStatementAt_of_r2' (h n)
 
-/-- **The gluing gives the topic statement**: Rota's basis conjecture for every binary matroid. -/
+/-- **The gluing gives the main result**: Rota's basis conjecture for every binary matroid. -/
 theorem statement_of_raise (h : RaiseStatement) : Statement.{u} :=
   statement_of_vectorStatement (vectorStatement_of_forall_r2' (r2'_of_raise h))
 
