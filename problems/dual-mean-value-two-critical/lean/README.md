@@ -105,7 +105,7 @@ most `1`), `DualMeanValueTwo.value_identity`, `DualMeanValueTwo.one_le_re_ball`,
 * The conjecture as quoted: arXiv:2611.41097v1 (Kayumov, Khammatova), p. 2; the class `𝔓_n`, `S(f)` and the form
   `min S(f) = 1/n`: arXiv:2303.17586v1 (Hinkkanen, Kayumov, Khammatova), p. 1; the dual problem, `P*(z) = (z+1)^d - 1` with
   `T(P*, 0) = 1/d`, and the conjecture `L(d) = 1/d`: arXiv:0906.4605v1 (Dubinin, Sugawa), p. 2.
-* The status remark of Section 1: arXiv:2611.41097v1, pp. 2-3 (the general case open; Tischler's conservative
+* The status as reported in arXiv:2611.41097v1, pp. 2–3 (the general case open at the time of that report, Tischler's conservative
   polynomials and `n ≤ 4`; the minimal-modulus approach up to `n ≤ 7`; the functional `F_n` and critical points on one
   ray); Theorem 1 of arXiv:2303.17586v1 (`n = 7`). Tischler's paper (cited, not read, as reported in both), the paper
   of Hinkkanen, Kayumov and Khammatova for `n = 5, 6` (cited, not read, as reported in arXiv:2303.17586v1, p. 2) and
@@ -131,15 +131,24 @@ most `1`), `DualMeanValueTwo.value_identity`, `DualMeanValueTwo.one_le_re_ball`,
   Single-Outlier / Diagonal GWS Theorem", the statement of Lemma 7 with its method (Pascal convexity, the monomial
   boundary identity, the minimum principle; Section 2 of `paper/dual_smale_pascal_hierarchy.tex`), and the existence of
   `θ` with `Re F_{a,b}(e^{iθ}) < 1` for `b ≥ a + 2`. The Lean proof of Lemma 7 here is ours.
+* Teng Zhang, [*Remarks on Smale's mean value conjecture and a proof of its dual*](https://hexagonmath.org/2612.03671v1),
+  `hexagon:2612.03671v1`, 19 December 2026, 332 pages. The abstract of this unrefereed preprint claims
+  the full dual conjecture and a classification of all equality cases. Conjecture 1.9, (1.11) on p. 5,
+  uses the normalization of `InPn`. The equality discussion on p. 14 claims that the maximum exceeds
+  `1/n` whenever `p'` has at least two distinct zeros, hence on the class of `Statement`.
+  Equation (1.35) gives the claimed equality family `p(z) = (1 − (1 − cz)ⁿ)/(nc)` for `c ≠ 0`.
+  Hexagon credits Zhang and describes the text as partly human-written and partly AI-generated,
+  with human checking and understanding reported for all parts. We have not independently verified the proof.
 
 ### Reading of the source
-* The record in Section 1 of the note: we chose the class of polynomials with exactly two distinct critical points on
-  3 December 2026; the same class is treated in the anonymous preprint dated 8 December 2026, which claims the strict
-  inequality on it with a Lean project, posted before our Lean proof was complete (10 December 2026).
+* The anonymous preprint of 8 December 2026 claims the strict inequality on this same class and includes
+  a Lean project. Our proof of the non-strict inequality was published on 11 December 2026.
 * The reading that `Statement` is the non-strict form of part 1 of the theorem "Complete All-Degree Full-Plane
   Two-Cluster Resolution" of that preprint.
 
 ### Scope
-* Polynomials with three or more distinct critical points, the full conjecture and the strict inequality on the class
-  of `Statement` are the next questions, (Q1)-(Q3) of the note. The strict inequality on the class (Q3) and some
-  three-cluster configurations (Q1) are claimed in the anonymous preprint of 8 December 2026.
+* The note of 11 December 2026 listed three questions beyond `Statement`. They concern three or more distinct
+  critical points (Q1), the full conjecture (Q2) and strictness on this class (Q3). The strict inequality
+  on the class (Q3) and some three-cluster configurations (Q1) are claimed in the anonymous preprint of 8 December 2026.
+  [Teng Zhang’s unrefereed preprint](https://hexagonmath.org/2612.03671v1) of 19 December 2026 claims all three conclusions,
+  including strictness in (Q3). We have not independently verified its proof. The Lean result here is non-strict.

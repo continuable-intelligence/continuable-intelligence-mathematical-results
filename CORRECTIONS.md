@@ -4,6 +4,14 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Dual mean values and powers of ten
+
+The [two-critical-point study](problems/dual-mean-value-two-critical/) now cites Teng Zhang’s preprint of 19 December, which claims a proof of the full dual Smale conjecture and a classification of equality. We retain the historical questions in context. Our Lean proof gives the non-strict bound for exactly two distinct critical points.
+
+The [powers of ten study](problems/zaremba-powers-of-ten/) now cites Toru Tanaka’s preprint of 21 December. It credits our bound-five construction and claims bound four for powers of ten with positive exponent and twice powers of ten with nonnegative exponent.
+
+We thank Daniel Ari Friedman (@docxology) for both references. These preprints are unrefereed. We have not independently verified their proofs. Our formal results are unchanged.
+
 ### Lifting flows, copositive matrices and powers of seven
 
 In the [flow study](problems/direct-lifts-of-flow-moves/), Goel’s earlier cut criterion gives the same direct-lift test as our binary formulation. A bijection on connected components can still require a detour for a single edge. Our examples have shortest detours of length two, including at modulus six.

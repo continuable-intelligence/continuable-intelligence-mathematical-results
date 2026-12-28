@@ -2,6 +2,8 @@
 
 We settle the case of the denominators $`q=10^n`$, $`n\ge1`$, and $`q=2\cdot10^n`$, $`n\ge0`$, of Zaremba's conjecture in its strong form: for each such $`q`$ there is an integer $`a`$ coprime to $`q`$ such that every partial quotient of $`a/q`$ is at most $`5`$. The strong form asks this for every $`q\ge2`$; our theorem concerns only these two families of denominators and does not decide the conjecture for other $`q`$. [Strong form as stated by Dubno](https://arxiv.org/abs/2310.11279v1)
 
+**Later work.** Our bound-five construction appeared on 4 December 2026. [Toru Tanaka’s unrefereed preprint](https://hexagonmath.org/2612.05671v1) of 21 December 2026 builds on it and claims bound four for both families over the same exponent ranges. Hexagon describes the text as primarily AI-generated, with no part reported as checked and understood by a human. We have not independently verified the argument or the reported Lean proofs.
+
 ## Result
 
 For $`0<a<q`$ write $`a/q=[0;a_1,\dots,a_r]`$ with $`a_r\ge2`$; the $`a_i`$ are the quotients of the Euclidean algorithm for $`q`$ and $`a`$. The strong form of Zaremba's conjecture says that every $`q\ge2`$ has some $`a`$, coprime to $`q`$, with all $`a_i\le5`$.
@@ -11,6 +13,8 @@ For $`0<a<q`$ write $`a/q=[0;a_1,\dots,a_r]`$ with $`a_r\ge2`$; the $`a_i`$ are 
 **Theorem 2.** The strong form holds for $`q=2\cdot10^n`$, $`n\ge0`$.
 
 For the small exponents the fractions $`\frac3{10}`$, $`\frac{19}{100}`$, $`\frac{171}{1000}`$ and $`\frac12`$, $`\frac9{20}`$, $`\frac{59}{200}`$, $`\frac{413}{2000}`$ serve. The strong form is known for the powers of $`2`$, $`3`$, $`5`$ (Niederreiter; cited, not read, as named by Dubno and by Shulga), of $`6`$ (Yodphotong and Laohakosol; cited, not read, as named by Dubno), and of $`12`$ and $`18`$, as surveyed by Dubno; for $`10^n`$ the bound $`9`$ in place of $`5`$ follows from a theorem of Shulga.
+
+**Comparison.** Write $`K(q)`$ for the least possible largest partial quotient among reduced fractions in $`(0,1)`$ with denominator $`q\ge2`$. [Toru Tanaka’s unrefereed preprint](https://hexagonmath.org/2612.05671v1) (21 December 2026) credits our bound-five construction. Theorem 1.4(b,c) reports $`K(10^n)\le4`$ for $`n\ge1`$ and $`K(2\cdot10^n)\le4`$ for $`n\ge0`$. Only the second family includes exponent zero, giving $`q=2`$. Hexagon labels the text primarily AI-generated and lists no part as human-checked and understood. We have not independently verified these claims.
 
 ## How the proof works
 
@@ -24,6 +28,8 @@ For example, the base pair for $`2000`$ is $`w=41521413`$, $`v=12225531`$, with 
 ## Formal verification
 
 Lean defines the partial quotients by the Euclidean algorithm and proves Theorems 1 and 2 literally: for every $`n\ge1`$ (respectively $`n\ge0`$) some $`a<q`$ coprime to $`q=10^n`$ ($`q=2\cdot10^n`$) has all partial quotients at most $`5`$. It also proves the lemmas on words and matrices, the entries of a fold, the folding identities, the pair lemma with the factors $`1`$ to $`5`$ and $`\frac52`$, the seven base pairs by multiplying their matrices in the kernel, and the induction. The statements about the literature lie outside Lean. Cited: the known cases of the strong form as listed by Dubno, the theorem of Shulga, the algorithm of Dubno and the exponents of Komatsu. Cited, not read: the results of Niederreiter (as named by Dubno and by Shulga), of Yodphotong and Laohakosol (as named by Dubno), and of Ayadi and Komatsu for bases up to $`100`$ (after a secondary source, Ayadi, Kalia and Saadaoui, Le Matematiche 79 (2024)).
+
+**Outside this Lean project.** Toru Tanaka, [The 4-Zaremba Bound on 5-Smooth Cones and Composite Power Sequences via Half-Integer Continuant Pair Folding](https://hexagonmath.org/2612.05671v1), hexagon:2612.05671v1, 21 December 2026. The introduction and reference 2 identify the earlier unrefereed construction at commit `7ee92fce9b747dcb22562c5665475d63b4ad2e0e`. The preprint claims $`K(10^n)\le4`$ for $`n\ge1`$ and $`K(2\cdot10^n)\le4`$ for $`n\ge0`$. It is unrefereed. Hexagon reports primarily AI-generated text and no part checked and understood by a human. We have not independently verified the proof or the Lean development listed in Table 3.
 
 [Every power of ten](lean/ZarembaTen/Main.lean#L38 "ZarembaTen.main") · [Every double of a power of ten](lean/ZarembaTen/Main.lean#L50 "ZarembaTen.main_double") · [Pairs for all exponents from four on](lean/ZarembaTen/Main.lean#L10 "ZarembaTen.pairs") · [The base pair for 2000](lean/ZarembaTen/Certificates.lean#L12 "ZarembaTen.pair_2000")
 

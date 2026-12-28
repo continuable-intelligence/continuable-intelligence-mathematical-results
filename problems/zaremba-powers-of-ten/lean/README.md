@@ -41,3 +41,16 @@ Further facts used in the text:
 | Section 3, the denominator of a pair | `ZarembaTen.Pair.isZaremba` |
 
 Not claimed in Lean: statements about the literature.
+
+## Later literature
+
+Toru Tanaka, [The 4-Zaremba Bound on 5-Smooth Cones and Composite Power Sequences via Half-Integer Continuant Pair Folding](https://hexagonmath.org/2612.05671v1), hexagon:2612.05671v1, 21 December 2026. Theorem 1.4(b,c)
+claims `K(10^n) ≤ 4` for `n ≥ 1` and `K(2 · 10^n) ≤ 4` for `n ≥ 0`. Here `K(q)` is the minimum over
+reduced fractions in `(0,1)` of denominator `q ≥ 2` of the largest canonical partial quotient.
+The introduction and reference 2 credit the unrefereed bound-five construction published on 4 December 2026,
+citing the version at commit `7ee92fce9b747dcb22562c5665475d63b4ad2e0e`.
+
+This later preprint is unrefereed. Hexagon reports that its text is primarily AI-generated and lists no
+part as checked and understood by a human. Table 3 names `zarembaBounded_ten_pow_four` and
+`zarembaBounded_two_mul_ten_pow_four`. We have not independently verified the proof or the reported
+Lean formalization. Neither is used by the two bound-five theorems here.
