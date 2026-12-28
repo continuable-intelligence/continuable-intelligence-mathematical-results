@@ -24,7 +24,7 @@ type `ArborescencePacking.StatementMaximum`; the definitions and the statements 
 * `ArborescencePacking.Statement`: definitions and statements
 * `ArborescencePacking.Bridges`: reachability form, cut condition, root conventions, exchange graph,
   trivial lower bound
-* `ArborescencePacking.Sanity`: Example 1.3 of arXiv:2304.13217v2 with distance three, a pair at
+* `ArborescencePacking.Sanity`: Example 1.3 of [arXiv:2304.13217v2](https://arxiv.org/abs/2304.13217v2) with distance three, a pair at
   distance one, parallel arcs and `|S \ T| = 3`
 * `ArborescencePacking.Edmonds`: submodularity of the cut, Edmonds' theorem in both directions
 * `ArborescencePacking.TwoCycle`: tight sets and the two-cycle of the auxiliary digraph for `k = 2`
@@ -118,11 +118,11 @@ The `k` arborescences of the two sets of `G(k, q)` are indexed by `ZMod q ⊕ Fi
   the product decomposition over strongly connected components, the polynomial-time algorithm for components of bounded size, and
   the distance `|S \ T|` for simple digraphs whose components have at most `k + 1` vertices.
 * Edmonds' theorem on disjoint arborescences (Lemma 3, cited, not read) and the proof by growing an arborescence after
-  Lovász (cited, not read); their bibliographic data are taken from arXiv:2304.13217v2. Lemma 3 itself is proved in Lean
+  Lovász (cited, not read); their bibliographic data are taken from [arXiv:2304.13217v2](https://arxiv.org/abs/2304.13217v2). Lemma 3 itself is proved in Lean
   (`ArborescencePacking.Edmonds`).
 
 ### Reading of the source
-* That `sourceBound` is the bound of Theorem 4.2 of arXiv:2304.13217v2 and that `Sanity.ex` is the digraph of Figure 1 there
+* That `sourceBound` is the bound of Theorem 4.2 of [arXiv:2304.13217v2](https://arxiv.org/abs/2304.13217v2) and that `Sanity.ex` is the digraph of Figure 1 there
   (Example 1.3, read from the figure).
 * The correspondences in the remark of Section 6: the lemmas of the note that correspond to Lemmas 2.2, 3.3, 3.6, 4.1, 3.12 and
   5.1 of the source, the sets `X_i` and the relation taken from its Section 3, Section 4 following its Section 5, the comparison of

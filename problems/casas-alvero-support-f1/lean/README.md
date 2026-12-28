@@ -26,11 +26,11 @@ modules of a companion project on three-term centred supports that the proof nee
 
 `HasCasasAlveroProperty f` says: for every `j` with `1 <= j <= natDegree f - 1` some `a` is a common root of `f` and
 of its `j`-th derivative. This is the hypothesis of the Casas-Alvero conjecture as stated by Castryck, Laterveer and
-Ounaies (arXiv:1208.5404v1, (1.1), Conjecture 1).
+Ounaies ([arXiv:1208.5404v1](https://arxiv.org/abs/1208.5404v1), (1.1), Conjecture 1).
 
 * `Statement`: for every algebraically closed field `K` of characteristic zero, every natural number `q >= 15` and all
   nonzero `a, b, c` in `K`, the polynomial `X^(2q) + a X^(2q-2) + b X^q + c X` does not have the Casas-Alvero
-  property. In the indexing of Marashdeh (arXiv:2608.14726v1, Definition 2.3) this polynomial is in centred normal
+  property. In the indexing of Marashdeh ([arXiv:2608.14726v1](https://arxiv.org/abs/2608.14726v1), Definition 2.3) this polynomial is in centred normal
   form with support `{2, q, 2q - 1}`. We give an independent proof for `q >= 15`.
   The impossibility of the support `{2, m, 2m - 1}` is stated with an
   argument in an unrefereed AI-generated manuscript of 13 December 2026 (Cuixjnoob/AI4Maths, folder CasasAlvero,
@@ -67,11 +67,11 @@ three-term stratum, the mirror support `{q, 2q - 2, 2q - 1}`); none is cited in 
 ## Outside the Lean project
 
 ### Cited from the literature
-* The Casas-Alvero conjecture in the words of Castryck, Laterveer, Ounaies, arXiv:1208.5404v1 (Math. Comp. 83
+* The Casas-Alvero conjecture in the words of Castryck, Laterveer, Ounaies, [arXiv:1208.5404v1](https://arxiv.org/abs/1208.5404v1) (Math. Comp. 83
   (2014)), (1.1) Conjecture 1; their Theorem 3 (of Graf von Bothmer, Labs, Schicho, van de Woestijne), the bad
   primes of degree 4 (3, 5, 7, due to De Jong and Draisma, cited, not read; as cited in (1.7)), Theorem 4 and Table 1
   (bad primes of degrees 5, 6, 7) and the list (6.5) of open degrees `d <= 100`.
-* Graf von Bothmer, Labs, Schicho, van de Woestijne, J. Algebra 316 (2007), arXiv:math/0605090v2: the conjecture in
+* Graf von Bothmer, Labs, Schicho, van de Woestijne, J. Algebra 316 (2007), [arXiv:math/0605090v2](https://arxiv.org/abs/math/0605090v2): the conjecture in
   the degrees `p^k` and `2p^k` (abstract). Lean claims of this theorem, not built here:
   yooeonwoo/casas-alvero-lean at commit f73d9ed2 (29 November 2026) and ChironTheCentaur/formal-conjectures-proofs,
   `CasasAlveroFC.lean` (formal-conjectures pull request 8802, 8 December 2026; commit not recorded).
@@ -81,8 +81,8 @@ three-term stratum, the mirror support `{q, 2q - 2, 2q - 1}`); none is cited in 
 * Chellali and Salinier (cited, not read; as cited in Castryck, Laterveer, Ounaies after Theorem 4, their reference
   [4], "La conjecture de Casas-Alvero pour les degrés 5p^e"): the bad primes of degree 5, elaborated by hand.
 * The bad primes of degree 8 are determined in an unrefereed preprint (Yan, Zhao, Wang, Gan, Huang,
-  doi:10.5281/zenodo.24599833, 28 November 2026; abstract read).
-* Marashdeh, arXiv:2608.14726v1 (12 August 2026): centred normal form (Lemma 2.2, Definition 2.3), the support
+  [doi:10.5281/zenodo.24599833](https://doi.org/10.5281/zenodo.24599833), 28 November 2026; abstract read).
+* Marashdeh, [arXiv:2608.14726v1](https://arxiv.org/abs/2608.14726v1) (12 August 2026): centred normal form (Lemma 2.2, Definition 2.3), the support
   reduction (Corollary 3.2), the triangular form of the conditions (Theorem 4.1), Theorem D (no characteristic-zero
   CA-polynomial with a two-element support) and the sentence after it, with Theorem B for one-element supports: "The
   centred normal form of a counterexample to the Casas-Alvero conjecture has at least four nonzero terms".

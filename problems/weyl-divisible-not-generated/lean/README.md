@@ -71,11 +71,11 @@ Not claimed in Lean:
 
 * the remarks of the note, and any statement about the literature;
 * a criterion, necessary or sufficient, for infinitesimal divisibility; dimensions other than three;
-* the analogue in dimension three of Theorem 4 of arXiv:1812.11437v4 as it is worded: an L-divisible Weyl-diagonal channel
+* the analogue in dimension three of Theorem 4 of [arXiv:1812.11437v4](https://arxiv.org/abs/1812.11437v4) as it is worded: an L-divisible Weyl-diagonal channel
   whose generator is not Weyl-covariant is not excluded;
 * that `U Φ V` is different from the exponential of a GKSL generator for other unitary matrices than `U = V = 1`, and
   anything about limits of exponentials of single generators;
 * dynamics with unitary conjugations between the factors, and evolutions by positive, not completely positive maps;
-* item 2 of Section VIII of arXiv:2003.12184v1, which is a different question.
+* item 2 of Section VIII of [arXiv:2003.12184v1](https://arxiv.org/abs/2003.12184v1), which is a different question.
 
 The question was not found in the sources cited in the note; the formulation is ours.

@@ -29,7 +29,7 @@ T-count of a product of Pauli rotations written in linked layers (in the written
 order), and the exact T-depth if there are more rotations than fit into one layer less.
 `StatementCriterion` gives, for an arbitrary word of `N ≥ 1` rotations, the exact condition under which the
 denominator exponent is smaller than `N`, and the T-count `N` in the other case; it is the iteration of
-the proved half of Lemma 8(b) of arXiv:2608.22801v1 with the known lower bound.
+the proved half of Lemma 8(b) of [arXiv:2608.22801v1](https://arxiv.org/abs/2608.22801v1) with the known lower bound.
 
 | Note | Lean declarations |
 | --- | --- |
@@ -66,7 +66,7 @@ the proved half of Lemma 8(b) of arXiv:2608.22801v1 with the known lower bound.
   for nonidentity Pauli operators with consecutive anticommutation, allowing a final Clifford and a global phase.
   Theorem 4.6 treats one commuting independent layer. Section 5.1.2 gives the usual lower bound on T-depth
   from T-count.
-* Gottesman, arXiv:quant-ph/9807006v1, Section 3: "R, P, and CNOT, applied to arbitrary qubits or pairs of qubits,
+* Gottesman, [arXiv:quant-ph/9807006v1](https://arxiv.org/abs/quant-ph/9807006v1), Section 3: "R, P, and CNOT, applied to arbitrary qubits or pairs of qubits,
   generate the full Clifford group C", with R the Hadamard matrix, P = diag(1, i) and C the normalizer of the Pauli
   group; the note does not use it.
 

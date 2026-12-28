@@ -26,9 +26,9 @@ criterion is known. [Badea and Beckermann, §107.5, Example 6](https://arxiv.org
 give finiteness of `B` as the criterion. C. Badea (Zbl 1014.47006) credits
 [É. Ricard (2002)](https://doi.org/10.1006/jfan.2001.3899) with the full answer to the similarity question.
 [Chalmoukis and Stylogiannis, Theorem 4.1](https://arxiv.org/abs/2005.01660v2) state Ricard’s related scalar
-Hankel multiplier theorem. These are secondary citations. See also Clouâtre, arXiv:1302.6170, Theorem 6.1,
-and Badea, arXiv:math/0501154, Section 6. Earlier sufficient conditions appear in Badea and Paulsen,
-arXiv:math/0501150, and Badea, arXiv:math/0102160, Corollary 5.6.
+Hankel multiplier theorem. These are secondary citations. See also Clouâtre, [arXiv:1302.6170](https://arxiv.org/abs/1302.6170), Theorem 6.1,
+and Badea, [arXiv:math/0501154](https://arxiv.org/abs/math/0501154), Section 6. Earlier sufficient conditions appear in Badea and Paulsen,
+[arXiv:math/0501150](https://arxiv.org/abs/math/0501150), and Badea, [arXiv:math/0102160](https://arxiv.org/abs/math/0102160), Corollary 5.6.
 
 Davidson and Paulsen (pp. 160–161) and Pisier (p. 10) give the factor `1/2` in the lower bound.
 The later display on p. 161 and Remark 3.6 of Davidson and Paulsen omit this factor. The proof here

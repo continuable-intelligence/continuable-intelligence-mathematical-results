@@ -15,7 +15,7 @@ lake build BCMPK14
 ## Modules
 
 * `BCMPK14/Games.lean`: tree-like arenas on `D^*` for a type `D` of directions, histories, plays, strategies with memory,
-  prioritized games (Definitions 1, 10 and 18 and Section 4.1 of arXiv:2611.10136v1, with page references in the docstrings),
+  prioritized games (Definitions 1, 10 and 18 and Section 4.1 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), with page references in the docstrings),
   and Conjectures 2 and 19 (stated, not asserted).
 * `BCMPK14/Statement.lean`: the class `IsPublicBound`, `PublicBoundTwo`, the game `H_s^pub` (`HsPub`, `pubBound`),
   `HsPubMemory` and `Statement`, with the sentences of the paper they rest on quoted in the docstrings.
@@ -112,7 +112,7 @@ Sanity facts:
 | Model of the telescope of `Statement` | `BCMPK14.statement_witness` |
 | Histories: prefixes and end positions | `BCMPK14.IsHistory.of_append_single`, `BCMPK14.endPos_append_single`, `BCMPK14.hist_isHistory` |
 
-The binary tree: the class of Definition 18 of arXiv:2611.10136v1 lives on `2^*`, and `H_s^pub` and the class of
+The binary tree: the class of Definition 18 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) lives on `2^*`, and `H_s^pub` and the class of
 `IsPublicBound` live on the tree with `2s` directions; `Statement` makes no claim on `2^*`.
 
 ## Outside the Lean project
@@ -124,10 +124,10 @@ The binary tree: the class of Definition 18 of arXiv:2611.10136v1 lives on `2^*`
   position has an outgoing edge (p. 9) and the sentence on strategies with memory of Section 4.1 (pp. 9-10), Proposition 41,
   the sentence on Eve's alternating strategy (p. 29) and the formal definition of `G_s` (pp. 29-30) of M. Bojańczyk,
   A. Casares, S. Manthe, P. Parys, *Automata for MSO over Infinite Trees with Quantification over Borel Sets of Branches*,
-  arXiv:2611.10136v1, quoted in Section 1 of the note and in the docstrings of `BCMPK14/Statement.lean` and
+  [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), quoted in Section 1 of the note and in the docstrings of `BCMPK14/Statement.lean` and
   `BCMPK14/Games.lean`.
 * Lemma 42 (p. 30), Claims 43 and 44 (p. 30), the play of the proof of Claim 43 (p. 30) and the final play (p. 31) of
-  arXiv:2611.10136v1, quoted in the remark of Section 5 of the note. The game `G_s`, Proposition 41, Lemma 42 and Claims 43
+  [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), quoted in the remark of Section 5 of the note. The game `G_s`, Proposition 41, Lemma 42 and Claims 43
   and 44 are theirs.
 
 ### Cited from the accompanying notes
@@ -138,12 +138,12 @@ The binary tree: the class of Definition 18 of arXiv:2611.10136v1 lives on `2^*`
   state of Eve, which reads the level of the current request from the last letter of the node, and `s` states of Adam,
   from each of which Adam may request every level and may move down to every lower state. We prove that Eve wins `H_s` with
   `s+1` memory states and does not win it with any memory of at most `s` states." The remark of Section 5 says that `H_s` is
-  built on Lemma 42 and Claims 43 and 44 of arXiv:2611.10136v1 and that `def:hpub` is derived from its definition.
+  built on Lemma 42 and Claims 43 and 44 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) and that `def:hpub` is derived from its definition.
 * The definition of `HsPub`, the Borel module and parts of `BCMPK14/Sanity.lean` adapt the Lean project of the accompanying
   note on `H_s`; `hist_isHistory` adapts a lemma of the Lean project of the accompanying note on Theorem R (same authors).
 
-### Reading of arXiv:2611.10136v1
-* That Definitions 1, 10 and 18 and Section 4.1 of arXiv:2611.10136v1 are formalised in `BCMPK14/Games.lean`; the class of
+### Reading of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1)
+* That Definitions 1, 10 and 18 and Section 4.1 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) are formalised in `BCMPK14/Games.lean`; the class of
   the note allows any type `Q` of states, while Definition 1, Item 1 asks for a finite `Q`.
 * "Not all edges that move to children need to be available" (Definition 1, Item 1, p. 3) is read as: the edge relation may
   depend on the node, so Adam's fillers may be bounded by a function of the node and Eve's edges may depend on the last
@@ -154,7 +154,7 @@ The binary tree: the class of Definition 18 of arXiv:2611.10136v1 lives on `2^*`
 * The strategy `Σ` alternates Eve's answers separately for each level, as the strategy of Proposition 41's game (p. 29,
   "alternating her choices (`c_1` or `c_{2i}`) separately for each `i`"); at public nodes it reads the alternation from the
   node, as the parity of `N_j`, and keeps one bit for all other nodes (sentence after `def:sigma`).
-* That the two cases of `prop:lower` follow the proof of Lemma 42 of arXiv:2611.10136v1 at one level: the second case is the
+* That the two cases of `prop:lower` follow the proof of Lemma 42 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) at one level: the second case is the
   play of the proof of Claim 43, the first the final play (paragraph after `prop:lower`).
 
 ### Scope

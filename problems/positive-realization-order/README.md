@@ -1,6 +1,6 @@
 # Minimum positive realization order at quarter-turn poles
 
-H. Taghavian and J. Sjölund study minimum-size positive Markov realizations (CDC 2025, arXiv:2502.21102v3). This note treats sequences with reduced transfer denominator $`(z-1)(z^2+r^2)`$. A positive realization of size $`n`$ writes the sequence as $`h_j=c^{\mathsf T}A^j b`$ with entrywise nonnegative $`A,b,c`$ and $`n`$ states. [Source paper](https://arxiv.org/abs/2502.21102v3)
+H. Taghavian and J. Sjölund study minimum-size positive Markov realizations (CDC 2025, [arXiv:2502.21102v3](https://arxiv.org/abs/2502.21102v3)). This note treats sequences with reduced transfer denominator $`(z-1)(z^2+r^2)`$. A positive realization of size $`n`$ writes the sequence as $`h_j=c^{\mathsf T}A^j b`$ with entrywise nonnegative $`A,b,c`$ and $`n`$ states. [Source paper](https://arxiv.org/abs/2502.21102v3)
 
 At $`r^2=1/3`$, a three-state positive realization exists exactly when all three quantities
 

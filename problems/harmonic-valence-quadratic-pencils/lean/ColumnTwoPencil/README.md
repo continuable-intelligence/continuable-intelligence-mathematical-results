@@ -77,31 +77,31 @@ bound of at most `3n + 2` zeros for all small complex `ε ≠ 0` with a finite z
 * The definition of `N(n, m)` (`n > m > 1`), Wilmshurst's finiteness theorem and bound `n²`, Wilmshurst's conjecture
   `N(n, m) = 3n − 2 + m(m − 1)` (`3n` at `m = 2`), Sheil-Small's problem, the upper bound `3n − 2` for `m = 1`
   (Khavinson, Świątek) and its sharpness (Geyer's proof of the Crofoot-Sarason conjecture), all as stated in
-  E. Lundberg, arXiv:2201.00788v2, Section 1 (Wilmshurst's thesis 1994 and paper 1998, Sheil-Small 2002,
+  E. Lundberg, [arXiv:2201.00788v2](https://arxiv.org/abs/2201.00788v2), Section 1 (Wilmshurst's thesis 1994 and paper 1998, Sheil-Small 2002,
   Khavinson-Świątek 2003 and Geyer 2008: cited indirectly). The perturbation `p = εz^n + q`, `ε > 0` (Section 3,
   (3.1)), of which the member `εT_n + q` is a variant with `z^n` replaced by `T_n`; Theorem 1.1 (for each
   `n > m ≥ 1`, polynomials `p`, `q` of degrees `n`, `m` with `p + conj q` of valence at least `⌈n√m⌉`); Remark 2
   (examples with at least `m² + n + m` zeros for all `n > m`, after Khavinson, Lee, Saez, and the suspected
   existence of examples with `n · m` zeros).
 * The bound `N(n, m) ≤ 2m(n − 1) + n` (`5n − 4` at `m = 2`), conjectured by Lee, Lerario, Lundberg as Conj. 1.4 of
-  Indiana Univ. Math. J. 64 (2015) (journal text cited indirectly; as stated in arXiv:2201.00788v2, Section 4.1,
-  and, without the number, in arXiv:2611.13278v1, Section 1). In S.-Y. Lee, A. Lerario, E. Lundberg,
-  arXiv:1308.6474v1, Section 1 and appendix, it is the consequence of their conjecture `N₋ ≤ m(n − 1)` for the
+  Indiana Univ. Math. J. 64 (2015) (journal text cited indirectly; as stated in [arXiv:2201.00788v2](https://arxiv.org/abs/2201.00788v2), Section 4.1,
+  and, without the number, in [arXiv:2611.13278v1](https://arxiv.org/abs/2611.13278v1), Section 1). In S.-Y. Lee, A. Lerario, E. Lundberg,
+  [arXiv:1308.6474v1](https://arxiv.org/abs/1308.6474v1), Section 1 and appendix, it is the consequence of their conjecture `N₋ ≤ m(n − 1)` for the
   orientation-reversing zeros, for zero sets free of singular zeros. A conjecture; `count_le_lll` only compares
   the number `3n − 2 + 2⌊(n − 1)/2⌋` with `5n − 4`.
 * "There has been no progress on improving the Bézout bound for 1 < m < n − 1": J. D. Hauenstein, A. Lerario,
-  E. Lundberg, D. Mehta, arXiv:1406.5523v1, Section 1; their certified counts (Figure 1) are for `m ≥ 6`.
+  E. Lundberg, D. Mehta, [arXiv:1406.5523v1](https://arxiv.org/abs/1406.5523v1), Section 1; their certified counts (Figure 1) are for `m ≥ 6`.
 * The bound `(4m + 1)n − 5m` (`9n − 10` at `m = 2`) on the number of distinct zeros of a polynomial `f(z, conj z)` of
-  bidegree `(n, m)`, `n > m ≥ 1`, with finitely many zeros: E. Lundberg, Z. Rosen, T. Zhang, arXiv:2611.13278v1
+  bidegree `(n, m)`, `n > m ≥ 1`, with finitely many zeros: E. Lundberg, Z. Rosen, T. Zhang, [arXiv:2611.13278v1](https://arxiv.org/abs/2611.13278v1)
   (preprint), Theorem 1.1.
 * Examples with at least `3n − 2` and at least `m² + m + n` zeros for all `n > m`, and examples with 12 zeros at
-  `(n, m) = (4, 2)` and 15 at `(5, 2)`: D. Khavinson, S.-Y. Lee, A. Saez, arXiv:1508.04439v2, Theorems 2 and 3 and the
+  `(n, m) = (4, 2)` and 15 at `(5, 2)`: D. Khavinson, S.-Y. Lee, A. Saez, [arXiv:1508.04439v2](https://arxiv.org/abs/1508.04439v2), Theorems 2 and 3 and the
   caption of Figure 3. "For (n, m) = (4, 2) the maximal valence achieved so far is 12": S.-Y. Lee, A. Saez,
-  arXiv:1512.03793v1, footnote 1.
+  [arXiv:1512.03793v1](https://arxiv.org/abs/1512.03793v1), footnote 1.
 * For regular harmonic polynomials `a₁z^{n₁} + a₂ conj(z)^{n₂} + a₃z^{n₃} + ⋯ + a_{k+1}` in alternating patterns,
   with nonzero coefficients and `n₁ > n₂ > ⋯ > n_k ≥ 1`: at least `n₁ + 2(n₂ + ⋯ + n_k)` zeros when each
   corresponding real polynomial has two distinct positive zeros, and examples with at least `n₁ + n₂(n₂ + 1)` zeros
-  under particular conditions: L. Gao, G. Liu, Anal. Math. Phys. (2026), doi:10.1007/s13324-026-01276-6 (abstract only).
+  under particular conditions: L. Gao, G. Liu, Anal. Math. Phys. (2026), [doi:10.1007/s13324-026-01276-6](https://doi.org/10.1007/s13324-026-01276-6) (abstract only).
 * `N(n, 2) ≥ 3n` for `n ≥ 3` and `N(n, 2) ≥ 3n + 2` for `n ≡ 2 (mod 4)`, and the exact maximum `3n` (`3n + 2` when
   `n ≡ 2 (mod 4)`) inside the family `εz^n + q + conj q`: SOTA PROJECT, notes *Wilmshurst's value 3n is attained in the
   column m = 2 of the valence problem for harmonic polynomials*, *Wilmshurst's value is exceeded by at least two in the

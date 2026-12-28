@@ -20,7 +20,7 @@ lake build BCMPK6
 
 ## Modules
 
-* `BCMPK6/Games.lean`: the game notions of arXiv:2611.10136v1 (Definitions 1, 10 and 18, strategies with memory, Conjectures 2
+* `BCMPK6/Games.lean`: the game notions of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (Definitions 1, 10 and 18, strategies with memory, Conjectures 2
   and 19 stated and not asserted).
 * `BCMPK6/Statement.lean`: σ-histories `IsSigmaHistory`; profiles `prof`; the order `LexLt`; prefixes of a branch
   `prefixNode`; `InfNodes`, `FinNodes` (co-Büchi condition on nodes); `IsFsigma`, `BoolFsigma`; `Wsigma`; witnesses
@@ -108,16 +108,16 @@ Sanity facts:
 **Source versions.** Proposition 28 and Lemma 29 in [LICS 2026, LIPIcs 380, pp. 21:1–21:24, 9 July 2026](https://doi.org/10.4230/LIPIcs.LICS.2026.21) correspond to Proposition 41 and Lemma 42 in [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (6 November 2026). The authors explain on p. 4 that two memory states suffice for the original family. The arXiv revision changes the transitions and the number of states. Its game `G_s` has `2s+1` states per tree node in place of `2s`. We cite Remark 25 in the arXiv version, which corrects the topological claim and the proof of Proposition 26.
 
 ### Cited from the literature
-* Definition 18 (p. 14), Conjecture 19 (p. 15) and two sentences of Section 5.2.1 (p. 17) of arXiv:2611.10136v1, quoted in
+* Definition 18 (p. 14), Conjecture 19 (p. 15) and two sentences of Section 5.2.1 (p. 17) of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), quoted in
   Section 1 of the note. Definitions 1, 10 and 18 are formalised in `BCMPK6/Games.lean`, Conjecture 19 is stated there as
   `BCMP.Conjecture19`. The first sentence of the quotation from Section 5.2.1 (winning sets that are Boolean combinations of at most
   `m` Fσ sets give a memory bound depending on `k` and `m`) is not formalised; the note uses it only to explain the next question.
-* The remark of Section 1, quoted from arXiv:2611.10136v1: Section 4.3 (p. 13: Fσ sets, co-Büchi conditions on nodes); the proof of
+* The remark of Section 1, quoted from [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1): Section 4.3 (p. 13: Fσ sets, co-Büchi conditions on nodes); the proof of
   Proposition 23 (p. 16: `W_σ`) and the sentence after it (p. 17: `W_σ` is closed); the proof of Proposition 24 (p. 17: witness
   nodes); Remark 25 (p. 19: a single state, the lexicographically maximal profile, increases and decreases "from a node to its
   child", the set `W_2'`, the proof of `W_2' ⊆ W_2` through (i), (ii), the limit of the maximal profiles and Kőnig's lemma, Eve
   still winning after replacing `W_1`, `W_2` by `W_1'`, `W_2'`, and the coloring count: Boolean combinations of Fσ sets).
-* The remark of Section 1, quoted from the ancillary files of arXiv:2611.10136v1, file `PAPER-VS-FORMALIZATION.md`, Section A11:
+* The remark of Section 1, quoted from the ancillary files of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), file `PAPER-VS-FORMALIZATION.md`, Section A11:
   for one state the authors' Lean statement of Remark 25 gives `W_2'` as a Boolean combination of four Fσ sets (`W_σ` and the
   sets of branches visiting finitely many witnesses, decreases, increases).
 * The remark of Section 1, quoted from S. Manthe, Decidability in Borel Monadic Logic, Dissertation, Universität Bonn, 2026:
@@ -152,7 +152,7 @@ Sanity facts:
 * "the subset of branches that can be produced when Eve follows the strategy `σ`" (proof of Proposition 23) is read literally as
   the branches of plays consistent with `σ` (`Wsigma`).
 * The sets `W_i ⊆ 2^ω` of Definition 18 are taken on `D^ω` for a finite set `D` of directions; the binary tree is `D = Bool`.
-* The Lean formalisation in the ancillary files of arXiv:2611.10136v1 was read to compare the notions of Boolean combinations of
+* The Lean formalisation in the ancillary files of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) was read to compare the notions of Boolean combinations of
   Fσ sets and of witness nodes; no code from it was copied.
 
 ### Scope

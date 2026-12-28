@@ -20,7 +20,7 @@ The entry point is `ExactUnbalance.lean`. The main theorem is `ExactUnbalance.ma
 
 ## Formal scope
 
-This settles the case `l - k = 4` of Conjecture 1 of arXiv:1608.02374v2, for all `n`, `k`: the least number
+This settles the case `l - k = 4` of Conjecture 1 of [arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2), for all `n`, `k`: the least number
 of queries of an exact quantum algorithm for `EXACT^n_{k,k+4}` is `max {n - k, k + 4} - 1`. Both bounds are
 proved; the lower bound is Theorem 5 of that paper.
 
@@ -52,14 +52,14 @@ in the note.
 Anonymous, Rational certificates for the exact quantum query complexity of nine open cases of `EXACT_{k,l}^n` (Ambainis-Iraids-Nagaj conjecture), version 1.0.0, 20 October 2026, [Zenodo 10.5281/zenodo.23509172](https://doi.org/10.5281/zenodo.23509172).
 
 * The question (remark of Section 1): the definition of `EXACT^n_{k,l}` and Conjecture 1 quoted from
-  arXiv:1608.02374v2, the results of that paper for `d ∈ {2, 3}`, the lower bound for all `d` and the upper
+  [arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2), the results of that paper for `d ∈ {2, 3}`, the lower bound for all `d` and the upper
   bound for `d ≥ 4`, the cases of Yao and Ye, and the nine certificates of [the anonymous Zenodo note](https://doi.org/10.5281/zenodo.23509172).
 * The semidefinite characterization of exact query algorithms by Barnum, Saks and Szegedy (cited, not read; as quoted
   in Lemma 1 of [the anonymous Zenodo note](https://doi.org/10.5281/zenodo.23509172)) (remark "sources" at the end).
 
 ### Reading of the source
 * The identification of the properties `R` and `U` with the states of the subroutine and of the main routine
-  of arXiv:1608.02374v2, of Lemma `lem:recursion` (a), (b) with its Lemma 4 for `d = 4` and its Lemma 5, of
+  of [arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2), of Lemma `lem:recursion` (a), (b) with its Lemma 4 for `d = 4` and its Lemma 5, of
   the padding with its Lemma 3, and of `prop:lower` with its Theorem 5 (remark "sources").
 
 ### Argued in the note

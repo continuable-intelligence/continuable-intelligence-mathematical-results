@@ -1,6 +1,6 @@
 # Nonconvergence of frozen semigroup products
 
-Dahya asked whether semigroup products frozen at partition endpoints converge in the compact-open strong topology along a self-similar partition system (arXiv:2501.16314, Section 7.3). The note constructs a compact-open strongly continuous family of commuting contraction $`C_0`$-semigroups of positive multiplication operators on $`L^2(\mathbb R/\mathbb Z)`$.
+Dahya asked whether semigroup products frozen at partition endpoints converge in the compact-open strong topology along a self-similar partition system ([arXiv:2501.16314](https://arxiv.org/abs/2501.16314), Section 7.3). The note constructs a compact-open strongly continuous family of commuting contraction $`C_0`$-semigroups of positive multiplication operators on $`L^2(\mathbb R/\mathbb Z)`$.
 
 For either choice of endpoint and along every cofinal system of finite partitions, the frozen product converges to zero **in operator norm** at each fixed $`s\lt t`$. On the diagonal it is always the identity. The resulting discontinuity precludes compact-open strong convergence, which would give uniform convergence on compact time sets for each vector. Every self-similar system in the question is cofinal. Lean checks the counterexample on real $`L^2`$, and the note gives its complex counterpart.
 

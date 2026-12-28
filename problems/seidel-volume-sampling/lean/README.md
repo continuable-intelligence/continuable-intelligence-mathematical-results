@@ -23,7 +23,7 @@ type `SeidelVolumeSampling.Statement`, and `SeidelVolumeSampling.main_R42`, of t
 ## Formal scope
 
 `x k lam` and `y k lam` are formulas (15) and (16) of Problem 4.7 in Amsel et al.,
-arXiv:2602.05394v3, for positive `lam : Fin n → ℝ` and real orthogonal matrices. `Statement` is the
+[arXiv:2602.05394v3](https://arxiv.org/abs/2602.05394v3), for positive `lam : Fin n → ℝ` and real orthogonal matrices. `Statement` is the
 conjunction of `EqualErrors`, `EqualityCase`, `SeidelCase`, `SimpleSpectra` and `SeidelSimpleSpectra`, all
 for `k = n - 2`; `StatementR42` says that `6 / (3 + √5)` is the least upper bound of `y_2 / x_2`.
 

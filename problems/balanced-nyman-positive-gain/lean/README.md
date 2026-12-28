@@ -65,7 +65,7 @@ real dilation `θ ∈ (0, 1]`.
   ([Adv. Math. 170 (2002), 56–70](https://doi.org/10.1006/aima.2001.2066)).
 * The bound with multiplicity one of Báez-Duarte, Balazard, Landreau and Saias (Adv. Math. 149 (2000), 130-144),
   cited, not read, as quoted in Burnol, Theorem 1.2; the criterion of Nyman (thesis, Uppsala, 1950) and Beurling
-  (Proc. Nat. Acad. Sci. 41 (1955), 312-314), cited, not read, as quoted in Burnol, Theorem 1.1.
+  ([Proc. Nat. Acad. Sci. 41 (1955), 312-314](https://doi.org/10.1073/pnas.41.5.312)), cited, not read, as quoted in Burnol, Theorem 1.1.
 * Burnol's bound in the form `liminf d_N^2 log N ≥ ∑_{Re ρ = 1/2} m(ρ)^2/|ρ|^2` for the
   Nyman-Beurling-Báez-Duarte distance, the identity `∑_{Re ρ = 1/2} m(ρ)/|ρ|^2 = 2 + γ - log 4π` under the Riemann
   hypothesis, and the asymptotic of Theorem 1 under the Riemann hypothesis and a moment hypothesis on

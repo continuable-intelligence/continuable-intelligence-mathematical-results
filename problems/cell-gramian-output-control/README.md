@@ -1,6 +1,6 @@
 # Finite-amplitude output reachability on a fixed quantum-control grid
 
-Yaegashi, Sato and Ohki study input allocation using a linearized response and Gramian-based channel weights in *Controllability-Based Input Allocation in Quantum Systems* (arXiv:2610.38415). This note asks how large a change in the measured outputs of the nonlinear Schrödinger evolution can be reached exactly when the channels, time grid and amplitude bounds are fixed. [Source paper](https://arxiv.org/html/2610.38415v1).
+Yaegashi, Sato and Ohki study input allocation using a linearized response and Gramian-based channel weights in *Controllability-Based Input Allocation in Quantum Systems* ([arXiv:2610.38415](https://arxiv.org/abs/2610.38415)). This note asks how large a change in the measured outputs of the nonlinear Schrödinger evolution can be reached exactly when the channels, time grid and amplitude bounds are fixed. [Source paper](https://arxiv.org/html/2610.38415v1).
 
 Let $`G_{\mathrm{cell}}\succeq wI`$ with $`w\gt 0`$ for the selected channels. The note computes an amplitude cap $`b_*`$ from the right inverse of the cell response and a quadratic remainder constant $`C`$ from the Hamiltonians, observables and time horizon. For every $`0\le r\le b_*`$ satisfying $`r-Cr^2/w\ge0`$, every output displacement of Euclidean norm at most $`r-Cr^2/w`$ is achieved by an admissible cellwise-constant control perturbation.
 

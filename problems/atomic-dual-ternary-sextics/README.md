@@ -1,6 +1,6 @@
 # Atomic dual certificates for ternary sextics
 
-Goel, Hess and Kuhlmann ask for a moment description of the dual cones in their hierarchy of cones of forms (arXiv:2411.06468, §3.2). This package treats level $`C_4`$ for homogeneous sextics in three variables. [Source paper](https://arxiv.org/abs/2411.06468).
+Goel, Hess and Kuhlmann ask for a moment description of the dual cones in their hierarchy of cones of forms ([arXiv:2411.06468](https://arxiv.org/abs/2411.06468), §3.2). This package treats level $`C_4`$ for homogeneous sextics in three variables. [Source paper](https://arxiv.org/abs/2411.06468).
 
 For a sextic functional $`L`$, let $`M(L)`$ be its moment matrix in the ten cubic monomials. Six explicit polynomial equations describe the real projective locus at this level. If $`W`$ is its set of real unit representatives, then
 

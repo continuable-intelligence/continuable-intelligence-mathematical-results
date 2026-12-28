@@ -25,7 +25,7 @@ matrix and its partial transpose are positive semidefinite) and trace preserving
 is a finite sum of projections on product vectors" holds if and only if "for all PPT `Φ, Ψ`, the Choi matrix
 of `Ψ ∘ Φ` is a finite sum of projections on product vectors" holds. The left side concerns
 trace-preserving maps. The right side is
-Conjecture IV.1 of arXiv:1807.01266v2 at `d1 = d2 = d3 = 4`, with entanglement breaking read as separability
+Conjecture IV.1 of [arXiv:1807.01266v2](https://arxiv.org/abs/1807.01266v2) at `d1 = d2 = d3 = 4`, with entanglement breaking read as separability
 of the Choi matrix. The proof is exact: every PPT map is
 `Φ' ∘ Ad M` with `Φ'` PPT and trace preserving (`CptpBridgeFour.normalize`), with no perturbation and no
 limit. Mathlib's spectral theorem for Hermitian matrices decomposes `traceMat Φ`, the matrix of the functional
@@ -58,23 +58,23 @@ authors (unchanged up to the namespace).
 
 ### Cited from the literature
 * Conjecture IV.1 (Version 2), the definitions of completely copositive maps, entanglement breaking maps and
-  quantum channels, and the sentence on Choi's theorem: Christandl, Müller-Hermes, Wolf, arXiv:1807.01266v2
+  quantum channels, and the sentence on Choi's theorem: Christandl, Müller-Hermes, Wolf, [arXiv:1807.01266v2](https://arxiv.org/abs/1807.01266v2)
   (Ann. Henri Poincaré 20 (2019) 2295-2322), Sections I and IV.A.
 * Choi's theorem (completely positive maps correspond to positive semidefinite Choi matrices): cited, not read,
-  as cited in arXiv:1807.01266v2, Section I.C.
+  as cited in [arXiv:1807.01266v2](https://arxiv.org/abs/1807.01266v2), Section I.C.
 * For trace-preserving maps (left side of `Statement`), the
   equivalence of entanglement breaking with separability of the Choi matrix (Horodecki, Shor, Ruskai,
-  Rev. Math. Phys. 15 (2003) 629-641): cited, not read; used only to read the definition
+  [Rev. Math. Phys. 15 (2003) 629-641](https://doi.org/10.1142/S0129055X03001709)): cited, not read; used only to read the definition
   `EntanglementBreaking`, which both sides of `Statement` share. For maps without the trace condition, as on
   the right side, separability of the Choi matrix is the definition used here.
 * The conjecture for trace-preserving PPT maps (abstract) and for pairs of PPT maps (Conjecture 1.1):
-  Kennedy, Manor, Paulsen, arXiv:1710.08475v2.
+  Kennedy, Manor, Paulsen, [arXiv:1710.08475v2](https://arxiv.org/abs/1710.08475v2).
 * The sentence of Section 7 that it is enough to prove the conjecture for unital and trace-preserving PPT maps
-  with trivial multiplicative domain, stated there without proof: Rahaman, Jaques, Paulsen, arXiv:1801.05542v2
+  with trivial multiplicative domain, stated there without proof: Rahaman, Jaques, Paulsen, [arXiv:1801.05542v2](https://arxiv.org/abs/1801.05542v2)
   (J. Math. Phys. 59 (2018) 062201).
 * In the proof of Theorem D (an inequality for PPT matrices), the identity `v ∈ ker Tr_B C ⇒ C (v ⊗ e_j) = 0`
   and the normalisation of the partial trace by a local congruence after restriction to the range of `Tr_B C`:
-  T. Correia, Zenodo preprint, Version 3.0 (11 December 2026), doi:10.5281/zenodo.25098858. Credited in the note
+  T. Correia, Zenodo preprint, Version 3.0 (11 December 2026), [doi:10.5281/zenodo.25098858](https://doi.org/10.5281/zenodo.25098858). Credited in the note
   for the mechanism of `lem:support` and `prop:normalize`; `prop:normalize` keeps the dimension `4` by the fill
   map instead of the restriction. The abstract and §1.1 of [the same preprint](https://doi.org/10.5281/zenodo.25098858) record counterexamples for pairs in dimension 10 and single channels in dimension 14.
 * The unrestricted conjecture fails in higher dimensions. [OpenAI, *Entanglement with zero distillable secret key in local dimension ten*](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Entanglement-with-zero-distillable-secret-key-in-local-dimension-ten-September-27-2026/paper.pdf), unrefereed GitHub preprint dated 27 September 2026, gives two PPT maps on `M10(C)` without a trace condition whose composition is not entanglement breaking (Theorem 1.2). Theorem 1.3 gives one trace-preserving PPT channel on `M21(C)` whose square is not entanglement breaking.

@@ -1,7 +1,7 @@
 # Windowed Anderson acceleration of an affine map below the numerical radius
 
 This Lean project accompanies the note of the same title by SOTA PROJECT. The question is from
-G. Lerman and T. Zhang, *When Windowed Anderson Acceleration Converges Faster*, arXiv:2610.30073v1, concluding
+G. Lerman and T. Zhang, *When Windowed Anderson Acceleration Converges Faster*, [arXiv:2610.30073v1](https://arxiv.org/abs/2610.30073v1), concluding
 remarks.
 
 ## Build

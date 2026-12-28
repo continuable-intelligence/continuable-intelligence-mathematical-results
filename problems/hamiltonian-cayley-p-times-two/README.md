@@ -27,7 +27,7 @@ The theorems proved here, numbered as in the note (`hamiltonian-cayley-p-times-t
 
 Proved again on the way, with credit: the Factor Group Lemma (Lemma 1; Kutnar, Marušič, Morris, Morris and Šparl,
 [arXiv:1009.5795](https://arxiv.org/abs/1009.5795), Corollary 2.8; Ghaderpour and Morris, [arXiv:1111.6216](https://arxiv.org/abs/1111.6216), (2.4)), Witte's theorem for p-groups (Theorem 2;
-D. Witte, J. Combin. Theory Ser. B 40 (1986), with the proof of Maghsoudi, Marušič and Miraftab, [arXiv:2611.13415](https://arxiv.org/abs/2611.13415)), the
+D. Witte, [J. Combin. Theory Ser. B 40 (1986)](https://doi.org/10.1016/0095-8956%2886%2990068-7), with the proof of Maghsoudi, Marušič and Miraftab, [arXiv:2611.13415](https://arxiv.org/abs/2611.13415)), the
 standard closed cases (Lemma 3), the Factor Group Lemma in voltage form (Proposition 6) and the classical lemma that a
 noncyclic normal subgroup of a p-group, p odd, contains a normal subgroup C_p × C_p (Theorem 8; D. Gorenstein, *Finite
 Groups*, Theorem 5.4.10).
@@ -134,7 +134,7 @@ talk slides, UCLA, February 2015 (the question); E. Ghaderpour and D. W. Morris,
 and P. Šparl, [arXiv:1009.5795](https://arxiv.org/abs/1009.5795) (Definition 1.1, Corollary 2.8, the Factor Group Lemma; Theorem 1.2 for the orders 2p, 2p²,
 2p³); F. Lehner, F. Maghsoudi and B. Miraftab, [arXiv:2607.14440](https://arxiv.org/abs/2607.14440) (Theorem 1.1, the same orders); F. Maghsoudi, D. Marušič
 and B. Miraftab, [arXiv:2611.13415](https://arxiv.org/abs/2611.13415) (Lemma 2.4, Corollary 2.6, the proof of Witte's theorem); D. Gorenstein, *Finite Groups*,
-Theorem 5.4.10. Witte's theorem (D. Witte, J. Combin. Theory Ser. B 40 (1986) 107–112) is cited through Maghsoudi, Marušič
+Theorem 5.4.10. Witte's theorem (D. Witte, [J. Combin. Theory Ser. B 40 (1986) 107–112](https://doi.org/10.1016/0095-8956%2886%2990068-7)) is cited through Maghsoudi, Marušič
 and Miraftab.
 
 [Guide](GUIDE.pdf) · [Research note](hamiltonian-cayley-p-times-two.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)

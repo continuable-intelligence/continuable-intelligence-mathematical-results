@@ -61,11 +61,11 @@ Not claimed in Lean:
 
 ### Cited from the literature
 * Sinkhorn's theorem: every positive kernel has a scaling by diagonal matrices with row and column sums one (cited, not
-  read; as reported by Peyré and Cuturi, arXiv:1803.00567v4, Section 4.2) (remark of Section 1).
+  read; as reported by Peyré and Cuturi, [arXiv:1803.00567v4](https://arxiv.org/abs/1803.00567v4), Section 4.2) (remark of Section 1).
 * Birkhoff's factor `T` for every `n` and every pair of positive vectors, in the form of Theorem 4.1 of Peyré and Cuturi
   (Birkhoff's paper cited, not read); their Remark 4.15: the local linear rate of a full cycle of Sinkhorn's algorithm is
   governed by the second eigenvalue of the Jacobian (remark of Section 1).
-* Gaubert and Qu, arXiv:1307.4649 (abstract read): the oscillation seminorm is the infinitesimal form of Hilbert's metric,
+* Gaubert and Qu, [arXiv:1307.4649](https://arxiv.org/abs/1307.4649) (abstract read): the oscillation seminorm is the infinitesimal form of Hilbert's metric,
   and the operator norm of a stochastic matrix in it is Dobrushin's ergodic coefficient (remark of Section 1).
 
 ### Reading of the source

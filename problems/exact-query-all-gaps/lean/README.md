@@ -16,7 +16,7 @@ lake build
 ## Entry points
 
 * `ExactQueryAllGaps/ExactQueryAllGaps.lean`: the query model and `ExactQueryAllGaps.Statement`, Conjecture 1 of Ambainis, Iraids
-  and Nagaj (arXiv:1608.02374v2) for every gap `d = l - k ≥ 2`, with checks of the definitions.
+  and Nagaj ([arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2)) for every gap `d = l - k ≥ 2`, with checks of the definitions.
 * `ExactUnbalanceEight/ExactUnbalanceEight.lean`: `ExactUnbalanceEight.main : ExactUnbalanceEight.Statement`, the conjecture at the
   gap `d = 8` for all `n` and `k` (Theorem 3).
 * `ExactGapFamilyTwo/ExactGapFamilyTwo.lean`: the lower bound for every gap (Theorem 2), the kernel calculus (Definition 4,
@@ -40,7 +40,7 @@ lake build
   holds iff `(Σ_i χ x i)^2 = d^2`. `U χ f m T` and `R χ f m γ T`: the main routine and the subroutine of the recursion of
   Ambainis, Iraids and Nagaj on every set `A` of `m` variables carrying the whole sum; `next d m γ` is their constant.
 * `Prom χ f d j b`, `BaseYb`, `BaseY`: the promise problem `s_B ≠ 0` and the sum part of the block law; `BaseG`: the base `G(d)`
-  of the top step; `V`: the invariant of the recursion of Yao and Ye (arXiv:2303.10935v5, Lemma 2); `BaseESD`, `BaseESDAll`: the
+  of the top step; `V`: the invariant of the recursion of Yao and Ye ([arXiv:2303.10935v5](https://arxiv.org/abs/2303.10935v5), Lemma 2); `BaseESD`, `BaseESDAll`: the
   degree-two rows `ESD_k(m; a)`; `sep`, `mobA`, `mobB`: the separatrix and the coefficients of the linear form of `next`;
   `tailP`, `tailS`, `tailK`, `tailW`, `tailQ`: the closed form of the chain from `γ = 0`.
 

@@ -1,6 +1,6 @@
 # Tracking a moving dominant subspace by Oja’s flow
 
-K. Ohki’s frame-tracking theorem assumes a constant eigenframe Gram matrix (arXiv:2607.29034v1, §3). This note treats tracking of the leading $`r`$-dimensional subspace when the Gram matrix can vary. [Source paper](https://arxiv.org/abs/2607.29034v1)
+K. Ohki’s frame-tracking theorem assumes a constant eigenframe Gram matrix ([arXiv:2607.29034v1](https://arxiv.org/abs/2607.29034v1), §3). This note treats tracking of the leading $`r`$-dimensional subspace when the Gram matrix can vary. [Source paper](https://arxiv.org/abs/2607.29034v1)
 
 Suppose a continuous complex matrix has an invertible $`C^1`$ eigenframe $`\Psi`$ with uniformly bounded frame, inverse and derivative, and a uniform real-part spectral gap $`g\gt 0`$. In leading/trailing block coordinates for $`K=\Psi^{-1}\Psi'`$, let $`b`$ bound $`\lVert K_{21}\rVert_F`$ and $`k`$ bound the other three block norms. Choose a graph radius $`R\gt 0`$ and a flow parameter $`\varepsilon\gt 0`$ with $`\mu=g/\varepsilon-k(2+R)\gt 0`$ and $`b\lt \mu R`$.
 

@@ -61,7 +61,7 @@ Definitions and further facts used in the text:
 * The results quoted in the remark on the literature (Section 5): the statements of Campaioli, Pollock and Modi;
   the attainable bounds announced by Mai and Yu (abstracts only); the bounds of Larsen, Albash, Magann and Arenz;
   the collision models of Sparaciari et al.; Theorem 8 at `α = ∞` and Corollary 8.1 of Fernández de Bobadilla,
-  Hontarenko, Müller-Rigat and Życzkowski (arXiv:2609.38382v1), the classical case; the lower bound of Gu; the
+  Hontarenko, Müller-Rigat and Życzkowski ([arXiv:2609.38382v1](https://arxiv.org/abs/2609.38382v1)), the classical case; the lower bound of Gu; the
   replacement path in the proof of Theorem 4.3 of Cai, Govindarajan and Junge; the norms treated by Prośniak and
   Życzkowski.
 * The unrefereed preprint [On Lindblad dynamics under normalized generators](https://arxiv.org/abs/2612.31474v1) appeared on 18 December 2026, after our 11 December record and before the 24 December catalogue snapshot. Its authors are the same four as in the classical paper, Alfonso Fernández de Bobadilla, Guillem Müller-Rigat, Mykhailo Hontarenko and Karol Życzkowski. In “Replacer dynamics”, equations (7)–(8) and footnote 1 give the max-relative entropy as the minimum time for time-independent replacer Lindbladians of unit strength (κ = 1). The inverse square root in (8) requires an invertible target as written. We make no priority claim.

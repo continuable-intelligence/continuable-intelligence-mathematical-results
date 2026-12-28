@@ -73,7 +73,7 @@ Some further facts used in the text:
   own words "qualitative and ineffective" (remark after Corollary 4).
 * T. Tao, forum comment of 30 October 2025 on erdosproblems.com/1003: the heuristic that solutions force more and more
   prime factors (remark after Corollary 4).
-* K. Ford, arXiv:2002.12155v5: the construction of Graham, Holt and Pomerance (cited, not read; as stated in Ford's
+* K. Ford, [arXiv:2002.12155v5](https://arxiv.org/abs/2002.12155v5): the construction of Graham, Holt and Pomerance (cited, not read; as stated in Ford's
   Lemma 1) from `j`, `j + k` with the same prime
   factors and "for odd k there are no such numbers j" (Section 1); `a φ(b) = b φ(a)` if and only if `a` and `b` have the
   same set of prime factors (p. 3, the paragraph after Theorem 3; remark after Lemma 5 of the note).

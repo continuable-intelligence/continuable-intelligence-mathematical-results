@@ -17,7 +17,7 @@ The entry point is `QubitMubBlocks.lean`. The main theorem is `QubitMubBlocks.ma
 ## Formal scope
 
 `robustness`, `depolarise`, `JointlyMeasurable`, `measurement`, `qMUBValue` are the definitions of the
-case `d = 3`, word for word (arXiv:1906.00448v5, Definition 3, Eq. (2), noise (22), Eq. (80)).
+case `d = 3`, word for word ([arXiv:1906.00448v5](https://arxiv.org/abs/1906.00448v5), Definition 3, Eq. (2), noise (22), Eq. (80)).
 `BlockThree a b`: after a permutation of the rows and one of the columns the overlap matrix
 `(⟨a_i, b_j⟩)` is block diagonal with consecutive blocks of at most three indices. `IsQMUB a b`: the
 overlap matrix is `(1/√2) [[1, 1], [1, -1]]` on the first two indices and the identity on the others

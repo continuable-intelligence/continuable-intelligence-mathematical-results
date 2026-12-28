@@ -38,13 +38,13 @@ in `ObservationStatement`.
 ## Outside the Lean project
 
 ### Cited from the literature
-* Section 1: the open question of Foucart and Liao (Section 5 of arXiv:2310.09677) and their words on the conditions
+* Section 1: the open question of Foucart and Liao (Section 5 of [arXiv:2310.09677](https://arxiv.org/abs/2310.09677)) and their words on the conditions
   under which they settled the center; the negative answer and the two remaining questions of the TruReTuring dossier
   (11 October 2026); that the set (25) of Foucart and Liao has equal tolerances.
-* The remark on the sources: Theorems 7 and 8 of Foucart and Liao (arXiv:2111.02601), the complex case of Beck and
+* The remark on the sources: Theorems 7 and 8 of Foucart and Liao ([arXiv:2111.02601](https://arxiv.org/abs/2111.02601)), the complex case of Beck and
   Eldar (cited, not read; as reported in Theorem 4 there), and the semidefinite bound for two hyperellipsoids of Foucart and Hengartner.
 
 ### Reading of the source
-* The remark on the sources: that Theorem 7 of Foucart and Liao (arXiv:2111.02601), through the exchange of
+* The remark on the sources: that Theorem 7 of Foucart and Liao ([arXiv:2111.02601](https://arxiv.org/abs/2111.02601)), through the exchange of
   `prop:exchange`, also treats `Λ*Λ = Id`, `P ≠ Id` with `τ = 1` allowed, and that `prop:positive`, after the scaling
   of `prop:exchange`, therefore contains no new answer to the second quoted question and gives no formula for `τ`.

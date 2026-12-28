@@ -146,7 +146,7 @@ For the Schwarz test at a fixed block length, [Aharodni, 26 December](https://gi
 
 The note relates the two operational predicates to $`Q(\mathcal D_p)`$. The zero-capacity direction is elementary. The positive direction uses the quantum coding theorem of Lloyd, Shor and [Devetak](https://arxiv.org/abs/quant-ph/0304127). These transfers are outside Lean.
 
-For background see [Bruß et al.](https://arxiv.org/abs/quant-ph/9705038) and Cerf, Phys. Rev. Lett. 84 (2000), 4497, on no-cloning, Bennett et al., Phys. Rev. A 54 (1996), 3824, on hashing, [DiVincenzo, Shor and Smolin](https://arxiv.org/abs/quant-ph/9706061) on degenerate codes, Rahn, Doherty and Mabuchi, Phys. Rev. A 66 (2002), 032304, on effective channels, Poulin, Phys. Rev. A 74 (2006), 052333, on soft decoding, and [Beigi](https://arxiv.org/abs/1210.1689) on quantum maximal correlation.
+For background see [Bruß et al.](https://arxiv.org/abs/quant-ph/9705038) and Cerf, [Phys. Rev. Lett. 84 (2000), 4497](https://doi.org/10.1103/PhysRevLett.84.4497), on no-cloning, Bennett et al., [Phys. Rev. A 54 (1996), 3824](https://doi.org/10.1103/PhysRevA.54.3824), on hashing, [DiVincenzo, Shor and Smolin](https://arxiv.org/abs/quant-ph/9706061) on degenerate codes, Rahn, Doherty and Mabuchi, [Phys. Rev. A 66 (2002), 032304](https://doi.org/10.1103/PhysRevA.66.032304), on effective channels, Poulin, [Phys. Rev. A 74 (2006), 052333](https://doi.org/10.1103/PhysRevA.74.052333), on soft decoding, and [Beigi](https://arxiv.org/abs/1210.1689) on quantum maximal correlation.
 
 ### Argued in the note
 

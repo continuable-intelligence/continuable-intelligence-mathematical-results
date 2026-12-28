@@ -1,7 +1,7 @@
 # When the spark bound for unions of orthonormal bases is sharp
 
 This Lean project accompanies the note "When the spark bound for unions of orthonormal bases is sharp" by SOTA PROJECT. The
-question is from R. Gribonval and M. Nielsen, Report R-2003-16 (Appl. Comput. Harmon. Anal. 22 (2007)), Section 6.3.
+question is from R. Gribonval and M. Nielsen, Aalborg Report R-2003-16 (2003), Section 6.3, p. 21, published as [Highly sparse representations from dictionaries are unique and independent of the sparseness measure](https://doi.org/10.1016/j.acha.2006.09.003), Appl. Comput. Harmon. Anal. 22 (2007), 335–355.
 
 ## Build
 

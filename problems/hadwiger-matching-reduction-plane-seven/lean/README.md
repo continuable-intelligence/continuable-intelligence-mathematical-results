@@ -178,7 +178,7 @@ The declarations `exists_properColouring_seven`, `statement_iff_chromaticNumber`
 
 * Both projects prove Isbell's upper bound of seven by a brick colouring (Theorem 24). [de Grey](https://arxiv.org/abs/1804.02385) gives the lower bound of five. The question text in the docstring comes from Google DeepMind's `formal-conjectures`, `ErdosProblems/508.lean` (Apache-2.0), which also credits Székely for the square-tiling approach.
 * Proposition 25 follows from Definition 1.2 of OpenAI's plane preprint. Theorem 26 formalizes its palette transfer and sixty-degree exclusion (Lemma 5.2 and Corollary 5.4). Its Section 5.3 and Proposition 5.6, and [Wu and Peng, Proposition 7.1](https://doi.org/10.5281/zenodo.25036550), provide comparisons for Theorems 27–29.
-* Theorem 30(c) uses the compactness principle of de Bruijn and Erdős (1951) in the list setting of Rado (1949). The elementary facts in Proposition 8(d) and Theorem 9(e) of the graph project and Theorems 30(f) and 31(a) of the plane project are also proved here. We make no novelty claim for them.
+* Theorem 30(c) uses the compactness principle of [de Bruijn and Erdős (1951)](https://doi.org/10.1016/S1385-7258%2851%2950053-7) in the list setting of [Rado (1949)](https://doi.org/10.4153/CJM-1949-031-1). The elementary facts in Proposition 8(d) and Theorem 9(e) of the graph project and Theorems 30(f) and 31(a) of the plane project are also proved here. We make no novelty claim for them.
 
 ### On paper
 

@@ -69,7 +69,7 @@ The following comparisons are outside this Lean project.
 - formal-conjectures, `FormalConjectures/ErdosProblems/41.lean` at 8f228f29: `erdos_41`, `NtupleCondition`.
 - K. O'Bryant, [arXiv:2607.23795v2](https://arxiv.org/abs/2607.23795v2), Section 5.2, p. 24: the announced Part III bound of the lower limit in terms
   of the upper limit for odd `h` and `d = 1`.
-- M. Helm, J. Number Theory 58 (1996) 124-129 (no `B₃` sequence has `A(x) ~ α x^(1/3)` with `α > 0`, and one
+- M. Helm, [J. Number Theory 58 (1996) 124-129](https://doi.org/10.1006/jnth.1996.0069) (no `B₃` sequence has `A(x) ~ α x^(1/3)` with `α > 0`, and one
   with positive lower limit oscillates between dense stretches and long runs of nearly empty intervals; Lemma 1
   counts triples in windows by the distinct values `a + b - c`), and Progr. Math. 139 (1996) 465-469 (the
   two-sided count `S^(N)`) (as cited by Parobek, Introduction and Section 5).

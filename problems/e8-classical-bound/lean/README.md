@@ -73,9 +73,9 @@ set.
 ## Outside the Lean project
 
 ### Cited from the literature
-* The remark on the source: the sentence of arXiv:2611.22893v1, Section 5; Table I of arXiv:2409.03739v4, where the
+* The remark on the source: the sentence of [arXiv:2611.22893v1](https://arxiv.org/abs/2611.22893v1), Section 5; Table I of [arXiv:2409.03739v4](https://arxiv.org/abs/2409.03739v4), where the
   matrix `P - λ I` with `λ = 13/6` has the ratio `165/109`, marked as heuristic; the larger lower bound for `K_G(8)`
-  due to Davie and Reeds (cited, not read; as printed in Table I of arXiv:2609.35399v1).
+  due to Davie and Reeds (cited, not read; as printed in Table I of [arXiv:2609.35399v1](https://arxiv.org/abs/2609.35399v1)).
 * Sebastian Pokutta, [Exact Bell values and local visibility for the E₈ root correlations](https://lemmata.iol.berlin/modified-e8-bell),
   Lemmata v1, 22 November 2026. The declarations [`exact_classical_value`](https://github.com/ZIB-IOL/lemmata/blob/bd73f94ac4181d47c5500ed97927a27bbec041d9/lean/Lemmata/ModifiedE8Bell/Main.lean)
   and [`exact_vector_value`](https://github.com/ZIB-IOL/lemmata/blob/bd73f94ac4181d47c5500ed97927a27bbec041d9/lean/Lemmata/ModifiedE8Bell/VectorProof.lean) give 6104 and 9240 for `U_120`, hence `165/109`.
@@ -85,7 +85,7 @@ set.
   the proof of `thm:main`).
 
 ### Reading of the source
-* That the entries of the published file U120.txt of the repository of arXiv:2611.22893v1 agree with `6P - 13I` up
+* That the entries of the published file U120.txt of the repository of [arXiv:2611.22893v1](https://arxiv.org/abs/2611.22893v1) agree with `6P - 13I` up
   to the order and the signs of the lines (checked entry by entry with a computer program; remark on the source).
 * Pokutta’s publication on 22 November 2026 preceded the kernel check of `thm:main` on 24 November
   and Butler’s commit on 26 November. This record first appeared in the catalogue on 4 December.

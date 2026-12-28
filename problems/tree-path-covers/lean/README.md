@@ -1,7 +1,7 @@
 # A polynomial number of slides for k-path vertex covers of trees
 
 This Lean project accompanies the note "A polynomial number of slides for k-path vertex covers of
-trees" by SOTA PROJECT. The question is from D. A. Hoang, arXiv:2610.31261v1,
+trees" by SOTA PROJECT. The question is from D. A. Hoang, [arXiv:2610.31261v1](https://arxiv.org/abs/2610.31261v1),
 Section 6.
 
 ## Build

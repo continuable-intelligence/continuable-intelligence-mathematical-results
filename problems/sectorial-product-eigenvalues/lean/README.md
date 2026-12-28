@@ -97,5 +97,5 @@ Not claimed in Lean:
 The inequalities of items 1 and 2, without the sharpness of the constants, are short consequences of Zhang
 2015, Corollary 2 and its proof (`Λ = I + iK`, `1 ≤ σ_j(Λ) ≤ sec α`), and of the inequalities of Weyl and Horn
 (`|λ| ≺_log σ`, `σ(XY) ≺_log σ(X) ∘ σ(Y)`; cited, not read: as quoted by Wang, Chen, Khong and Qiu,
-arXiv:1904.07211v2, Section 1, from Marshall, Olkin and Arnold, 9.E.1 and 9.H.1). The derivation is an argument of
+[arXiv:1904.07211v2](https://arxiv.org/abs/1904.07211v2), Section 1, from Marshall, Olkin and Arnold, 9.E.1 and 9.H.1). The derivation is an argument of
 the note (remark "what was known"), not checked in Lean.

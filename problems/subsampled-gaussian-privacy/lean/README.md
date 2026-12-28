@@ -3,9 +3,9 @@
 This Lean project accompanies the note "Two conjectures on the privacy curves of the subsampled
 Gaussian mechanism" by SOTA PROJECT. The questions:
 
-* Conjecture 4.3 of Chua, Ghazi, Kamath, Kumar, Manurangsi, Sinha, Zhang, arXiv:2403.17673v2
-  (Conjecture 3.3 of doi 10.29012/jpc.998): the two thresholds of their Theorem 4.2 coincide;
-* Conjecture 12 of Lebeda, Regehr, Kamath, Steinke, arXiv:2405.20769v2: the curve under the remove
+* Conjecture 4.3 of Chua, Ghazi, Kamath, Kumar, Manurangsi, Sinha, Zhang, [arXiv:2403.17673v2](https://arxiv.org/abs/2403.17673v2)
+  (Conjecture 3.3 of doi [10.29012/jpc.998](https://doi.org/10.29012/jpc.998)): the two thresholds of their Theorem 4.2 coincide;
+* Conjecture 12 of Lebeda, Regehr, Kamath, Steinke, [arXiv:2405.20769v2](https://arxiv.org/abs/2405.20769v2): the curve under the remove
   relation dominates the curve under the add relation, under composition.
 
 ## Build
@@ -86,28 +86,28 @@ Not claimed in Lean:
 
 ### Cited from the literature
 * The passage from the mechanisms to the pairs (first remark of Section 1): Section 3 of Chua, Ghazi, Kamath, Kumar,
-  Manurangsi, Sinha and Zhang, arXiv:2403.17673v2 (Propositions 2.1 and 2.2 of the journal version, doi:10.29012/jpc.998),
+  Manurangsi, Sinha and Zhang, [arXiv:2403.17673v2](https://arxiv.org/abs/2403.17673v2) (Propositions 2.1 and 2.2 of the journal version, [doi:10.29012/jpc.998](https://doi.org/10.29012/jpc.998)),
   that `(P_1, Q)` and `(P_{1/T}^T, Q^T)` are tightly dominating pairs for deterministic and for Poisson batches under
   zero-out adjacency and that the curve of a tightly dominating pair is the maximum of the two divergences; Proposition 9
-  with Theorem 8 of Lebeda, Regehr, Kamath and Steinke, arXiv:2405.20769v2, that the datasets `(0, ..., 0, 1)` and
+  with Theorem 8 of Lebeda, Regehr, Kamath and Steinke, [arXiv:2405.20769v2](https://arxiv.org/abs/2405.20769v2), that the datasets `(0, ..., 0, 1)` and
   `(0, ..., 0)` give dominating pairs for Poisson subsampling, so that the curves of the `k`-fold composition under the
   remove, add and add/remove relations are `δ^R`, `δ^A` and `δ^{A/R}`; and Theorems 10 and 11 of Zhu, Dong and Wang,
-  arXiv:2106.08567v3, to which Lebeda et al. attribute the steps on subsampling and composition.
+  [arXiv:2106.08567v3](https://arxiv.org/abs/2106.08567v3), to which Lebeda et al. attribute the steps on subsampling and composition.
 * The questions quoted in Section 1: Theorem 4.2 and Conjecture 4.3 of Chua et al. (Theorem 3.2 and Conjecture 3.3 of
   the journal version) and Conjecture 12 of Lebeda et al.
 * Ehrhard's inequality for convex sets, its extensions by Latała and by Borell, the statement on sublevel sets of convex
   functions as Ehrhard's (1984), and symmetrization in Gauss space due to Ehrhard (cited, not read; as reported by van
-  Handel, arXiv:1605.00285, and by Fernández-Unzueta, Melbourne and Palafox-Castillo, arXiv:2510.06676v1); van Handel's
+  Handel, [arXiv:1605.00285](https://arxiv.org/abs/1605.00285), and by Fernández-Unzueta, Melbourne and Palafox-Castillo, [arXiv:2510.06676v1](https://arxiv.org/abs/2510.06676v1)); van Handel's
   proof by a stochastic game and Lemma 3.1 of Fernández-Unzueta et al. (remark after Theorem 3).
 * The Lean developments `EhrhardGaussian` (LeanPool, commit ebaad62) and `GaussianPropeller` (openai/math, commit
   f570285), read for the route; no code is used (remark after Theorem 3).
 * The earlier results of the remark of Section 1: Theorem 4.2 of Chua et al. (both ends), Proposition 30 of Zhu, Dong and
-  Wang (`k = 1`), Theorem 5 of Mironov, Talwar and Zhang (arXiv:1908.10530), and the section "No Worst-case Pair" and
+  Wang (`k = 1`), Theorem 5 of Mironov, Talwar and Zhang ([arXiv:1908.10530](https://arxiv.org/abs/1908.10530)), and the section "No Worst-case Pair" and
   the proof of Proposition 11 of Lebeda et al. (crossings for other mechanisms at `k = 2`).
 * The conjectures not touched (last remark): Conjecture 3.2 of Chua et al. (Conjecture 2.3 of the journal version), called
-  "currently open" by Takagi and Liew (arXiv:2604.28032v1); the text of Mausberg (GitHub, commit 02a4493) stating with
+  "currently open" by Takagi and Liew ([arXiv:2604.28032v1](https://arxiv.org/abs/2604.28032v1)); the text of Mausberg (GitHub, commit 02a4493) stating with
   a proof that the pair does not dominate, read, its Lean development not rebuilt; the sentence of Lebeda et al. on the
-  substitution relation; Conjecture (Uniqueness) and problem O1 of Che and Xu (arXiv:2609.01944v1).
+  substitution relation; Conjecture (Uniqueness) and problem O1 of Che and Xu ([arXiv:2609.01944v1](https://arxiv.org/abs/2609.01944v1)).
 
 ### Reading of the source
 * That Lemma `lem:ends` plays the part of the two ends of Theorem 4.2 of Chua et al. (remark of Section 1).

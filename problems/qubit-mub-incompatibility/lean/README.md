@@ -21,7 +21,7 @@ the statements are in `QubitMub/Statement.lean`.
 
 ## Formal scope
 
-`robustness A B` is the incompatibility depolarising robustness of arXiv:1906.00448v5 (Definition 3,
+`robustness A B` is the incompatibility depolarising robustness of [arXiv:1906.00448v5](https://arxiv.org/abs/1906.00448v5) (Definition 3,
 Eq. (2), with the noise (22) of Section III.A): the supremum of the `η ∈ [0, 1]` for which the
 families `η A_i + (1 - η) tr(A_i) 1 / d` and `η B_j + (1 - η) tr(B_j) 1 / d` are the marginals of a
 family of positive semidefinite matrices. `qMUBValue d = (1/2) (1 + √2 / (d + √2))` is the number of

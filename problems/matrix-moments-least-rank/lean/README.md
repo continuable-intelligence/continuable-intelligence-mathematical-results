@@ -78,7 +78,7 @@ specializes the general theorem with `L_x = L_y = 0`, `n_x = dim ker A`, `n_y = 
 * The case `q = 1`, where the total rank is the number of atoms, treated by Curto and Fialkow (Theorem 3.1) and by Bhardwaj
   and Zalar (Remark 6.3), quoted in the first remark of Section 1.
 * The [companion paper](../../matrix-moments-crossed-lines/) proves the existence criterion and the positive definite rank formula in its own Lean project. Here these are `represented_iff` and `least_of_posDef`.
-* Theorem 2.7.6 of Bakonyi and Woerdeman (cited, not read; as quoted by Zalar and Zobovič, arXiv:2608.28227v1, Theorem
+* Theorem 2.7.6 of Bakonyi and Woerdeman (cited, not read; as quoted by Zalar and Zobovič, [arXiv:2608.28227v1](https://arxiv.org/abs/2608.28227v1), Theorem
   2.12), named in the first remark of Section 1.
 
 ### Reading of the source

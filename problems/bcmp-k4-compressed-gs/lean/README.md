@@ -15,7 +15,7 @@ lake build BCMPK4
 ## Modules
 
 * `BCMPK4/Games.lean`: tree-like arenas on `D^*` for a type `D` of directions, strategies with memory, prioritized games
-  (Definitions 1, 10 and 18 and Section 4.1 of arXiv:2611.10136v1, with page references in the docstrings), and Conjectures 2 and 19
+  (Definitions 1, 10 and 18 and Section 4.1 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), with page references in the docstrings), and Conjectures 2 and 19
   (stated, not asserted).
 * `BCMPK4/Statement.lean`: the game `G♭_s` (`Gflat`), `FlatMemory`, `BinaryLowerBound` and `Statement`, with the sentences of the
   paper they rest on quoted in the docstrings.
@@ -108,7 +108,7 @@ of branching `2s`. The memory bound as a function of the number of states is the
 ### Cited from the literature
 * Definition 1 (p. 3), Definition 18 (p. 14), Conjecture 19 and Remark 20 (p. 15), the sentences of Section 5.3 on games with a finite
   set of child directions and their simulation over the binary tree (pp. 27-28), Proposition 41 with the formal definition of `G_s`
-  (pp. 29-30) and Lemma 42 (p. 30) of arXiv:2611.10136v1, quoted in Section 1 of the note and in the docstrings of
+  (pp. 29-30) and Lemma 42 (p. 30) of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), quoted in Section 1 of the note and in the docstrings of
   `BCMPK4/Statement.lean` and `BCMPK4/Games.lean`. The game `G_s`, Proposition 41 and Lemma 42 are theirs.
 * `thm:gs` is the main theorem (Theorem 5) of the accompanying note on `G_s`, proved in `BCMPK4/K2`; `thm:sim` is Theorem 11 of the
   accompanying note on the binary simulation, proved in `BCMPK4/K5`.

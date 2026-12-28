@@ -32,14 +32,14 @@ The first run needs network access for the toolchain, the dependencies and the c
 
 ## Formal scope
 
-Of the results below, `ν ≥ l` comes from Hall's `δ ≤ ν` (arXiv:2601.01211v1, Corollary 3.22) by minor monotonicity of
+Of the results below, `ν ≥ l` comes from Hall's `δ ≤ ν` ([arXiv:2601.01211v1](https://arxiv.org/abs/2601.01211v1), Corollary 3.22) by minor monotonicity of
 `ν` (Colin de Verdière, cited, not read, as recalled by Hall), `ν(G) ≥ n - 2 l(Gᶜ) - 1`
 to Mitchell (ELA 39, 2023), and `StatementWeak` was derived from these two theorems by Holden (manuscript of 14 September
 2026, OpenProblemsInNLA, SP-10, Section 6). The same collection has `StatementClass` for regular graphs and for degrees
 differing by at most one, and the first bound for bipartite graphs, with the minimum semidefinite rank in place of `n - ν`.
-`StatementTwo` is a conditional line of arXiv:2505.24577v1. Here they are proved without premises.
+`StatementTwo` is a conditional line of [arXiv:2505.24577v1](https://arxiv.org/abs/2505.24577v1). Here they are proved without premises.
 
-The definitions are those of arXiv:2505.24577v1, Section 1. `G` is any simple graph on a finite type, the empty type
+The definitions are those of [arXiv:2505.24577v1](https://arxiv.org/abs/2505.24577v1), Section 1. `G` is any simple graph on a finite type, the empty type
 included. `nu G` is the maximum nullity of the real positive semidefinite matrices described by `G` with the Strong
 Arnold Property (`nu_isGreatest`), `degeneracy G` is `l(G)` (`le_degeneracy_iff_subgraph`). All inequalities between
 natural numbers are written without subtraction; `inequality_forms` gives the real forms.

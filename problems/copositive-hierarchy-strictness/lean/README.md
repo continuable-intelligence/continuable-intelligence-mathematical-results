@@ -2,8 +2,8 @@
 
 This Lean project accompanies the note "Parrilo's hierarchy over the copositive cone is strict at
 every step" by SOTA PROJECT. The questions are from J. Shen and H. Zhong,
-arXiv:2608.27743v1, Remark 8.2 and Conclusions (`n = 5`, two formulations), and from A. Gulati,
-I. Nechita and S.-J. Park, arXiv:2509.15201v4, Question 8.21 (`n ≥ 5`).
+[arXiv:2608.27743v1](https://arxiv.org/abs/2608.27743v1), Remark 8.2 and Conclusions (`n = 5`, two formulations), and from A. Gulati,
+I. Nechita and S.-J. Park, [arXiv:2509.15201v4](https://arxiv.org/abs/2509.15201v4), Question 8.21 (`n ≥ 5`).
 
 ## Build
 
@@ -68,7 +68,7 @@ Definitions and further facts used in the text:
 * The remark on the literature: the hierarchy of Parrilo and `H ∈ K_5^(1)` (cited, not read); Theorem 3.8 of Laurent
   and Vargas on the scalings in `K_5^(1)`; the theorems of Dickinson, Dür, Gijben and Hildebrand and of Schweighofer and
   Vargas (cited, not read; as stated by Shen and Zhong); Theorems 8.1, 3.1, 4.1 and 5.1 of Shen and Zhong
-  (arXiv:2608.27743v1) and the archive of their later article.
+  ([arXiv:2608.27743v1](https://arxiv.org/abs/2608.27743v1)) and the archive of their later article.
 * What Gulati, Nechita and Park derive from an affirmative answer to their question (their formula (35) and Dicke
   states).
 * The Omega Institute, [*Every positive Parrilo level on the Horn orbit*, Theorems 1.1 and 1.2](https://github.com/the-omega-institute/trureturing/blob/cc976ad60867f5f3a2e084801b8028b25f50b7ad/Blueprint/D5/S3/QuadraticForms/HornOrbitLevels.md)
@@ -94,5 +94,5 @@ Definitions and further facts used in the text:
   is one uniform explicit construction for every step (the third question in the Conclusions of Shen and Zhong).
 * The coefficient hierarchy of Section 9 of Shen and Zhong, and the stability bounds of graphs of the second question
   in their Conclusions, are the next question.
-* Matrices with unit diagonal (Question 5.1 of Laurent and Vargas, arXiv:2205.05381v1) are the next question.
+* Matrices with unit diagonal (Question 5.1 of Laurent and Vargas, [arXiv:2205.05381v1](https://arxiv.org/abs/2205.05381v1)) are the next question.
 * Statements about `n ≤ 4` lie outside the theorem and are a further question.

@@ -77,7 +77,7 @@ Definitions and further facts used in the text:
 ## Outside the Lean project
 
 ### Cited from the literature
-* Theorems 1.1 and 1.3 of Bortolotto, Ganacim and Oliveira (arXiv:2610.28800v1), quoted in Section 1, and
+* Theorems 1.1 and 1.3 of Bortolotto, Ganacim and Oliveira ([arXiv:2610.28800v1](https://arxiv.org/abs/2610.28800v1)), quoted in Section 1, and
   their bound `K_d ≤ 2^(-d/2)` for even `d` (remark "comparison").
 * Corollary 2 of Vybíral; Theorem 4 of Konovalov, Leviatan and Maiorov on the ball; the Gaussian measure in the
   plane in Donoho and Johnstone (remark "earlier work").

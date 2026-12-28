@@ -62,9 +62,9 @@ The following citations are outside this Lean project.
 - Left to Solve, notes of 2026-12-01 (JohannesDav: uniform midpoint expansion, counting bounds) and 2026-12-02
   (chenran818: value 1, bounded gcd, paper sketch) in the text for agents of that page of 2026-12-04, and a Lean
   step of the user xor2k on the same page (2026-12-05).
-- A. Henriksson, Zenodo 10.5281/zenodo.24747725 and 10.5281/zenodo.24754883 (conditional results).
-- J. Lim, S. Steinerberger, arXiv:2405.11354v3, Section 2.3 (Lemma 1, every x > 0, used for x < log((3 + sqrt 13)/2)) and Section 2.4.
-- H. Cohn, arXiv:math/0601660 (integrals of Hermite type for the continued fraction of e).
-- A. Dujella, arXiv:cs/0402052v1, p. 4: Fatou's theorem (P. Fatou, cited, not read, as quoted by Dujella;
+- A. Henriksson, Zenodo [10.5281/zenodo.24747725](https://doi.org/10.5281/zenodo.24747725) and [10.5281/zenodo.24754883](https://doi.org/10.5281/zenodo.24754883) (conditional results).
+- J. Lim, S. Steinerberger, [arXiv:2405.11354v3](https://arxiv.org/abs/2405.11354v3), Section 2.3 (Lemma 1, every x > 0, used for x < log((3 + sqrt 13)/2)) and Section 2.4.
+- H. Cohn, [arXiv:math/0601660](https://arxiv.org/abs/math/0601660) (integrals of Hermite type for the continued fraction of e).
+- A. Dujella, [arXiv:cs/0402052v1](https://arxiv.org/abs/cs/0402052v1), p. 4: Fatou's theorem (P. Fatou, cited, not read, as quoted by Dujella;
   C. R. Acad. Sci. Paris 139 (1904), 1019-1021, as given there).
 - Mathlib: `Real.exists_rat_eq_convergent` (Legendre's criterion with the constant 1/2), not used.

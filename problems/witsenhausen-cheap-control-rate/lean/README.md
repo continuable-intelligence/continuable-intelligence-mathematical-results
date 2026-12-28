@@ -18,7 +18,7 @@ The entry point is `WitsenhausenRate.lean`. The main theorem is `WitsenhausenRat
 
 ## Formal scope
 
-The question (Zhu, arXiv:2609.18992v2, Section 7 "Conclusion", item "Second-order cheap-control
+The question (Zhu, [arXiv:2609.18992v2](https://arxiv.org/abs/2609.18992v2), Section 7 "Conclusion", item "Second-order cheap-control
 asymptotics", and Remark 5.8) asks for the rate at which `σ² - J*(k)/k²` tends to `0` as
 `k → 0`, and for the `k`-dependent level count. Formalised here is a part of it, the upper side of the rate
 exponent.

@@ -66,12 +66,12 @@ Definitions used in the text:
 
 ### Cited from the literature
 * The remark on the sources: the sources state `R(t) = e^{At} R_U(t)` for a drift `A` in the block-diagonal
-  subalgebra, with the system written as `X' = A X + Σ B_j X u_j` (arXiv:1606.09280v1, Remark 4.1;
-  arXiv:1803.06687v1, Section 1); D'Alessandro, Sheller and Zhu (J. Math. Phys. 61 (2020) 052107, Proposition 5.1) on
+  subalgebra, with the system written as `X' = A X + Σ B_j X u_j` ([arXiv:1606.09280v1](https://arxiv.org/abs/1606.09280v1), Remark 4.1;
+  [arXiv:1803.06687v1](https://arxiv.org/abs/1803.06687v1), Section 1); D'Alessandro, Sheller and Zhu ([J. Math. Phys. 61 (2020) 052107](https://doi.org/10.1063/5.0008034), Proposition 5.1) on
   the minimum time with a drift in the block-diagonal subalgebra; and the change of coordinates of Boscain, Chambrion
   and Gauthier and the moving frame of Brody, Gibbons and Meier.
 * The remark on the relation to the sources: the essentially bounded controls of Albertini and D'Alessandro
-  (Section 2.2) and Theorem 4.1 of Alabdulsada (arXiv:2606.21922v2) on the Zermelo problem.
+  (Section 2.2) and Theorem 4.1 of Alabdulsada ([arXiv:2606.21922v2](https://arxiv.org/abs/2606.21922v2)) on the Zermelo problem.
 
 ### Reading of the source
 * The matrix reading of the quaternions, under which `k` and `p` are the diagonal and the off-diagonal matrices, as
@@ -80,7 +80,7 @@ Definitions used in the text:
   right (remark on the relation to the sources).
 * That in all these texts the drift lies in the block-diagonal subalgebra, or the control is unrestricted (remark on
   the sources).
-* That Proposition 5.1 of D'Alessandro, Sheller and Zhu (J. Math. Phys. 61 (2020) 052107), quoted in the remark on the
+* That Proposition 5.1 of D'Alessandro, Sheller and Zhu ([J. Math. Phys. 61 (2020) 052107](https://doi.org/10.1063/5.0008034)), quoted in the remark on the
   sources (the minimum time to reach `U_f` is the smallest `t` with `t = t_min(e^{-Ât} U_f)`), is the minimum-time form of
   the relation `R(t) = e^{At} R_U(t)`.
 * The record of the search: no question about a drift with a component in `p` in the form treated here was found in the

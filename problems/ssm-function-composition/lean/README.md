@@ -21,7 +21,7 @@ The entry point is `SSMComposition.lean`. The definitions and the first four sta
 
 ## Formal scope
 
-`SSM L d m` is the generalized multi-layer SSM of arXiv:2604.14501, Definition 1, for one input length;
+`SSM L d m` is the generalized multi-layer SSM of [arXiv:2604.14501](https://arxiv.org/abs/2604.14501), Definition 1, for one input length;
 `Solves` uses a decoder that does not depend on the instance. `HasPrecision` bounds the entries of the
 composed affine maps of all time intervals (exact arithmetic), `HasFullPrecision` also the matrices
 `B`, the states and the layer outputs. `composition N K` is the task with `K` functions on `[N]`,

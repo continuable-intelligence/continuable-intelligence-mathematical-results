@@ -23,19 +23,19 @@ takes about two minutes and about 8 GB of memory in an incremental build; a fres
 
 `G1AbsStability.main` proves `Statement`: for the plant `G1(z) = (1.1 z + 0.6)/(z^2 + 1.8 z + 0.9)` with zero
 initial conditions (`G1Out`), in the loop `e₂ - u₂ = G1 e₁`, `e₁ = u₁ + φ(e₂)` (`Loop`, the interconnection (1) of
-arXiv:2210.14992v1) and the class of functions `φ` with `φ(0) = 0` and every difference quotient in `[0, κ]`
+[arXiv:2210.14992v1](https://arxiv.org/abs/2210.14992v1)) and the class of functions `φ` with `φ(0) = 0` and every difference quotient in `[0, κ]`
 (`SlopeRestricted κ`):
 
 * for every `κ ≤ 107/50`, `RobustlyStable κ`: the loop of every member is total and causal, and one gain `γ` bounds
   `‖P_N e‖ ≤ γ ‖P_N u‖ + β` for every member, the offset `β` depending on the member (the uniform notion of
-  arXiv:2210.14992v1, Section 2.2);
+  [arXiv:2210.14992v1](https://arxiv.org/abs/2210.14992v1), Section 2.2);
 * for every `κ ≥ 73/34`, `HasFreeOscillation κ` (a member with a total and causal loop, an input vanishing from
   time 2 on, a response 3-periodic from time 2 on with `e₁(2) ≠ 0`) and `¬ RobustlyStable κ`;
 * `107/50 ≤ kappaAbs ≤ 73/34`, where `kappaAbs = sSup {κ | 0 < κ ∧ RobustlyStable κ}` is `k_AS` of
-  arXiv:2009.02468v1, Section I, for this plant, with the loop and the stability notion of arXiv:2210.14992v1.
+  [arXiv:2009.02468v1](https://arxiv.org/abs/2009.02468v1), Section I, for this plant, with the loop and the stability notion of [arXiv:2210.14992v1](https://arxiv.org/abs/2210.14992v1).
 
-The statement is ours: no read source asks for `k_AS` of this plant (arXiv:2009.02468v1 asks for conditions that compute
-`k_AS` in general). Kharitenko (arXiv:2607.23599v1, Example 2) states without proof, from a floating-point bisection
+The statement is ours: no read source asks for `k_AS` of this plant ([arXiv:2009.02468v1](https://arxiv.org/abs/2009.02468v1) asks for conditions that compute
+`k_AS` in general). Kharitenko ([arXiv:2607.23599v1](https://arxiv.org/abs/2607.23599v1), Example 2) states without proof, from a floating-point bisection
 with the test of his Corollary 1 and condition (9), that the test reaches about 2.1466 at `N = 5` and `N = 6`, and
 prints rational certificates only for `N = 4`, `κ = 2`; `Statement` proves robust stability for every
 `κ ≤ 107/50` and the interval `[107/50, 73/34]`.
@@ -46,7 +46,7 @@ centred, warm-started from a double-precision path, rounded to multiples of `10^
 the proof: the kernel checks every inequality of the rounded data by `decide +kernel` on the exact checker
 `ExactPsd.psdCheck` (no `native_decide`, no compiled code).
 
-The directions of Theorem 2, Theorem 3 and Lemma 4 of arXiv:2607.23599v1 that the lower end uses are proved here for
+The directions of Theorem 2, Theorem 3 and Lemma 4 of [arXiv:2607.23599v1](https://arxiv.org/abs/2607.23599v1) that the lower end uses are proved here for
 the plant G1 (rows `lem:order`, `lem:cone`, `lem:pairs`, `thm:dissip`); the source cites Theorem 3 from Seiler and from
 Scherer and Veenman and calls Lemma 4 trivial without printing a proof.
 
@@ -80,13 +80,13 @@ definitions agree with those of that project.
 ### Cited from the literature
 * The definition of `k_AS` and the open question to provide necessary and sufficient conditions to compute it
   (Section I, p. 1), and Proposition 1 (pp. 3-4), periodic solutions for slope-restricted nonlinearities: Seiler and
-  Carrasco, arXiv:2009.02468v1.
+  Carrasco, [arXiv:2009.02468v1](https://arxiv.org/abs/2009.02468v1).
 * The interconnection (1), well-posedness and the uniform notion of robust stability (Section 2.2, p. 2), the plant,
   the Nyquist value 2.17 and instability for `κ > 2.15` (Section 4, pp. 5-6): Kharitenko and Scherer,
-  arXiv:2210.14992v1 (IEEE TAC 69 (2024)).
+  [arXiv:2210.14992v1](https://arxiv.org/abs/2210.14992v1) (IEEE TAC 69 (2024)).
 * The cones `C_σ` and the matrices `L_σ`, `K_σ` of (3) and Theorem 2 (pp. 5-6), Theorem 3 (p. 6, cited there from
   Seiler and from Scherer and Veenman, whose papers are cited, not read), Lemma 4 ("trivial lemma", p. 7, no proof
   printed), Corollary 1 and condition
   (9) (p. 7), the bisection table of Example 2 (2.0784 at `N = 4`, 2.1466 at `N = 5` and `N = 6`, numerical), the
   instability value 2.1471 attributed to Seiler and Carrasco, the rational certificates at `N = 4`, `κ = 2`
-  (Appendix A), and the terminal-cost test of Remark 5 (p. 8): Kharitenko, arXiv:2607.23599v1.
+  (Appendix A), and the terminal-cost test of Remark 5 (p. 8): Kharitenko, [arXiv:2607.23599v1](https://arxiv.org/abs/2607.23599v1).

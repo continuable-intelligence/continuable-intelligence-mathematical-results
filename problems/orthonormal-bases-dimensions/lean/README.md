@@ -1,7 +1,7 @@
 # Dimensions of unions of orthonormal bases with extremal spark
 
 This Lean project accompanies the note "Dimensions of unions of orthonormal bases with extremal spark" by SOTA PROJECT. The
-question is Problem 1 of T. Zhang and G. Ge, arXiv:2401.15571.
+question is Problem 1 of T. Zhang and G. Ge, [arXiv:2401.15571](https://arxiv.org/abs/2401.15571).
 
 ## Build
 

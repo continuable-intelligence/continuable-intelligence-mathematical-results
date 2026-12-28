@@ -1,7 +1,7 @@
 # equiangular-seventh-triangle-free
 
 The case `k = 3` of the conjecture "Balla's conjecture for 1/α is odd" (C. Ge, S. Liu,
-arXiv:2606.29392v1, Conjecture 5.1; after I. Balla, arXiv:2110.15842v5, Conjecture 1.7), for the
+[arXiv:2606.29392v1](https://arxiv.org/abs/2606.29392v1), Conjecture 5.1; after I. Balla, [arXiv:2110.15842v5](https://arxiv.org/abs/2110.15842v5), Conjecture 1.7), for the
 configurations whose graph of negative pairs in some Perron switching has no triangle.
 
 The unrefereed alphaXiv AI Track preprint
@@ -62,8 +62,8 @@ numbered `j + 1` in the note. Its two basis indices are `j.succ` and `0`.
 
 Not checked in Lean; each item is quoted or cited in the note.
 
-- The question: Conjecture 5.1 of Ge and Liu (arXiv:2606.29392v1), the case of odd `1/α` of
-  Balla's Conjecture 1.7 (arXiv:2110.15842v5), with Balla's sentence on odd `1/α`.
+- The question: Conjecture 5.1 of Ge and Liu ([arXiv:2606.29392v1](https://arxiv.org/abs/2606.29392v1)), the case of odd `1/α` of
+  Balla's Conjecture 1.7 ([arXiv:2110.15842v5](https://arxiv.org/abs/2110.15842v5)), with Balla's sentence on odd `1/α`.
 - The correspondence between sets of `n` equiangular lines with angle `arccos α` in `ℝ^d` and
   spherical `{±α}`-codes of size `n` in `ℝ^d` (Ge and Liu, Lemma 3).
 - `N_α(d) ≤ max(binom(1/α² - 1, 2), 2d)` (Balla, Theorem 1.2); the cases `α = 1/3, 1/5,

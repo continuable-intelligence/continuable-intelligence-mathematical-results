@@ -1,7 +1,7 @@
 # The exact maximum in Lundberg’s family
 
 The family `ε z^n + q + conj q` and its restriction to the `n` lines `Im z^n = 0` are E. Lundberg's, *The valence of
-harmonic polynomials viewed through the probabilistic lens*, arXiv:2201.00788v2, Sections 3 and 4.1-4.2. This Lean
+harmonic polynomials viewed through the probabilistic lens*, [arXiv:2201.00788v2](https://arxiv.org/abs/2201.00788v2), Sections 3 and 4.1-4.2. This Lean
 project proves that in the column `deg q = 2`, for every `n ≥ 3`, every member has at most `3n` zeros, and at most
 `3n + 2` zeros when `n ≡ 2 (mod 4)`, and that some member attains this value, so it is the exact maximum of the family.
 
@@ -71,25 +71,25 @@ Axioms of `LundbergFamilyCap.main` and of `LundbergFamilyCap.capValue_attained`,
 ### Cited from the literature
 * The definition of `N(n, m)`, Wilmshurst's conjecture `N(n, m) = 3n − 2 + m(m − 1)`, Sheil-Small's problem,
   Wilmshurst's finiteness theorem and bound `n²`, the upper bound `3n − 2` for `m = 1` (Khavinson, Świątek) and its sharpness
-  (Geyer's proof of the Crofoot-Sarason conjecture), all as stated in Lundberg, arXiv:2201.00788v2, Section 1
+  (Geyer's proof of the Crofoot-Sarason conjecture), all as stated in Lundberg, [arXiv:2201.00788v2](https://arxiv.org/abs/2201.00788v2), Section 1
   (Wilmshurst's thesis 1994 and paper 1998, Sheil-Small 2002, Khavinson-Świątek 2003 and Geyer 2008: cited indirectly).
-* The family `ε z^n + q + conj q` with `ε > 0` and its restriction to the `n` lines `Im z^n = 0` (arXiv:2201.00788v2,
+* The family `ε z^n + q + conj q` with `ε > 0` and its restriction to the `n` lines `Im z^n = 0` ([arXiv:2201.00788v2](https://arxiv.org/abs/2201.00788v2),
   Section 3, (3.1)-(3.2)); the bound `m + 2` zeros per line by Descartes' rule of signs, `n(m + 2)` in total (Section
   4.1); the question of saturating that bound (Section 4.2). The reduction to the lines and the ceiling 4 per line at
   `m = 2` are Lundberg's; the Lean proofs of them here (by Rolle's theorem for the ceiling) are ours.
 * The bound `N(n, m) ≤ 2m(n − 1) + n` (`5n − 4` at `m = 2`), conjectured by Lee, Lerario, Lundberg as Conj. 1.4 of
-  Indiana Univ. Math. J. 64 (2015) (journal version cited in arXiv:2201.00788v2, Section 4.1, and
-  arXiv:2611.13278v1, Section 1). In their arXiv:1308.6474v1, Section 1 and appendix, it is the consequence of their
+  Indiana Univ. Math. J. 64 (2015) (journal version cited in [arXiv:2201.00788v2](https://arxiv.org/abs/2201.00788v2), Section 4.1, and
+  [arXiv:2611.13278v1](https://arxiv.org/abs/2611.13278v1), Section 1). In their [arXiv:1308.6474v1](https://arxiv.org/abs/1308.6474v1), Section 1 and appendix, it is the consequence of their
   conjecture `N₋ ≤ m(n − 1)` for the orientation-reversing zeros of `p + conj q`, for `p + conj q` free of singular
   zeros.
 * The bound `(4m + 1)n − 5m` (`9n − 10` at `m = 2`) on the number of distinct zeros of a polynomial in `z` and
-  `conj z` of bidegree `(n, m)`, `n > m ≥ 1`, with finitely many zeros: Lundberg, Rosen, Zhang, arXiv:2611.13278v1
+  `conj z` of bidegree `(n, m)`, `n > m ≥ 1`, with finitely many zeros: Lundberg, Rosen, Zhang, [arXiv:2611.13278v1](https://arxiv.org/abs/2611.13278v1)
   (preprint), Theorem 1.1.
 * `N(n, 2) ≥ 3n` for `n ≥ 3` and `N(n, 2) ≥ 3n + 2` for `n ≡ 2 (mod 4)`, with polynomials of the form
   `ε z^n + q + conj q`: SOTA PROJECT, notes *Wilmshurst's value 3n is attained in the column m = 2 of the valence
   problem for harmonic polynomials* and *Wilmshurst's value is exceeded by at least two in the column m = 2 when
   n = 2 (mod 4)* (2026).
-* An example with 12 zeros at `(n, m) = (4, 2)`, reported by Khavinson, Lee, Saez (arXiv:1508.04439v2, caption of
-  Figure 3), and 12 as the largest valence achieved there so far (Lee, Saez, arXiv:1512.03793v1, footnote 1); the
-  lower bounds of Gao, Liu, Anal. Math. Phys. (2026), doi:10.1007/s13324-026-01276-6 (abstract): cited as in the
+* An example with 12 zeros at `(n, m) = (4, 2)`, reported by Khavinson, Lee, Saez ([arXiv:1508.04439v2](https://arxiv.org/abs/1508.04439v2), caption of
+  Figure 3), and 12 as the largest valence achieved there so far (Lee, Saez, [arXiv:1512.03793v1](https://arxiv.org/abs/1512.03793v1), footnote 1); the
+  lower bounds of Gao, Liu, Anal. Math. Phys. (2026), [doi:10.1007/s13324-026-01276-6](https://doi.org/10.1007/s13324-026-01276-6) (abstract): cited as in the
   second of the two notes above.

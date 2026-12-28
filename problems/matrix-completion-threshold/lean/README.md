@@ -1,6 +1,6 @@
 # The threshold for spurious solutions in a family of matrix completion problems
 
-This Lean project accompanies the note "The threshold for spurious solutions in a family of matrix completion problems" by SOTA PROJECT. The conjecture is from H. Zhang, B. Yalcin, J. Lavaei and S. Sojoudi, arXiv:2204.02364, Section 3.3.
+This Lean project accompanies the note "The threshold for spurious solutions in a family of matrix completion problems" by SOTA PROJECT. The conjecture is from H. Zhang, B. Yalcin, J. Lavaei and S. Sojoudi, [arXiv:2204.02364](https://arxiv.org/abs/2204.02364), Section 3.3.
 
 ## Build
 

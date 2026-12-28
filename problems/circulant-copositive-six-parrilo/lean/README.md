@@ -22,7 +22,7 @@ Every real `6 × 6` circulant matrix `M = Matrix.circulant v` with an all-ones d
 Copositivity means symmetry and `xᵀ M x ≥ 0` for every `x ≥ 0`. Parrilo's cone `parrilo n r`
 consists of the symmetric `M` such that `(∑ xᵢ²)^r · ∑ Mᵢⱼ xᵢ² xⱼ²` is a sum of squares of real polynomials.
 
-This is Question 5.1 of M. Laurent and L. F. Vargas, arXiv:2205.05381v1, Section 5, "Let M ∈ COP6 with an all-ones
+This is Question 5.1 of M. Laurent and L. F. Vargas, [arXiv:2205.05381v1](https://arxiv.org/abs/2205.05381v1), Section 5, "Let M ∈ COP6 with an all-ones
 diagonal. Does it hold that M ∈ ⋃_{r≥0} K6^(r)?", answered affirmatively for the circulant matrices among them.
 The theorem `main_exists : ExistenceStatement` recovers that existential conclusion with witness `2`.
 The restriction to circulant matrices is ours. The example `pairMatrix_not_circulant` shows that
@@ -55,18 +55,18 @@ kernel checks the identity and the positivity of every pivot, and that computati
   there are unit-diagonal matrices in `COP_n` outside every `K_n^(r)`, and Dickinson, Dür, Gijben and Hildebrand
   (cited, not read; as reported there) show that every `5 × 5` copositive matrix with an all-ones diagonal lies in
   `K_5^(1)` and that for every `M ∈ COP_n \ K_n^(0)` and every `r` some positive diagonal scaling of `M` lies
-  outside `K_n^(r)`: M. Laurent and L. F. Vargas, arXiv:2205.05381v1.
+  outside `K_n^(r)`: M. Laurent and L. F. Vargas, [arXiv:2205.05381v1](https://arxiv.org/abs/2205.05381v1).
 * Theorem 3.2, (3.3), Example 3.4 (unit-diagonal matrices in `COP_n` outside every `K_n^(r)` for `n ≥ 7`) and
-  Question 3.5: M. Laurent and L. F. Vargas, arXiv:2109.12876v1.
+  Question 3.5: M. Laurent and L. F. Vargas, [arXiv:2109.12876v1](https://arxiv.org/abs/2109.12876v1).
 * The linear program in the entries, through the discrete Fourier transform, for the membership of the circulant
   matrices `J - t A_{C_n}` (`J` the all-ones matrix, `A_{C_n}` the adjacency matrix of the `n`-cycle, odd `n ≥ 5`)
   in `PSD + N` with circulant summands (proof of Proposition 7.11): A. Gulati, I. Nechita and S.-J. Park,
-  arXiv:2509.15201v4.
+  [arXiv:2509.15201v4](https://arxiv.org/abs/2509.15201v4).
 * The circulant completely positive and doubly nonnegative cones for `d = 6`, Theorem V.12 and the vector
   `a = (4, 3, 1, 0, 1, 3)`, "the only vector in ext DNN6 \ ext CP6": A. Gulati, I. Nechita and S. Singh,
-  arXiv:2501.04786v2.
+  [arXiv:2501.04786v2](https://arxiv.org/abs/2501.04786v2).
 * A claim, read as text and not used: Theorem 1.1 of Y. Shmalo, *Atoms with zeros generate the circulant completely
-  positive cone*, Zenodo, doi:10.5281/zenodo.24824049, v1 (2026), which declares itself written by AI agents.
+  positive cone*, Zenodo, [doi:10.5281/zenodo.24824049](https://doi.org/10.5281/zenodo.24824049), v1 (2026), which declares itself written by AI agents.
 
 ### Reuse
 

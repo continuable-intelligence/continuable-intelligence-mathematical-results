@@ -4,6 +4,12 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Links to the original literature
+
+The record and Lean project READMEs now link arXiv and DOI references directly to the cited works. We also added links to journal articles, including the references in the [Rota](problems/binary-rota-basis-ranks-four-five/) and [Hadwiger](problems/hadwiger-matching-reduction-plane-seven/) studies. The [orthonormal bases study](problems/orthonormal-bases-sharpness/) identifies the report by Gribonval and Nielsen and locates the quotation on page 21. The [harmonic interval study](problems/harmonic-interval-unit-fraction/) distinguishes Steinerberger’s first version from the later joint paper with Lim.
+
+Thank you to Daniel Ari Friedman (@docxology) for identifying missing links and contributing citation edits.
+
 ### Dual mean values and powers of ten
 
 The [two-critical-point study](problems/dual-mean-value-two-critical/) now cites Teng Zhang’s preprint of 19 December, which claims a proof of the full dual Smale conjecture and a classification of equality. We retain the historical questions in context. Our Lean proof gives the non-strict bound for exactly two distinct critical points.

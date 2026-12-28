@@ -57,7 +57,7 @@ Definitions and further facts used in the text:
   Bergé and Martinet (Oggier, Liu and Liu), and the blocks of successive minima of module lattices (de Boer, Page, Toma and
   Wesolowski, Lemmas 2.12(ii), 2.13, 2.14).
 * The isoduality of NTRU lattices for `x^n - 1` with `n` prime (Gama, Howgrave-Graham and Nguyen) and Banaszczyk's bound
-  `λ_1(L) λ_N(L^*) ≤ N` (Banaszczyk 1993, cited, not read, as quoted by Bost, arXiv:1909.04992v1, Theorem 3.2.1), quoted
+  `λ_1(L) λ_N(L^*) ≤ N` (Banaszczyk 1993, cited, not read, as quoted by Bost, [arXiv:1909.04992v1](https://arxiv.org/abs/1909.04992v1), Theorem 3.2.1), quoted
   in the same remark.
 
 ### Reading of the source

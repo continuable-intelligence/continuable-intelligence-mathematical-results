@@ -55,11 +55,11 @@ the set `A` as a set of integers.
 
 ### Cited from the literature
 * The remark after Theorem 3: Chowla's conjecture (Chowla 1965, cited, not read, as quoted by Bedert,
-  arXiv:2509.05260v3, p. 1; Problem 510 on erdosproblems.com), Theorems 1.1 and 1.3 of Shankar (arXiv:2611.11144),
+  [arXiv:2509.05260v3](https://arxiv.org/abs/2509.05260v3), p. 1; Problem 510 on erdosproblems.com), Theorems 1.1 and 1.3 of Shankar ([arXiv:2611.11144](https://arxiv.org/abs/2611.11144)),
   Proposition 9.7 and Remark 9.8 of Bu, Khan, Yi, Barreto, Jha, Chandupatla and Nagpal ([arXiv:2610.17160v4](https://arxiv.org/abs/2610.17160v4),
   with the same statements in the six-author [v3](https://arxiv.org/abs/2610.17160v3) cited in the paper and guide), Theorem 2 of
   Kolountzakis, the bound of Sanders for symmetric subsets of `Z/pZ` and his remark that `c = 1/3` can be arranged,
-  and the exponent `1/4` of Yip (arXiv:2610.01657) for graphs.
+  and the exponent `1/4` of Yip ([arXiv:2610.01657](https://arxiv.org/abs/2610.01657)) for graphs.
 * The proof of Lemma 10: the argument of Gowers for the theorem of Balog and Szemerédi (Gowers 1998, Balog and
   Szemerédi 1994, both cited, not read); the note writes the argument out, and `ChowlaDoubling.exists_part` checks it.
 

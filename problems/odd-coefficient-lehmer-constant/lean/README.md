@@ -26,8 +26,8 @@ cyclotomic polynomial `Φ_k`, `k ≥ 1` (`NoCyclotomicFactor f`), satisfies `c �
 `log M(f)` (`logMahler f`) is mathlib's logarithmic Mahler measure of `f` over `ℂ` (the Jensen integral). `main`
 proves it with `c = 2649/6180 = 0.428640…`.
 
-Borwein, Dobrowolski and Mossinghoff (Ann. of Math. 166 (2007), Corollary 3.4) and Garza, Ishak,
-Mossinghoff, Pinner and Wiles (J. Théor. Nombres Bordeaux 22 (2010), Theorem 1.1) prove bounds of this form with
+Borwein, Dobrowolski and Mossinghoff ([Ann. of Math. 166 (2007)](https://annals.math.princeton.edu/wp-content/uploads/annals-v166-n2-p02.pdf), Corollary 3.4) and Garza, Ishak,
+Mossinghoff, Pinner and Wiles ([J. Théor. Nombres Bordeaux 22 (2010)](https://jtnb.centre-mersenne.org/item/10.5802/jtnb.721.pdf), Theorem 1.1) prove bounds of this form with
 `c = (log 5)/4` and, in the root form `h(α) ≥ c/(n+1)`, `c = 0.427800`. No read source asks for a constant above
 `0.42784`; the threshold and the exact statement are ours. The threshold is explained in the note by a computation
 outside Lean (see below) and is not used in any proof.
@@ -76,23 +76,23 @@ of `Statement` are inhabited).
 ## Outside the Lean project
 
 ### Cited from the literature
-* Borwein, Dobrowolski and Mossinghoff, Ann. of Math. 166 (2007): the class `D_m` ((1.2)), the abstract with the
+* Borwein, Dobrowolski and Mossinghoff, [Ann. of Math. 166 (2007)](https://annals.math.princeton.edu/wp-content/uploads/annals-v166-n2-p02.pdf): the class `D_m` ((1.2)), the abstract with the
   normalization `(1 - 1/n)` for degree `n - 1`, Theorem 3.3 (p. 354, with the coprimality assumption
   `gcd(f(x), F(x^n)) = 1`), Corollary 3.4 (p. 355, constant `(log 5)/4`, auxiliary polynomial `(1 + x^2)(1 - x^2)^4`),
   and the remark after it on the measure `1.556030…` of `1 + x - x^2 - x^3 - x^4 + x^5 + x^6`.
-* Garza, Ishak, Mossinghoff, Pinner and Wiles, J. Théor. Nombres Bordeaux 22 (2010): Section 1 (the bounds of
+* Garza, Ishak, Mossinghoff, Pinner and Wiles, [J. Théor. Nombres Bordeaux 22 (2010)](https://jtnb.centre-mersenne.org/item/10.5802/jtnb.721.pdf): Section 1 (the bounds of
   Borwein-Dobrowolski-Mossinghoff, and the value `0.416230…` of their reference [2] (Dubickas and Mossinghoff, 2005,
   cited, not read, as reported by Garza et al.)),
   Theorem 1.1 (`c_2 = 0.427800`, root form; `c_3 = 0.620362`), Theorem 1.2 (`c_2 ≤ log((1 + √5)/2)` for the root
   form), Section 3 (seven factor types, the bound (3.5), the exponents `(3977, 780, 328, 96, 24, 16, 16)`, the
   irreducibility argument for `g(β^2) ≠ 0`, and the remark on additional factors, p. 378).
-* Smyth, arXiv:math/0701397v2, Section 5.4: Borwein, Hare and Mossinghoff prove `M(P) ≥ (1 + √5)/2` for nonreciprocal
+* Smyth, [arXiv:math/0701397v2](https://arxiv.org/abs/math/0701397v2), Section 5.4: Borwein, Hare and Mossinghoff prove `M(P) ≥ (1 + √5)/2` for nonreciprocal
   `P` with odd coefficients (Borwein, Hare and Mossinghoff, 2004, reference [28] there, cited, not read, as reported
   by Smyth); Lean formalizations of that bound are claimed in the GitHub repositories
   stalex444/golden-mahler-bound-odd ("The golden ratio as the sharp Mahler bound for nonreciprocal polynomials with
   odd coefficients", commit a433fcc7d663, 2026-11-20) and yooeonwoo/lehmer-mahler-measure-lean (commit eeefaf1a1c6f,
   2026-11-29), whose READMEs were read; neither was built.
-* Chervonyi, Gukov and Luong, arXiv:2610.30277v1, Section 1: Lehmer's polynomial is proved optimal for degree
+* Chervonyi, Gukov and Luong, [arXiv:2610.30277v1](https://arxiv.org/abs/2610.30277v1), Section 1: Lehmer's polynomial is proved optimal for degree
   `d ≤ 54` (their references [28-30], papers of Boyd, of Mossinghoff, and of Mossinghoff, Rhin and Wu, cited,
   not read, as reported there).
 

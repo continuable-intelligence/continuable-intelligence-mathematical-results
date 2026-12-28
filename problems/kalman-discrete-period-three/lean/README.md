@@ -18,7 +18,7 @@ The entry point is `KalmanPeriodThree.lean`. The main theorem is `KalmanPeriodTh
 
 ## Formal scope
 
-The plant is `G₁(z) = (1.1 z + 0.6) / (z² + 1.8 z + 0.9)` of arXiv:2607.23599, Example 2, read as
+The plant is `G₁(z) = (1.1 z + 0.6) / (z² + 1.8 z + 0.9)` of [arXiv:2607.23599](https://arxiv.org/abs/2607.23599), Example 2, read as
 its difference equation with zero initial conditions on signals indexed by `ℕ` (`G1Out`). The
 nonlinearities are the functions `φ : ℝ → ℝ` with `φ(0) = 0` and difference quotients in `[0, κ]`
 (`SlopeRestricted κ φ`). The loop is `e₂ = G₁ e₁ + u₂`, `e₁ = u₁ + φ(e₂)` (positive feedback,
@@ -59,14 +59,14 @@ Checks of the definitions:
 ### Cited from the literature
 * The counterexamples of order two to the discrete-time Kalman conjecture of Heath, Carrasco and de la Sen (cited, not read;
   after its abstract and Seiler and Carrasco), in the remark after Proposition 2.
-* Proposition 1 of Seiler and Carrasco (arXiv:2009.02468), in the remark after Proposition 2.
+* Proposition 1 of Seiler and Carrasco ([arXiv:2009.02468](https://arxiv.org/abs/2009.02468)), in the remark after Proposition 2.
 * The bound `κ > 2.15` and the Nyquist value `2.17` reported by Kharitenko and Scherer, Theorem 2 of Claasen et al. (cited, not
   read; as quoted by Kharitenko and Scherer), and Kharitenko’s numerical bisection reaching `2.1466`, in
   the remark after Proposition 2.
 
 ### Reading of the source
 * The necessity in Theorem 1(3) is of the type of Theorem 2 of Claasen et al., as discussed after Proposition 2.
-* That in arXiv:2607.23599 the gain is uniform over the class (as stated in arXiv:2210.14992), in Section 1.
+* That in [arXiv:2607.23599](https://arxiv.org/abs/2607.23599) the gain is uniform over the class (as stated in [arXiv:2210.14992](https://arxiv.org/abs/2210.14992)), in Section 1.
 
 ### Later results for the same plant
 This note of 4 December 2026 gives the period-three obstruction even when the gain may depend on `φ`. The [companion paper](../../g1-stability-and-zames-falb/) of 23 December 2026 proves uniform robust stability exactly for `κ < 73/34`. The margin is `73/34` and stability fails at equality. See [`G1AbsExact.Statement`](../../g1-stability-and-zames-falb/lean/G1Window/G1AbsExact/Statement.lean#L33) and [`G1AbsExact.main`](../../g1-stability-and-zames-falb/lean/G1Window/G1AbsExact/Main.lean#L29).
@@ -77,5 +77,5 @@ For each fixed `κ` the later gain works for all admissible `φ`, while the addi
 * That Proposition 1 of Seiler and Carrasco, applied to the plant `G_1` of Kharitenko at the frequency `2π/3`, gives the number
   `73/34` and a destabilizing nonlinearity of period three for `κ ≥ 73/34` (remark after Proposition 2; not checked in Lean,
   where Theorem 1 is proved directly).
-* That robust stability with the gain uniform over the class, as in arXiv:2607.23599, implies `RobustlyStable κ`, so that
+* That robust stability with the gain uniform over the class, as in [arXiv:2607.23599](https://arxiv.org/abs/2607.23599), implies `RobustlyStable κ`, so that
   Theorem 1(2) holds for that notion as well (Section 1, the sentence before Theorem 1, with Lemma 3).

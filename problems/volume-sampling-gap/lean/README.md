@@ -1,7 +1,7 @@
 # Exact two-column Nyström error for a double spectrum
 
 This project accompanies the note by SOTA PROJECT on
-Problem 4.7 of the Simons workshop report (arXiv:2602.05394v3, §4.2).
+Problem 4.7 of the Simons workshop report ([arXiv:2602.05394v3](https://arxiv.org/abs/2602.05394v3), §4.2).
 
 ## Build
 

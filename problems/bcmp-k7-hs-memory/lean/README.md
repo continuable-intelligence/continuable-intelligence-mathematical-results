@@ -15,7 +15,7 @@ lake build BCMPK7
 ## Modules
 
 * `BCMPK7/Games.lean`: tree-like arenas on `D^*` for a type `D` of directions, strategies with memory, prioritized games
-  (Definitions 1, 10 and 18 and Section 4.1 of arXiv:2611.10136v1, with page references in the docstrings), and Conjectures 2 and 19
+  (Definitions 1, 10 and 18 and Section 4.1 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), with page references in the docstrings), and Conjectures 2 and 19
   (stated, not asserted).
 * `BCMPK7/Statement.lean`: the game `H_s` (`Hs`), `HsMemory`, `BinaryLowerBoundN` and `Statement`, with the sentences of the paper
   they rest on quoted in the docstrings.
@@ -122,10 +122,10 @@ At `s=1` the game in `HsMemory` agrees with the [two-state game `H_1`](../../bcm
 ### Cited from the literature
 * Definition 1 (p. 3), Definition 18 (p. 14), Conjecture 19 and Remark 20 (p. 15), the sentences of Section 5.3 on games with a finite
   set of child directions and their simulation over the binary tree (pp. 27-28), Proposition 41 with the formal definition of `G_s`
-  (pp. 29-30) of arXiv:2611.10136v1, quoted in Section 1 of the note and in the docstrings of `BCMPK7/Statement.lean` and
+  (pp. 29-30) of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), quoted in Section 1 of the note and in the docstrings of `BCMPK7/Statement.lean` and
   `BCMPK7/Games.lean`.
 * Lemma 42 (p. 30), Claims 43 and 44 (p. 30), the fragment of `G_s` isomorphic to `G_{s-1}` in the proof of Claim 44 (p. 31) and the
-  final play (p. 31) of arXiv:2611.10136v1, quoted in the remark of Section 4 of the note. The game `G_s`, Proposition 41, Lemma 42 and
+  final play (p. 31) of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), quoted in the remark of Section 4 of the note. The game `G_s`, Proposition 41, Lemma 42 and
   Claims 43 and 44 are theirs.
 
 ### Cited from the accompanying notes
@@ -138,7 +138,7 @@ At `s=1` the game in `HsMemory` agrees with the [two-state game `H_1`](../../bcm
   and on `H_1` (two states), with their memory sizes as stated in those notes.
 
 ### Reading of the source
-* That Section 4 of the note follows the scheme of the proof of Lemma 42 of arXiv:2611.10136v1 for the game `H_s`: `lem:claim43`
+* That Section 4 of the note follows the scheme of the proof of Lemma 42 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) for the game `H_s`: `lem:claim43`
   has the role of Claim 43, `lem:claim44` that of Claim 44, and `lem:final` that of the final play (remark of Section 4 and the
   paragraph after it).
 * "Not all edges that move to children need to be available" (Definition 1, p. 3) is read as: the edge relation of an arena may depend

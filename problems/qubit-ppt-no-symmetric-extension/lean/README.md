@@ -62,20 +62,20 @@ statement for `n = 6` and for every `n ≥ 6` written with the definitions `ptA`
 ### Cited from the literature
 * Definition of a symmetric extension and the correspondence between states with maximally mixed
   marginal that have a `(1, 2)`-symmetric extension and anti-degradable channels: Myhr and Lütkenhaus,
-  arXiv:0812.3667v1, Sec. I (remark of Section 1); Paddock and Chen, arXiv:1712.03399v1, Definition 1
+  [arXiv:0812.3667v1](https://arxiv.org/abs/0812.3667v1), Sec. I (remark of Section 1); Paddock and Chen, [arXiv:1712.03399v1](https://arxiv.org/abs/1712.03399v1), Definition 1
   and Lemma 3 (remarks of Sections 1 and 5).
 * Definition of degradable and anti-degradable channels (a channel is anti-degradable if its conjugate
-  channel is degradable): Wolf and Pérez-García, arXiv:quant-ph/0607070v1, Phys. Rev. A 75, 012303
-  (2007), Sec. II (remark of Section 1); arXiv:0812.3667v1 refers to this work for the correspondence
+  channel is degradable): Wolf and Pérez-García, [arXiv:quant-ph/0607070v1](https://arxiv.org/abs/quant-ph/0607070v1), Phys. Rev. A 75, 012303
+  (2007), Sec. II (remark of Section 1); [arXiv:0812.3667v1](https://arxiv.org/abs/0812.3667v1) refers to this work for the correspondence
   above.
 * Two known classes of zero-capacity channels, symmetric channels and channels whose outputs have
   positive partial transpose, and positive capacity of some pairs from the two classes: Smith and Yard,
-  arXiv:0807.4935v2 (remark of Section 1).
+  [arXiv:0807.4935v2](https://arxiv.org/abs/0807.4935v2) (remark of Section 1).
 * All separable states have the extensions of the hierarchy of Doherty, Parrilo and Spedalieri
   (symmetric extensions with positive partial transpose); the positive partial transpose criterion
   characterises separability on `ℂ² ⊗ ℂ²` and `ℂ² ⊗ ℂ³`, and there the hierarchy collapses to its first
-  step: quant-ph/0308032v3 (remarks of Sections 1 and 5). The criterion of Peres, Phys. Rev. Lett. 77,
-  1413 (1996), and the theorem of M., P. and R. Horodecki, Phys. Lett. A 223, 1 (1996) (Peres and
+  step: quant-ph/0308032v3 (remarks of Sections 1 and 5). The criterion of [Peres, Phys. Rev. Lett. 77](https://doi.org/10.1103/PhysRevLett.77.1413),
+  1413 (1996), and the theorem of M., P. and R. Horodecki, [Phys. Lett. A 223, 1 (1996)](https://doi.org/10.1016/S0375-9601%2896%2900706-2) (Peres and
   Horodecki: cited, not read, as quoted in quant-ph/0308032v3).
 * Numerical tests of extensions to two copies of the first factor (the qubit on `ℂ² ⊗ ℂ⁴`) with partial
   transpose conditions for PPT entangled states on `ℂ² ⊗ ℂ⁴` and `ℂ³ ⊗ ℂ³`: Doherty, Parrilo and
@@ -84,7 +84,7 @@ statement for `n = 6` and for every `n ≥ 6` written with the definitions `ptA`
   `(1, 2)`-symmetric extensions: Terhal, Doherty and Schwab, quant-ph/0210053v2, Table II (remark
   "relatives").
 * The description of qubit-qudit states with positive partial transpose by Chen and Djoković,
-  arXiv:1210.0111v2, which suggested the form of the state (remark "the dual vector").
+  [arXiv:1210.0111v2](https://arxiv.org/abs/1210.0111v2), which suggested the form of the state (remark "the dual vector").
 
 ### Reading of the source
 * No read source poses the question of the note (does every state on `ℂ² ⊗ ℂⁿ` with positive partial
@@ -92,10 +92,10 @@ statement for `n = 6` and for every `n ≥ 6` written with the definitions `ptA`
   ours (Section 1).
 * The extensions of quant-ph/0112007v3 are on the first factor (the qubit on `ℂ² ⊗ ℂ⁴`) and carry
   partial transpose conditions (remark "relatives").
-* The text of Wolf and Pérez-García, arXiv:quant-ph/0607070v1, to which arXiv:0812.3667v1 refers for
+* The text of Wolf and Pérez-García, [arXiv:quant-ph/0607070v1](https://arxiv.org/abs/quant-ph/0607070v1), to which [arXiv:0812.3667v1](https://arxiv.org/abs/0812.3667v1) refers for
   the correspondence, does not mention symmetric extensions (remark "channels").
 * The recorded predecessor search of 11 December 2026 (remark "predecessor search"), including the
-  titles of the works citing quant-ph/0308032v3, arXiv:0812.3667v1 and Chen et al. (Phys. Rev. A 90,
+  titles of the works citing quant-ph/0308032v3, [arXiv:0812.3667v1](https://arxiv.org/abs/0812.3667v1) and Chen et al. (Phys. Rev. A 90,
   032318 (2014)) listed by OpenCitations (11 December 2026): a state on `ℂ² ⊗ ℂⁿ` with positive partial
   transpose and no symmetric extension on `ℂⁿ`, for any `n`, was not found.
 

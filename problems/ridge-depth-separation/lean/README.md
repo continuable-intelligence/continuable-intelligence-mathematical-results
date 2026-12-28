@@ -30,7 +30,7 @@ type `RidgeDepthSeparation.Statement`, and `RidgeDepthSeparation.ridge_main`, of
 
 ## Formal scope
 
-Networks, depth and width follow arXiv:2608.23877v2. `uniformBall d R` is the uniform probability law
+Networks, depth and width follow [arXiv:2608.23877v2](https://arxiv.org/abs/2608.23877v2). `uniformBall d R` is the uniform probability law
 on the closed ball of radius `R` of `ℝ^d`. The squared error is the Bochner integral of `(N - f)²`;
 the integrand is integrable for every network of depth two and for all square integrable ridge
 functions (`integrable_network_error`, `integrable_ridge_error`).

@@ -2,7 +2,7 @@
 
 This Lean project accompanies the note "A counted program for token sliding routes between
 k-path vertex covers of trees" by SOTA PROJECT. The question is from D. A. Hoang,
-arXiv:2610.31261v1, Section 6, first sentence.
+[arXiv:2610.31261v1](https://arxiv.org/abs/2610.31261v1), Section 6, first sentence.
 
 ## Build
 
@@ -117,7 +117,7 @@ ticks, plus the one walk of U7. This reading is not checked in Lean. No machine 
 a Turing machine of Mathlib) and no step semantics of a programming language is used; a theorem
 about such a semantics would make the model a theorem. The source counts "unit-cost array
 accesses, arithmetic operations on integer labels and counts, and reads and writes of slide
-records" (arXiv:2610.31261v1, Section 5.4); a tick covers a bounded bundle of such actions.
+records" ([arXiv:2610.31261v1](https://arxiv.org/abs/2610.31261v1), Section 5.4); a tick covers a bounded bundle of such actions.
 
 The input is `n`, the table `adj`, `k` and the two lists; `n ≥ 1` follows from `G.IsTree`.
 `Nodup` of the lists is used for the cost bound only. For a graph that is not a tree nothing is

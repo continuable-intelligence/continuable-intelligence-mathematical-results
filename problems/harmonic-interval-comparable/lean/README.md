@@ -92,7 +92,7 @@ Some further facts used in the text:
   and [v0.5.0](https://doi.org/10.5281/zenodo.25630013) of 25 December give a written and computational classification.
   The latter gives `b < 10,000,000`. For `0 ≤ x < b` and `c ≥ 1` the complete list for `H(x+1,b) + 1/c ∈ ℤ` is
   `(0,1,1), (0,2,2), (1,2,2), (0,3,6), (1,3,6), (2,6,20)`. This list goes beyond the Lean finiteness theorem.
-* J. Lim and S. Steinerberger, arXiv:2405.11354v3, Theorems 1 and 2, and erdosproblems.com/314 (the exponent 2 is
+* J. Lim and S. Steinerberger, [arXiv:2405.11354v3](https://arxiv.org/abs/2405.11354v3), Theorems 1 and 2, and erdosproblems.com/314 (the exponent 2 is
   believed best possible): remark of Section 7.
 * Mathlib, `Mathlib/NumberTheory/Bertrand.lean`: the bound of the factors at primes up to `2n/3` in
   `prod_small_le` is adapted from the proof of `Nat.centralBinom_le_of_no_bertrand_prime`.

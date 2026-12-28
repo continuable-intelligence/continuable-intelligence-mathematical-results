@@ -1,7 +1,7 @@
 # The Fourier entropy of threshold functions under product measures
 
 This Lean project accompanies the note of the same title by SOTA PROJECT. The question is from
-Y. Shmalo, arXiv:2610.16069v1, Section 9.2.
+Y. Shmalo, [arXiv:2610.16069v1](https://arxiv.org/abs/2610.16069v1), Section 9.2.
 
 Our independent proof with `C ≤ 1300` predates the sharper bound reported by Ali Uyar, “Fourier Entropy and Influence on Product Spaces: Weighted Thresholds, Transfer, and Spectral-Superset Counterexamples”, Zenodo v2, 12 December 2026, DOI [10.5281/zenodo.25126903](https://doi.org/10.5281/zenodo.25126903). Theorem 1 of that preprint reports `35/4` for weighted thresholds under every product measure. Our literature search was on 24 November 2026 and the [first commit](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/commit/99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee) for this result is dated 5 December 2026 UTC. Uyar's preprint reports pending peer review and a Lean 4.35.0 check (`FEI.Results.weightedProduct`, Section 12.1). Both the external bound and its reported check remain outside this project and have not been independently verified here.
 

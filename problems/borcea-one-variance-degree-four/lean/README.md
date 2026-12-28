@@ -26,12 +26,12 @@ The entry point is `BorceaDegreeFour.lean`. The main theorems are `BorceaDegreeF
 ## Formal scope
 
 `pVariance p F` is the `p`-variance of Khavinson, Pereira, Putinar, Saff and Shimorin
-(arXiv:1010.5167v2, Definition 2.1), with the zeros counted with multiplicity and the minimum over
+([arXiv:1010.5167v2](https://arxiv.org/abs/1010.5167v2), Definition 2.1), with the zeros counted with multiplicity and the minimum over
 centres written as an infimum.
 
 * `Statement`: for every complex polynomial `F` of degree four and every zero `a` of `F`, some
   zero `ζ` of `F'` satisfies `‖a - ζ‖ ≤ pVariance 1 F`. This is the case `n = 4` of Borcea's
-  variance conjecture at `p = 1` in the zero-by-zero form of Zhang (arXiv:2610.02035v1,
+  variance conjecture at `p = 1` in the zero-by-zero form of Zhang ([arXiv:2610.02035v1](https://arxiv.org/abs/2610.02035v1),
   Conjecture 1.1), which asks it for every degree `n ≥ 2`.
 * `StatementRealExtreme`: the same conclusion for every complex polynomial of degree at least two
   all of whose zeros are real, at its smallest and at its largest zero.
@@ -82,7 +82,7 @@ none is cited in the note.
 ## Outside the Lean project
 
 ### Cited from the literature
-* Khavinson, Pereira, Putinar, Saff and Shimorin, arXiv:1010.5167v2: Definition 2.1 (the
+* Khavinson, Pereira, Putinar, Saff and Shimorin, [arXiv:1010.5167v2](https://arxiv.org/abs/1010.5167v2): Definition 2.1 (the
   `p`-variance), Lemma 2.1 (`σ_p(F) ≤ σ_q(F)` for `0 < p < q < ∞`; its case `p = 1` is formalized as
   `pVariance_one_le_pVariance`) and the remark after Conjecture 1 that the conjecture at one `p`
   gives it at every `q ≥ p`, the quantity `h(F, F')` and Conjecture 1 (Section 2), Example 1

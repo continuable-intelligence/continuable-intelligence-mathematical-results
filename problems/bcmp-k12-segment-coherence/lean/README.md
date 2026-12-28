@@ -3,7 +3,7 @@
 `BCMPK12.Statement`: Eve's memory as the coherence of segment strategies, for prioritized games with
 three priorities. The statement is ours; the game notions are those of M. Bojańczyk, A. Casares,
 S. Manthe, P. Parys, *Automata for MSO over Infinite Trees with Quantification over Borel Sets of
-Branches*, arXiv:2611.10136v1 (Definitions 1, 10 and 18, the strategies with memory of Section 4.1).
+Branches*, [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (Definitions 1, 10 and 18, the strategies with memory of Section 4.1).
 
 Class: prioritized games with three priorities on a tree `D^*` (finite `D`, finite `Q`), `W_1 = 2^ω`,
 `W_2 = ∅`, `W_3` arbitrary, any initial position. Priority 3 is the label `Fin.last 2`.
@@ -21,7 +21,7 @@ in `ℕ∞`.
 
 Modules.
 
-* `BCMPK12/Games.lean`: the game notions of arXiv:2611.10136v1.
+* `BCMPK12/Games.lean`: the game notions of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1).
 * `BCMPK12/K10/`: profiles, lexicographic limits, Kőnig's lemma over σ-histories, the split of a
   history at its last top edge (`BCMPK10.landing`, `BCMPK10.suf`), copied from the Lean project of
   the accompanying note on the reset at top-priority edges (same authors).
@@ -124,9 +124,9 @@ Sanity facts:
 * Definition 10 (p. 9), the sentences on strategies and on strategies with memory of Section 4.1
   (pp. 9-10), Definition 18 (p. 14), Conjecture 19 and Remark 20 (p. 15) of M. Bojańczyk, A. Casares,
   S. Manthe, P. Parys, *Automata for MSO over Infinite Trees with Quantification over Borel Sets of
-  Branches*, arXiv:2611.10136v1, quoted in Section 1 of the note; Definition 1, Item 1 (p. 3) of
-  arXiv:2611.10136v1 is used in Section 2 of the note; three sentences of Case (3) of the proof of
-  Proposition 24 of arXiv:2611.10136v1 (pp. 18-19) are quoted in the remark of Section 4 of the note.
+  Branches*, [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), quoted in Section 1 of the note; Definition 1, Item 1 (p. 3) of
+  [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) is used in Section 2 of the note; three sentences of Case (3) of the proof of
+  Proposition 24 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (pp. 18-19) are quoted in the remark of Section 4 of the note.
 * S. Manthe, *Decidability in Borel Monadic Logic*, Dissertation, Universität Bonn, 2026:
   Definition 3.4.5, Proposition 3.4.6 and the first sentence of its proof, the sentence "Moreover, for Eve the converse always
   holds: ..." of the paragraph after that proof, Definition 3.4.7 (p. 68),
@@ -139,23 +139,23 @@ Sanity facts:
 * Kőnig's lemma: Mathlib, `Mathlib/Order/KonigLemma.lean`, theorem
   `exists_seq_forall_proj_of_forall_finite`, used in `BCMPK10.konig_play`.
 
-### Reading of arXiv:2611.10136v1
-* That Definitions 1, 10 and 18 and Section 4.1 of arXiv:2611.10136v1 are formalised in
+### Reading of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1)
+* That Definitions 1, 10 and 18 and Section 4.1 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) are formalised in
   `BCMPK12/Games.lean` (as read in the items below).
 * The class `G_alt(n)` and Question O1 are ours. The classes of Definitions 1 and 18 of
-  arXiv:2611.10136v1 are on the binary tree `2^*`; the theorem is proved for every finite set of
+  [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) are on the binary tree `2^*`; the theorem is proved for every finite set of
   directions `D`, and the class `G_alt(n)` is the case `D = Bool` (`InGalt`). The theorem does not
   involve the number of states.
 * Borelness of `W_3` is not used: the theorem holds for every set `W_3`.
-* Definition 10 of arXiv:2611.10136v1 allows any initial position; the theorem holds for every
+* Definition 10 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) allows any initial position; the theorem holds for every
   initial position, and landings are read along histories from it, so `Hland σ A.init = {[]}`
   (`Hland_init`).
-* "uses at most `c_{n,k}` memory states" (Remark 20 of arXiv:2611.10136v1, p. 15) is read as
+* "uses at most `c_{n,k}` memory states" (Remark 20 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), p. 15) is read as
   `BCMP.WinsWithMemoryBound`: a finite memory set `M` with `|M| ≤ c` and a winning strategy with
   memory `M`, with memory updates that read the edges of both players ("finite state transducers
-  reading the edges in the game", arXiv:2611.10136v1, p. 9).
+  reading the edges in the game", [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1), p. 9).
 * A segment strategy outputs an edge from the end of the segment, as a strategy of Section 4.1 of
-  arXiv:2611.10136v1 "outputs an edge that extends this path" (field `SegStrategy.move_src`); a
+  [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) "outputs an edge that extends this path" (field `SegStrategy.move_src`); a
   family given only at the positions of Eve extends to a segment strategy
   (`segStrategy_of_partial`).
 

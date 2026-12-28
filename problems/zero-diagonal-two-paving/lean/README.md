@@ -70,15 +70,15 @@ Not claimed in Lean:
 * any statement about the literature.
 
 Closest predecessor: P. Casazza, D. Edidin, D. Kalra, V. Paulsen, Projections and the Kadison-Singer problem, Oper.
-Matrices 1(3) (2007), Theorem 11 (arXiv:math/0701450): a projection of order `n` with diagonal between `1 / r` and
+Matrices 1(3) (2007), Theorem 11 ([arXiv:math/0701450](https://arxiv.org/abs/math/0701450)): a projection of order `n` with diagonal between `1 / r` and
 `1 - 1 / r` is `(r, 1 - ε)`-pavable, with `ε > 0` depending on `n` and `r`, by the theorem of Rado and Horn and
 compactness. The note argues (remark "what was known", outside Lean) that with `r = 2`, the dilation in the proof of Theorem 3 of that paper and the complement step
-(Bodmann, Casazza, Paulsen, Speegle, arXiv:1004.2446, Corollary 2.4) it implies items 1-3 by a short argument; the question
+(Bodmann, Casazza, Paulsen, Speegle, [arXiv:1004.2446](https://arxiv.org/abs/1004.2446), Corollary 2.4) it implies items 1-3 by a short argument; the question
 of Weiss and Zarikian is not mentioned there. `exists_paving_of_posSemidef` is for
 positive contractions instead of projections and has no lower bound on the diagonal, but it has no constant `ε`.
 The note argues there as well that for projections it is contained in Theorem 3.2 with Propositions 2.2 and 2.3 of
-arXiv:1004.2446, and that for positive contractions it follows from them by completing to a Parseval frame. The partition step for projections with diagonal `1 / 2` is already
-Proposition 8.4 (with `K = 2`) of P. Casazza, M. Fickus, J. Tremain, E. Weber, arXiv:math/0510024v2.
+[arXiv:1004.2446](https://arxiv.org/abs/1004.2446), and that for positive contractions it follows from them by completing to a Parseval frame. The partition step for projections with diagonal `1 / 2` is already
+Proposition 8.4 (with `K = 2`) of P. Casazza, M. Fickus, J. Tremain, E. Weber, [arXiv:math/0510024v2](https://arxiv.org/abs/math/0510024v2).
 
 The sequel D. Schmidt, G. Weiss, V. Zarikian, Paving small matrices and the Kadison-Singer extension problem II, Sci. China
 Math. 54 (2011) 2463-2472, was not read (the publisher's version is not openly accessible); it is not known to us whether it treats the question.

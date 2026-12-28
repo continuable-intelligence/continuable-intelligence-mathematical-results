@@ -56,8 +56,8 @@ Definitions and further facts used in the text:
 ## Outside the Lean project
 
 ### Cited from the literature
-* The scalar inequality is due to Laptev, Loss and Schimmer (arXiv:2012.13793); the two operators of part 4 are
-  Examples 4.1 and 4.2 of Hundertmark and Simon (arXiv:math-ph/0112027).
+* The scalar inequality is due to Laptev, Loss and Schimmer ([arXiv:2012.13793](https://arxiv.org/abs/2012.13793)); the two operators of part 4 are
+  Examples 4.1 and 4.2 of Hundertmark and Simon ([arXiv:math-ph/0112027](https://arxiv.org/abs/math-ph/0112027)).
 * The first remark of the note (the sources): the inequality (1.3) and the conjecture of Hundertmark and Simon,
   Theorem 1.1 of Laptev, Loss and Schimmer, the sentence of Section 13 and Corollary 13.2 of Damanik, Killip and
   Simon, Lemma 5.1 of Hundertmark and Simon, and Theorem 1.2 of Schimmer.

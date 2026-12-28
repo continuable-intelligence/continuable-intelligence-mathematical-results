@@ -2,7 +2,7 @@
 
 This Lean project accompanies the note "Distances between partitions whose difference graph has no
 opposite arcs" by SOTA PROJECT. The question is Conjecture 1.3 of S. Borgwardt,
-Z. Dvorak, B. Frederickson, A. Nix and Y. Yoo, arXiv:2507.12748v2.
+Z. Dvorak, B. Frederickson, A. Nix and Y. Yoo, [arXiv:2507.12748v2](https://arxiv.org/abs/2507.12748v2).
 
 ## Build
 

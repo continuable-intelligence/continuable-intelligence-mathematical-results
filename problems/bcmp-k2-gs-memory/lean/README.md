@@ -72,12 +72,12 @@ Unnumbered sentences of the note that are ours:
 
 ### Cited from the literature
 * Definitions 1 and 18, Conjecture 19, Proposition 41, the description and the formal definition of the game `G_s`, the parenthesis
-  "(Actually, Eve can win using s + 1 memory states.)" and Lemma 42 of arXiv:2611.10136v1 (pp. 3, 14, 15, 29, 30), quoted in Section 1.
+  "(Actually, Eve can win using s + 1 memory states.)" and Lemma 42 of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (pp. 3, 14, 15, 29, 30), quoted in Section 1.
   Definitions 1, 10 and 18 are formalised in `BCMPK2/Games.lean`, `G_s` in `BCMPK2/Statement.lean`, Conjecture 19 is stated there as
   `BCMP.Conjecture19`, and Lemma 42 is proved as `BCMPK2.lower`.
 * The remark of Section 1: the paper's proof of Lemma 42 by induction on `s` through a
   copy of `G_{s-1}`; the simulation of `C`-branching games on the binary tree (p. 28); and the content of the ancillary Lean files of
-  arXiv:2611.10136v1 (Lemma 42 following the paper's induction, Eve's win with one bit per level, `2^s` states, and the transfer of both
+  [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) (Lemma 42 following the paper's induction, Eve's win with one bit per level, `2^s` states, and the transfer of both
   bounds to a binary encoding with more states).
 * The remark of Section 5: the paper's choice function `f : w_1 C^* → M` (p. 30) and its induction hypothesis applied to the fragment
   of `G_s` without the directions `c_{2s-1}`, `c_{2s}`, a game isomorphic to `G_{s-1}` (p. 31), quoted; the note's side of that remark
@@ -88,7 +88,7 @@ Unnumbered sentences of the note that are ours:
 * The parenthesis "(Actually, Eve can win using s+1 memory states.)" of p. 29 comes without a proof in the source; Lemma 42 (p. 30) is
   proved there. This package proves both in Lean; each is a statement of the authors proved here, not a case of
   a question they pose.
-* The Lean formalisation in the ancillary files of arXiv:2611.10136v1 was read to compare the notions of arena, play, strategy, memory and
+* The Lean formalisation in the ancillary files of [arXiv:2611.10136v1](https://arxiv.org/abs/2611.10136v1) was read to compare the notions of arena, play, strategy, memory and
   Borel set, and for the remark of Section 1; no code from it was copied.
 
 ### Scope

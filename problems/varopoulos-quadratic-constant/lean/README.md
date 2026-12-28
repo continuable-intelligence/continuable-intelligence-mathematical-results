@@ -76,6 +76,6 @@ Not claimed in Lean:
 * more than three variables;
 * the remarks of the note and any statement about the literature.
 
-The number `cStar`, the polynomial `extremal` and the triple `frame` are in arXiv:1208.2288v1 (2012),
+The number `cStar`, the polynomial `extremal` and the triple `frame` are in [arXiv:1208.2288v1](https://arxiv.org/abs/1208.2288v1) (2012),
 Proposition 6.1 and Remark 6.2, where the number is printed, without proof, as the maximum over a
 one-parameter family. Proved here are the upper bounds.

@@ -1,7 +1,7 @@
 # The right exponent for cyclic projections between sets defined by convex polynomials
 
 This Lean project accompanies the note of the same title by SOTA PROJECT. The question is from
-J. M. Borwein, G. Li and L. Yao, arXiv:1304.7965v2, "Conclusion and Open Questions".
+J. M. Borwein, G. Li and L. Yao, [arXiv:1304.7965v2](https://arxiv.org/abs/1304.7965v2), "Conclusion and Open Questions".
 
 ## Build
 
@@ -74,9 +74,9 @@ Definitions and further facts used in the text:
 * The results quoted in the first remark of Section 1: the rate and the local error bound of Borwein, Li and Yao and their example,
   which they say is partially inspired by Kollár (cited, not read); the exact rates of Ochiai, Sekiguchi and Waki; the rate of
   Drusvyatskiy, Li and Wolkowicz deduced from the error bound of Sturm (cited, not read; as reported by Ochiai, Sekiguchi and Waki,
-  arXiv:2401.02084); the optimality of that error bound by an example of Sturm (cited, not read; as reported by Pataki,
-  arXiv:2607.12942); the error bounds of Wang and Pang and of Yang (cited, not read; as reported in the survey of Nguyen,
-  arXiv:1704.06938); the chain example of Li, Mordukhovich, Nghia and Pham.
+  [arXiv:2401.02084](https://arxiv.org/abs/2401.02084)); the optimality of that error bound by an example of Sturm (cited, not read; as reported by Pataki,
+  [arXiv:2607.12942](https://arxiv.org/abs/2607.12942)); the error bounds of Wang and Pang and of Yang (cited, not read; as reported in the survey of Nguyen,
+  [arXiv:1704.06938](https://arxiv.org/abs/1704.06938)); the chain example of Li, Mordukhovich, Nghia and Pham.
 * The questions quoted in the remark of Section 6: the rate of the Douglas-Rachford algorithm asked by the source, and the question
   of Ochiai, Sekiguchi and Waki on affine subspaces.
 

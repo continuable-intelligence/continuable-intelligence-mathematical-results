@@ -1,7 +1,7 @@
 # divisible-cptp-intrinsic-time
 
 Two first steps toward a strongly continuous unitary dilation of a divisible family of CPTP maps of
-geometric growth (R. Dahya, arXiv:2508.07511v3, Remark 6.4): the intrinsic time of a divisible
+geometric growth (R. Dahya, [arXiv:2508.07511v3](https://arxiv.org/abs/2508.07511v3), Remark 6.4): the intrinsic time of a divisible
 family of contractions of geometric growth, and the convex cone, closed under pointwise limits, of GKSL maps
 (`IsGKSL`: trace-annihilating, Hermiticity-preserving, conditionally completely positive) on `M_d(ℂ)`, which contains every Lindblad generator and `T - 1` for every
 CPTP map `T`.

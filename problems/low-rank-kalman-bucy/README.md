@@ -1,6 +1,6 @@
 # Exact subspace tracking and estimation error in a low-rank Kalman–Bucy filter
 
-K. Ohki proposed an Oja-flow low-rank filter for linear time-varying systems and left its estimation accuracy for further analysis (arXiv:2607.29034v1, §5). This note asks whether exact tracking of the dominant direction controls the actual covariance of the estimation error. [Source paper](https://arxiv.org/abs/2607.29034v1)
+K. Ohki proposed an Oja-flow low-rank filter for linear time-varying systems and left its estimation accuracy for further analysis ([arXiv:2607.29034v1](https://arxiv.org/abs/2607.29034v1), §5). This note asks whether exact tracking of the dominant direction controls the actual covariance of the estimation error. [Source paper](https://arxiv.org/abs/2607.29034v1)
 
 An explicit three-dimensional periodic plant is uniformly completely observable and controllable. For the specified initial data, the rank-one filter tracks its dominant direction exactly for every Oja parameter $`\varepsilon\gt 0`$. Its lifted covariance and the optimal covariance both stay bounded, while the actual error covariance satisfies $`\lVert V(t)\rVert\ge e^{2t}`$ for every $`t\ge0`$.
 

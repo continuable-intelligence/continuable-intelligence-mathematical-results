@@ -36,7 +36,7 @@ the eigenvalues. `Statement` has no hypotheses and says:
 
 The quantum capacity is not defined here. That channels with a Choi matrix of positive partial
 transpose and symmetric channels (such as the 50% erasure channel) have zero quantum capacity is in the literature
-(Smith and Yard, arXiv:0807.4935v2, and the references there) and is not checked
+(Smith and Yard, [arXiv:0807.4935v2](https://arxiv.org/abs/0807.4935v2), and the references there) and is not checked
 in Lean. The dimension is not claimed to be minimal and the number is not claimed to be optimal.
 
 | Note | Lean declarations |
