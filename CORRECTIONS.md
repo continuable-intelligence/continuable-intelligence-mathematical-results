@@ -4,6 +4,16 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Conjugate zeros, polynomial barriers and sensor errors
+
+In the [balanced Nyman–Beurling study](problems/balanced-nyman-positive-gain/), the README and guide now count both members of each conjugate pair in the critical-line form of Burnol’s sum. Together they give S. Restricting the sum to positive ordinates gives S/2. The balanced lower bound remains 2Q.
+
+The [polynomial barrier study](problems/barrier-degree-margin/) now cites Zhao, Zhao and Gan on additive disturbances and Lyapunov degree. Our degree estimates keep the vector field fixed while a vertical dilation moves the unsafe arc.
+
+The [sensor estimation study](problems/adversarial-estimation-radius/) credits Pajic and coauthors for work on dynamical systems with bounded noise and corrupted sensors. Mo and Murray studied the static minimax problem for which we prove the exact worst-case error.
+
+We thank Daniel Ari Friedman (@docxology) for identifying the normalization error and the missing references. The three formal statements and their proofs are unchanged.
+
 ### Titles for citation
 
 Use the linked catalogue title when citing a result. The [citation title index](TITLES.md) lists the corresponding record heading and the title stored in the PDF wherever the wording differs. We thank Daniel Ari Friedman (@docxology) for identifying the discrepancies.

@@ -61,14 +61,15 @@ real dilation `θ ∈ (0, 1]`.
 
 ### Sources for the results cited
 * Burnol's lower bound for the distance `D(λ)` from `1_(0,1]` to the span of `t ↦ {θ/t}`, `λ ≤ θ ≤ 1`, in
-  `L^2((0, ∞), dt)` (Section 1, Theorem 1.3): J.-F. Burnol, arXiv:math/0103058 (Adv. Math. 170 (2002), 56-70).
+  `L^2((0, ∞), dt)` (Section 1, Theorem 1.3): J.-F. Burnol, [arXiv:math/0103058v2](https://arxiv.org/pdf/math/0103058v2#page=4)
+  ([Adv. Math. 170 (2002), 56–70](https://doi.org/10.1006/aima.2001.2066)).
 * The bound with multiplicity one of Báez-Duarte, Balazard, Landreau and Saias (Adv. Math. 149 (2000), 130-144),
   cited, not read, as quoted in Burnol, Theorem 1.2; the criterion of Nyman (thesis, Uppsala, 1950) and Beurling
   (Proc. Nat. Acad. Sci. 41 (1955), 312-314), cited, not read, as quoted in Burnol, Theorem 1.1.
 * Burnol's bound in the form `liminf d_N^2 log N ≥ ∑_{Re ρ = 1/2} m(ρ)^2/|ρ|^2` for the
   Nyman-Beurling-Báez-Duarte distance, the identity `∑_{Re ρ = 1/2} m(ρ)/|ρ|^2 = 2 + γ - log 4π` under the Riemann
   hypothesis, and the asymptotic of Theorem 1 under the Riemann hypothesis and a moment hypothesis on
-  `1/|ζ'(ρ)|^2` (Section 1): S. Bettin, J. B. Conrey, D. W. Farmer, arXiv:1211.5191v1 (Proc. Steklov Inst. Math. 280
+  `1/|ζ'(ρ)|^2` (Section 1): S. Bettin, J. B. Conrey, D. W. Farmer, [arXiv:1211.5191v1](https://arxiv.org/abs/1211.5191v1) (Proc. Steklov Inst. Math. 280
   (2013)).
 * Earlier unpublished work by SOTA PROJECT on balanced approximation proves the squared-distance identity for
   `E(α)`, the unrestricted lower bound for balanced measures with support in `[1, K]`, and the convergence of
