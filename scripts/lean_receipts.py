@@ -1,17 +1,20 @@
-"""Identify completed builds on the same in-repository commit chain.
+"""Identify the successful build job behind each reused Lake project.
 
 The caller still compares every Lake input. A plan, aggregate check, or skipped
-job by itself never certifies any project. Missing evidence means build again.
+job by itself never certifies any project. A successful plan alone cannot certify a project.
 """
 import json
 import os
 from pathlib import Path
+from functools import lru_cache
+from collections import defaultdict
+import csv
+import hashlib
 import re
 import subprocess
 import sys
 
 WORKFLOW = ".github/workflows/lean.yml"
-HELPER = "scripts/lean_receipts.py"
 BUILD = "Build each project from its own sources and configuration"
 PLAN = "Discover proof projects"
 
@@ -41,19 +44,7 @@ def checkout(log):
     return values[0]
 
 
-def matching_policy(ref, base):
-    workflow = git("show", f"{ref}:{WORKFLOW}")
-    current = git("show", f"HEAD:{WORKFLOW}")
-    if workflow == current:
-        return git("rev-parse", f"{ref}:{HELPER}") == git("rev-parse", f"HEAD:{HELPER}")
-    # A first installation can read builds made by the unchanged main
-    # workflow only if the entire change is the new receipt lookup.
-    before, start, tail = current.partition("              # Begin PR build lookup\n")
-    _, end, after = tail.partition("              # End PR build lookup\n")
-    return bool(start and end and workflow == before + after == git("show", f"{base}:{WORKFLOW}"))
-
-
-def successful_groups(run, base, fetch=api):
+def successful_groups(run, fetch=api):
     sha, run_id, attempt = run["head_sha"], run["id"], run["run_attempt"]
     jobs = fetch(f"actions/runs/{run_id}/attempts/{attempt}/jobs?per_page=100")
     if len(jobs["jobs"]) != jobs["total_count"]:
@@ -74,9 +65,13 @@ def successful_groups(run, base, fetch=api):
         return {}
     log = fetch(f"actions/jobs/{good[PLAN]}/logs")
     merge = checkout(log)
-    commit = fetch(f"git/commits/{merge}")
-    if (commit["sha"] != merge or [p["sha"] for p in commit["parents"]] != [base, sha]
-            or commit["tree"]["sha"] != git("rev-parse", f"{sha}^{{tree}}")):
+    if run["event"] == "pull_request":
+        commit = fetch(f"git/commits/{merge}")
+        parents = [p["sha"] for p in commit["parents"]]
+        if (commit["sha"] != merge or len(parents) != 2 or parents[1] != sha
+                or commit["tree"]["sha"] != git("rev-parse", f"{sha}^{{tree}}")):
+            return {}
+    elif merge != sha:
         return {}
     done = {}
     for group, targets in re.findall(r"^\S+Z group (\d+): (problems/[^\r\n]+)", log, re.M):
@@ -101,44 +96,172 @@ def successful_groups(run, base, fetch=api):
     return done
 
 
-def receipts(event, fetch=api):
-    repository = os.environ["GITHUB_REPOSITORY"]
-    name = os.environ["GITHUB_EVENT_NAME"]
-    if name not in ("push", "pull_request") or os.environ.get("SCOPE") == "all":
-        return []
-    parents = git("show", "-s", "--format=%P", "HEAD").split()
-    if len(parents) != 2:
-        return []
-    base, head = parents
-    if name == "pull_request":
-        pr = event["pull_request"]
-        if (pr["head"]["repo"]["full_name"] != repository or pr["head"]["sha"] != head
-                or pr["base"]["sha"] != base):
-            return []
-    elif os.environ.get("PREVIOUS_PUSH") != base:
-        return []
-    if git("rev-parse", "HEAD^{tree}") != git("rev-parse", f"{head}^{{tree}}"):
-        return []
-    chain = set(git("rev-list", "--first-parent", f"{base}..{head}").splitlines())
-    runs = fetch("actions/workflows/lean.yml/runs?event=pull_request&per_page=100")
-    found = []
-    for run in runs["workflow_runs"]:
-        sha = run["head_sha"]
-        if (sha not in chain or run["event"] != "pull_request" or run["path"] != WORKFLOW
-                or run["status"] != "completed" or run["conclusion"] not in ("success", "failure")
-                or (run.get("head_repository") or {}).get("full_name") != repository):
+def inventory(ref):
+    # Read file modes and blob IDs at each revision, independent of the checkout path.
+    tree = subprocess.check_output(["git", "ls-tree", "-rz", ref, "--", "problems"])
+    bundles = defaultdict(dict)
+    for row in tree.split(b"\0"):
+        if not row:
             continue
-        if name == "pull_request" and run["head_branch"] != pr["head"]["ref"]:
+        meta, path = row.split(b"\t", 1)
+        parts = Path(os.fsdecode(path)).parts
+        if len(parts) < 3:
+            continue
+        bundle = Path(*parts[:2]) / "lean"
+        files = bundles[bundle]
+        if parts[2] == "lean":
+            files[Path(*parts[3:])] = meta
+    for bundle, files in sorted(bundles.items()):
+        # One Lake root directly in lean/, or one root per child of lean/.
+        roots = {p.parent for p in files if p.name in ("lakefile.lean", "lakefile.toml")}
+        if not roots or any(len(p.parts) > 1 for p in roots) or (Path(".") in roots and len(roots) > 1):
+            raise ValueError(f"Missing or ambiguous Lake layout in {bundle}")
+        if Path(".") not in roots:
+            for path in files:
+                if path != Path("README.md") and Path(path.parts[0]) not in roots:
+                    raise ValueError(f"Unassigned file in {bundle}: {path}")
+        for root in sorted(roots):
+            project = bundle / root
+            inputs = {p.relative_to(root): meta for p, meta in files.items() if p.is_relative_to(root)}
+            inputs.pop(Path("README.md"), None)
+            if not {Path("lean-toolchain"), Path("lake-manifest.json")} <= inputs.keys():
+                raise ValueError(f"Missing lock file or toolchain in {project}")
+            yield project, tuple(sorted(inputs.items()))
+
+
+
+# The historical index is a single reviewed migration, not a wildcard for
+# projects sharing an old workflow. Both the release and the index are fixed.
+RELEASE = "bcea06da6e70fce0b7b64dacc5a9d82edaa927d7"
+TABLE = "scripts/lean-builds.tsv"
+ANCHOR = ".github/lean-baseline"
+
+
+def fingerprint(inputs):
+    data = {str(path): meta.decode("ascii") for path, meta in inputs}
+    packed = json.dumps(data, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(packed.encode()).hexdigest()
+
+
+@lru_cache(None)
+def protocol(ref):
+    # Include executable modes, paths, additions and deletions. The table and
+    # this reader are under scripts/. Treat a changed checker conservatively.
+    return git("ls-tree", "-r", ref, "--", WORKFLOW, TABLE,
+               "scripts/lean_receipts.py", "scripts/test_lean_receipts.py")
+
+
+def ancestor(ref):
+    return subprocess.run(["git", "merge-base", "--is-ancestor", ref, "HEAD"],
+                          stderr=subprocess.DEVNULL).returncode == 0
+
+
+def history(current, anchor):
+    if not re.fullmatch("[0-9a-f]{40}", anchor) or not ancestor(anchor):
+        raise ValueError("Missing reviewed build index revision")
+    if git("show", "-s", "--format=%P", anchor) != RELEASE:
+        raise ValueError("Unexpected parent for the historical index")
+    if protocol(anchor) != protocol("HEAD"):
+        return {}
+    release = dict(inventory(RELEASE))
+    sources, workflows = {}, {}
+    verified, seen = {}, set()
+    rows = csv.DictReader(git("show", f"{anchor}:{TABLE}").splitlines(), delimiter="\t")
+    for row in rows:
+        path, ref = Path(row["project"]), row["revision"]
+        if path in seen or path not in release:
+            raise ValueError("Unexpected historical project")
+        seen.add(path)
+        if ref not in sources:
+            if not re.fullmatch("[0-9a-f]{40}", ref) or not ancestor(ref):
+                raise ValueError("Unexpected historical revision")
+            sources[ref] = dict(inventory(ref))
+            workflows[ref] = git("rev-parse", f"{ref}:{WORKFLOW}")
+        built = sources[ref][Path(row["built_project"])]
+        if (built != release[path] or fingerprint(built) != row["inputs"]
+                or workflows[ref] != row["workflow"]
+                or any(int(row[k]) <= 0 for k in ("run", "attempt", "job"))):
+            raise ValueError(f"Inconsistent historical receipt for {path}")
+        verified[built] = (f"{row['built_project']} at {ref} in run {row['run']}, "
+                           f"attempt {row['attempt']}, job {row['job']}")
+    if seen != set(release):
+        raise ValueError("Incomplete build index")
+    return {k: verified[k] for k in set(current.values()) if k in verified}
+
+
+def candidates(fetch):
+    # Only local revisions in this repository can supply post-migration jobs.
+    # A workflow_dispatch on the review branch can certify a new protocol.
+    index = 1
+    while True:
+        page = fetch(f"actions/workflows/lean.yml/runs?per_page=100&page={index}")
+        for run in page["workflow_runs"]:
+            ref = run["head_sha"]
+            if (not re.fullmatch("[0-9a-f]{40}", ref)
+                    or run["path"] != WORKFLOW
+                    or run["event"] not in ("push", "pull_request", "workflow_dispatch")
+                    or run["status"] != "completed"
+                    or run["conclusion"] not in ("success", "failure", "cancelled")
+                    or run["id"] == int(os.environ.get("GITHUB_RUN_ID", "0"))
+                    or (run["event"] != "pull_request" and
+                        (run.get("head_repository") or {}).get("full_name") != os.environ["GITHUB_REPOSITORY"])
+                    or not ancestor(ref) or protocol(ref) != protocol("HEAD")):
+                continue
+            yield run
+        if len(page["workflow_runs"]) < 100:
+            break
+        index += 1
+
+
+def resolve(current, fetch=api):
+    if os.environ.get("SCOPE") == "all":
+        return {}
+    anchor = git("show", f"HEAD:{ANCHOR}")
+    base = os.environ.get("BASE", "")
+    if base and base != RELEASE:
+        if not re.fullmatch("[0-9a-f]{40}", base) or not ancestor(base):
+            raise ValueError("Unexpected comparison base")
+        if git("show", f"{base}:{ANCHOR}") != anchor:
+            raise ValueError("The reviewed historical index revision must stay fixed")
+    verified = history(current, anchor)
+    missing = set(current.values()) - verified.keys()
+    if not missing:
+        return verified
+
+    # No entire ancestor tree is evidence. Even on a red or cancelled run we
+    # admit only groups with positive evidence for every listed project.
+    for run in candidates(fetch):
+        ref = run["head_sha"]
+        sources = dict(inventory(ref))
+        if missing.isdisjoint(sources.values()):
             continue
         try:
-            if matching_policy(sha, base):
-                projects = successful_groups(run, base, fetch)
-                if projects:
-                    found.append([sha, run["id"], run["run_attempt"], projects])
+            done = successful_groups(run, fetch)
         except (subprocess.SubprocessError, KeyError, ValueError, TypeError):
-            print(f"Unavailable build evidence for run {run['id']}", file=sys.stderr)
-    return found
-
-
-if __name__ == "__main__":
-    print(json.dumps(receipts(json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes()))))
+            print(f"Unavailable job evidence for run {run['id']}", file=sys.stderr)
+            continue
+        for project, job in done.items():
+            key = sources.get(Path(project))
+            if key in missing:
+                verified[key] = (f"{project} at {ref} in run {run['id']}, "
+                                 f"attempt {run['run_attempt']}, job {job}")
+                missing.remove(key)
+        if not missing:
+            return verified
+    # Avoid silently scheduling a full rebuild on a protocol change or when
+    # historical logs expire. A maintainer can explicitly request scope=all.
+    if not verified:
+        raise ValueError("No compatible build receipts. Review the protocol and explicitly "
+                         "run scope=all on the review branch before retrying this plan.")
+    if base:
+        older = set(dict(inventory(base)).values())
+        # A two-parent merge on main also has a checked review tree. Missing
+        # evidence there must not silently duplicate a just-completed build.
+        if os.environ.get("PREVIOUS_PUSH") == base:
+            parents = git("show", "-s", "--format=%P", "HEAD").split()
+            if len(parents) == 2 and parents[0] == base:
+                older.update(dict(inventory(parents[1])).values())
+        uncovered = sorted(str(p) for p, key in current.items() if key in missing and key in older)
+        if uncovered:
+            raise ValueError("Missing job evidence for unchanged projects: " + ", ".join(uncovered))
+    return verified

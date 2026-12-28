@@ -71,15 +71,25 @@ on a result from that revision.
 
 ### Reading a build plan
 
-When a pull request is updated, the plan can recover completed groups from
-earlier revisions on the same branch in this repository. This also works for
-a two-parent merge whose tree matches the head of the pull request. The
-[receipt reader](scripts/lean_receipts.py) checks the base, the checked-out
-tree, the build rules and the projects listed by each successful job. Each
-recovered project has a run, attempt and job number in the plan log. Changes
-to the inputs or missing evidence leave the project in the build plan unless
-another verified revision already covers it. A full run always rebuilds all
-projects.
+Each reused project in the plan log names the original project, revision,
+run, attempt and successful build job. The [historical index](LEAN_BUILD.md#build-history)
+covers the original inputs at the transition. The [reader](scripts/lean_receipts.py)
+compares their Git entries and restricts the index to the workflow and scripts
+at the [recorded revision](.github/lean-baseline).
+
+For later changes, the reader looks for matching jobs in the repository’s
+Lean workflow runs, newest first. It checks the revision, checkout, workflow, scripts,
+job result and ordered project list. A successful job can count even when
+another group failed. A skipped build or a plan alone supplies no evidence.
+Relative dependencies always keep their own build context.
+
+Changes to the workflow, the receipt reader, its tests or the index invalidate\nearlier receipts. Keep every checker dependency in the protocol file list. If no compatible
+receipts remain, the plan stops before scheduling an unrequested full build.
+A maintainer can review the change and explicitly run `scope=all` on the
+review branch, then rerun the pull request check on those inputs.
+Keep the review commits when merging so the recorded revision stays reachable.
+If evidence is missing for an unchanged project, recover the build records
+before proceeding. A manual full run always rebuilds every project.
 
 ### Checking references
 

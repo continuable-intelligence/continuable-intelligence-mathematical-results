@@ -523,7 +523,7 @@ Some results build on earlier proofs in the catalogue. [Shared Lean proofs](SHAR
 
 The **Lean checked** workflow runs on pull requests and pushes to `main`. By default it builds new and changed Lean projects with their pinned dependencies. A manual run can also request all projects. It reuses a successful check when the project sources, build configuration, toolchain and lock file match a verified project. The run log lists the selected projects. The projects use Lean 4.33.1 and pin Mathlib as their sole direct external dependency.
 
-The [Lean build settings](LEAN_BUILD.md) list the modules with explicit heartbeat limits, the CI time budgets and the linter exceptions in each project.
+The [Lean build settings](LEAN_BUILD.md) list the modules with explicit heartbeat limits, the CI time budgets and the linter exceptions in each project. CI uses precompiled Mathlib files. See [what the build trusts and how to compile Mathlib locally](LEAN_BUILD.md#mathlib-cache-and-build-trust).
 
 Each record has a `lean/README.md`. Most include a `Statement.lean` file. Others state the result directly in a named module. Use the declaration links in the record to locate the precise claim. The extent of the notes on the literature and arguments outside Lean varies by record. In the [G₁ study](problems/g1-stability-and-zames-falb/lean/README.md), [G1Odd](problems/g1-stability-and-zames-falb/lean/G1Odd/README.md) and [G1Window](problems/g1-stability-and-zames-falb/lean/G1Window/README.md) have separate build instructions.
 

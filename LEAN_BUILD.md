@@ -1,6 +1,6 @@
 # Lean build settings
 
-[Build a result](README.md#verify-a-result) · [Workflow](.github/workflows/lean.yml) · [Module index](#module-index)
+[Build a result](README.md#verify-a-result) · [Workflow](.github/workflows/lean.yml) · [Module index](#module-index) · [Build history](#build-history) · [Mathlib cache and build trust](#mathlib-cache-and-build-trust)
 
 The catalogue contains 210 Lake projects in 202 records. Each project treats emitted warnings as errors. Individual linter settings control which warnings Lean emits. A heartbeat limit bounds the work Lean can spend elaborating a command. Neither setting changes the theorem statement or the kernel’s inference rules.
 
@@ -738,3 +738,29 @@ Expand a project to see its modules. Each link goes to the first heartbeat setti
 | [`WignerDilation.OperatorProofs.ScalarMatrixBlock`](problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ScalarMatrixBlock.lean#L62) | 600,000 / 0 | — | — |
 
 </details>
+
+## Mathlib cache and build trust
+
+The [workflow](.github/workflows/lean.yml) pins the setup action by commit. Each project specifies its Lean toolchain and locks its dependencies in `lake-manifest.json`. The build relies on the GitHub runner, the setup action, the Lean toolchain and the dependency sources. It also trusts the precompiled files supplied by [Mathlib’s build cache](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Cache/SECURITY.md).
+
+The two cache switches on `lean-action` disable that action’s automatic caching. Our build step separately runs `lake exe cache get` in the first project of each group. Projects in the group share a toolchain and resolved dependencies, so they use the same dependency directory. The next command, `lake exe cache clean!`, removes the local archives. The unpacked `.olean` files remain available to Lean.
+
+The [cache keys](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Cache/Hashing.lean#L95-L151) identify build inputs. The workflow does not compare downloaded archives with a separately pinned list of digests or independently recheck the declarations imported from those files.
+
+To compile the required Mathlib modules locally, start in a fresh checkout of the revision you want to check, with no existing build outputs or shared dependency directory. From the chosen Lake project, keep the committed manifest and replace **both** cache and build commands in the [example](README.md#verify-a-result) with this command.
+
+```sh
+LAKE_ARTIFACT_CACHE=false MATHLIB_NO_CACHE_ON_UPDATE=1 lake --no-cache build
+```
+
+The first setting disables Lake’s artifact cache for packages inheriting the workspace setting. The second disables [Mathlib’s cache download on dependency updates](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/lakefile.lean#L163-L192). The [Lake option](https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/lake/Lake/CLI/Help.lean#L60) disables automatic package cache downloads. This alternative still relies on the installed toolchain and can take substantially longer.
+
+## Build history
+
+The [historical index](scripts/lean-builds.tsv) records the successful build job behind each of the 210 Lake project paths at [bcea06d](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/commit/bcea06da6e70fce0b7b64dacc5a9d82edaa927d7). These paths represent 209 different sets of inputs. The index draws on 26 successful jobs in nine runs. For 36 paths the relevant job passed even though the run as a whole failed or was cancelled.
+
+Each row gives the project path, input digest, source revision, original build path, Git blob ID of the workflow, checked-out commit, run, attempt and job. To inspect a job, open `https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/actions/runs/RUN/job/JOB` using the two numbers in the row. GitHub retains logs for a limited time.
+
+The comparison uses tracked paths relative to the Lake root, file modes, object types and Git object IDs. Only the root `README.md` of each Lake project is excluded. The reader checks these entries directly and records a SHA-256 digest of their sorted JSON representation. The earlier build of `LundbergFamilyCap` was in a separate record. The copy of `ExactUnbalanceEight` inside the combined gaps study matches the standalone project.
+
+The index records a build under the workflow shown in each row. It does not certify identical runner environments, independently verified dependency binaries, an axiom inventory or agreement between the written and formal statements. Daniel Ari Friedman suggested tracing every reused build to its job.
