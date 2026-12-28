@@ -55,10 +55,13 @@ exactly over the rationals; no floating-point number enters a proof. The chain s
 ## Outside the Lean project
 
 ### Cited from the literature
+
+Anonymous, Rational certificates for the exact quantum query complexity of nine open cases of `EXACT_{k,l}^n` (Ambainis-Iraids-Nagaj conjecture), version 1.0.0, 20 October 2026, [Zenodo 10.5281/zenodo.23509172](https://doi.org/10.5281/zenodo.23509172).
+
 * The question (remark of Section 1): the definition of `EXACT^n_{k,l}` and Conjecture 1 quoted from
   arXiv:1608.02374v2, and the results of that paper for `d ∈ {2, 3}`, the lower bound for all `d` and the
   upper bound for `d ≥ 4`; Theorem 2 of arXiv:2303.10935v5 (Yao and Ye: the case `k = 0` and the case
-  `k = 1`, `l = n - 1`); the nine triples of the anonymous note (Zenodo 10.5281/zenodo.23509172), whose
+  `k = 1`, `l = n - 1`); the nine triples of [the anonymous Zenodo note](https://doi.org/10.5281/zenodo.23509172), whose
   gaps are 4, 5 and 6.
 * A Lean 4 formalization of arXiv:2303.10935v5, including its Theorem 2 (`ExactKL.theorem_kl`: the cases
   `k = 0` and `(k, l) = (1, n - 1)`), in the repository github.com/google-deepmind/formal-papers-2023,
@@ -68,16 +71,16 @@ exactly over the rationals; no floating-point number enters a proof. The chain s
   query complexity of EXACT^n_{k,k+4}", "... EXACT^n_{k,k+5}" and "... EXACT^n_{k,k+6}"), each proved
   in its own Lean project (remark of Section 1).
 * The semidefinite characterization of exact query algorithms by Barnum, Saks and Szegedy (cited, not read;
-  as quoted in Lemma 1 of the anonymous note) (remark "sources").
+  as quoted in Lemma 1 of [the anonymous Zenodo note](https://doi.org/10.5281/zenodo.23509172)) (remark "sources").
 
 ### Reading of the source
 * The identification of the notion of a solved kernel with the primal side of the semidefinite
-  characterization of Barnum, Saks and Szegedy as quoted in Lemma 1 of the anonymous note, of the
+  characterization of Barnum, Saks and Szegedy as quoted in Lemma 1 of [the anonymous Zenodo note](https://doi.org/10.5281/zenodo.23509172), of the
   properties `R` and `U` with the states of the subroutine and of the main
   routine of arXiv:1608.02374v2, of Lemma `lem:recursion` (a), (b) with its Lemmas 4 and 5, of the padding
   with its Lemma 3, and of `prop:lower` with its Theorem 5 (remark "sources").
 * The case `k = 1`, `l = n - 1` of Yao and Ye at `d = 7` is the triple `(9, {1, 8})`, and none of the
-  nine triples of the anonymous note has `d = 7` (remark of Section 1).
+  nine triples of [the anonymous Zenodo note](https://doi.org/10.5281/zenodo.23509172) has `d = 7` (remark of Section 1).
 
 ### Scope
 * The companion proof for [gap 8](../../exact-query-unbalance-eight/) establishes the same formula for every `n,k` with `k + d ≤ n` at that gap. The range left by these proofs is `d ≥ 9`.

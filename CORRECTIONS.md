@@ -4,6 +4,16 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Finite certificates and the scope of eight studies
+
+An [anonymous note on Zenodo](https://doi.org/10.5281/zenodo.23509172) gives rational certificates for nine instances of the exact quantum query problem. Five have weight gap [four](problems/exact-query-unbalance-four/), three have gap [five](problems/exact-query-unbalance-five/) and one has gap [six](problems/exact-query-unbalance-six/). We checked feasibility of all nine upper-bound certificates with exact rational arithmetic. The note also reports numerical experiments. None of its nine rational certificates covers gap [seven](problems/exact-query-unbalance-seven/) or [eight](problems/exact-query-unbalance-eight/). Our five theorems cover every admissible input size for their respective gaps.
+
+The [eleven-set cover](problems/borsuk-projectors-eleven/) now credits the earlier exact certificate and explains where Kalai’s conditional construction fits. The [depth separation paper](problems/ridge-depth-separation/) distinguishes our uniform ball from the product laws and uniform cubes studied by Zhu and Ren. Its question on constant radius allows dependent coordinates.
+
+The [equiangular lines paper](problems/equiangular-seventh-triangle-free/) distinguishes the counterexamples reported in an unrefereed alphaXiv preprint from our triangle-free bound at angle parameter 1/7. In Proposition 2(i) we corrected the basis indices in the explicit example to match the Lean construction.
+
+We thank Daniel Ari Friedman (@docxology) for the references and proposed corrections. All eight studies retain the same Lean statements and proofs.
+
 ### Earlier results and the scope of seven papers
 
 Our [quartic proof](problems/borcea-one-variance-degree-four/) now cites Teng Zhang’s all-degree mean-deviation theorem and his stronger comparison in degree four. Both PDFs identify the 11 December edition of Schubr’s paper.

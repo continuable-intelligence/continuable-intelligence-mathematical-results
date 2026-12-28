@@ -51,17 +51,18 @@ are computed exact points without a formula. The chain uses the envelope
 ## Outside the Lean project
 
 ### Cited from the literature
+
+Anonymous, Rational certificates for the exact quantum query complexity of nine open cases of `EXACT_{k,l}^n` (Ambainis-Iraids-Nagaj conjecture), version 1.0.0, 20 October 2026, [Zenodo 10.5281/zenodo.23509172](https://doi.org/10.5281/zenodo.23509172).
+
 * The question (remark of Section 1): the definition of `EXACT^n_{k,l}` and Conjecture 1 quoted from
   arXiv:1608.02374v2, the results of that paper for `d ∈ {2, 3}`, the lower bound for all `d` and the upper
-  bound for `d ≥ 4`, the cases of Yao and Ye, and the nine certificates of the anonymous note.
+  bound for `d ≥ 4`, the cases of Yao and Ye, and the nine certificates of [the anonymous Zenodo note](https://doi.org/10.5281/zenodo.23509172).
 * Conjecture 1 for `d = 4` and all `n`, `k`: the companion [proof](../../exact-query-unbalance-four/) [SO] ("The exact quantum query complexity of
   EXACT^n_{k,k+4}"), proved in its own Lean project (remark of Section 1).
 * The semidefinite characterization of exact query algorithms by Barnum, Saks and Szegedy (cited, not read; as quoted
-  in Lemma 1 of the anonymous note) (remark "sources" at the end).
+  in Lemma 1 of [the anonymous Zenodo note](https://doi.org/10.5281/zenodo.23509172)) (remark "sources" at the end).
 
 ### Reading of the source
-* The record of the literature search of 26 November 2026 (remark of Section 1): no proof for an infinite family with
-  `d = 5` other than `k = 0` and `l = n` was found.
 * The identification of the properties `R` and `U` with the states of the subroutine and of the main routine
   of arXiv:1608.02374v2, of Lemma `lem:recursion` (a), (b) with its Lemmas 4 and 5, of the padding with its
   Lemma 3, and of `prop:lower` with its Theorem 5 (remark "sources").

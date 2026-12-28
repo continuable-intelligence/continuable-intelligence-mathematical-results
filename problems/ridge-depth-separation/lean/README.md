@@ -3,6 +3,14 @@
 This Lean project accompanies the note "Depth two and depth three on a ball of polynomial radius"
 by SOTA PROJECT.
 
+[Zhu and Ren, arXiv:2612.41251v1](https://arxiv.org/abs/2612.41251v1) (24 December 2026,
+Theorems 2.1 and 3.1) give the optimal Euclidean support-radius orders for exponential
+depth-two versus depth-three ReLU separation at sufficiently small fixed mean squared error
+for globally 1-Lipschitz targets in `[0,1]`. The orders are `Θ(√d)` among product laws and
+`Θ(d)` among uniform cubes. Their Table 1 cites this study. Our `Cd³` theorem for the uniform
+ball is independent of that later work and makes no optimality claim. This project does
+not formalize their results.
+
 ## Build
 
 Install [Elan](https://github.com/leanprover/elan) and run from this directory.
@@ -65,7 +73,7 @@ Definitions and further facts used in the text:
 
 Not claimed in Lean:
 
-* the remark of the note on earlier work, and any statement about the literature;
+* comparisons with earlier and later work, and any statement about the literature;
 * a support radius bounded by an absolute constant, or depths other than two and three;
 * one constant `C` for all `A`;
 * bounds on the weights of the network of depth three;
