@@ -20,6 +20,8 @@ The log rate is locally Lipschitz in the two action sets, with an explicit const
 
 Lean derives the product growth control from domination of the round matrices and proves the enclosure, strategies and two-set perturbation bound. Uniform value for compact invertible actions was already established in earlier work. The quantitative continuity conclusion here requires joint 1-domination.
 
+**Shared Lean code.** `SpectralSupport` shares the Lean arguments in `SpectralApproximation`, `SpectralMinMax` and `UnitaryTransition` with the [minimum-length project](../isoholonomic-exact-minimum/). That project shares a separate group of frame arguments with the [Gaussian matrix dilation study](../wigner-dilation-bounds/).
+
 [Source question](https://arxiv.org/html/2505.22468v1) · [Earlier uniform-value theorem](https://arxiv.org/abs/2410.21097v3)
 
 ## Files and verification

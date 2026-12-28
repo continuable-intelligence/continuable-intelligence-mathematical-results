@@ -104,6 +104,8 @@ Argued in the note from the bound (C12) of the source, outside Lean, and not cla
 overlaps, the pairs of the two classes which satisfy the condition of `prop:source`(a), and some pairs of `C^3` (large
 overlaps close to `1`); Lean checks only the condition on the right-hand side of (C12) (`QubitMub.le_sourceBound_iff`).
 
+**Shared Lean code.** The [block-diagonal project](../../qubit-mub-blocks/) includes 21 unchanged `QubitMub` modules, including `Statement` and `Main`. Its block construction invokes `QubitMub.jointlyMeasurable_three`. Here `QubitMub.main` treats all pairs in dimension three and `QubitMub.mainEvery` treats two further classes defined by overlap bounds in arbitrary dimension.
+
 Not claimed in Lean:
 
 * the remarks of the note; in particular that (C12) is a lower bound for the robustness;

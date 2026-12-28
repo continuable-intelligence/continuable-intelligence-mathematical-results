@@ -60,6 +60,8 @@ Definitions and further facts used in the text:
 `CopositiveHierarchy.one_mem`, `CopositiveHierarchy.horn_copositive` and
 `CopositiveHierarchy.parrilo_zero` are checks of the definitions.
 
+**Shared Lean code.** The [circulant](../../circulant-copositive-six-parrilo/) and [bordered Horn](../../bordered-horn-copositive-six-parrilo/) projects reuse definitions from `Statement` and lemmas from `Sanity`. The first also uses coefficient and form arguments from `Closed` and the parallelogram identity from `HornExclusion`. The second uses the definition of `horn`. Here `ssubset_all` proves strict inclusion for every level starting at zero in dimensions at least five.
+
 ## Outside the Lean project
 
 ### Cited from the literature

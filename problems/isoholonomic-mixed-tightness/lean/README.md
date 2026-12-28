@@ -56,6 +56,8 @@ Further checks: `IsoholonomicMixed.exists_frames` (frame families exist for `N â
 `IsoholonomicMixed.statement_witness` (the hypotheses are satisfiable), `IsoholonomicMixed.state_posSemidef`,
 `IsoholonomicMixed.state_trace`, `IsoholonomicMixed.isoBoundSq_one`.
 
+**Shared Lean code.** `IsoholonomicMixed/Spectrum.lean` adapts the spectral angle, unit-interval logarithm and associated matrix arguments in `Isoholonomic/Frames/IsoholonomicSpectrum.lean` from the [minimum-length project](../../isoholonomic-exact-minimum/).
+
 ## Outside the Lean project
 
 ### Cited from the literature

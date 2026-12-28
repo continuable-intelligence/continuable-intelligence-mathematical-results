@@ -48,6 +48,8 @@ Some further facts used in the text:
 | Section 3, remark: the explicit form of the length bound for a pair (`K = 2`) | `HarmonicConnected.length_lt` |
 | Section 5: the length bound for the pairs of the next question | `HarmonicConnected.length_lt` |
 
+**Shared Lean code.** The [comparable-endpoint project](../../harmonic-interval-comparable/) carries `StatementConnected`, `StatementTwo`, `connected_finite` and `two_finite` into `HarmonicComparable/Connected.lean` and reuses `Bound`, `Valuation` and `Transfer`. Its `main` invokes `two_finite` for intersecting pairs. Here `two_finite` follows from `connected_finite` at two intervals.
+
 ### Cited from the literature
 * The question in the words of Erdős and Graham (1980, p. 34), of erdosproblems.com/288, and the statements
   `erdos_288` and `erdos_288.variants.k_intervals` of formal-conjectures (commit f606af1), quoted in Section 1.
@@ -79,3 +81,5 @@ Some further facts used in the text:
 ### Next question
 * Two separated intervals: is the set of `(c, d, e, B)` with `1 ≤ c ≤ d`, `d + 1 < e ≤ B` and
   `∑_{m=c}^{d} 1/m + ∑_{m=e}^{B} 1/m ∈ ℕ` finite? Stated in Section 5 of the note.
+
+Theorem 1(a) at `k = 2` covers intersecting pairs and adjacent disjoint pairs. Each separated quadruple gives two ordered pairs, so finiteness for the separated quadruples is equivalent to `SolSet.Finite` in the [companion project](../../harmonic-interval-comparable/). For each fixed `K`, `localization K` places all but finitely many solutions in `LocalForm K`. By `finite_iff_exists_Q` it suffices that `Q K` be finite for some fixed `K`. Then `finite_Q_of_finite` gives finiteness for every `K`.

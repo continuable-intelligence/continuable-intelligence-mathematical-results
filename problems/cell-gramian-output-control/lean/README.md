@@ -44,6 +44,8 @@ Gramian mesh estimate and the certificates for w and for the row bounds after
 Proposition 2, and derives the three-qubit example from its Pauli
 Hamiltonians.
 
+**Shared Lean code.** `QuantumOutputControl/FundamentalSolution.lean` shares its proof code with `LowRankFiltering/FundamentalSolution.lean` in the [Kalman–Bucy filter](../../low-rank-kalman-bucy/) project and `OjaSubspaceTracking/FundSol.lean` in the [Oja flow](../../oja-subspace-tracking/) project. The namespaces and explanatory comments differ. The common declarations include `absolutelyContinuousOnInterval_of_dist_le` and `exists_fundamentalSolution`.
+
 ## Outside the Lean project
 
 ### Reading of the source

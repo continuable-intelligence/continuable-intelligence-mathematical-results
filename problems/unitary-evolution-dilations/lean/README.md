@@ -36,6 +36,8 @@ the listed theorems, the sufficiency construction, the kernel positivity
 lemma, and the witness specification. It allows only `propext`,
 `Classical.choice`, and `Quot.sound`.
 
+**Shared Lean code.** The `EvolutionDilation` and `UnitaryDilation` namespaces in this project and the [approximate dilation study](../../evolution-dilations/) contain matching `FiniteKernel`, `ChronologicalGram` and `Counterexample/Projection` modules up to renaming. The unitary project adds code to `KernelFeatures` and `Counterexample/{IncomingFamily,Translation,Witness}`. Both `Evolution` files define `Delta`, `IsEvolutionFamily` and `IsContractiveOn`.
+
 ## Outside the Lean project
 
 ### Cited from the literature

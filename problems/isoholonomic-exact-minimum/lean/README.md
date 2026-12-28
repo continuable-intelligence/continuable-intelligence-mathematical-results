@@ -32,6 +32,8 @@ The entry point checks that the listed Lean declarations do not depend on `sorry
 | Section 4.1, example Γ = diag(1, ω, ω²), N = 4, n = 3: at each candidate cut λ⁻¹Γ, λ ∈ spec Γ, the nonzero phases are 1/3, 2/3, the single terms sum to 4/9, the pair term is 1/9, and the minimum of M_{4,3}(λ⁻¹Γ) over the cuts is 20π²/9 | `Isoholonomic.ExactLength.nonunitPhases_cut_cubeGate`, `Isoholonomic.ExactLength.single_and_pair_third`, `Isoholonomic.ExactLength.minimum_cuts_cubeGate` |
 | Section 4.1, last sentence, the projective lower bound of Sönnerborn's Eq. (30) has square 16π²/9 in this example | `Isoholonomic.ExactLength.cubePhases_spec`, `Isoholonomic.ExactLength.projectiveBoundTerm_cube`, `Isoholonomic.ExactLength.projectiveBound_cube` |
 
+**Shared Lean code.** The [Gaussian matrix dilation project](../../wigner-dilation-bounds/) shares `CircleDifferentiation`, `CircleParseval`, `LatticeCost`, `MatrixFourier`, `MatrixTracePairing`, `MinimumGramFactor`, `PositiveMoments` and `SpectralGap` with `Isoholonomic/Frames` under `WignerDilation/Support`. Its `WignerDilation/OperatorProofs/Support` also shares `CircleFrames`, `FrameEnergy` and `PositiveMatrixGeometry` with `Isoholonomic/Frames`. In a separate group, `Isoholonomic/LinearAlgebra` and `SpectralSupport` in the [competitive spectral radius project](../../dominated-competitive-spectral-radius/) share `SpectralApproximation`, `SpectralMinMax` and `UnitaryTransition` under different namespaces.
+
 ## Outside the Lean project
 
 ### Reading of the source

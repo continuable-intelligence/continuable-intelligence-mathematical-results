@@ -72,6 +72,8 @@ Definitions and further facts used in the text:
 | Section 5, the target and neurons are square integrable | `GaussianRidge.memLp_sine`, `GaussianRidge.memLp_neuron` |
 | Section 5, zeros of the polynomial | `GaussianRidge.exists_roots` |
 
+**Shared Lean code.** The shared code with the [depth-separation study](../../ridge-depth-separation/) uses the namespaces `GaussianRidge` and `RidgeDepthSeparation`. `Energy` includes the argument of `Oscillation`, starting with `integral_sin_sq_half`. `Density` includes `exists_measurable_profile` from `Profile`. Both longer modules continue with additional results.
+
 ## Outside the Lean project
 
 ### Cited from the literature

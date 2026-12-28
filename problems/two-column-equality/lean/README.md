@@ -56,9 +56,9 @@ Further facts used in the text:
 
 The hypothesis `5 ≤ n` of `Statement` is satisfiable (`TwoColumnEquality.statement_witness`).
 
-Attribution. The definitions and the Lean proofs of `x_le_y`, `x_eq_y_iff`, `threshold_spectrum`,
-`threshold_coordinate` come from our earlier Lean project of the case `k = n - 2`, copied file by file. The
-simplicity of the spectrum of `S_m` is due to S. Mandal and R. Mehatari (arXiv:2101.03364, Section 3, Theorems 3.2-3.4);
+**Shared Lean code.** Seven `SeidelVolumeSampling` modules are identical to those of the [companion study](../../seidel-volume-sampling/), including `Mean`, `Spectra` and `Main`. These files supply the definitions and the proofs of `x_le_y`, `x_eq_y_iff`, `threshold_spectrum` and `threshold_coordinate`. The shared `SeidelVolumeSampling.main` treats n − 2 columns. Here `TwoColumnEquality.main` constructs equality for two columns in every dimension n ≥ 5.
+
+Attribution. The simplicity of the spectrum of `S_m` is due to S. Mandal and R. Mehatari (arXiv:2101.03364, Section 3, Theorems 3.2-3.4);
 `x_{n-1} = y_{n-1}` for all spectra is in the source report; `x_1 = y_1` for all spectra and
 `R_{n,k} > 1` for `2 ≤ k ≤ n - 2` are in S. Holden's submissions (OpenProblemsInNLA, TR-03).
 

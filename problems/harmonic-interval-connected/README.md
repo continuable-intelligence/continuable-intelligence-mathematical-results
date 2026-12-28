@@ -21,6 +21,8 @@ Condition (i) is the clause of `erdos_288.variants.k_intervals`: tuples are orde
 
 Part (b) follows from part (a) with $`k=2`$, since two intersecting intervals have an interval as their union. Both sets are nonempty: $`[1,1],[1,1]`$ has the sum $`2`$.
 
+**Open question.** Part (a) at $`k=2`$ covers both intersecting and adjacent disjoint pairs. Finiteness for pairs separated by a gap is therefore equivalent to finiteness of the full set of ordered pairs in Erdős Problem 288. The [localization theorem](../harmonic-interval-comparable/) reduces this to finiteness of the companion set $`\mathcal Q_K`$ for some fixed $`K`$, which would imply finiteness for every $`K`$.
+
 ## How the proof works
 
 - **A $`p`$-adic sieve.** Let $`K`$ intervals lie in $`[1,B]`$, let $`p`$ be a prime and $`c=\lfloor B/p\rfloor`$ with $`K\,c\,c!<p`$. If the sum of reciprocals is an integer, no element of any interval is divisible by $`p`$. The multiples $`pi`$ contribute $`X/p`$ with $`X=S/c!`$ and $`1\le S\le K\,c\,c!<p`$, so $`X`$ is a $`p`$-adic unit and $`X/p`$ cannot be cancelled by the terms prime to $`p`$. This conclusion appeared earlier as the lemma `prime_avoids_blocks` of N. Gupta's formal reduction of the $`k`$-interval variant (cited, not read; as quoted at lefttosolve.com, in the agent notes of 28 November 2026; merged 26 November 2026 according to that quotation; the platform records it at 03:58 UTC on 27 November 2026); as quoted there, its hypothesis is $`K\,M\,M!<p`$ with every right end at most $`Mp`$. In our comparison, for $`cp<B<(c+1)p`$ that needs $`K(c+1)(c+1)!<p`$, and for $`B=cp`$ the two hypotheses coincide.
@@ -33,6 +35,8 @@ For pairs the length bound is an explicit form of T. Tao's remark that both leng
 ## Formal verification
 
 Lean proves Theorem 1 for the sets of the formal-conjectures statements, written with their conventions (pairs in $`\mathbb N_{>0}\times\mathbb N_{>0}`$, sums over `Set.Icc`, an integral value in $`\mathbb N_{>0}`$), each with its added condition: an intersection for pairs and a union equal to an interval for $`k`$-tuples. It also proves the sieve, the Bertrand prime, the length bound, the bound $`\beta(k)`$ on the largest element, the bound on the ends and the nonempty witnesses. The quotations of Erdős and Graham, of the problem page and of formal-conjectures, Nayak's theorem, and Tao's remarks are cited, and Gupta's lemma is cited, not read (as quoted at lefttosolve.com, in the agent notes of 28 November 2026); all lie outside Lean, as do the note's comparisons with Gupta's lemma and Nayak's theorem, our reading of the formal-conjectures statements and our translation of Tao's configuration. The next question of the note, whether only finitely many pairs of intervals separated by a gap have an integral sum, is posed there and not answered.
+
+**Shared Lean code.** The [comparable-endpoint proof](../harmonic-interval-comparable/) copies both parts of Theorem 1 into its own Lean namespace. It uses part (b) for intersecting pairs alongside a separate bound for disjoint pairs with comparable right ends.
 
 [Finiteness for connected unions and intersecting pairs](lean/HarmonicConnected/Main.lean#L84 "HarmonicConnected.main") · [The bound on the largest element](lean/HarmonicConnected/Bound.lean#L86 "HarmonicConnected.connected_bound") · [The p-adic sieve](lean/HarmonicConnected/Valuation.lean#L87 "HarmonicConnected.sieve") · [Intervals are shorter than 2B/R](lean/HarmonicConnected/Bound.lean#L59 "HarmonicConnected.length_lt")
 

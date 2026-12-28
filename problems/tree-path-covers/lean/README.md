@@ -87,6 +87,8 @@ says that at most `m` slides in `t` lead from `S` to a set that agrees with `S'`
 `TreePathCovers.Sanity.mainExplicit_witness` (a tree with two vertices of degree three, `k = 4`,
 three slides) is a model of the hypotheses.
 
+**Shared Lean code.** `TreePathCovers` shares `Basic`, `Invariant` and `Packed` with [TreeSlides](../../tree-slides-not-quadratic/) under renamed namespaces. `Main` adapts `Upper`, `Static` adapts `Fill`, and `Rooted` and `Reroot` share proof blocks. `Line` shares `cnt` and the subsequent counting and sliding lemmas with [SpiderPathCovers](../../spider-path-covers/) in `Leg`. `Lower` also shares parts of `Lower`, `Encode` and `Paths` with that project.
+
 The three remarks of the note (known results; what is taken from the source; the companion notes in the section
 "Further questions") are outside this Lean project.
 

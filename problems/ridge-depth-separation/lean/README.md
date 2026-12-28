@@ -61,6 +61,8 @@ Definitions and further facts used in the text:
 | Section 3, dilation | `RidgeDepthSeparation.ridge_bound_scale`, `RidgeDepthSeparation.lipschitz_scale` |
 | Section 3, networks of depth two as sums of ridge functions | `RidgeDepthSeparation.network_bound_of_ridge_bound` |
 
+**Shared Lean code.** The shared code with the [Gaussian ridge study](../../gaussian-ridge-approximation/) uses the namespaces `GaussianRidge` and `RidgeDepthSeparation`. `Energy` includes the argument of `Oscillation`, starting with `integral_sin_sq_half`. `Density` includes `exists_measurable_profile` from `Profile`. Both longer modules continue with additional results.
+
 Not claimed in Lean:
 
 * the remark of the note on earlier work, and any statement about the literature;

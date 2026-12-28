@@ -43,6 +43,8 @@ witnesses.
 | `lem:error` | `HarmonicIntervalTwo.err`, `HarmonicIntervalTwo.err_mul`, `HarmonicIntervalTwo.exp_le_of_le`, `HarmonicIntervalTwo.lower_core`, `HarmonicIntervalTwo.upper_core`, `HarmonicIntervalTwo.eta_low`, `HarmonicIntervalTwo.err_bounds` |
 | examples of Section 1 | `HarmonicIntervalTwo.solutions_nonempty`, `HarmonicIntervalTwo.one_one_mem` |
 
+**Shared Lean code.** The [counting project](../../harmonic-interval-value-two-count/) includes `HarmonicIntervalTwo.lean` and its eight modules unchanged. Here `HarmonicIntervalTwo.main` proves finiteness for each fixed gcd bound. There `HarmonicTwoCount.main_explicit` gives an explicit count up to an endpoint cutoff without a gcd bound.
+
 ## Cited from the literature
 
 These are cited in the note in unnumbered remarks and are not checked in Lean.

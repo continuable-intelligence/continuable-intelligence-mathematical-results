@@ -51,6 +51,8 @@ up to 130 variables, and uses the envelope `γ_m ≤ 2 / (m + 53)` from 130 vari
 | Section 1, the model | `ExactUnbalanceEight.phase`, `ExactUnbalanceEight.finalState`, `ExactUnbalanceEight.ComputesExactly`, `ExactUnbalanceEight.weight`, `ExactUnbalanceEight.exactFn`, `ExactUnbalanceEight.Statement` |
 | checks of the definitions | `ExactUnbalanceEight.statement_witness`, `ExactUnbalanceEight.exactFn_eight_const`, `ExactUnbalanceEight.exactFn_values`, `ExactUnbalanceEight.exactFn_top`, `ExactUnbalanceEight.exactFn_zero_left` |
 
+**Shared Lean code.** The [companion project](../../exact-query-all-gaps/) includes these 25 Lean files unchanged in its `ExactUnbalanceEight` subproject. Both records use `ExactUnbalanceEight.main` for gap eight. The separate `ExactGapFamilyTwo` project there proves finite reductions for even gaps of at least four.
+
 ## Outside the Lean project
 
 ### Cited from the literature

@@ -60,6 +60,8 @@ Some further facts used in the text:
 | Section 2, remark on the boundary: outside a finite set every pair is `K`-local | `HarmonicComparable.localization` |
 | Section 7, last paragraph: `erdos_288` is finite iff `Q K` is finite for some `K`, and then for every `K` | `HarmonicComparable.finite_iff_exists_Q`, `HarmonicComparable.finite_Q_of_finite`, `HarmonicComparable.Q`, `HarmonicComparable.SolSet`, `HarmonicComparable.localForm_mem`, `HarmonicComparable.pairLow_mem`, `HarmonicComparable.pairLow_injOn`, `HarmonicComparable.sum_pairLow`, `HarmonicComparable.pairLow`, `HarmonicComparable.pairHigh` |
 
+**Shared Lean code.** `HarmonicComparable/Connected.lean` copies the two parts of [Theorem 1 on connected unions](../../harmonic-interval-connected/) into the `HarmonicComparable` namespace. It proves `StatementConnected` by `connected_finite` and `StatementTwo` by `two_finite`. The modules `Bound`, `Valuation` and `Transfer` carry over with the same renaming. `Main.lean` uses `two_finite` for the intersecting branch and `disjoint_bound` for the disjoint branch of the comparable-endpoint theorem.
+
 ### Cited from the literature
 * The question in the words of Erdős and Graham (1980, p. 34), of erdosproblems.com/288, and the statement
   `erdos_288` of formal-conjectures (commit f606af1), quoted in Section 1.
@@ -101,7 +103,7 @@ Some further facts used in the text:
 * For disjoint pairs Theorem 1 follows from the statement of scale-separation.md (remark after Theorem 2).
 
 ### Next question
-* Is there `K` such that the set of `(c, d, a, B)` with `1 ≤ c ≤ d < a ≤ B`, `2c ≤ d`, `2 (B - a + 1) < d`,
-  `B > d ^ K` and `H(c, d) + H(a, B) ∈ ℕ` is finite? By `localization` and the definition of `LocalForm`, the
-  set of `erdos_288` is finite exactly when this set is finite for some `K`, and then it is finite for every `K`
-  (`finite_iff_exists_Q`, `finite_Q_of_finite`; the set is `Q K`).
+* Is there a fixed `K` such that the set `Q K` of `(c, d, a, B)` with `1 ≤ c ≤ d < a ≤ B`, `2c ≤ d`, `2 (B - a + 1) < d`,
+  `B > d ^ K` and `H(c, d) + H(a, B) ∈ ℕ` is finite?
+
+Finiteness for [pairs separated by a gap](../../harmonic-interval-connected/) is equivalent to `SolSet.Finite` since `connected_finite 2` covers intersecting and adjacent disjoint pairs. For each fixed `K`, `localization K` leaves only finitely many solutions outside `LocalForm K`. The lemma `localForm_mem` places every remaining pair in one of the two ordered images of `Q K`. Thus `finite_iff_exists_Q` reduces the question to finiteness of `Q K` for some fixed `K`. Conversely, `finite_Q_of_finite` gives finiteness for every `K` from `SolSet.Finite`.

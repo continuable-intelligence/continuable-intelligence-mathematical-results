@@ -134,9 +134,7 @@ triple of `m × m` matrices has `Γ₃`, respectively `Ē`, as a spectral set an
   is not a failure witness, `(4, 0, 0) ∉ Γ₃`, `(1, 0, 0) ∉ E`, `tridiscMatrices ≠ 0`, and the hypotheses of `Statement` are
   satisfiable, `main_telescope`).
 
-No third-party code is copied or adapted. The project depends on Lean 4 and Mathlib (Apache License 2.0), pinned by
-`lean-toolchain` and `lake-manifest.json`; the one-variable Schwarz lemma and the spectral theory of normal operators used here are
-Mathlib's.
+**Shared Lean code.** Under `TridiscTetrablockParrott`, the `Tridisc` and `Tetra` branches reuse `YesNormal`, `YesBlock`, `YesCalculus` and `YesSpectrum` from [TetrablockParrott](../../tetrablock-parrott-four-by-four/) with renamed namespaces. `Tetra` also reuses `YesClosure`. Parts of `Statement`, `Sanity`, both `YesMain` and `YesSpectral` modules and `Tridisc/YesSchur` adapt that development. The operator calculus, joint spectra, `schwarz_pick`, `hasDerivAt_eval`, `quotDeriv` and `dilates_of_extension` draw on the [pentablock project](../../pentablock-rational-dilation/). The project depends on Lean 4 and Mathlib (Apache License 2.0), pinned by `lean-toolchain` and `lake-manifest.json`. The one-variable Schwarz lemma and spectral theory of normal operators come from Mathlib.
 
 The matrices `A`, the point `e = (−4 + 3i)/5` of Proposition 18 and the split of the proof of `Tridisc.reduce_real` were located by
 semidefinite programming in floating point, and the rows `a′` by an exact rational computation guided by Theorem 2.8 and Lemma 3.1 of

@@ -30,7 +30,9 @@ In numbers (substitution into these formulas): $`\alpha\approx0.7676`$, $`3\alph
 
 Lean proves the three parts of the theorem and its last sentence, the Gram bound, the three-pairs lemma, the harmonic lemma, the three cases, the sharp estimate, the bound $`\frac54`$ and the discriminant identity with the norm of the extremal polynomial; there $`\|p\|`$ is replaced by an arbitrary bound of $`|p|`$ on the closed polydisc. Not claimed: other triples of operators (pairs $`T_{x,y}`$, complex vectors, general commuting contractions), the constant $`C(3,2)`$, polynomials that are not homogeneous of degree two, more than three variables, and the remarks on the literature.
 
-[Main theorem: the least constant in three forms](lean/VaropoulosConstant/Main.lean#L13 "VaropoulosConstant.main") · [The bound for Gram matrices](lean/VaropoulosConstant/Upper.lean#L105 "VaropoulosConstant.gram_bound") · [Three pairs of points of the torus](lean/VaropoulosConstant/Core.lean#L65 "VaropoulosConstant.three_pairs") · [The norm of the extremal polynomial](lean/VaropoulosConstant/Sharp.lean#L94 "VaropoulosConstant.extremal_boundedBy")
+The three least-constant claims are the conjuncts of `Statement`. The last sentence requires a maximum, proved separately in `isGreatest_norm`.
+
+[Least constants in (a)–(c)](lean/VaropoulosConstant/Main.lean#L13 "VaropoulosConstant.main") · [Attainment for polynomials of norm at most one](lean/VaropoulosConstant/Sanity.lean#L93 "VaropoulosConstant.isGreatest_norm") · [The bound for Gram matrices](lean/VaropoulosConstant/Upper.lean#L105 "VaropoulosConstant.gram_bound") · [Three pairs of points of the torus](lean/VaropoulosConstant/Core.lean#L65 "VaropoulosConstant.three_pairs") · [The norm of the extremal polynomial](lean/VaropoulosConstant/Sharp.lean#L94 "VaropoulosConstant.extremal_boundedBy")
 
 [Guide](GUIDE.pdf) · [Research note](varopoulos-quadratic-constant.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)
 

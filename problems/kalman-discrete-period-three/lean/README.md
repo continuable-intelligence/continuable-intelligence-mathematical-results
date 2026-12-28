@@ -26,7 +26,8 @@ nonlinearities are the functions `φ : ℝ → ℝ` with `φ(0) = 0` and differe
 input pair, and `‖P_N e‖₂ ≤ γ ‖P_N u‖₂ + β` for all solutions and all `N`, with constants depending
 on `φ`. `kappaAbs` is the supremum of the `κ > 0` with `RobustlyStable κ`. `HasPeriodThree κ` says
 that the autonomous loop has a nonzero solution with period dividing `3` for some such `φ`.
-`Statement` says:
+
+The first clause of [`Statement`](KalmanPeriodThree/Statement.lean#L74) quantifies the nonlinearity, orbit, input and response existentially. The [proof](KalmanPeriodThree/Main.lean#L41) supplies the explicit witnesses in part 1 below.
 
 1. For every real `κ ≥ 73/34` the function `φ*(x) = (73/34) min(max(x - 2166, 0), 3774)` is
    slope-restricted in `[0, κ]`, its loop is well-posed and not bounded, the autonomous loop has the
@@ -38,7 +39,7 @@ that the autonomous loop has a nonzero solution with period dividing `3` for som
 
 | Note | Lean declarations |
 | --- | --- |
-| `thm:main` | `KalmanPeriodThree.Statement`, `KalmanPeriodThree.main`, `KalmanPeriodThree.robustlyStable_lt`, `KalmanPeriodThree.kappaAbs_le`, `KalmanPeriodThree.hasPeriodThree_iff`, `KalmanPeriodThree.phiStar`, `KalmanPeriodThree.slopeRestricted_phiStar`, `KalmanPeriodThree.orbitX`, `KalmanPeriodThree.orbitY`, `KalmanPeriodThree.orbit_periodic`, `KalmanPeriodThree.orbit_phi`, `KalmanPeriodThree.inputStar`, `KalmanPeriodThree.resp_loop`, `KalmanPeriodThree.resp_periodic`, `KalmanPeriodThree.resp_unbounded`, `KalmanPeriodThree.not_bounded_phiStar`, `KalmanPeriodThree.g1Out_state` |
+| `thm:main` | `KalmanPeriodThree.Statement`, `KalmanPeriodThree.main`, `KalmanPeriodThree.robustlyStable_lt`, `KalmanPeriodThree.kappaAbs_le`, `KalmanPeriodThree.hasPeriodThree_iff`, `KalmanPeriodThree.phiStar`, `KalmanPeriodThree.slopeRestricted_phiStar`, `KalmanPeriodThree.orbitX`, `KalmanPeriodThree.orbitY`, `KalmanPeriodThree.orbitX_vals`, `KalmanPeriodThree.orbitY_vals`, `KalmanPeriodThree.orbit_periodic`, `KalmanPeriodThree.orbit_phi`, `KalmanPeriodThree.inputStar`, `KalmanPeriodThree.resp_loop`, `KalmanPeriodThree.resp_periodic`, `KalmanPeriodThree.resp_unbounded`, `KalmanPeriodThree.not_bounded_phiStar`, `KalmanPeriodThree.g1Out_state` |
 | `lem:wellposed` | `KalmanPeriodThree.wellPosed`, `KalmanPeriodThree.loop_forward`, `KalmanPeriodThree.loop_unique` |
 | `lem:threshold` | `KalmanPeriodThree.period_three_threshold`, `KalmanPeriodThree.cone_zero`, `KalmanPeriodThree.G1Periodic.diff₀₁`, `KalmanPeriodThree.G1Periodic.diff₁₂`, `KalmanPeriodThree.G1Periodic.diff₂₀`, `KalmanPeriodThree.G1Periodic.x₀`, `KalmanPeriodThree.SlopeRestricted.sq_le` |
 | `prop:small` | `KalmanPeriodThree.robustlyStable_small`, `KalmanPeriodThree.kappaAbs_ge`, `KalmanPeriodThree.g1_energy_le`, `KalmanPeriodThree.dissipation`, `KalmanPeriodThree.storage` |
@@ -60,17 +61,17 @@ Checks of the definitions:
   after its abstract and Seiler and Carrasco), in the remark after Proposition 2.
 * Proposition 1 of Seiler and Carrasco (arXiv:2009.02468), in the remark after Proposition 2.
 * The bound `κ > 2.15` and the Nyquist value `2.17` reported by Kharitenko and Scherer, Theorem 2 of Claasen et al. (cited, not
-  read; as quoted by Kharitenko and Scherer), and the numerical tests of Kharitenko giving robust stability up to `2.1466`, in
+  read; as quoted by Kharitenko and Scherer), and Kharitenko’s numerical bisection reaching `2.1466`, in
   the remark after Proposition 2.
 
 ### Reading of the source
-* That the problem asks for a sharp low-dimensional discrete-time Lur'e counterexample to Kalman's conjecture, and that the
-  necessity in Theorem 1(3) is of the type of Theorem 2 of Claasen et al., in the remark after Proposition 2.
+* The necessity in Theorem 1(3) is of the type of Theorem 2 of Claasen et al., as discussed after Proposition 2.
 * That in arXiv:2607.23599 the gain is uniform over the class (as stated in arXiv:2210.14992), in Section 1.
 
-### Scope
-* Robust stability for `κ < 73/34` (the matching lower bound), with the gain uniform over the class as in arXiv:2607.23599, is
-  the next question.
+### Later results for the same plant
+This note of 4 December 2026 gives the period-three obstruction even when the gain may depend on `φ`. The [companion paper](../../g1-stability-and-zames-falb/) of 23 December 2026 proves uniform robust stability exactly for `κ < 73/34`. The margin is `73/34` and stability fails at equality. See [`G1AbsExact.Statement`](../../g1-stability-and-zames-falb/lean/G1Window/G1AbsExact/Statement.lean#L33) and [`G1AbsExact.main`](../../g1-stability-and-zames-falb/lean/G1Window/G1AbsExact/Main.lean#L29).
+
+For each fixed `κ` the later gain works for all admissible `φ`, while the additive constant may still depend on `φ`. The [earlier two-sided bound](../../g1-absolute-stability-interval/) and the exact-margin project both use seven modules from this project, with changes only to import paths. See the [identities for the plant, slope class and loop](../../g1-stability-and-zames-falb/lean/G1Window/G1AbsStability/Bridge.lean#L18).
 
 ### Argued in the note
 * That Proposition 1 of Seiler and Carrasco, applied to the plant `G_1` of Kharitenko at the frequency `2π/3`, gives the number

@@ -68,8 +68,14 @@ representing measure (`not_represented`).
   the last column of their `Z_1`.
 
 ### Scope
-* The least total rank for singular moment matrices, real symmetric masses in `StatementRank` (the matrices are complex
-  Hermitian), and infinitely supported measures are the next questions, stated at the end of Section 4.
+* The rank formula [`CrossMoments.main_rank`](CrossMoments/RankMain.lean#L10) here assumes positive definite `M`.
+  Theorem 1 of the [companion paper](../../matrix-moments-least-rank/) in the same release on 11 December 2026
+  gives the attained minimum `rank M + e` for every positive semidefinite `M` recursive along both axes,
+  including singular `M`. See [`CrossRank.Statement`](../../matrix-moments-least-rank/lean/CrossRank/Statement.lean#L237)
+  and [`CrossRank.main`](../../matrix-moments-least-rank/lean/CrossRank/Main.lean#L10).
+  Its [Proposition 4](../../matrix-moments-least-rank/lean/CrossRank/Sanity.lean#L279) gives a singular example of rank four with `e = 0`.
+* Both projects use finite lists of complex Hermitian masses. Theorem 2 for real symmetric masses and real data,
+  and the case of measures with infinite support, are separate questions.
 
 ### Argued in the note
 * The second remark of Section 1: for `q = 1` and `k ≥ 2` the least number of atoms of a representation of a positive definite

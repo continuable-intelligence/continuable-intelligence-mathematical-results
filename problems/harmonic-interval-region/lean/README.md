@@ -46,6 +46,8 @@ Further facts used in the text:
 | Section 5, bounds for `s`, size of `4 ^ n` | `HarmonicRegion.limitErr_bounds`, `HarmonicRegion.pow_large`, `HarmonicRegion.dens_le_of_window` |
 | Section 5, the checker | `HarmonicRegion.chk`, `HarmonicRegion.win`, `HarmonicRegion.winAt`, `HarmonicRegion.cert`, `HarmonicRegion.serL`, `HarmonicRegion.serD` |
 
+**Shared Lean code.** `HarmonicRegion` and [HarmonicSecondFloor](../../harmonic-interval-second-floor/) share `Coth`, `Quality` and `Integrals` up to namespace renaming. `Delta` and `Identities` also contain parts of their namesakes in `HarmonicSecondFloor`. `Sharp` changes the hypothesis of `err_sharp` to `8192 ≤ a`. `Asymptotic`, `Ratio` and `Valuation` also share proof blocks.
+
 ## Outside the Lean project
 
 ### Cited from the literature

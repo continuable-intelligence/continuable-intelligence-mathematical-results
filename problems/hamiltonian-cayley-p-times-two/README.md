@@ -101,6 +101,8 @@ label x ∈ S is odd when x₂ = ζ.
 
 ## Formal verification
 
+**Shared Lean code.** The [formalization of Witte’s theorem](../witte-pgroup-hamiltonian/) reuses the cyclic-layer lemma `CayleyPGroupTimesTwo.layer_hamiltonian` and the proof `main_pgroup` for finite p-groups. Here the product with the group of order two requires additional arguments, including the small-commutator theorem and the reduction of the remaining cases.
+
 | Statement | What it says | Lean declaration |
 |---|---|---|
 | Lemma 1 | Factor Group Lemma: a periodic word that is a Hamiltonian cycle of a quotient and whose period product generates the kernel gives a Hamiltonian cycle | [`factor_group_lemma`](lean/CayleyPGroupTimesTwo/FactorGroup.lean#L70), [`factor_group_lemma_hasHamiltonianCycle`](lean/CayleyPGroupTimesTwo/FactorGroup.lean#L112) |

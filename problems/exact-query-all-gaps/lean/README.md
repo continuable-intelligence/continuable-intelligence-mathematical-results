@@ -44,6 +44,8 @@ lake build
   degree-two rows `ESD_k(m; a)`; `sep`, `mobA`, `mobB`: the separatrix and the coefficients of the linear form of `next`;
   `tailP`, `tailS`, `tailK`, `tailW`, `tailQ`: the closed form of the chain from `γ = 0`.
 
+**Shared Lean code.** The subproject `ExactUnbalanceEight` contains all 25 Lean files of the [gap-eight proof](../../exact-query-unbalance-eight/) unchanged. Its `ExactUnbalanceEight.main` is Theorem 3 here and Theorem 1 there. The reduction for even gaps uses `ExactGapFamilyTwo.column_onset`, which leaves a finite set of promise problems for each such gap.
+
 ## Numbered statements
 
 * Definition 1: `ExactQueryAllGaps.Statement` and the query model.

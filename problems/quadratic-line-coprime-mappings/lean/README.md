@@ -54,6 +54,8 @@ Further facts used in the text:
 | Section 4, proof of `lem:windows` | `QuadraticLine.exists_marked`, `QuadraticLine.one_side`, `QuadraticLine.match_prog`, `QuadraticLine.glue` |
 | Section 4, proof of the theorem | `QuadraticLine.numeric`, `QuadraticLine.exists_base` |
 
+**Shared Lean code.** Changing `GaussianLine` to `QuadraticLine` in the [Gaussian-line project](../../gaussian-line-coprime-mappings/) gives the files `Sieve`, `MulDense` and `Hall` here. `Base`, `Degrees`, `Descent`, `Extras`, `Main`, `Moments`, `Reduce` and `Scales` share parts of their proofs with the corresponding modules. `Few` also adapts part of `Degrees`.
+
 ## Outside the Lean project
 
 ### Cited from the literature

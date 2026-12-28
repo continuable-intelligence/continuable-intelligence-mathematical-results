@@ -16,10 +16,9 @@ The first run needs network access for the toolchain, the dependencies and the c
 toolchain is pinned in `lean-toolchain` and the dependencies in `lake-manifest.json`.
 
 The entry point is `HarmonicTwoCount.lean`; the definitions and the statements are in
-`HarmonicTwoCount/Statement.lean`. The second library `HarmonicIntervalTwo` is an earlier formalization by the
-authors (the note "Intervals whose harmonic sum and a unit fraction add up to two"), copied unchanged: the files
-`HarmonicIntervalTwo.lean` and `HarmonicIntervalTwo/*.lean`. Some declarations of `HarmonicTwoCount` are adapted from
-an earlier formalization by the authors (the note "Harmonic intervals and the continued fraction of sinh(1)/6").
+`HarmonicTwoCount/Statement.lean`.
+
+**Shared Lean code.** All nine Lean files of [HarmonicIntervalTwo](../../harmonic-interval-value-two/) are included unchanged, namely `HarmonicIntervalTwo.lean` and the eight files `HarmonicIntervalTwo/*.lean`. That library proves finiteness for each fixed gcd bound. In `HarmonicTwoCount`, `Window` reuses `gcd_eq` and `length_eq` from [HarmonicSecondFloor](../../harmonic-interval-second-floor/) and `Conv` adapts its continued-fraction argument to coth(1). The theorem `main_explicit` bounds the count for each endpoint cutoff without a gcd restriction.
 
 ## Formal scope
 

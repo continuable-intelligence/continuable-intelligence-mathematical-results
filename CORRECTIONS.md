@@ -4,6 +4,28 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### What the main theorems prove
+
+The [circulant](problems/circulant-copositive-six-parrilo/) and [bordered Horn](problems/bordered-horn-copositive-six-parrilo/) studies now state the sufficient Parrilo levels directly in their main Lean theorems. Level two suffices for the circulant family and level one for bordered Horn matrices. Both facts were present in the earlier proofs. Each project retains the corresponding existence statement as a corollary.
+
+In the [Sinkhorn study](problems/sinkhorn-uniform-contraction/), the local contraction factor lies strictly below Birkhoff’s bound on the quadratic branch when the cross-ratio cap exceeds one. The new Lean theorem covers every odd dimension on that branch. The previous direct comparison covered dimension three. At a cap of one both quantities vanish. The proof of Lemma 5 in the note now explicitly orders the two extreme coordinates.
+
+For [moment extensions](problems/sparse-moment-extensions/), the hypothesis that the selected monomials have no common zero on the sphere forces the full list. We separate that case from the conclusions that hold for a shorter prefix. For [least rank](problems/matrix-moments-least-rank/), the upper bound uses the displayed four masses inside the proof. Its statement asserts existence. A separate lower bound gives the exact minimum.
+
+### Earlier results and companion studies
+
+In [volume sampling](problems/seidel-volume-sampling/) we now credit The Blank Beyond’s Theorem 1.1 for the sharp comparison and Holden for the lower bound. The note links the earlier preprint. Our Lean proof gives the supremum by a rotation argument. The criterion for equality of the two errors is a separate result.
+
+The [period-three argument](problems/kalman-discrete-period-three/) and the [earlier interval](problems/g1-absolute-stability-interval/) now link to the [exact stability threshold](problems/g1-stability-and-zames-falb/). The earlier bounds remain valid. The [crossed-lines study](problems/matrix-moments-crossed-lines/) now identifies the [subsequent result on singular data](problems/matrix-moments-least-rank/).
+
+We clarified coefficients in [prescribed rates](problems/prescribed-rates-range/), the repeated-basis example in [orthonormal bases](problems/orthonormal-bases-dimensions/), the scaled projection in [regularization](problems/chebyshev-center-regularization/) and the weight-one condition in the [even-gap reduction](problems/exact-query-all-gaps/). The [switched observability note](problems/switched-observability-conjecture/) distinguishes observability of the full system from observability of a single mode. The guides for [Foguel–Hankel operators](problems/foguel-hankel-car-bound/) and [three moves on a bipartite polytope](problems/bipartite-three-moves/) now give the precise hypotheses and tests.
+
+### Shared proofs and source links
+
+The catalogue links to a [map of shared Lean proofs](SHARED_LEAN.md). The map identifies projects included in full, declarations that serve two records, and examples of modules adapted under different namespaces. Forty catalogue entries point to related work. The [block measurement](problems/qubit-mub-blocks/) and [p-group](problems/witte-pgroup-hamiltonian/) guides now distinguish identical files from shared arguments. The [dilation study](problems/tridisc-tetrablock-least-size-three/) restores acknowledgements in eight source headers. For [harmonic intervals](problems/harmonic-interval-connected/) we explain how the remaining question about separated pairs relates to the [localization result](problems/harmonic-interval-comparable/).
+
+Thanks to [Daniel Ari Friedman](https://github.com/docxology) for the source comparisons, counterexamples, and proposed edits, including [proof links](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/153), [the overlap map](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/127), [literature and code references](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/168), [module credits](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/237) and [the rank example](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/110).
+
 ### Certificates for the qubit depolarizing channel
 
 The [revised study](problems/depolarizing-threshold-bracket/) gives unrestricted tests at six and seven uses, a certificate through twelve uses and a sharp one- and two-use criterion alongside a fixed half-erasure channel. The finite-use tests leave the capacity threshold open. The [previous version](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/799253dc6cf05362b1425cb11434c78d2b7e05ef/problems/depolarizing-threshold-bracket) preserves the earlier statements. The new version retains every earlier Lean result.

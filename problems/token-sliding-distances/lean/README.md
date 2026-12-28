@@ -52,6 +52,8 @@ Its conclusion concerns the original independent sets and the literal number
 of elementary slides. The next question is the shortest-route question for the
 full threshold-signed class.
 
+**Shared Lean code.** The `Walk`, `Walk.append` and `ExactDistance` declarations in `TokenSlidingDistances/Model.lean` also occur in `ArborescenceDistances/WalkModel.lean` in the [arborescence project](../../arborescence-exchange-distances/) under the same namespace. The [vertex-cover kernel](../../vertex-cover-reconfiguration-kernel/) and [binary-tree minor](../../binary-tree-minors-in-bipartite-doubles/) projects use `ResidualFlow/WalkModel.lean` with the namespace `WeightedWalk` for this block.
+
 ## Outside the Lean project
 
 ### Cited from the literature

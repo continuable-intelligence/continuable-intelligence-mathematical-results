@@ -5,12 +5,12 @@ import TridiscTetrablockParrott.Tetra.YesWitness
 /-!
 # The closed tetrablock is a spectral set for the row Parrott triple of the witness
 
-The value of a rational function at a row Parrott triple
-sees only the value and the first derivatives at the origin (`polyEval_rowParrottTriple`); the
-Schwarz-Pick lemma along the bidisc slices `λ ↦ (uλ, vλ, uvλ²)` and the axis `λ ↦ (0, 0, λ)` ([MR],
-Proposition 2.1) bounds those derivatives in the ball of `ℓ¹₂ ⊕∞ ℂ` (`derivative_bounds`); the
-witness row map is a contraction on that ball (`norm_rowMap_witness_le`); the block norm lemma for
-`[[c, M], [0, c]]` with a row `M` closes the bound (`norm_blkOp_le`).
+`schwarz_pick`, `hasDerivAt_eval` and `quotDeriv` come from `pentablock-rational-dilation`
+via `tetrablock-parrott-four-by-four`. Rational evaluation at the row triple uses only the
+value and first derivatives at zero (`polyEval_rowParrottTriple`). Schwarz-Pick along the slices
+`λ ↦ (uλ, vλ, uvλ²)` and the axis `λ ↦ (0, 0, λ)` ([MR], Proposition 2.1) bounds the derivatives
+in the ball of `ℓ¹₂ ⊕∞ ℂ` (`derivative_bounds`). The witness row map is contractive on that ball
+(`norm_rowMap_witness_le`). The block estimate `norm_blkOp_le` for `[[c, M], [0, c]]` finishes the proof.
 -/
 
 set_option autoImplicit false

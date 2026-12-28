@@ -1,4 +1,8 @@
-# The absolute-stability margin of the plant G1 lies between 107/50 and 73/34
+# Earlier bounds on the absolute-stability margin of G₁
+
+This project of 11 December 2026 proves the earlier bounds `107/50 ≤ κ_abs(G₁) ≤ 73/34`, including a rational certificate at `107/50`. The [companion paper](../../g1-stability-and-zames-falb/) of 23 December 2026 proves uniform robust stability exactly for `κ < 73/34`. The margin is `73/34` and stability fails at equality. See [`G1AbsExact.Statement`](../../g1-stability-and-zames-falb/lean/G1Window/G1AbsExact/Statement.lean#L33) and [`G1AbsExact.main`](../../g1-stability-and-zames-falb/lean/G1Window/G1AbsExact/Main.lean#L29).
+
+Both projects use the same definition. For each fixed `κ` the gain is uniform over the slope class, while the additive constant may depend on `φ`.
 
 ## Build
 
@@ -65,10 +69,11 @@ Definitions used in the text:
 | plant, class, loop, `P_N`, total, causal, robust stability, `κ_abs`, free oscillation | `G1AbsStability.G1Out`, `G1AbsStability.SlopeRestricted`, `G1AbsStability.Loop`, `G1AbsStability.cutNorm`, `G1AbsStability.Total`, `G1AbsStability.Causal`, `G1AbsStability.RobustlyStable`, `G1AbsStability.kappaAbs`, `G1AbsStability.HasFreeOscillation` |
 | satisfiability of the hypotheses of `main` | `G1AbsStability.statement_witness` |
 
-The modules `G1AbsStability/K73/*.lean` (namespace `KalmanPeriodThree`) are copies from the project of our note on
-a period-three orbit at the slope 73/34 for the same plant; only their import lines differ.
+The seven modules `G1AbsStability/K73/*.lean` (namespace `KalmanPeriodThree`) come from the [period-three project](../../kalman-discrete-period-three/), with changes only to import paths. Its period-three argument supplies the upper bound here.
 `G1AbsStability.g1Out_iff`, `G1AbsStability.slopeRestricted_iff` and `G1AbsStability.loop_iff` show that the
 definitions agree with those of that project.
+
+**Shared Lean code.** The [exact-margin project](../../g1-stability-and-zames-falb/) reuses 18 Lean files, including [`G1AbsStability.robustlyStable_of_cert9`](G1AbsStability/StrictLMI.lean#L207) in [both trees](../../g1-stability-and-zames-falb/lean/G1Window/G1AbsStability/StrictLMI.lean#L207). The later proof adds a [family of certificates](../../g1-stability-and-zames-falb/lean/G1Window/G1AbsExact/Family/Lower.lean#L98) for `107/50 ≤ κ < 73/34`.
 
 ## Outside the Lean project
 

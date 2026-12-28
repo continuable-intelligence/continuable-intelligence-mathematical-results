@@ -113,7 +113,7 @@ Outside Lean, argued in the note: the induction on $`j`$ in Corollary 2 from `Sh
 
 **Related computation.** [SU-sakana, inazuma-7](https://github.com/SU-sakana/inazuma-7/blob/main/multiplicity.en.md) (20 December 2026) reports $`N_K(7^{c\,2^j})\ge4\cdot2^j`$ for $`j\ge0`$ and positive odd $`c`$ up to $`99,59,41`$ at $`K=5,4,3`$, respectively. This includes $`7^{75}`$ at bound five. The authors [describe the computation](https://github.com/SU-sakana/inazuma-7/blob/main/README.en.md) as unrefereed and without formal verification, and make no claim of priority. Our theorem concerns the structure of shaped folds. It does not use this computation.
 
-**Shared code.** `ZarembaSeven/Words.lean` shares its source with the earlier [powers of ten](../zaremba-powers-of-ten/README.md) and [two-seven family](../zaremba-two-seven-family/README.md) projects. Only the namespace and import differ. The project builds independently.
+**Shared Lean code.** `ZarembaSeven/Words.lean` shares its source with the [powers of ten](../zaremba-powers-of-ten/) and [two-seven family](../zaremba-two-seven-family/) projects. Only the import and namespace differ. `Doubling` also shares the definitions for the ends of a word and parts of the proofs in their `Fold` modules. This project builds independently.
 
 [Guide](GUIDE.pdf) · [Research note](zaremba-bound-five-powers-of-seven.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)
 

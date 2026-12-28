@@ -20,8 +20,7 @@ libraries are built:
 
 - `WittePGroupHamiltonian`: `Statement.lean` (the definitions and the statement), `Sanity.lean`
   (satisfiability and boundaries), `Main.lean` (`main : Statement`).
-- `CayleyPGroupTimesTwo`: six modules copied byte for byte from our Lean work on the problem of
-  Morris on `P × ℤ₂` (label words, the cyclic-layer lemma, `main_pgroup`). All six are in the
+- `CayleyPGroupTimesTwo`: six modules for the problem of Morris on `P × ℤ₂` (label words, the cyclic-layer lemma, `main_pgroup`). All six are in the
   import closure of `Witte.lean`, which proves `main_pgroup`: it imports `Parity` and `Sanity`;
   `Parity` imports `FactorGroup`; `FactorGroup` imports `Words`; `Words` and `Sanity` import
   `Statement`. `CayleyPGroupTimesTwo.Statement` (the open problem of Morris on `P × ℤ₂`) and
@@ -46,8 +45,9 @@ the bound `3 ≤ |P|`: on one or two vertices no simple graph has a Hamiltonian 
 is the condition `p^n ≥ 3` of Theorem 1.1 of Maghsoudi, Marušič and Miraftab. Witte's own paper was
 not read; its theorem is taken as these two papers state it.
 
-`main` is the copied theorem `CayleyPGroupTimesTwo.main_pgroup`, whose type `PGroupStatement` is
-`Statement` after unfolding definitions. The step that the source paper takes from the literature
+**Shared Lean code.** The [product-group study](../../hamiltonian-cayley-p-times-two/) supplies all six `CayleyPGroupTimesTwo` modules. `Words` and `Sanity` match byte for byte, as do `BurnsideBasis/Maximal` and `BurnsideBasis/Frattini`. The files `Statement`, `FactorGroup`, `Parity` and `Witte` differ only in comments. Both trees contain `CayleyPGroupTimesTwo.layer_hamiltonian`. Here `WittePGroupHamiltonian.main` directly invokes `CayleyPGroupTimesTwo.main_pgroup` for the undirected p-group theorem. Its type `PGroupStatement` is `Statement` after unfolding definitions.
+
+The step that the source paper takes from the literature
 (the Burnside basis theorem, Lemma 2.3 there) is replaced by `BurnsideBasis.exists_hom_ker_eq`,
 proved here.
 

@@ -49,6 +49,8 @@ equation. The same project verifies the uniformly observable and
 controllable witness, its causal estimator and divergent error, and
 the stated finite-horizon residual bounds.
 
+**Shared Lean code.** `LowRankFiltering/FundamentalSolution.lean` shares its proof code with `QuantumOutputControl/FundamentalSolution.lean` in the [quantum control](../../cell-gramian-output-control/) project and `OjaSubspaceTracking/FundSol.lean` in the [Oja flow](../../oja-subspace-tracking/) project. The namespaces and explanatory comments differ. The common declarations include `absolutelyContinuousOnInterval_of_dist_le` and `exists_fundamentalSolution`.
+
 ## Outside the Lean project
 
 ### Cited from the literature

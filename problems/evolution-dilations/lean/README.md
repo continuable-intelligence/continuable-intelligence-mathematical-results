@@ -36,6 +36,8 @@ all pairs of times. The second theorem uses the supremum norm on continuous maps
 and is proved for normed spaces. The third theorem encodes reflexivity as
 surjectivity of the canonical map to the bidual.
 
+**Shared Lean code.** The `EvolutionDilation` and `UnitaryDilation` namespaces in this project and the [unitary dilation criterion](../../unitary-evolution-dilations/) contain matching `FiniteKernel`, `ChronologicalGram` and `Counterexample/Projection` modules up to renaming. The unitary project adds code to `KernelFeatures` and `Counterexample/{IncomingFamily,Translation,Witness}`. Both `Evolution` files define `Delta`, `IsEvolutionFamily` and `IsContractiveOn`.
+
 ## Outside the Lean project
 
 ### Reading of the source

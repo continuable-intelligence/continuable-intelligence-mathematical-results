@@ -19,6 +19,8 @@ For every $`b\gt 0`$, translations and a half-line projection on $`L^2(\mathbb R
 
 Lean verifies the Hilbert-space criterion in both directions, its equivalent joint strong-adjoint formulation and the explicit counterexample. It checks existence for finite-dimensional sources and the characterization of when the dilation space can also be finite-dimensional. The formal proof of kernel positivity uses a norm decomposition. In the research note, the bidiagonal Gram identity gives a second proof of positivity. The note also establishes continuous Banach-space and unital C*-algebra dilation results and constructs a smooth indivisible family of unitary channels that admits no continuous unitary evolution dilation in the fixed-environment model.
 
+**Shared Lean code.** This proof shares `FiniteKernel`, `ChronologicalGram` and `Counterexample/Projection` with the [approximate dilation study](../evolution-dilations/) under renamed Lean namespaces. This project extends the common code in `KernelFeatures` and in three further counterexample modules.
+
 [Unitary dilation criterion via continuous adjoint slices](lean/UnitaryDilation/Criterion.lean#L188) · [Translation counterexample](lean/UnitaryDilation/Counterexample/Witness.lean#L153)
 
 [Guide](GUIDE.pdf) · [Research note](unitary-evolution-dilations.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)

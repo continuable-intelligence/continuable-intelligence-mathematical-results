@@ -157,6 +157,8 @@ vertices of `t`. `comps F t` lists the components of `t` without `F`, each roote
 nearest to the root of `t`. Labels in comments such as `Node K3` or `T4` number the steps of the
 proof.
 
+**Shared Lean code.** The [TreeSlides project](../../tree-slides-not-quadratic/) supplies the proofs in `RouteSearch/Basic` and the modules `FillC`, `PackedC`, `InvariantC`, `RootedC` and `RerootC`, which correspond to `Fill`, `Packed`, `Invariant`, `Rooted` and `Reroot`. `MainC` corresponds to `Upper`. The namespaces and some imports differ. `Slides` and `Reroot` also adapt parts of `Packed` and `Reroot`.
+
 ## Outside the Lean project
 
 ### Cited from the literature

@@ -13,6 +13,13 @@ lake build
 
 ## Formal scope
 
+`main` proves the equivalence in `Statement` for a fixed model map `P`.
+When `P` fails the criterion, `exists_observation` gives the counterexample
+in Theorem 1 with `η = 1` and some `ε > 0`. Proposition 7
+(`exists_observation_equal`) rescales `P` to obtain `ε = η = 1`.
+For a fixed observation map `Λ`, `observation_main` proves the equivalence
+in `ObservationStatement`.
+
 | Note | Lean declarations |
 | --- | --- |
 | `thm:model` | `ChebyshevRegularization.Statement`, `ChebyshevRegularization.main`, `ChebyshevRegularization.exists_observation` |

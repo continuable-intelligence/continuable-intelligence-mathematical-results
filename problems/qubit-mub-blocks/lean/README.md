@@ -11,9 +11,8 @@ lake build
 
 The entry point is `QubitMubBlocks.lean`. The main theorem is `QubitMubBlocks.main`, of type
 `QubitMubBlocks.Statement`; the definitions and the statement are in `QubitMubBlocks/Statement.lean`.
-The library `QubitMub` is the Lean project of the case `d = 3` (the note "The least depolarising
-robustness of two orthonormal bases of C^3"), included file by file without change; it supplies
-`QubitMub.jointlyMeasurable_three` and the tools named below.
+
+**Shared Lean code.** The 21 shared `QubitMub` modules from the [dimension-three project](../../qubit-mub-incompatibility/) include `Statement` and `Main`. In `QubitMubBlocks/Correction.lean`, `QubitMub.jointlyMeasurable_three` supplies the correction for a block of size three. The theorem `QubitMubBlocks.main` proves the bound for the block class and sharpness in dimensions at least two.
 
 ## Formal scope
 

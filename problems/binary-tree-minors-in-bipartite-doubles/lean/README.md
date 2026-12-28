@@ -39,6 +39,8 @@ The declarations below are in the namespace `DoubleTreeMinors`.
 | Corollary 6: bounded base treewidth and complete binary trees | `pathwidth_or_fork`, `excluded_binary_bounded_treewidth_width`, `excluded_binary_bounded_treewidth_buffer`, `excluded_binary_bounded_treewidth_induced_tar` |
 | Example 7: the relabelled Marin family, its two maximum independent sets and buffer 1 + ⌈k/2⌉ | `Binary.marinIso`, `Binary.marin_maximum_iff`, `double_maximum_iff`, `Binary.exact_pathwidth`, `Binary.marin_exact_buffer` |
 
+**Shared Lean code.** Eight `ResidualFlow` modules are identical to their [vertex-cover kernel counterparts](../../vertex-cover-reconfiguration-kernel/), namely `WalkModel`, `AugmentFlow`, `BreadthSearch`, `BreadthTrace`, `CutFlow`, `CutGrowth`, `Distance` and `FlowWalk`. `FlowCutTest` here adds further results. The [arborescence study](../../arborescence-exchange-distances/) uses the `ArborescenceDistances` namespace for related flow and search proofs, including `AugmentFlow`, `BreadthTrace` and `FlowWalk`. The `WeightedWalk` definitions in `WalkModel` also occur in the [token-sliding model](../../token-sliding-distances/) under `TokenSlidingDistances`.
+
 ## Outside the Lean project
 
 ### Reading of the source

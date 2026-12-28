@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Rational dilation on the symmetrized tridisc and on the tetrablock: explicit Parrott triples
 
-Definitions of the project, and `Statement` about one explicit `4 × 4` triple.
+`Statement` concerns one explicit `4 × 4` triple. Coordinates are numbered `0, 1, 2`.
 
 * `IsFailureWitness X bX T`: the triple `T` commutes, has `X` as a spectral set and not as a
   complete spectral set, has no normal dilation with joint spectrum in `bX`, and has no dilation to
@@ -25,7 +25,7 @@ A1, A2, A3 ∈ Mn such that the commuting tuple (T1, T2, T3) where Tj = [[0, Aj]
 j = 1, 2, 3, has E as a spectral set but not as a complete spectral set. Consequently, rational
 dilation fails on the tetrablock."
 
-Coordinates are numbered `0, 1, 2`.
+The operator definitions follow `tetrablock-parrott-four-by-four` and `pentablock-rational-dilation`.
 -/
 
 set_option autoImplicit false

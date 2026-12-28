@@ -46,6 +46,8 @@ Some further facts used in the text:
 | Section 2, characters | `BasesSpark.exists_real_char`, `BasesSpark.conj_char`, `BasesSpark.extremal_of_char` |
 | Section 3, the complex form of real vectors | `BasesSpark.inner_cvec` |
 
+**Shared Lean code.** `BasesSpark/Sums` and `BasesSpark/Rotate` reproduce the corresponding [BasesSharp modules](../../orthonormal-bases-sharpness/) after namespace renaming. `Field` includes the earlier field lemmas, `Extras` includes `Bound` and parts of `Necessity`, and `Main` includes the `Simplex` argument.
+
 ## Outside the Lean project
 
 ### Cited from the literature

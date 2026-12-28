@@ -16,6 +16,8 @@ A three-qubit example exhibits two top-ranked channels whose joint action leaves
 
 Lean proves the ball inclusion for the actual Schrödinger dynamics, the variance bounds, and the explicit three-qubit example. For $`C\gt 0`$ the best radius delivered by this estimate uses $`r=\min\{b_*,w/(2C)\}`$. The source’s allocation criterion and its numerical experiments motivate the question. Applying the result to a particular experimental grid requires numerical bounds on its own cell averages and Gramian.
 
+**Shared Lean code.** This project and the studies of [Kalman–Bucy filter](../low-rank-kalman-bucy/) and [Oja flow](../oja-subspace-tracking/) share the proof of existence of a fundamental solution for linear systems with integrable coefficients. The modules `FundamentalSolution` and `FundSol` use different project namespaces.
+
 [Reachable output ball for fixed-cell controls in Lean](lean/QuantumOutputControl/FixedCellReachability.lean#L119) · [Exact within-cell variance identity](lean/QuantumOutputControl/MeshGramian.lean#L146)
 
 [Guide](GUIDE.pdf) · [Research note](cell-gramian-output-control.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)

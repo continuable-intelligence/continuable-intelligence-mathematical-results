@@ -6,7 +6,7 @@ import BorderedHornSix.Polyhedron
 Every copositive bordered Horn matrix `[[H, b], [bᵀ, 1]]` lies in `K_6^{(1)}` (`main_explicit`).
 Take an index `i` where `b` is least (`Finset.exists_min_image`), rotate the border so that this
 entry sits at `0` (`borderedHorn_rot_mem_copositive`), apply NEC and DEC there, and rotate back
-(`borderedHorn_rot_mem_parrilo`). `main` is the existential form with `r = 1`.
+(`borderedHorn_rot_mem_parrilo`). `main_exists` records the existential form.
 -/
 
 set_option autoImplicit false
@@ -30,6 +30,9 @@ theorem main_telescope_witness : ∃ b : Fin 5 → ℝ, ∃ (_ : borderedHorn b 
   ⟨0, parrilo_subset_copositive 6 1 borderedHorn_zero_mem, trivial⟩
 
 /-- Question 5.1 of arXiv:2205.05381v1 for the bordered Horn matrices, with `r = 1`. -/
-theorem main : Statement := fun b h => ⟨1, main_explicit b h⟩
+theorem main : Statement := main_explicit
+
+/-- The existential form of Laurent-Vargas Question 5.1 for bordered Horn matrices. -/
+theorem main_exists : ExistenceStatement := fun b h => ⟨1, main b h⟩
 
 end BorderedHornSix

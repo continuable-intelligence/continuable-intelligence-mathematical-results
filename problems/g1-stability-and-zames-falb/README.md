@@ -28,6 +28,8 @@ SOTA PROJECT · [Guide](GUIDE.pdf) · [Research note](g1-stability-and-zames-fal
 
 Lean proves all 29 numbered statements. Each row links to a principal declaration. The rational matrix checks use exact arithmetic in the Lean kernel.
 
+**Shared Lean code.** The [earlier two-sided bound](../g1-absolute-stability-interval/) and `G1Window` share 18 identical Lean files. The certificate theorem `G1AbsStability.robustlyStable_of_cert9` used at 107/50 there also applies to the family of certificates here. This family proves stability up to, but excluding, 73/34.
+
 | Statement | What it says | Lean declaration |
 | --- | --- | --- |
 | Theorem 1 | Uniform robust stability holds precisely below 73/34 and the absolute-stability margin equals 73/34. | [`G1AbsExact.main`](lean/G1Window/G1AbsExact/Main.lean#L29) |
