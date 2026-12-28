@@ -1,6 +1,6 @@
 # Harmonic intervals completed to two and the convergents of coth(1)
 
-Erdős and Graham asked whether a harmonic interval plus one unit fraction can be an integer infinitely often. We count the intervals whose total is exactly two. For $`X\ge3`$ there are at most $`B+3\log\log X+6`$ such intervals with right endpoint at most $`X`$, for an explicit $`B`$. The argument applies without a bound on $`\gcd(2a-1,2b+1)`$. [Single-fraction formulation of Problem 288](https://www.erdosproblems.com/288).
+Erdős and Graham asked whether a harmonic interval plus one unit fraction can be an integer infinitely often. Our formulation fixes the total at two and asks for an effective count and a restriction on the endpoints of large solutions. For $`X\ge3`$ there are at most $`B+3\log\log X+6`$ such intervals with right endpoint at most $`X`$, for an explicit $`B`$. The argument applies without a bound on $`\gcd(2a-1,2b+1)`$. [Single-fraction formulation of Problem 288](https://www.erdosproblems.com/288).
 
 ## Our contribution
 
@@ -40,7 +40,7 @@ $`P_0=P_1=1`$, $`P_{n+2}=(2n+3)P_{n+1}+P_n`$ and $`Q_0=0`$, $`Q_1=1`$, $`Q_{n+2}
 
 Every $`(a,b)\in\mathcal S`$ with $`a\ge A`$ whose ratio $`(a+b)/(b-a+1)`$ is the convergent of index $`n`$ satisfies this inequality with $`d=\gcd(2a-1,2b+1)`$, so $`n\in\mathcal R`$. If $`\mathcal R`$ is finite, then $`\mathcal S`$ is finite.
 
-So $`\mathcal R`$ is the set of indices at which $`s/q_n`$ lies within $`21636(2n+5)/Q_{n+1}`$, a distance below $`21636(2n+5)/3^n`$, of the square of a natural number; it is defined by $`e^2`$ and the convergents of $`\coth1`$ alone. The question here is whether $`\mathcal R`$ is finite. The implication in Theorem 11 goes from finiteness of the indices to finiteness of the solutions. The external classification of the solutions does not decide the index question.
+So $`\mathcal R`$ is the set of indices at which $`s/q_n`$ lies within $`21636(2n+5)/Q_{n+1}`$, a distance at most $`21636(2n+5)/3^n`$, of the square of a natural number; it is defined by $`e^2`$ and the convergents of $`\coth1`$ alone. The question here is whether $`\mathcal R`$ is finite. The implication in Theorem 11 goes from finiteness of the indices to finiteness of the solutions. The external classification of the solutions does not decide the index question.
 
 Ao Yuan and Qikai Gao study the [singleton case](https://github.com/AOZHIER/erdos-288-log-bounds), allowing the two intervals to overlap. In [v0.2.0-preprint](https://doi.org/10.5281/zenodo.25405572) (19 December 2026) they give a finiteness argument. Their Lean 4 theorem `singleton_finite_harmonic` in [v0.3.0](https://doi.org/10.5281/zenodo.25532621) (22 December 2026) proves finiteness of all triples $`0\le x\lt b`$, $`c\ge1`$ with $`H_b-H_x+1/c\in\mathbb Z`$, where $`H_j=\sum_{i=1}^{j}1/i`$. Putting $`x=a-1`$ and $`c=k`$ gives the closed-interval statement `erdos_288.variants.i2_card_eq_1`, proved explicitly in [v0.3.1](https://doi.org/10.5281/zenodo.25552148) (23 December 2026, 04:39 UTC). This covers all integer totals at once, including $`2`$.
 

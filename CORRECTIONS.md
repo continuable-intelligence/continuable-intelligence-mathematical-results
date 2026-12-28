@@ -4,6 +4,16 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Formulations and companion results
+
+The catalogue now identifies where we formulated a question, selected a case or gave a precise statement of a result. We clarified the same distinctions in the individual records.
+
+For [harmonic intervals](problems/harmonic-interval-unit-fraction/), the [second continued-fraction condition](problems/harmonic-interval-second-floor/) improves the counting estimate without a restriction on the gcd. Both papers appeared on the same day.
+
+The [study of two polynomial families](problems/harmonic-valence-quadratic-pencils/) links to its two lower-bound constructions. The general upper bound of Lundberg, Rosen and Zhang applies to harmonic polynomials. Their examples establishing asymptotic sharpness use mixed terms outside the harmonic class.
+
+We thank Daniel Ari Friedman (@docxology) for the questions and proposed links. The Lean declarations and proofs are unchanged.
+
 ### Harmonic intervals
 
 The [comparison of right endpoints](problems/harmonic-interval-comparable/) explains how a subsequent moment estimate implies our first theorem. The [unit fraction study](problems/harmonic-interval-unit-fraction/) credits the earlier arguments posted on Left to Solve.

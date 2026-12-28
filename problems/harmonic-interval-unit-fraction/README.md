@@ -18,6 +18,8 @@ For example $`(3,6)\in\mathcal S`$ with $`k=20`$.
 
 **Theorem 2.** There is a constant $`C`$ such that for every integer $`X\ge3`$ the number of $`(a,b)\in\mathcal S`$ with $`b\le X`$ is at most $`C\sqrt{\log X/\log\log X}`$.
 
+Theorem 2 of our [companion study of two continued fractions](../harmonic-interval-second-floor/) improves this counting bound to $`O(\log\log X)`$ for the same intervals, without a restriction on the greatest common divisor. Both studies appeared on 11 December 2026. The later classification by Gao and Yuan gives exactly three such intervals for every $`X\ge6`$.
+
 The quantities behind both theorems are
 
 ```math

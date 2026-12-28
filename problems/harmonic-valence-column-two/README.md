@@ -16,6 +16,8 @@ the maximum over polynomials $`p`$ of degree $`n`$ and $`q`$ of degree $`m`$. In
 
 Finiteness is part of the statement, so a count of points is never the count of an infinite set; it is a real condition, since $`Z(z,-z)`$ contains the real line. The theorem is the lower half of Wilmshurst's equality in the column $`m=2`$: it shows that the value $`3n`$ is reached for every $`n\ge3`$. At $`n=3`$ the value is $`3n=9=n^2`$, the case $`m=n-1`$ of the conjecture, whose value $`n^2`$ is attained by Wilmshurst's examples, so the case $`n=3`$ is known. For $`m=2`$, Khavinson, Lee and Saez report in the caption of their Figure 3 parameters that produce $`12`$ roots at $`n=4`$ and $`15`$ at $`n=5`$, read from a picture of two curves [arXiv:1508.04439v2](https://arxiv.org/abs/1508.04439v2); we found no proof of these counts in that paper. Lee and Saez write that for $`(n,m)=(4,2)`$ the maximal valence achieved so far is $`12`$. A proof of $`N(n,2)\ge3n`$ for every $`n\ge4`$ was not found by the recorded search of 10 December 2026.
 
+Our [construction by pairing lines](../wilmshurst-column-two-excess/) gives at least $`3n+2`$ zeros when $`n\equiv2\pmod4`$. Part I of [our study of two polynomial families](../harmonic-valence-quadratic-pencils/) proves that the maximum in Lundberg’s family is $`3n+2`$ in that class and $`3n`$ otherwise. For the unrestricted problem in Section 4(a) of the note, Part II gives more than $`3n`$ zeros for every $`n\ge5`$. Its lower bound at $`n=4`$ is $`12`$.
+
 ## How the proof works
 
 Fix $`n\ge3`$, put $`w=e^{i\pi/(8n)}`$, $`q(z)=\tfrac{w^2}{4}z^2+wz+\tfrac12`$ and $`p_\varepsilon=\varepsilon z^n+q`$ with $`\varepsilon`$ real. For $`0\le j\lt n`$ let

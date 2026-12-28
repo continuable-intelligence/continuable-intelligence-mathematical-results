@@ -1,6 +1,6 @@
 # The Casas–Alvero conjecture for support {2, q, 2q − 1} in degree 2q for q ≥ 15
 
-The [Casas–Alvero conjecture](https://arxiv.org/abs/1208.5404v1) asks whether a polynomial that shares a root with each of its nonconstant derivatives must be a power of a linear polynomial. The common root may depend on the derivative.
+The [Casas–Alvero conjecture](https://arxiv.org/abs/1208.5404v1) asks whether a polynomial that shares a root with each of its nonconstant derivatives must be a power of a linear polynomial. The common root may depend on the derivative. In degree $`2q`$ we choose the centred support $`\{2,q,2q-1\}`$ and the range $`q\ge15`$.
 
 ## Our contribution
 

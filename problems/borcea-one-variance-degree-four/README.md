@@ -1,6 +1,6 @@
 # Borcea's mean deviation conjecture in degree four
 
-How far can a zero of a polynomial be from its nearest critical point? [Khavinson, Pereira, Putinar, Saff and Shimorin, Conjecture 1](https://arxiv.org/abs/1010.5167v2) ask whether this distance is at most the $`p`$-variance of the roots for every real $`p\ge1`$.
+How far can a zero of a polynomial be from its nearest critical point? [Khavinson, Pereira, Putinar, Saff and Shimorin, Conjecture 1](https://arxiv.org/abs/1010.5167v2) ask whether this distance is at most the $`p`$-variance of the roots for every real $`p\ge1`$. We choose to study every root of a complex quartic and, at $`p=1`$, the extreme roots of a polynomial of any degree $`n\ge2`$ with only real roots.
 
 ## Our contribution
 

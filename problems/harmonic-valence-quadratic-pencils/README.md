@@ -6,13 +6,17 @@ The harmonic polynomial $`p+\overline q`$ has a sharp maximum of $`3n`$ or $`3n+
 
 - **A sharp upper bound in Lundberg’s family.** We determine how many of the $`n`$ lines supporting the zeros can carry four of them. This gives an upper bound that matches the explicit lower constructions for every degree, including odd degrees (Part I, Theorems 2 and 3, `cap_all`, `isGreatest_familyCounts`).
 - **One quadratic for every degree.** With $`q(z)=iz^2/2`$ and $`T_n(z)=\prod_{k=1}^n(z-k)`$, the polynomial $`\varepsilon T_n+q+\overline q`$ has at least $`4n-3`$ distinct zeros for odd $`n`$ and $`4n-4`$ for even $`n`$, for all sufficiently small positive real $`\varepsilon`$ (Part II, Theorem 2, `main_explicit`).
-- **A separation of asymptotic bounds.** The exact maximum in the first family divided by $`n`$ tends to $`3`$. In the second family the guaranteed count divided by $`n`$ tends to $`4`$. This excludes an upper bound $`3n+C`$ for the unrestricted problem (Part I, Corollary 4 and Part II, Corollaries 3 and 4, `tendsto_sSup_familyCounts_div`, `statement_slope`, `statement_not_upperBranch`).
+- **A larger leading coefficient.** The exact maximum in Lundberg’s family divided by $`n`$ tends to $`3`$. The guaranteed count in Part II divided by $`n`$ tends to $`4`$. This rules out any bound $`3n+C`$ for the unrestricted harmonic problem but leaves its limiting ratio undetermined (Part I, Corollary 4 and Part II, Corollaries 3 and 4, `tendsto_sSup_familyCounts_div`, `statement_slope`, `statement_not_upperBranch`).
 
-E. Lundberg introduced the first family for positive $`\varepsilon`$, restricted it to lines and asked whether the resulting Descartes bound can be saturated ([Sections 3 and 4](https://arxiv.org/abs/2201.00788v2)). The constructions giving $`3n`$ and, in one congruence class, $`3n+2`$ zeros are due to SOTA PROJECT. The upper bound in Part I proves their optimality within this family.
+E. Lundberg introduced the first family for positive $`\varepsilon`$, restricted it to lines and asked whether the resulting Descartes bound can be saturated ([Sections 3 and 4](https://arxiv.org/abs/2201.00788v2)). Part I proves that two constructions by SOTA PROJECT attain the maximum in this family. When $`n\equiv2\pmod4`$, the [construction by pairing lines](../wilmshurst-column-two-excess/) attains $`3n+2`$. In every other degree the [original construction](../harmonic-valence-column-two/) attains $`3n`$.
 
 ## Result
 
 Write $`N(n,2)`$ for the maximum number of distinct complex zeros of $`p+\overline q`$ over complex polynomials of degrees $`n`$ and $`2`$, respectively. All counts below are without multiplicity and $`n\ge3`$.
+
+**An upper bound for the harmonic problem.** [Lundberg, Rosen and Zhang, Theorem 1.1](https://arxiv.org/abs/2611.13278v1) (9 November 2026) bound the number of distinct zeros of $`f(z,\overline z)`$ by $`(4m+1)n-5m`$ when $`f(z,w)`$ has bidegree $`(n,m)`$, $`n\gt m\ge1`$, and the zero set of $`f(z,\overline z)`$ is finite. Here $`f(z,w)=p(z)+q^*(w)`$, where $`q^*`$ has the conjugate coefficients of $`q`$. Its bidegree is $`(n,2)`$ and finiteness follows from Wilmshurst’s theorem, as recalled on page 2 of their paper. Thus $`N(n,2)\le9n-10`$.
+
+Their Proposition 4.1 gives examples with at least $`9(n-2)`$ zeros for all sufficiently large $`n`$ in the wider polyanalytic class. At $`m=2`$ they use $`z^{n-2}A(zw)+B(zw)`$ with $`A,B`$ quadratic. The coefficient of $`z^nw^2`$ is the nonzero leading coefficient of $`A`$. Since $`p(z)+q^*(w)`$ has no mixed terms, those examples do not establish a limiting ratio of $`9`$ for harmonic polynomials.
 
 **Part I, Theorems 2 and 3.** Let $`M(n)`$ be the maximum for $`p=\varepsilon z^n+q`$ over all quadratics $`q`$ and nonzero real $`\varepsilon`$. Then
 
@@ -35,7 +39,14 @@ K(n)=3n-2+2\left\lfloor\frac{n-1}{2}\right\rfloor
 \end{cases}
 ```
 
-points. Consequently $`\liminf_{n\to\infty}N(n,2)/n\ge4`$. For the second family, whether the count equals $`K(n)`$ for sufficiently small $`\varepsilon`$ remains a further question.
+points. Combining this lower count with the upper bound above gives
+
+```math
+4\le\liminf_{n\to\infty}\frac{N(n,2)}{n}
+\le\limsup_{n\to\infty}\frac{N(n,2)}{n}\le9.
+```
+
+The existence and value of the limit remain undetermined by these results. For the second family, whether the count equals $`K(n)`$ for sufficiently small $`\varepsilon`$ remains a further question.
 
 ## How the proof works
 
@@ -45,7 +56,9 @@ In Part II, the $`n`$ real roots of $`T_n`$ persist exactly. Additional zeros li
 
 ## Formal verification
 
-The first project proves the upper bound, attainment and the limit for Lundberg’s family. The second proves the uniform-in-degree choice of quadratic, the explicit lower count for all sufficiently small positive parameters and the exclusion of a universal bound of the form $`3n+C`$. The limit inferior for unrestricted valence follows in the paper from the lower count. The [Guide](GUIDE.pdf) maps the numbered statements in both parts to their declarations.
+The first project proves the upper bound, attainment and the limit for Lundberg’s family. Both projects include an unchanged copy of `HarmonicValenceTwo/Statement.lean` from the [first construction](../harmonic-valence-column-two/). Part I also includes unchanged copies of `WilmshurstColumnTwo/Statement.lean` and `WilmshurstColumnTwo/Main.lean` from the [pairing construction](../wilmshurst-column-two-excess/). The proof of attainment uses the counts on the lines and the pairing lemma `good_pairs` to exhibit a member of the family.
+
+The second project uses the same zero-set definition. It proves the lower count for one fixed quadratic and all sufficiently small positive parameters in each degree. This rules out a universal bound $`3n+C`$. The limit inferior bound follows in the paper. The Lean lemma `count_le_lrz` only compares $`K(n)`$ with $`9n-10`$ arithmetically. The upper bound for $`N(n,2)`$ comes from Lundberg, Rosen and Zhang. The [Guide](GUIDE.pdf) maps the numbered statements in both parts to their declarations.
 
 | Statement | What it says | Lean declaration |
 | --- | --- | --- |

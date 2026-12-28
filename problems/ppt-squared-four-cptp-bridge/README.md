@@ -1,6 +1,6 @@
 # From PPT maps to trace-preserving PPT maps in dimension four
 
-The [PPT squared question for pairs](https://arxiv.org/abs/1807.01266v2) asks whether the composition of two completely positive, completely copositive maps must break entanglement. On complex $`4\times4`$ matrices, does it matter if both maps must also preserve the trace?
+The [PPT squared question for pairs](https://arxiv.org/abs/1807.01266v2) asks whether the composition of two completely positive, completely copositive maps must break entanglement. Our formulation asks whether requiring both maps to preserve the trace changes the universal assertion for pairs on complex $`4\times4`$ matrices.
 
 ## Our contribution
 
