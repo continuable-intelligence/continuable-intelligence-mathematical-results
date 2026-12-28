@@ -28,5 +28,6 @@ The default build target is `SparseMomentExtension`. Elan selects Lean 4.33.1 fr
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```

@@ -26,5 +26,6 @@ The default build target is `PowerDominationRigidity`. Elan selects Lean 4.33.1 
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```

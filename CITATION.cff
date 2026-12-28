@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite the individual preprint by SOTA PROJECT with its title and the revision you checked. This citation identifies the complete collection."
+title: "Continuable Intelligence: Mathematical Results"
+type: dataset
+authors:
+  - name: SOTA PROJECT
+version: "catalogue-v1.0.0"
+date-released: "2026-12-27"
+repository-code: "https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results"
+url: "https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/releases/tag/catalogue-v1.0.0"

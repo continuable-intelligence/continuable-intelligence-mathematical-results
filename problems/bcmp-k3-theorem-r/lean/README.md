@@ -21,6 +21,7 @@ Lemma Y.1 is stated in contrapositive form ("not a phantom-drift play ⇒ Eve wi
 From this directory, with the pinned toolchain and Mathlib of `lakefile.toml`:
 
 ```sh
+lake exe cache get
 lake build BCMPK3
 ```
 

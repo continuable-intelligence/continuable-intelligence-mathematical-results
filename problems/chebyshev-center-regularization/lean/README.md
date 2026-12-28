@@ -7,6 +7,7 @@ For linear maps `P` and `Λ` on a finite-dimensional real Hilbert space, the fea
 ## Build
 
 ```sh
+lake exe cache get
 lake build
 ```
 

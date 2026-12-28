@@ -30,5 +30,6 @@ The default Lake target is `TwoMoveBipartite`. With Git and Elan installed, buil
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```

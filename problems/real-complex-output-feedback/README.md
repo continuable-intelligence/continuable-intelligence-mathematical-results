@@ -1,6 +1,6 @@
 # Real and complex static output feedback
 
-We prove, in a precise form stated by us, that a real linear plant with one input and one output can be stabilized by a complex static output feedback gain and by no real gain exactly in the state dimensions $`n\ge3`$, also among controllable and observable plants, and the same for any numbers of inputs and outputs. The problem comes from a list of open problems drawn from the research literature; the question of which state dimensions admit such plants was not found in the sources we read, and the formulation is ours. Real and complex gains are compared in the theory of pole placement, for example by Rosenthal and Sottile. [Related setting: real and complex output feedback](https://arxiv.org/abs/math/9702218)
+For each $`n\ge1`$, there exists a real plant with $`n`$ states, one input and one output that is stabilized by a complex static output feedback gain and by no real gain if and only if $`n\ge3`$. The threshold is unchanged if the plant must be controllable and observable or if the numbers of inputs and outputs are any prescribed positive integers. The problem comes from a list of open problems drawn from the research literature; the question of which state dimensions admit such plants was not found in the sources we read, and the formulation is ours. Real and complex gains are compared in the theory of pole placement, for example by Rosenthal and Sottile. [Related setting: real and complex output feedback](https://arxiv.org/abs/math/9702218)
 
 ## Result
 

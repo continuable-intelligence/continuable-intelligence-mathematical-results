@@ -30,5 +30,6 @@ The default Lake target is `VertexCoverKernel`. With Git and Elan installed, bui
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```

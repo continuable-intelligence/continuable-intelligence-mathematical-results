@@ -30,5 +30,6 @@ With Elan and Git installed, build the proof from this directory.
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```

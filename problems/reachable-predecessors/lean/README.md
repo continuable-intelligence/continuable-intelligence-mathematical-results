@@ -6,6 +6,7 @@ Install [Lean via Elan](https://lean-lang.org/install/) and Git. In the
 directory containing `lakefile.toml`, run
 
 ```sh
+lake exe cache get
 lake build
 ```
 

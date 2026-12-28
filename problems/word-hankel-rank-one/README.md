@@ -28,5 +28,6 @@ The default Lake target is `WordHankelGap`. With Git and Elan installed, build i
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```

@@ -38,5 +38,6 @@ The default Lake target is `VolumeSamplingGap`. With Git and Elan installed, bui
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```

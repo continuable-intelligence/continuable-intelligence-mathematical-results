@@ -8,6 +8,7 @@ if `i = l` is included.
 ## Build
 
 ```sh
+lake exe cache get
 lake build
 ```
 
