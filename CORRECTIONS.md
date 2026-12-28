@@ -4,6 +4,12 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Building libraries by name
+
+Ten auxiliary libraries in nine Lake projects now select their modules explicitly. Previously a request for one of these libraries by name looked for a missing root file. The default targets already reached all 97 modules through imports. The fix leaves those targets and the proofs unchanged.
+
+For example, in the [bipyramid project](problems/bipyramid-fuglede/), the FivePointFuglede library includes four modules under its own directory. Thank you to Daniel Ari Friedman for identifying the issue and contributing the library declarations in [PR #109](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/109).
+
 ### Lean build settings
 
 The [module index](LEAN_BUILD.md) lists the local heartbeat limits, how the workflow sets a build group’s time budget and the scope of the linter exceptions. Thanks to Daniel Ari Friedman for the counts and the request to document these settings. The proofs and build settings are unchanged.
