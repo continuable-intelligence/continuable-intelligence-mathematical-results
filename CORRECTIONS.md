@@ -4,6 +4,18 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Last gradients, dilation bounds, similarity and quantum resets
+
+The [gradient study](problems/inexact-gradient-worst-case/) asks about the last gradient after several steps. An anonymous [manuscript](https://doi.org/10.5281/zenodo.25459820) studies the smallest gradient norm along the trajectory. We added a two-step example in the [formalization notes](problems/inexact-gradient-worst-case/lean/README.md) showing how those scores can differ. The one-step theorem is unchanged.
+
+For [commuting dilations](problems/commuting-dilation-lower-bound/), the elementary upper bound in Lean ensures the set of admissible constants is nonempty. We now give the stronger estimates of Thompson and the later preprint of Dhang and Mukherjee alongside our certified lower bounds.
+
+The [Foguel–Hankel study](problems/foguel-hankel-car-bound/) now credits Ricard for the similarity result on infinite CAR families, with references to the accounts we consulted. We describe how our indexing affects the weighted sum and make no priority claim for the quantitative estimates.
+
+For [quantum reset times](problems/quantum-reset-speed-limit/) we now cite the 18 December preprint on constant replacer generators and distinguish its assumptions from those for varying channels and free Hamiltonian control.
+
+We thank Daniel Ari Friedman (@docxology) for these references and corrections. All four Lean projects retain their original statements and proofs.
+
 ### Conjugate zeros, polynomial barriers and sensor errors
 
 In the [balanced Nyman–Beurling study](problems/balanced-nyman-positive-gain/), the README and guide now count both members of each conjugate pair in the critical-line form of Burnol’s sum. Together they give S. Restricting the sum to positive ordinates gives S/2. The balanced lower bound remains 2Q.

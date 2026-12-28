@@ -2,7 +2,7 @@
 
 This Lean project accompanies the note "The worst-case error of one relatively inexact gradient step
 at the best stepsize" by SOTA PROJECT. The question is from P. Vernimmen and
-F. Glineur, arXiv:2506.17145v2, end of Section 2.4 and Section 4.
+F. Glineur, [arXiv:2506.17145v2](https://arxiv.org/abs/2506.17145v2), end of Section 2.4 and Section 4.
 
 ## Build
 
@@ -74,10 +74,10 @@ are checks of the definitions.
 ### Cited from the literature
 * The rates and upper bounds of the three regimes (Theorem 2.3 of the source of the question) and the univariate worst-case
   functions of the outer regimes (its Theorem 2.4), in the remark on the literature.
-* Conjecture 2.6 of the source, on the tightness of the middle regime, proved by J. Zhao (arXiv:2610.00156v1), and his Remark
+* Conjecture 2.6 of the source, on the tightness of the middle regime, proved by J. Zhao ([arXiv:2610.00156v1](https://arxiv.org/abs/2610.00156v1)), and his Remark
   4.3 on the terms that vanish for equality in the middle regime, in the remark on the literature.
 * The formula `t²(2 - t)/(-t² + 3t - 1)` with `(2t - 1)² = δ² t³` and the uniqueness of the best stepsize for the gap criterion,
-  attributed to M. M. Hassan (Zenodo 23539836, script for Corollary 4.9), in the remark on the literature; its identity with
+  attributed to M. M. Hassan ([Zenodo 23539836](https://doi.org/10.5281/zenodo.23539836), script for Corollary 4.9), in the remark on the literature; its identity with
   `h_*` is `param_t`.
 
 ### Reading of the source
@@ -90,7 +90,10 @@ are checks of the definitions.
 ### Scope
 * The worst cases at the ends `h = 0` and `h = 2 / (1 + δ)` of the range of the source are the next question (at `h = 0` the
   step does not depend on the direction); the best stepsize is compared with every `h ≥ 0`.
-* Worst cases in dimension one, and more than one step, are further questions.
+* One-step worst cases restricted to dimension one in the middle regime are a separate question. Theorem 2 optimizes over all dimensions.
+* For a fixed step, the guide asks for a sharp bound on the last squared gradient norm relative to the initial gap. An [anonymous manuscript](https://doi.org/10.5281/zenodo.25459820) (20 December 2026, version `0.1.0-candidate`, [all versions](https://doi.org/10.5281/zenodo.25459819), Section 2.1 and Theorem 1) reports the exact worst case for the minimum squared gradient norm over iterates `1,…,N` for every `N ≥ 2`, `0 < δ < 1` and `0 < h < 2/(1 + δ)`, with two- and three-dimensional examples in the intermediate window. It is unrefereed, AI-assisted and not formalised in a proof assistant. It makes no priority claim. We use no result from it in Lean.
+
+The two scores can differ even for two steps. Take `f(x,y) = (x² + y²/16)/2`, `L = h = 1`, `δ = 1/2` and `x₀ = (0,16/15)`. An exact step gives `x₁ = (0,1)` and `g₁ = (0,1/16)`. Adding `(1/32,0)` to `g₁` for the second step uses exactly the allowed error and gives `g₂ = (−1/32,15/256)`. Hence `‖g₂‖² / ‖g₁‖² = 289/256 > 1`. This example distinguishes the scores on a single trajectory. It does not compare their suprema.
 
 ### Argued in the note
 * The remark after `lem:admissible` (Section 7), that the admissibility of the step vector at larger stepsizes explains why `d`,

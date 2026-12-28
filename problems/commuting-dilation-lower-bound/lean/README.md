@@ -65,9 +65,18 @@ are derived from these three results of the literature in the note (see "Argued 
 * The remark on the sources: the lower bound `4 / ‖h_θ‖` for `C_2` and the reduction to one phase of
   arXiv:1902.10362, with the value `4 / φ² = 1.527...` at `θ = 4π/5`; the theorem of Thompson (arXiv:2606.12506) on
   `C_d ≥ (∑ c_{Θ_j}²)^{1/2}`, his numerical bounds `1.0916 √d` for even `d` and `√(1.1916 d - 0.1227)` for odd `d`
-  with `C_3 ≳ 1.858`, and his upper bound `C_2 ≤ 2 / √φ = 1.572...`; the angle `181 / 437`, the estimate
+  with `C_3 ≳ 1.858`; the angle `181 / 437`, the estimate
   `‖h_{2π·181/437}‖ < 2.591046794` and the formula `c_{2πα} = 4 / E(α)` recalled by Shchukin and van Loock
   (arXiv:2611.23265); the semidefinite program of Section 3 of arXiv:2510.12540.
+
+* [Ian Thompson, arXiv:2606.12506v1](https://arxiv.org/abs/2606.12506v1) (10 June 2026),
+  Theorems A and B(i). He gives `C_2 ≤ 2 / √φ` for the golden ratio `φ` and
+  `√d < C_d < √(2d)` for `d ≥ 2`.
+* [Atanu Dhang and Mithun Mukherjee, arXiv:2612.30405v1](https://arxiv.org/abs/2612.30405v1)
+  (18 December 2026, after this note’s 11 December release), Theorem 3.2 and Remark 3.3.
+  They improve the pair bound to `C_2 ≤ π/2` and use Thompson’s Theorem 3.6 to obtain
+  `C_3 ≤ 2.0243`. These upper estimates are outside Lean. The formal witness
+  `isUniversalBound_two_mul` supplies the elementary scale `2d` for nonemptiness.
 
 ### Argued in the note
 * Our observation in the remark on the sources that the estimate of Shchukin and van Loock, with `C_2 ≥ c_θ` of
@@ -82,4 +91,4 @@ are derived from these three results of the literature in the note (see "Argued 
 ### Scope
 * The value of `C_d`, `d ≥ 2`, is the next question.
 * `C_{2k} ≥ √k C_2` for the exact constant `C_2` is the next question.
-* Upper bounds other than `2 d` are the next question.
+* Can one narrow `4 / 2.591046794 ≤ C_2 ≤ π/2` or sharpen the upper bounds for `d ≥ 3`?
