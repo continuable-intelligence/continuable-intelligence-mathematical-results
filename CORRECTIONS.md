@@ -26,7 +26,7 @@ All 202 guides now describe Lean verification and link to the accompanying Lean 
 
 The first 45 guides also described checks of the archived packages prepared for the [first batch of 45 records](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/dc2042a72892bfa7567084dca72cba2077774a04). At that time we rebuilt the extracted projects with pinned dependencies and checked their axiom dependencies. These records apply to the versions checked at the time. Readers can [rebuild the current projects](README.md#verify-a-result) and compare their formal statements with the papers.
 
-This update changes the guides and documentation only. The research papers, Lean statements and proof sources are unchanged.
+This update corrected explanatory text in two research papers and three guides. The Lean statements, proofs and proof sources are unchanged.
 
 ### Contributor updates
 
