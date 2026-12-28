@@ -19,7 +19,7 @@ The entry point is `EightBound.lean`. The main theorem is `EightBound.main`, of 
 
 ## Formal scope
 
-This answers, as posed, the sentence of arXiv:2611.22893v1, Section 5, that asks for the exact classical bound
+This independent proof addresses the question in [Section 5](https://arxiv.org/abs/2611.22893v1) on the classical bound
 of the matrix based on the `E₈` root system. `Statement` has no hypotheses on the matrix, which is
 `P - (13/6) I` with the Gram matrix `P` of the 120 unit vectors of the lines. It says: signs give at
 most `3052/3`, some signs attain it, unit vectors of any `ℝ^d` give at most `1540`, the lines are unit
@@ -76,6 +76,10 @@ set.
 * The remark on the source: the sentence of arXiv:2611.22893v1, Section 5; Table I of arXiv:2409.03739v4, where the
   matrix `P - λ I` with `λ = 13/6` has the ratio `165/109`, marked as heuristic; the larger lower bound for `K_G(8)`
   due to Davie and Reeds (cited, not read; as printed in Table I of arXiv:2609.35399v1).
+* Sebastian Pokutta, [Exact Bell values and local visibility for the E₈ root correlations](https://lemmata.iol.berlin/modified-e8-bell),
+  Lemmata v1, 22 November 2026. The declarations [`exact_classical_value`](https://github.com/ZIB-IOL/lemmata/blob/bd73f94ac4181d47c5500ed97927a27bbec041d9/lean/Lemmata/ModifiedE8Bell/Main.lean)
+  and [`exact_vector_value`](https://github.com/ZIB-IOL/lemmata/blob/bd73f94ac4181d47c5500ed97927a27bbec041d9/lean/Lemmata/ModifiedE8Bell/VectorProof.lean) give 6104 and 9240 for `U_120`, hence `165/109`.
+  That project reports `native_decide` computations in Lean 4.35.0. Here the finite checks use `decide +kernel`. We did not run the external project.
 * The claim `L_1(U_120) = 6104` with a Lean 4 proof in the public repository of J. Butler,
   grothendieck-constant-certificates (MIT licence; first commit with the claim 3b92bef, 26 November 2026) (remark after
   the proof of `thm:main`).
@@ -83,8 +87,8 @@ set.
 ### Reading of the source
 * That the entries of the published file U120.txt of the repository of arXiv:2611.22893v1 agree with `6P - 13I` up
   to the order and the signs of the lines (checked entry by entry with a computer program; remark on the source).
-* The dates set side by side in the remark after the proof of `thm:main`: the first commit of Butler's repository with the
-  claim (26 November 2026) and the kernel check of `thm:main` (24 November 2026).
+* Pokutta’s publication on 22 November 2026 preceded the kernel check of `thm:main` on 24 November
+  and Butler’s commit on 26 November. This record first appeared in the catalogue on 4 December.
 
 ### Argued in the note
 * The remark on the source: `thm:main` shows that this matrix certifies the bound `K_G(8) ≥ 165/109` for the

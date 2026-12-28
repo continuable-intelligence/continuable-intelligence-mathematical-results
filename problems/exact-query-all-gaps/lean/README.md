@@ -83,3 +83,21 @@ The separate projects for [gap 4](../../exact-query-unbalance-four/), [gap 5](..
 The modules `Base8.lean` to `Base32.lean` of `ExactUnbalanceEight` and the certificate modules of `ExactGapFamilyTwo` hold exact
 rational data; the Gram blocks of the former are written in LDL form. The data were located with floating-point semidefinite programs and completed exactly over the
 rationals; no floating-point number enters a proof, and the Lean kernel checks every identity and inequality on the exact data.
+
+## Related bounds outside the Lean projects
+
+[Xu, Xue, Zhang and Wu, arXiv:2612.09507v1](https://arxiv.org/abs/2612.09507v1) (6 December 2026, Theorem 3.8 and Corollary 3.11)
+and [Ye, Huang, Li and Zheng, arXiv:2612.12924v1](https://arxiv.org/abs/2612.12924v1) (8 December 2026, Theorem 1.1 and Corollary 1.2)
+prove `Q_E(f) ≥ ⌊N/2⌋` for every nonconstant symmetric partial Boolean function on `N` whole Hamming layers.
+The second preprint acknowledges the independent, concurrent proofs on page 3.
+Its Theorem 1.3 characterizes equality for odd `N ≥ 3` with a single accepting layer.
+The total function in Conjecture 1 has two accepting layers.
+For a total function on `n` bits, `N = n + 1`, so `Q_E(f) ≥ ⌈n/2⌉`, attained by parity.
+This answers the general question of Ambainis, Iraids and Nagaj since `D(f) = n ≤ 2 Q_E(f)`.
+Neither preprint proves Conjecture 1 for EXACT, stated here as `ExactQueryAllGaps.Statement`.
+
+Xu and coauthors also prove `Q_E(f) = Θ(δ)` for symmetric partial Boolean functions (Main Theorem 3.1).
+Here `δ` is the least degree of a real polynomial matching the promised labels and taking values in `[0,1]`
+at every integer weight from `0` to `n`. We reserve `d` for the gap `l − k`.
+Their Main Theorem 4.1 concerns nonconstant symmetric total Boolean functions given by weight circuits with `n` in binary.
+For each fixed `0 < ε < 1/2`, finding an integer interval of width at most `(1/2 − ε)n` containing `Q_E(f)` is NP-hard.

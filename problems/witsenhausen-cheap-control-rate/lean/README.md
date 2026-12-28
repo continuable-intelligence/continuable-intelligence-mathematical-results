@@ -37,6 +37,18 @@ Together: `limsup_{k → 0} ln Gstar(k) / ln k ≤ min (2, θ₃(s))` for `s > 1
 (`WitsenhausenRate.exponent_min`, `WitsenhausenRate.exponent_two`); for `s > 1/2`, `θ₃(s) < 2` exactly when
 `s > (1 + √2)/2` (`WitsenhausenRate.theta3_lt_two_iff`).
 
+**Later claim outside Lean.** The original note dates from 4 December 2026.
+In [Hexagon 2612.02440v1](https://hexagonmath.org/2612.02440v1), 15 December 2026,
+David Ganz claims in Theorem 8.1 that the improvement over the best affine cost has order
+`w^(1+b²) L^(-1-bλ)` at fixed `s > 1/2`. His full weight is `w = k²` here, with
+`L = √(2 ln(1/w))`, `b = 4s/(4s²-1)` and `λ = b + 1/(2s)`.
+Division by `w` gives an extra term of order `k^theta3(s) L^(-1-bλ)`, since `2b² = theta3 s`.
+Together with the affine term asymptotic to `s² k²` this would yield the matching exponent
+`min (2, theta3 s)` for `Gstar s k`. The first transitions leave the full level count undetermined.
+The preprint is unrefereed. Hexagon labels it primarily AI-generated and reports no part
+checked and understood by a human. We have not independently verified its proof.
+The declarations below establish only the one-sided bound.
+
 | Note | Lean declarations |
 | --- | --- |
 | `thm:main` | `WitsenhausenRate.Statement`, `WitsenhausenRate.main`, `WitsenhausenRate.gaussian_clause`, `WitsenhausenRate.three_clause`, `WitsenhausenRate.exponent_two`, `WitsenhausenRate.exponent_min`, `WitsenhausenRate.ratio_le` |

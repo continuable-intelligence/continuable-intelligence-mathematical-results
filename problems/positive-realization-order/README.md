@@ -8,7 +8,7 @@ At $`r^2=1/3`$, a three-state positive realization exists exactly when all three
 h_0,\qquad (3h_1-h_0)/2,\qquad (9h_2-6h_1+h_0)/4
 ```
 
-are nonnegative. The poles can thus stay fixed while the minimum positive order changes. For the family with transfer function $`G_{r,a}(z)=1/(z-1)+(a/r^2)/(z^2+r^2)`$, $`0\lt a\le1`$, at this same radius the minimum is three when $`a\le2/9`$ and four when $`a\gt 2/9`$. The note also computes the order for a cosine family and supplies a nonnegative-rank certificate for four states.
+are nonnegative. The poles can thus stay fixed while the minimum positive order changes. For the family with transfer function $`G_{r,a}(z)=1/(z-1)+(a/r^2)/(z^2+r^2)`$, $`0\lt a\le1`$, at this same radius the minimum is three when $`a\le2/9`$ and four when $`a\gt 2/9`$. These orders and the transition for the cosine family follow from Kevin Fathi’s earlier classification. We give Lean proofs and explicit Hankel rank certificates.
 
 ## From poles to a realization
 
@@ -20,7 +20,11 @@ Conversely, call those quantities $`m_0,m_1,m_2`$. Take $`P`$ to be the cyclic p
 
 ## Formal scope
 
-Lean starts the criterion from the reduced Laurent denominator and checks the all-index witnesses. For $`G_{r,a}`$ on the boundary the three test values are $`1`$, $`1+9a/2`$ and $`1-9a/2`$, which gives the jump quoted above once the four-state companion is included. Its least Markov companion order stays four on either side. The paper’s earlier pole criterion applies outside the three-state spectral region. The present coefficient criterion resolves the boundary, and its interior conclusions concern the explicit families in the note. The code also proves that a common positive rescaling of the poles into the open unit disk preserves the relevant orders.
+[Fathi’s working paper](https://doi.org/10.5281/zenodo.24047297) appeared in [v1 on 8 November 2026](https://doi.org/10.5281/zenodo.24047298) and [v8 on 19 November 2026](https://doi.org/10.5281/zenodo.24356987). We cite both versions as unrefereed work. They predate the checks on 27 November and the first publication of this record on 2 December 2026. The numbers below refer to the v8 companion “Positive Realization. Structural Methods and Exact Minimum Problems”.
+
+Theorem 68.1 gives a general three-state test for nonnegative responses of degree three with one positive real pole and a nonreal conjugate pair of no larger modulus. For $`q=r^2`$, Proposition 77.2 and Theorem 78.1 give the order transition for $`F_r(z)=1/(z-1)+(z/4)/(z^2+r^2)`$. At $`q=1/3`$ our three quantities are the left sides of (78.5) in Theorem 78.4 multiplied by $`1,3/2,9/4`$. Remark 78.5 gives the matrix $`(I+2P)/3`$ up to permutation and diagonal similarity. For $`G_{r,a}`$ the third inequality is $`4/9-2a\ge0`$. This gives the threshold $`a=2/9`$ by substitution.
+
+The Lean proof starts from the reduced denominator and checks the all-index realization without assuming nonnegativity of the sequence in advance. It proves that every finite rectangular Hankel block for $`F_r`$ has nonnegative rank at most three, with equality for the leading three-by-three block. For $`G_{r,a}`$ a Sperner argument gives nonnegative rank four for the leading four-by-four block and positive order four for $`0\lt r\le1`$, $`0\lt a\le1`$ when $`(1-a)(1+a/r^2)\lt1/9`$. Lean also verifies the strictly positive witness at $`a=1-[18(1+r^{-2})]^{-1}`$, the least controllable Markov companion order $`N_{\mathrm{M}}=4`$ for both families and preservation of orders and ranks under positive rescaling. The four-state companion is the case $`\mu=-q`$ of Fathi’s Theorem 79.1. See §4 of the note for the comparison.
 
 [Three-state criterion at the boundary radius in Lean](lean/PositiveRealizationOrder/Reciprocal.lean#L117)
 

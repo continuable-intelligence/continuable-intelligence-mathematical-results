@@ -115,6 +115,9 @@ Not used in the note: `GraphComplementNu.degeneracy_le_iff_order`, `GraphComplem
   Kotlov, Lovász and Vempala (cited, not read; last remark).
 
 ### Reading of the source
+
+The [SP-10 materials of 14 September 2026](https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/c00e35a4109ac6ac30690c31f0b5c4865f69664d/references/holden-further-2026-09-14/SP-10) include Holden’s `SP10_partial_results.zip`. Its degeneracy lemma gives `ν(G) ≥ l(G)`. Summing for a complementary pair gives the argument for Theorem 1(A) and Corollary 3(a). The minimum positive semidefinite rank `mr₊` there allows matrices without the Strong Arnold Property. Here `mr_ν = n − ν` requires it, so only `mr₊ ≤ mr_ν` follows from the definitions.
+
 * The correspondence of the proofs here with Hall's (greedy order, criterion for SAP, Propositions 5.10 and
   5.12, the role of his Unique Monomial Lemma, Theorem 3.20 with Proposition 3.14 and Corollary 3.21), and that
   (B) is a line of the proof of Proposition 3.10 of Barioli, Fallat, Gupta and Li (remark "sources").

@@ -4,6 +4,16 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Earlier proofs, normalizations and scope
+
+We now cite Sebastian Pokutta’s earlier proofs for the [Fishburn–Reeds matrices](problems/root-lines-grothendieck/) and the [E₈ Bell matrix](problems/e8-classical-bound/). The catalogue gives the classical and vector values in the same normalization. The Fishburn–Reeds guide distinguishes our explicit improvement from the known optimal shifts in dimensions seven through ten.
+
+The [graph complement study](problems/graph-complement-nu/) credits Sidney Holden’s degeneracy argument and explains why the Strong Arnold condition matters when comparing two minimum ranks. The [positive realization paper](problems/positive-realization-order/) now relates its criterion and witnesses to Kevin Fathi’s earlier work by an explicit change of coordinates.
+
+The [exact quantum query record](problems/exact-query-all-gaps/) now cites both December proofs of the general lower bound for nonconstant symmetric Boolean functions. The [cheap-control study](problems/witsenhausen-cheap-control-rate/) explains how a later preprint on improvements over affine controllers relates to the full gap studied here.
+
+We thank Daniel Ari Friedman (@docxology) for the references and proposed edits. These changes preserve all Lean statements and proofs.
+
 ### Earlier results and precise statements
 
 The [power-domination study](problems/power-domination-reconstruction/) now cites an earlier [MathDB draft](https://mathdb.com/abs/2611.00034) of the same classification. We distinguish the labeled rigidity theorem, including the exceptional three-by-three case, from the argument using published relabeling and small cases.
