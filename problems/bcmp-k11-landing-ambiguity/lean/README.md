@@ -41,6 +41,7 @@ Modules.
 From this directory, with the pinned toolchain and Mathlib of `lakefile.toml`:
 
 ```sh
+lake exe cache get
 lake build
 ```
 

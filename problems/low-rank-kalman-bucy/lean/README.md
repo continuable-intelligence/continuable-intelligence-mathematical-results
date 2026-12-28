@@ -7,6 +7,7 @@ This Lean project accompanies [the mathematical note](../low-rank-kalman-bucy.pd
 Install [Lean via Elan](https://lean-lang.org/install/) and Git. In this directory, run:
 
 ```sh
+lake exe cache get
 lake build
 ```
 

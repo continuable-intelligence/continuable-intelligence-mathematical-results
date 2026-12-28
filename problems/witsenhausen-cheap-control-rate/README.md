@@ -19,7 +19,7 @@ Part (i) is the bound of Wu and Verdú, with the same affine controller. "Rate" 
 ## The three-level construction
 
 - **Affine controllers.** With $`f(x)=cx`$ and $`g=0`$ the cost is $`(k^2(c-1)^2+c^2)\sigma^2`$. The choice $`c=k^2/(1+k^2)`$ gives $`J^\star(k)\le\sigma^2k^2/(1+k^2)`$, which is part (i).
-- **Three levels.** Let $`f_a`$ send $`x`$ to $`a`$, $`0`$ or $`-a`$ according as $`x\ge a/2`$, $`|x|<a/2`$ or $`x\le-a/2`$. Let $`g`$ decode with the thresholds $`\pm z_0`$, $`0\le z_0\le a`$. Pointwise, the first-stage error saves at least $`2a`$ against $`x^2`$ whenever $`|x|\ge a/2+1`$. The second-stage error is at most $`a^2`$ when $`|N|\ge z_0`$ and at most $`4a^2`$ when $`|x|\ge a/2`$ and $`|N|\ge a-z_0`$.
+- **Three levels.** Let $`f_a`$ send $`x`$ to $`a`$, $`0`$ or $`-a`$ according as $`x\ge a/2`$, $`|x|<a/2`$ or $`x\le-a/2`$. Let $`g`$ decode with the thresholds $`\pm z_0`$, $`0\le z_0\le a`$. Pointwise, the first-stage error saves at least $`2a`$ against $`x^2`$ whenever $`|x|\ge a/2+1`$. Write $`E=\{|N|\ge z_0\}`$ and $`F=\{|x|\ge a/2,\ |N|\ge a-z_0\}`$. The squared second-stage error satisfies $`(f_a(x)-g(f_a(x)+N))^2\le a^2\mathbf{1}_E+4a^2\mathbf{1}_F`$. Both terms contribute to the bound on $`E\cap F`$.
 - **Gaussian tails.** With $`\Pr(\mathcal N(0,s^2)\ge y)\ge e^{-(y+s)^2/(2s^2)}/3`$ and $`\Pr(|\mathcal N(0,s^2)|\ge y)\le2e^{-y^2/(2s^2)}`$ one gets
 
 ```math

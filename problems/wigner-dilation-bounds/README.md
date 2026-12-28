@@ -35,5 +35,6 @@ The default Lake target is `WignerDilation`. With Git and Elan installed, build 
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```

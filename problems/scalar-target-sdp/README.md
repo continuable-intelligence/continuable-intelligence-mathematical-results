@@ -32,5 +32,6 @@ The default build target is `SDPCenter`. Elan selects Lean 4.33.1 from the suppl
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```

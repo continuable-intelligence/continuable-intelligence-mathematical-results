@@ -37,5 +37,6 @@ The default Lake target is `ThreePositionMemory`. With Git and Elan installed, b
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```

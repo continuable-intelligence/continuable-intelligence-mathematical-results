@@ -34,5 +34,6 @@ The default build target is `SmallNoiseRecovery`. Elan selects Lean 4.33.1 from 
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```

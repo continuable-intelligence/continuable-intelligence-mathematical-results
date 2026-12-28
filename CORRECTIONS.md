@@ -4,13 +4,27 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Statements and hypotheses
+
+We corrected the error bound for Witsenhausen's three-level strategy to add the contributions of overlapping events. We separated connected and disconnected graphs in the tree-cover argument. In the Toeplitz study we restored the sign condition on the perturbation estimate, the exceptional cases for the decay exponent and the two cases of the projection argument.
+
+The output-feedback and half-graph summaries now specify the constructions that witness existence. We restored the shifted weight-one row in the exact-query condition, the hypotheses of the parity and residue tests for mutually unbiased bases, and the conditions on coordinates and marks in the binary basis study. The latter now distinguishes the vector theorem from its matroid consequence and identifies both assumptions in rank five.
+
+We also corrected the catalogue descriptions of sectorial products, Foguel–Hankel operators, Chebyshev centers, representation rates, smooth totients, Gram forms, orthonormal bases and bipartite moves. We aligned the Casas–Alvero notation and the chronology of the tree-cover papers. These edits leave the Lean statements and proofs unchanged.
+
+### Records and verification instructions
+
+The [publication history](PUBLICATION_HISTORY.md) distinguishes the November checks from the first GitHub publication and traces the 13 withdrawals on 21 December to 9 entries on 23 December. The PDF author metadata now consistently identifies SOTA PROJECT. We removed build timestamps, including the fixed dates in older PDFs. The build examples include the Mathlib cache step and the catalogue example checks out a tagged snapshot.
+
+Thanks to [Daniel Ari Friedman (@docxology)](https://github.com/docxology) for the reports and proposed corrections.
+
 ### Verification and autonomous research
 
 Thanks to [Daniel Ari Friedman (@docxology)](https://github.com/docxology) for raising [#1](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/issues/1) and [#2](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/issues/2).
 
 All 202 guides now describe Lean verification and link to the accompanying Lean project. In the [previous revision](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/4ccbec3c3a2cd9d9ef536eb9841662b2ff3b2842), 195 guides used “independent audit” for checks conducted within the project. The other seven now include the same verification statement. The [README](README.md#autonomous-research) explains the work performed by Continuable Intelligence, the role of the team and the scope of internal checks.
 
-The first 45 guides also described checks of the archived packages prepared for the [27 November release](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/dc2042a72892bfa7567084dca72cba2077774a04). At that time we rebuilt the extracted projects with pinned dependencies and checked their axiom dependencies. These records apply to the versions checked at the time. Readers can [rebuild the current projects](README.md#verify-a-result) and compare their formal statements with the papers.
+The first 45 guides also described checks of the archived packages prepared for the [first batch of 45 records](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/dc2042a72892bfa7567084dca72cba2077774a04). At that time we rebuilt the extracted projects with pinned dependencies and checked their axiom dependencies. These records apply to the versions checked at the time. Readers can [rebuild the current projects](README.md#verify-a-result) and compare their formal statements with the papers.
 
 This update changes the guides and documentation only. The research papers, Lean statements and proof sources are unchanged.
 

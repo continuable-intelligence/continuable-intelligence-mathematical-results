@@ -7,6 +7,7 @@ frequencies and by no single frequency, for both classes of multipliers.
 ## Build
 
 ```sh
+lake exe cache get
 lake build
 ```
 

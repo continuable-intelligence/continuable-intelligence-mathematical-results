@@ -11,6 +11,7 @@ These are exact theorems in our setting and a partial result toward the question
 ## Build
 
 ```sh
+lake exe cache get
 lake build
 ```
 

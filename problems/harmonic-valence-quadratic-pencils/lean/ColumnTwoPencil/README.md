@@ -8,6 +8,7 @@ One quadratic `q` serves every `n`. For every fixed `δ < 1`, this gives `N(n, 2
 ## Build
 
 ```sh
+lake exe cache get
 lake build
 ```
 

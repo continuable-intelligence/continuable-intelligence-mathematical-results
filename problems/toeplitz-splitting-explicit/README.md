@@ -8,9 +8,9 @@ Let $`c(z)=\sum_mc_mz^m`$ be a Laurent polynomial, $`T_n(c)=(c_{i-j})_{i,j=0}^{n
 
 - (i) $`\sigma_i(T_n(b))\ge d_1(c)`$ if $`i+|\kappa|\lt n`$.
 - (ii) For every real $`\gamma`$ with $`\kappa\gamma\le0`$ and $`d_{e^\gamma}(c)\gt0`$, $`\sigma_i(T_n(b))\le\frac{\|c\|_1^2}{d_{e^\gamma}(c)}q_n(\gamma)`$ if $`n\le i+|\kappa|`$.
-- (iii) If $`d=d_1(c)\gt0`$ and $`c_m=0`$ for $`|m|\gt s`$, then with $`\gamma_0=\frac1s\log\bigl(1+\frac d{2\sum_{m\ne0}|c_m|}\bigr)`$, $`\sigma_i(T_n(b))\le\frac{2\|c\|_1^2}d\,q_n(\gamma_0)`$ if $`n\le i+|\kappa|`$.
+- (iii) Suppose $`d=d_1(c)\gt0`$ and let $`s\ge0`$ be an integer with $`c_m=0`$ for $`|m|\gt s`$. Write $`S(c)=\sum_{m\ne0}|c_m|`$. Set $`\gamma_0=0`$ if $`s=0`$ or $`S(c)=0`$. Otherwise set $`\gamma_0=\frac1s\log\bigl(1+\frac d{2S(c)}\bigr)`$. Then $`\sigma_i(T_n(b))\le\frac{2\|c\|_1^2}d\,q_n(\gamma_0)`$ if $`n\le i+|\kappa|`$.
 - (iv) For every matrix $`E`$ both bounds hold for $`T_n(b)+E`$ up to $`\|E\|`$.
-- (v) For a Toeplitz perturbation $`T_n(e)`$ the lower bound holds up to $`\|e\|_1`$. The last $`|\kappa|`$ singular values remain exponentially small whenever $`e^{-\kappa\gamma}\|e\|_{e^\gamma}\lt d_{e^\gamma}(c)`$.
+- (v) For a Laurent polynomial $`e`$, put $`A=T_n(b)+T_n(e)`$. If $`i+|\kappa|\lt n`$, then $`\sigma_i(A)\ge d_1(c)-\|e\|_1`$. For every real $`\gamma`$ with $`\kappa\gamma\le0`$ and $`D_\gamma=d_{e^\gamma}(c)-e^{-\kappa\gamma}\|e\|_{e^\gamma}\gt0`$, we have $`\sigma_i(A)\le\frac{(\|c\|_1+\|e\|_1)^2}{D_\gamma}\,q_n(\gamma)`$ if $`n\le i+|\kappa|`$. For fixed $`\gamma\ne0`$ satisfying these conditions, this upper bound decays exponentially in $`n`$.
 
 The condition $`d_1(c)\gt 0`$ makes $`b`$ a symbol of winding number $`\kappa`$ about the origin. For nonzero $`\kappa`$ the theorem bounds the smallest singular values from above only. No sharpness of the constants or exponents is claimed.
 
@@ -19,10 +19,10 @@ The condition $`d_1(c)\gt 0`$ makes $`b`$ a symbol of winding number $`\kappa`$ 
 - **The symbol bounds every finite section.** Averaging over $`L`$-th roots of unity, $`L`$ larger than the band plus $`n`$, writes $`x^*T_N(c)x/\|x\|^2`$ as a convex combination of values $`c(w)`$. So $`d_1(c)\|x\|\le\|T_N(c)x\|\le\|c\|_1\|x\|`$.
 - **Singular values from subspaces.** A lower bound on a subspace of dimension greater than $`i`$ bounds $`\sigma_i`$ from below. An upper bound on a subspace of dimension at least $`N-i`$ bounds it from above. Weyl's inequality handles $`E`$.
 - **Negative index.** For $`b=z^{-k}c`$, $`T_n(b)`$ consists of the lower rows of $`T_{n+k}(c)`$ restricted to the first $`n`$ coordinates. Vectors whose first $`k`$ rows vanish give (i).
-- **Exponential smallness.** For $`y`$ with vanishing lower rows, rescaling the coordinates by $`r^j`$ turns $`c`$ into $`c(rz)`$. The symbol bound on the circle $`|z|=r`$ then gives $`r^nd_r(c)\|y''\|\le r^{k-1}\|c\|_1\|y\|`$. This produces a $`k`$-dimensional subspace on which $`T_n(b)`$ is smaller than $`\|c\|_1^2r^{-(n+1-k)}/d_r(c)`$.
+- **Exponential smallness.** For $`r\ge1`$ with $`d_r(c)\gt0`$, put $`\theta=\|c\|_1 r^{-(n+1-k)}/d_r(c)`$. If $`\theta\ge1`$, the norm bound $`\|T_n(b)\|\le\|c\|_1`$ suffices. Otherwise, let $`W`$ consist of the vectors $`y=(y',y'')\in\mathbb C^n\times\mathbb C^k`$ for which the lower $`n`$ rows of $`T_{n+k}(c)y`$ vanish. Rescaling coordinates by $`r^j`$ gives $`\|y''\|\le\theta\|y\|`$. Since $`\theta\lt1`$, projection onto $`y'`$ is injective on $`W`$. On its image, of dimension at least $`k`$, we have $`\|T_n(b)y'\|\le\|c\|_1\theta\|y'\|`$.
 - **Positive index and admissible exponents.** Reversing rows and columns replaces $`c(z)`$ by $`c(1/z)`$ and $`\kappa`$ by $`-\kappa`$. A perturbation of the circle by $`e^{\gamma}`$ moves the values of $`c`$ by at most $`\sum_{m\ne0}|c_m|(e^{s|\gamma|}-1)`$, which gives (iii).
 
-For $`c=1+z/2`$ and $`b=z^{-1}c`$, the matrix $`T_n(b)`$ is upper bidiagonal with $`\tfrac12`$ on the diagonal and $`1`$ above it, and $`d_r(c)=1-\tfrac r2`$. All singular values but the smallest are at least $`\tfrac12`$, and the smallest is at most $`9\,(2/3)^n`$, from (iii) with $`\gamma_0=\log\frac32`$.
+For $`c=1+z/2`$ and $`b=z^{-1}c`$, the matrix $`T_n(b)`$ is upper bidiagonal with $`\tfrac12`$ on the diagonal and $`1`$ above it, and $`d_r(c)=1-\tfrac r2`$ for $`0\lt r\lt2`$. For $`n\ge1`$, all singular values but the smallest are at least $`\tfrac12`$, and the smallest is at most $`9\,(2/3)^n`$, from (iii) with $`\gamma_0=\log\frac32`$.
 
 ## Formal verification
 

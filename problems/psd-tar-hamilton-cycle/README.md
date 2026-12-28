@@ -31,5 +31,6 @@ The default build target is `PSDTAR`. Elan selects Lean 4.33.1 from the supplied
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```

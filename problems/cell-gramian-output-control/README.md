@@ -26,5 +26,6 @@ With Elan and Git installed, run from this problem’s directory. Lake uses the 
 
 ```sh
 cd lean
+lake exe cache get
 lake build
 ```
