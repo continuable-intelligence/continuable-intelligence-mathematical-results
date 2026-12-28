@@ -4,6 +4,10 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 28 December 2026
 
+### Path cover references
+
+The two path cover records now link directly to the paper by Hoang, Suzuki and Yagita where they distinguish the cited results from the Lean proofs.
+
 ### Lean build history
 
 The build plan now identifies the successful job behind each reused Lake project. The historical index covers all 210 project paths. We also document the trust assumptions for the Mathlib cache and how to build dependencies locally. Thank you to Daniel Ari Friedman for both questions.
