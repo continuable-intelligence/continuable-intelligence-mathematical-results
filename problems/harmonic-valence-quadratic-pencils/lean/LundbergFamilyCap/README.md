@@ -62,8 +62,8 @@ odd-`n` bound are proved here. The members attaining these bounds come from the 
 | `lem:split` | `LundbergFamilyCap.re_mul_dir_sq`, `LundbergFamilyCap.sum_range_two_mul`, `LundbergFamilyCap.good_lines_le` |
 | `prop:checks` | `LundbergFamilyCap.capValue_of_mod_four_eq_zero`, `LundbergFamilyCap.capValue_of_mod_four_eq_two`, `LundbergFamilyCap.capValue_le_descartes`, `LundbergFamilyCap.natDegree_familyP`, `LundbergFamilyCap.natDegree_familyQ`, `LundbergFamilyCap.familyValence`, `HarmonicValenceTwo.ValenceAtLeast`, `LundbergFamilyCap.familyP_eq_pPoly`, `LundbergFamilyCap.familyQ_eq_qPoly`, `HarmonicValenceTwo.pPoly`, `HarmonicValenceTwo.qPoly`, `HarmonicValenceTwo.rot`, `LundbergFamilyCap.hyp_telescope`, `LundbergFamilyCap.zeroSet_eps_zero_infinite`, `LundbergFamilyCap.natDegree_familyQ_alpha_zero` |
 
-Axioms of `LundbergFamilyCap.main` and of `LundbergFamilyCap.capValue_attained`, `LundbergFamilyCap.isGreatest_familyCounts`,
-`LundbergFamilyCap.tendsto_sSup_familyCounts_div`: `propext`, `Classical.choice`, `Quot.sound`. The finiteness hypothesis of
+The intended axiom bound for `LundbergFamilyCap.main`, `LundbergFamilyCap.capValue_attained`, `LundbergFamilyCap.isGreatest_familyCounts`,
+and `LundbergFamilyCap.tendsto_sSup_familyCounts_div` allows only `propext`, `Classical.choice` and `Quot.sound`. The finiteness hypothesis of
 `Statement` is not used by the proof of `main`: the zero set lies in the finite set `lineZeros`.
 
 ## Outside the Lean project

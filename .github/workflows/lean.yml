@@ -17,9 +17,13 @@ permissions:
   actions: read
 
 concurrency:
-  group: lean-lake-${{ github.workflow }}-${{ github.ref }}
-  # A follow-up release can reuse a completed run. Let an active proof finish.
+  # Main pushes discover changes independently. Keep per-ref ordering for reviews.
+  group: lean-lake-${{ github.workflow }}-${{ github.event_name == 'push' && github.run_id || github.ref }}
   cancel-in-progress: false
+
+env:
+  LAKE_ARTIFACT_CACHE: "false"
+  MATHLIB_NO_CACHE_ON_UPDATE: "1"
 
 jobs:
   plan:
@@ -28,11 +32,27 @@ jobs:
     outputs:
       matrix: ${{ steps.projects.outputs.matrix }}
       count: ${{ steps.projects.outputs.count }}
+      test_policy: ${{ steps.policy.outputs.test }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Scan Lean sources and test verification policy
+        run: |
+          python3 -I -B scripts/test_lean_axioms.py SourceTests
+          python3 -I -B scripts/check_lean_axioms.py --all-sources
+          python3 -I -B scripts/test_verified_mathlib_cache.py
+      - name: Select dependency and axiom integration tests
+        id: policy
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changes=$(git diff --name-only "$BASE" HEAD -- .github/workflows/lean.yml scripts/)
+          if [[ -n "$changes" ]]; then
+            echo 'test=yes' >> "$GITHUB_OUTPUT"
+          fi
       - name: Check receipt rules
         run: python3 -I -B scripts/test_lean_receipts.py
       - name: Group packages with identical pinned dependencies
@@ -54,7 +74,6 @@ jobs:
           receipts = runpy.run_path("scripts/lean_receipts.py")
           inventory = receipts["inventory"]
           current = dict(inventory("HEAD"))
-          verified = receipts["resolve"](current)
 
           # Reserve swap once per group. Delay it until after cache cleanup where possible.
           DEFAULT_TIMEOUT = 300
@@ -94,6 +113,17 @@ jobs:
               ),
           }
 
+          # Only selected certificates with fully pinned dependencies share a queue.
+          queues = {}
+          if os.environ.get("PREVIOUS_PUSH"):
+              for name in heavy_projects:
+                  root = Path(name)
+                  lock = json.loads((root / "lake-manifest.json").read_text())
+                  if all(dep["type"] == "git" for dep in lock["packages"]):
+                      queues[name] = receipts["queue_key"](root, current[root])
+
+          waiting = set()
+          verified = receipts["resolve"](current, queues=queues, waiting=waiting)
           by_pins = defaultdict(list)
           if not current:
               raise ValueError("No Lean projects found")
@@ -123,11 +153,14 @@ jobs:
               elif inputs in verified:
                   print(f"Reuse {project} from {verified[inputs]}")
                   continue
+              if str(project) in queues:
+                  signature += (str(project),)
               weight = sum(f.stat().st_size for f in project.rglob("*.lean"))
               by_pins[signature].append((weight, str(project)))
 
           matrix = []
-          for projects in by_pins.values():
+          # Submit ordinary projects before the singleton certificate jobs.
+          for projects in sorted(by_pins.values(), key=lambda rows: rows[0][1] in queues):
               groups = [[] for _ in range(min(5, len(projects)))]
               weights = [0] * len(groups)
               for weight, project in sorted(projects, reverse=True):
@@ -140,7 +173,8 @@ jobs:
                       "group": len(matrix) + 1, "projects": group,
                       "timeout": max((p["minutes"] for p in policies.values()), default=DEFAULT_TIMEOUT),
                       "reserve_swap": any(p["swap"] == "before-cache" for p in policies.values()),
-                      "policies": policies,
+                      "policies": policies, "queue": queues.get(group[0], ""),
+                      "waiting": group[0] in waiting,
                   })
 
           selected = sum(len(entry["projects"]) for entry in matrix)
@@ -148,6 +182,9 @@ jobs:
                 f"reusing {len(current) - selected} verified projects")
           for entry in matrix:
               print(f"group {entry['group']}: " + ", ".join(entry["projects"]))
+              if entry["queue"]:
+                  print(f"Queue {entry['queue']}: preserve active and pending jobs. "
+                        "Check previous jobs again before setup.")
           # A repair push can assert its expected project set. Never use the
           # assertion to skip a build: missing evidence must stop the plan.
           if os.environ.get("PREVIOUS_PUSH"):
@@ -161,12 +198,44 @@ jobs:
               print("matrix=" + json.dumps({"include": matrix}, separators=(",", ":")), file=output)
               print(f"count={len(matrix)}", file=output)
 
+  policy:
+    name: Check Mathlib archives and Lean fixtures
+    needs: plan
+    if: needs.plan.outputs.test_policy == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Reserve disk for the toolchain and Mathlib
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
+        with:
+          lake-package-directory: problems/token-sliding-distances/lean
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Check axiom fixtures and replay a synthetic module
+        working-directory: problems/token-sliding-distances/lean
+        run: python3 -I -B "$GITHUB_WORKSPACE/scripts/test_lean_axioms.py" --lean LeanTests
+      - name: Verify pinned dependency archives without rebuilding catalogue proofs
+        run: python3 -I -B scripts/verified_mathlib_cache.py problems/token-sliding-distances/lean
+
   build:
     name: Build proof projects (group ${{ matrix.group }})
     needs: plan
     if: needs.plan.outputs.count != '0'
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ matrix.timeout }}
+    concurrency:
+      group: lean-group-${{ github.event_name }}-${{ matrix.queue || format('{0}-{1}', github.run_id, matrix.group) }}
+      queue: max
     strategy:
       fail-fast: false
       max-parallel: 5
@@ -175,10 +244,21 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+          fetch-depth: ${{ matrix.queue && '0' || '1' }}
+      - name: Check queued project
+        id: queued
+        if: github.event_name == 'push' && matrix.queue != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUEUE_KEY: ${{ matrix.queue }}
+          QUEUED_PROJECT: ${{ matrix.projects[0] }}
+          WAITING: ${{ toJSON(matrix.waiting) }}
+        run: python3 -I -B scripts/lean_receipts.py
       - name: Reserve disk for the toolchain and Mathlib
+        if: steps.queued.outputs.reuse != 'true'
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
       - name: Reserve swap for memory-intensive proof projects
-        if: matrix.reserve_swap
+        if: steps.queued.outputs.reuse != 'true' && matrix.reserve_swap
         run: |
           # ArcMaster peaked at 23.4 GiB and BorceaDegreeFour.CertL at 26.4 GiB in standalone builds.
           swap_file="$RUNNER_TEMP/lean-build.swap"
@@ -189,6 +269,7 @@ jobs:
           sudo swapon "$swap_file"
           swapon --show
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
+        if: steps.queued.outputs.reuse != 'true'
         with:
           lake-package-directory: ${{ matrix.projects[0] }}
           auto-config: "false"
@@ -198,6 +279,7 @@ jobs:
           use-mathlib-cache: "false"
           use-github-cache: "false"
       - name: Build each project from its own sources and configuration
+        if: steps.queued.outputs.reuse != 'true'
         shell: python
         env:
           PROJECTS: ${{ toJSON(matrix.projects) }}
@@ -217,9 +299,11 @@ jobs:
           def lake(project, *args, env=None):
               subprocess.run(["lake", *args], cwd=project, env=env, check=True)
 
-          if any(dep["name"] == "mathlib" for dep in manifest["packages"]):
-              lake(first, "exe", "cache", "get")
-              lake(first, "exe", "cache", "clean!")
+          checker = ["python3", "-I", "-B", "scripts/check_lean_axioms.py"]
+          source_keys = {name: subprocess.check_output(
+              [*checker, name], text=True).strip() for name in projects}
+          subprocess.run(["python3", "-I", "-B", "scripts/verified_mathlib_cache.py",
+                          str(first)], check=True)
 
           swap_reserved = any(p["swap"] == "before-cache" for p in policies.values())
           for name in projects:
@@ -260,11 +344,12 @@ jobs:
                       lake(project, "build", f"+{module}", env=build_env)
                   build_env = dict(os.environ, LEAN_NUM_THREADS=str(policy["final_threads"]))
               lake(project, "build", env=build_env)
+              subprocess.run([*checker, name, "--after-build", source_keys[name]], check=True)
               print("::endgroup::", flush=True)
 
   verify:
     name: Lean verification
-    needs: [plan, build]
+    needs: [plan, build, policy]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     permissions: {}
@@ -275,9 +360,16 @@ jobs:
           PLAN: ${{ needs.plan.result }}
           GROUPS_PLANNED: ${{ needs.plan.outputs.count }}
           BUILD: ${{ needs.build.result }}
+          POLICY_PLANNED: ${{ needs.plan.outputs.test_policy }}
+          POLICY: ${{ needs.policy.result }}
         run: |
           echo "Plan=$PLAN groups=$GROUPS_PLANNED build=$BUILD"
           [[ "$PLAN" == success ]] || exit 1
+          if [[ "$POLICY_PLANNED" == yes ]]; then
+            [[ "$POLICY" == success ]] || exit 1
+          else
+            [[ -z "$POLICY_PLANNED" && "$POLICY" == skipped ]] || exit 1
+          fi
           if [[ "$GROUPS_PLANNED" == 0 ]]; then
             [[ "$BUILD" == skipped ]]
           elif [[ "$GROUPS_PLANNED" =~ ^[1-9][0-9]*$ ]]; then

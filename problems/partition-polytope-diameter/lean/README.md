@@ -50,8 +50,8 @@ connectivity is a part of the conclusions.
 
 `Statement` and `StatementOutDegree` in the module `Definitions`, and `main`, `main_outDegree` in the module
 `Main`, concern pairs without opposite arcs. They are not statements of this note; the modules are shared
-with the project of the note on those pairs. All declarations depend on the axioms `propext`,
-`Classical.choice`, `Quot.sound` at most. `PartitionPolytope.Sanity.two_vertices` and
+with the project of the note on those pairs. The intended axiom bound for all declarations allows only
+`propext`, `Classical.choice` and `Quot.sound`. `PartitionPolytope.Sanity.two_vertices` and
 `PartitionPolytope.Sanity.two_partitions` are models of the hypotheses.
 
 | Note | Lean declarations |

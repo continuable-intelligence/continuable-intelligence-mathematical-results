@@ -22,8 +22,8 @@ The entry point is `ZarembaTwoSeven.lean`. The main theorem is `ZarembaTwoSeven.
 
 `quotients a q`: the partial quotients of `a / q` for `0 ≤ a < q`, by the Euclidean algorithm (the last one is at
 least two when `0 < a`). `IsZaremba A q`: some `a < q`, coprime to `q`, has all partial quotients at most `A`.
-`Statement`: for all `k` and all `n < 2 ^ k`, `IsZaremba 5 (2 ^ (5 * 2 ^ k - n) * 7 ^ n)`. No axioms beyond
-`propext`, `Classical.choice` and `Quot.sound` are used.
+`Statement`: for all `k` and all `n < 2 ^ k`, `IsZaremba 5 (2 ^ (5 * 2 ^ k - n) * 7 ^ n)`. The proofs are intended to use no axioms beyond
+`propext`, `Classical.choice` and `Quot.sound`.
 
 Zaremba's conjecture with the constant five asks for `IsZaremba 5 d` for every `d ≥ 2`; Hughes
 (Edition 5, Conjecture 5, item 3) asks for it for every `7 ^ n`, `n ≥ 1`. We choose the mixed family.

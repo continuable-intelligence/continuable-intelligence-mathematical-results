@@ -13,7 +13,7 @@ The entry point is `ConwayThrackle.lean`; it imports every module of the library
 library `CurveIndex` (winding index of closed plane curves). Conway's thrackle conjecture is the proposition
 `ConwayThrackle.Statement` (`ConwayThrackle/Statement.lean`): every finite simple graph with a `ConwayThrackle.Thrackle`
 has at most as many edges as vertices. `Statement` is a definition. The conjecture remains unproved here.
-The package proves the 22 numbered results below. The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`; `decide` is used only on
+The package proves the 22 numbered results below. The intended axiom bound allows only `propext`, `Classical.choice` and `Quot.sound`. The tactic `decide` is used only on
 fixed tables of constant size.
 
 ## Formal scope

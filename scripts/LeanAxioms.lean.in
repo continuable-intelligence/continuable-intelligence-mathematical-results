@@ -1,0 +1,35 @@
+-- This template is appended to the imports of a freshly built project.
+open Lean Elab Command
+
+run_cmd do
+  let env ← getEnv
+  let owned : List Name := __PROJECT_MODULES__
+  let allowed := [``propext, ``Classical.choice, ``Quot.sound]
+  let mut checked := 0
+  let mut proofs := 0
+  for modName in owned do
+    let some i := env.getModuleIdx? modName | throwError "Missing project module {modName}"
+    let data := env.header.moduleData[i.toNat]!
+    if data.isModule then
+      throwError "Review private import visibility before auditing {modName}"
+    for decl in data.constNames do
+      let some info := env.find? decl | throwError "Missing project declaration {decl}"
+      if info.isUnsafe || info.isPartial then
+        -- Only compiler workers of total, safe declarations are exempt from this
+        -- source restriction. Their axiom dependencies are still inspected.
+        let .str parent "_unsafe_rec" := decl | throwError "Unsafe or partial declaration {decl}"
+        let some orig := env.find? parent | throwError "Missing parent of {decl}"
+        if orig.isUnsafe || orig.isPartial then throwError "Unsafe or partial declaration {parent}"
+      let axs ← Lean.collectAxioms decl
+      for ax in axs do
+        unless allowed.contains ax do
+          throwError "Unexpected axiom {ax} in {decl}"
+      let row := Json.arr #[toJson (toString modName), toJson (toString decl),
+        toJson (axs.map fun ax => toString ax)]
+      IO.println ("AXIOM-DECL " ++ row.compress)
+      checked := checked + 1
+      if info.isTheorem then proofs := proofs + 1
+  if proofs == 0 then throwError "No project theorems found"
+  let summary := Json.arr #[toJson owned.length, toJson checked, toJson proofs,
+    toJson Lean.versionString]
+  IO.println ("AXIOM-END " ++ summary.compress)

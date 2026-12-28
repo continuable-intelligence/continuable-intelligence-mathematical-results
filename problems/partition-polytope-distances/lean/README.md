@@ -54,8 +54,8 @@ of length at most `t` exists if and only if the distance is at most `t`.
 
 The first two are bounds for pairs of a class, not for the diameter of a polytope
 (`PartitionPolytope.exists_opposite`). `PartitionPolytope.statement_witness` and
-`PartitionPolytope.swap_twoCycles` are models of the hypotheses. All declarations depend on the axioms
-`propext`, `Classical.choice`, `Quot.sound` at most.
+`PartitionPolytope.swap_twoCycles` are models of the hypotheses. The intended axiom bound for all declarations allows only
+`propext`, `Classical.choice` and `Quot.sound`.
 
 | Note | Lean declarations |
 | --- | --- |

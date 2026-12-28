@@ -76,4 +76,4 @@ reduction of the general case is `statement_iff_noLiftRemainderMin : Statement â
 | Proposition 20 | `not_coboundary_of_connected`, `not_dist_of_switch_mem`, `lf_passes_void` |
 | Example (Section 4) | `hasHamiltonianCycle_of_two_generators`, `snake_prod` |
 
-Every declaration depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
+Every declaration is intended to use no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.

@@ -125,7 +125,7 @@ The bridge is one chain of identities and one pointwise inequality. Orthonormal 
 
 Lean checks the 34 numbered results with their stated hypotheses. `LiebThirringSum.Statement` defines the general conjecture.
 Theorems 1 and 4 assume the kinetic inequality for all family sizes. Theorem 31 proves the cube-well bound without that hypothesis.
-The proofs use only `propext`, `Classical.choice` and `Quot.sound`. The table lists the main declarations; [the formalization notes](lean/README.md) match all thirty-four numbered statements to their declarations.
+The intended axiom bound allows only `propext`, `Classical.choice` and `Quot.sound`. The table lists the main declarations; [the formalization notes](lean/README.md) match all thirty-four numbered statements to their declarations.
 
 | Statement | What it says | Lean declaration |
 | --- | --- | --- |

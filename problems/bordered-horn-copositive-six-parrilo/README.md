@@ -76,7 +76,7 @@ In Lean, `main : Statement` proves $`M_b\in\mathcal K_6^{(1)}`$ for every real b
 
 **Shared Lean code.** This proof reuses the Horn matrix, cone definitions and sum-of-squares lemmas from the [strictness study](../copositive-hierarchy-strictness/) and the addition and scaling lemmas from the [circulant study](../circulant-copositive-six-parrilo/). The ten border inequalities and level-one certificate here concern the bordered Horn family.
 
-Lean proves every numbered statement in the paper using only `propext`, `Classical.choice` and `Quot.sound`. The [formalization notes](lean/README.md) give the full correspondence.
+Lean proves every numbered statement in the paper. The intended axiom bound allows only `propext`, `Classical.choice` and `Quot.sound`. The [formalization notes](lean/README.md) give the full correspondence.
 
 | Statement | What it says | Lean declaration |
 | --- | --- | --- |

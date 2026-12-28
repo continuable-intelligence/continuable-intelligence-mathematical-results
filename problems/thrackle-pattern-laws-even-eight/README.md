@@ -107,8 +107,8 @@ interleaving cups is odd (35 independent pairs), which excludes the explicit cla
 ## Formal verification
 
 Lean checks the 22 numbered results. `ConwayThrackle.Statement` defines the conjecture, which remains unproved here.
-The proofs use only the axioms `propext`, `Classical.choice` and
-`Quot.sound`, and `decide` runs only on fixed tables of constant size. The table lists the main declarations;
+The intended axiom bound allows only `propext`, `Classical.choice` and
+`Quot.sound`. The tactic `decide` runs only on fixed tables of constant size. The table lists the main declarations;
 [the formalization notes](lean/README.md) match all twenty-two numbered statements to their declarations.
 
 | Statement | What it says | Lean declaration |

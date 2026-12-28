@@ -23,7 +23,7 @@ The entry point is `CoprimeDensity.lean`; the definitions and the statements are
 `coprimeSum M k` is `S_k(M)`, `bound M` is `B(M)`, `density M r` is the density of the integers in at least one of the classes `r m` modulo
 `m`, `m ∈ M`. `StatementSeven`: the bound holds if the least common multiple of the moduli has at most seven prime factors.
 `StatementEight`: the bound fails for a system whose moduli have the prime factors `2, 3, 5, 7, 11, 13, 17, 19`. `StatementCovering`: the bound takes
-arbitrarily small values for systems that cover all integers. The corollary counts distinct prime factors of the least common multiple and quantifies over all integers. No axioms beyond `propext`, `Classical.choice` and `Quot.sound` are used.
+arbitrarily small values for systems that cover all integers. The corollary counts distinct prime factors of the least common multiple and quantifies over all integers. The proofs are intended to use no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 
 | Note | Lean declarations |
 | --- | --- |

@@ -57,7 +57,7 @@ At $`q=15`$ the quantities are $`A=435`$, $`C=105`$, $`K_q=47009`$ and $`N=\bino
 
 Lean defines the Casas–Alvero property using the iterated derivative at every order from one to the degree minus one. The argument includes the transfer to the complex numbers, the uniform inequalities and the conclusion over the original field.
 
-Lean proves every numbered statement in the paper using only `propext`, `Classical.choice` and `Quot.sound`. The [formalization notes](lean/README.md) give the full correspondence.
+Lean proves every numbered statement in the paper. The intended axiom bound allows only `propext`, `Classical.choice` and `Quot.sound`. The [formalization notes](lean/README.md) give the full correspondence.
 
 | Statement | What it says | Lean declaration |
 | --- | --- | --- |

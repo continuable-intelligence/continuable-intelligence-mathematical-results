@@ -80,5 +80,5 @@ dimension ten, where their instances at `d = 10` are added.
 | Theorem 10 | `MubTenMaximum.confC`, `MubTenMaximum.eigP`, `MubTenMaximum.eigQ`, `MubTenMaximum.flat_turyn_of_eigen`, `MubTenMaximum.not_unbiased_of_opposite_eigen`, `MubTenMaximum.balance_law`, `MubTenMaximum.cross_split`, `MubTenMaximum.FlatPair`, `MubTenMaximum.flatPair_split_iff`, `MubTenMaximum.StarSplit`, `MubTenMaximum.starSplit_not_orth`, `MubTenMaximum.starSplit_columns_card`, `MubTenMaximum.unbiased_expect_zero`, `MubTenMaximum.vPlus`, `MubTenMaximum.vPlus_not_isolated`, `MubTenMaximum.mixVec`, `MubTenMaximum.mixVec_not_isolated` |
 | Theorem 11 | `MubTenMaximum.FiveAdic.integral_of_embEntries`, `MubTenMaximum.FiveAdic.FrameResidues`, `MubTenMaximum.FiveAdic.no_four_frames_mod_five`, `MubTenMaximum.FiveAdic.U10_sqrtNegFifteen` |
 
-Every declaration above depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The fixed tables of
+Every declaration above is intended to use no axioms beyond `propext`, `Classical.choice` and `Quot.sound`. The fixed tables of
 `EtStarSplit.lean` (`starData`) are integer data checked by `decide` on that one table; no floating-point number enters a proof.

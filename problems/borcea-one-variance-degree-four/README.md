@@ -68,7 +68,7 @@ At $`F=z(z-1)^3`$ the zeros are $`0,1,1,1`$ and $`F'=(z-1)^2(4z-1)`$. The centre
 
 Lean uses the roots with multiplicity and defines $`\sigma_p`$ by an infimum over complex centres. It checks the polynomial identities with exact rational coefficients. The numerical solver that suggested the Gram matrices plays no role in checking them.
 
-Lean proves every numbered statement in the paper using only `propext`, `Classical.choice` and `Quot.sound`. The [formalization notes](lean/README.md) give the full correspondence.
+Lean proves every numbered statement in the paper. The intended axiom bound allows only `propext`, `Classical.choice` and `Quot.sound`. The [formalization notes](lean/README.md) give the full correspondence.
 
 | Statement | What it says | Lean declaration |
 | --- | --- | --- |

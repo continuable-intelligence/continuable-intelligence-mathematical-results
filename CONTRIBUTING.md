@@ -84,14 +84,21 @@ job result and ordered project list. A successful job can count even when
 another group failed. A skipped build or a plan alone supplies no evidence.
 Relative dependencies always keep their own build context.
 
-Changes to the workflow, the receipt reader, its tests or the index invalidate
-earlier receipts. Keep every checker dependency in the protocol file list.
-If no compatible receipts remain, the plan stops before scheduling an unrequested full build.
-A maintainer can review the change and explicitly run `scope=all` on the
-review branch, then rerun the pull request check on those inputs.
-Keep the review commits when merging so the recorded revision stays reachable.
-If evidence is missing for an unchanged project, recover the build records
-before proceeding. A manual full run always rebuilds every project.
+Changes to the workflow, build scripts or index invalidate automatic reuse.
+The original build index remains fixed. For a reviewed policy change that
+preserves its scope, [record the exact policy digest](LEAN_BUILD.md#build-history).
+A carried build only covers the checks performed by its original job.
+An [axiom receipt](LEAN_BUILD.md#lean-source-and-axiom-checks) requires
+a separate declaration check. Review the workflow diff, checker sources,
+pinned inputs and test results before merging. A green status alone cannot
+establish that a pull request preserved the meaning of that status.
+
+A pull request that changes the workflow or scripts also runs a separate
+job with small Lean fixtures and the pinned Mathlib archives. It uses the
+token-sliding dependency lock without rebuilding its proofs. If no compatible
+build records remain, recover the missing evidence before proceeding. Use
+`scope=all` only for an intentional full build. Preserve reviewed commits
+in the merge history when the plan depends on their build records.
 
 ### Checking references
 
@@ -103,6 +110,11 @@ registration of the paper and the syntax of any version suffix. Read the cited
 version to check that it supports the mathematical claim.
 
 ## Publishing a revision
+
+New commits on `main` must carry a signature verified by GitHub. Sign local
+commits with a [registered signing key](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits).
+Check the **Verified** status on GitHub for the exact revision before release.
+Earlier commits retain their original signature status.
 
 1. Submit changes through a pull request. Include the publication log entry
    for new records and a corrections entry for revised records. Keep the

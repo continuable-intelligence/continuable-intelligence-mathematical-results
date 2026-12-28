@@ -60,7 +60,7 @@ The examples are checked by their Choi matrices. $`C_\tau=1`$ and $`\Gamma(1)=1`
 
 Lean uses a single definition of entanglement breaking for both formulations, namely separability of the Choi matrix. The proof establishes the equivalence and the factorization, leaving the common answer to the two questions open.
 
-Lean proves every numbered statement in the paper using only `propext`, `Classical.choice` and `Quot.sound`. The [formalization notes](lean/README.md) give the full correspondence.
+Lean proves every numbered statement in the paper. The intended axiom bound allows only `propext`, `Classical.choice` and `Quot.sound`. The [formalization notes](lean/README.md) give the full correspondence.
 
 | Statement | What it says | Lean declaration |
 | --- | --- | --- |

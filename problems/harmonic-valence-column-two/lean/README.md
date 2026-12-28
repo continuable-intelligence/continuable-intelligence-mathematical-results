@@ -56,7 +56,7 @@ Definitions used in the text:
 | --- | --- |
 | `q`, `p_ε`, lines, `θ_j`, `a_j`, `b_j`, `g_{j,ε}` | `HarmonicValenceTwo.qPoly`, `HarmonicValenceTwo.pPoly`, `HarmonicValenceTwo.rot`, `HarmonicValenceTwo.dir`, `HarmonicValenceTwo.ang`, `HarmonicValenceTwo.lineA`, `HarmonicValenceTwo.lineB`, `HarmonicValenceTwo.linePoly`, `HarmonicValenceTwo.lineRoots`, `HarmonicValenceTwo.zeroFinset` |
 
-Axioms of `HarmonicValenceTwo.main`: `propext`, `Classical.choice`, `Quot.sound`.
+The intended axiom bound for `HarmonicValenceTwo.main` allows only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Outside the Lean project
 

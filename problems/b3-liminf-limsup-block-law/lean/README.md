@@ -26,7 +26,7 @@ are the lower and upper limits of `|A ∩ [1, N]| / N ^ (1/3)`; `blockProfile r 
   `L = upperLimit A` (`BThreeBlockLaw.main`).
 - `DivergenceStatement`: for every `M` there is `I` with `M < S_I(1)` (`BThreeBlockLaw.main_divergence`).
 
-Axioms of both: `propext`, `Classical.choice`, `Quot.sound`.
+The intended axiom bound for both declarations allows only `propext`, `Classical.choice` and `Quot.sound`.
 
 The question in the sources is Erdős Problem 41 (is `l = 0` for every infinite `B₃` set?).
 O'Bryant ([arXiv:2607.23795v2](https://arxiv.org/abs/2607.23795v2), Section 5.2) announces for a Part III a bound of the lower limit in terms of the

@@ -38,8 +38,8 @@ disjoint, `ω n + ω (n + 1)` is the number of elements of their union, `2` lies
 has `ω n + ω (n + 1) > M`. The finiteness for every fixed bound and the equivalence were proved before in prose, without
 an explicit bound (Theorem 4 of the erdosproblemaday report on Erdős Problem 1003, dated 2026-07-28); they are attributed
 in their docstrings. Satisfiability witnesses: `main_witness`, `coprime_totient_ratio_eq_witness`,
-`omega_closed_witness`, `witness_one` (the solution `n = 1`), `bounded_omega_le_witness`. No axioms beyond
-`propext`, `Classical.choice` and `Quot.sound` are used.
+`omega_closed_witness`, `witness_one` (the solution `n = 1`), `bounded_omega_le_witness`. The proofs are intended to use no axioms beyond
+`propext`, `Classical.choice` and `Quot.sound`.
 
 | Note | Lean declarations |
 | --- | --- |
