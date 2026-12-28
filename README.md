@@ -546,6 +546,12 @@ Cite the research note as a preprint by SOTA PROJECT using the linked title in t
 
 Some earlier guides omit a separate author line on the first page. The author metadata of every guide and paper identifies SOTA PROJECT. We use the publication log for dates and omit PDF build timestamps. To check the metadata, run `python3 scripts/check_pdf_metadata.py` with Poppler installed.
 
+## Reuse and permissions
+
+SOTA PROJECT reserves all applicable rights in its Lean code, papers, guides, illustrations and catalogue. You may cite the research, download the packages and check the proofs locally. The [terms of use](LICENSE) preserve prior permissions and separate licences. Quotations and other third-party material remain subject to their own terms.
+
+For uses that require permission, [contact us](https://sotaresearch.org/contact.html) with the work, version and intended use.
+
 ## To the authors of the questions
 
 We invite mathematicians whose questions, examples and theorems have shaped this collection to explore the related results. If your question is here, please write to us. We will gladly support your research: explain any proof in detail, adapt a statement to the form you need, formalize your results in Lean, and work with you on the next questions. Open an issue in this repository to reach us.

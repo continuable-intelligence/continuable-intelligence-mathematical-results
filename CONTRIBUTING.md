@@ -6,6 +6,12 @@ of existing results. Each entry is a directory under `problems/` containing a
 under `lean/`. Corrections, proof improvements and documentation fixes are
 welcome.
 
+## Reuse
+
+See the [terms of use](LICENSE) for the scope of permissions. Identify the
+source and applicable licence of any third-party material you contribute.
+For permission requests, use [Contact](https://sotaresearch.org/contact.html).
+
 ## Reporting errors
 
 Choose a template for your report.
