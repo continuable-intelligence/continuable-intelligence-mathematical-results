@@ -83,8 +83,9 @@ job result and ordered project list. A successful job can count even when
 another group failed. A skipped build or a plan alone supplies no evidence.
 Relative dependencies always keep their own build context.
 
-Changes to the workflow, the receipt reader, its tests or the index invalidate\nearlier receipts. Keep every checker dependency in the protocol file list. If no compatible
-receipts remain, the plan stops before scheduling an unrequested full build.
+Changes to the workflow, the receipt reader, its tests or the index invalidate
+earlier receipts. Keep every checker dependency in the protocol file list.
+If no compatible receipts remain, the plan stops before scheduling an unrequested full build.
 A maintainer can review the change and explicitly run `scope=all` on the
 review branch, then rerun the pull request check on those inputs.
 Keep the review commits when merging so the recorded revision stays reachable.
