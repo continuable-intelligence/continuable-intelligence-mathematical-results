@@ -22,7 +22,7 @@ open Mat
   `x 0 A' = x 0 A = 1`, and `ε (Y 0 A') = ε (Y 0 A)`. From `even_demand_defect` at `P`, the
   two-adic law `two_adic_child` at `A'` and at `A`, and the end windows.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). The case analysis of
+Decide sites: none (no `decide`, no `interval_cases`). The case analysis of
 `depth_two_even_forced` is by laws: parity of `s (Y 0 A')` (the two-adic law at `A'`), and the
 two-adic valuations of `s (X 0 A)`, `s (Y 0 A)` (the two-adic law at `A` and the gcd-closed triple
 at `8`), bounded by the even height window, a constant. -/

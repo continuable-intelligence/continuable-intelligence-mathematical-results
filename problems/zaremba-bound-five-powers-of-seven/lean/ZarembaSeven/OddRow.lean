@@ -21,7 +21,7 @@ open Mat
   swap row.
 * `odd_demand_square`: the two together at the odd production of a pure name.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
+Decide sites: none (no `decide`, no `interval_cases`). -/
 
 /-- The odd production of a name at the base level: the odd height window and the gcd-closed
 cofactor triple `(s_U, s_(X 1 U), s_(Y 1 U))`. -/

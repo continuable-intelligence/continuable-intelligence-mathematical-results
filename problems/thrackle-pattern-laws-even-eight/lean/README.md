@@ -12,8 +12,8 @@ lake build
 The entry point is `ConwayThrackle.lean`; it imports every module of the library `ConwayThrackle`, which in turn uses the
 library `CurveIndex` (winding index of closed plane curves). Conway's thrackle conjecture is the proposition
 `ConwayThrackle.Statement` (`ConwayThrackle/Statement.lean`): every finite simple graph with a `ConwayThrackle.Thrackle`
-has at most as many edges as vertices; it is not proved here. The package proves the sixteen numbered statements of the note;
-the numbering below is that of the note. The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`; `decide` is used only on
+has at most as many edges as vertices. `Statement` is a definition. The conjecture remains unproved here.
+The package proves the 22 numbered results below. The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`; `decide` is used only on
 fixed tables of constant size.
 
 ## Formal scope
@@ -45,12 +45,38 @@ fixed tables of constant size.
 * `Gen.EightHub.omg_Pi P j x`: the place bit, true when along the edge `A_j` some edge of `B` comes
   before `A_x` (on a block table: the block of `B` precedes `A_x`).
 * `Gen.EightHub.N3H` and `MalNo.T`: two fixed patterns on `Glue.eight 6 6`, used as witnesses of non-implication.
+* `Gen.EightHub.swapEmb`, `Gen.EightHub.swapPat P`: the isomorphism `Glue.eight hn hm → Glue.eight hm hn` that exchanges the
+  two cycles, and the pattern pulled back along it (the pattern seen from the other cycle).
+* `Gen.EightHub.noSwA3`: for all `p, q ≥ 3`, no (K)-pattern on `Glue.eight (2p) (2q)` has a switch along `B`
+  (`jblk_noSwitchA`), with no hub condition. `Gen.EightHub.noSwDiag p`, `Gen.EightHub.noBlockDiag p`: the no-switch law
+  with `ρ₀` and the no-block law on the diagonal eight `Glue.eight (2p) (2p)`.
+* `Gen.EightHub.cupLegs P x v w`, `Gen.EightHub.cupRhs P x v w`: the left and the right side of (K2) along `A_x` for the
+  cups at `b_v` and `b_w` (the cup at `b_v`: the leg of `B_{v-1}` after the cut and the leg of `B_v` before it).
+  `Gen.EightHub.cutRank P x a`: the number of edges of `B` before `B_a` along `A_x`; `Gen.EightHub.cutPot P x a`: this
+  rank plus the bit `[sgn(B_a, A_x) ≠ 1]` in `ZMod 2` (read along `B_s` through `swapPat`).
+* `Gen.vtxPot P r z w f₁ f₂ e`: the vertex potential, the two terms of `e` in (K2) against the pair `(f₁, f₂)` at `w`
+  plus the bit `[E(e, z) ∈ (E(f₁, w), E(f₂, w))]`.
+* `EvenTouch.P10`, `SignSys.P10`: Conway's doubling of the pentagram, a pattern on `C₁₀` (both are
+  `Double.dbl (k := 5)` of `pentagram`). `Gen.EightHub.checkO`, `Gen.EightHub.tablePos`: the order
+  `B_1, B_0, B_9, B_2, …, B_8` along `A_x` for odd `x`, reversed for even `x`. `Gen.EightHub.columnS`,
+  `Gen.EightHub.columnOB`: the sign bit `a mod 2` of `sgn(A_a, B_b)` and the index order of the edges of `A`.
+
+## Literature and scope
+
+Filković's [first preprint](https://arxiv.org/abs/2612.01414v1) gives the conditions (T) and (K).
+His [second preprint](https://arxiv.org/abs/2612.39642v1) reports computer-assisted exclusions for even
+figure-eights with both cycle lengths at least six and total length at most 22. The [record](../README.md)
+lists the bounds from the literature. Those external computations are outside this Lean project.
+Theorem 17(c) gives a criterion for excluding (K)-patterns on equal cycles. It leaves the two required laws open.
+Proposition 21(b)–(d) rules out specific sign and order classes on `C₁₀ ∨ C₁₀` under (K2) alone.
 
 ## Numbered statements
 
 | Note | Lean declarations |
 | --- | --- |
-| Theorem 1 | `ConwayThrackle.Thrackle`, `ConwayThrackle.Draw.O6Restrict.restrict`, `ConwayThrackle.Gen.DEmb.condK_comap`, `ConwayThrackle.Gen.bicyclic_of_card` |
+| Theorem 1(a), restriction | `ConwayThrackle.Draw.O6Restrict.restrict` |
+| Theorem 1(b), pullback | `ConwayThrackle.Gen.DEmb.condK_comap` |
+| Theorem 1(c), bicyclic structure | `ConwayThrackle.Gen.bicyclic_of_card` |
 | Theorem 2 | `ConwayThrackle.Draw.O6cyc`, `ConwayThrackle.Draw.rankParity_drawing`, `ConwayThrackle.RankParity.rankParity` |
 | Theorem 3 | `ConwayThrackle.Gen.dumbbell_law`, `ConwayThrackle.Gen.figureEight_law`, `ConwayThrackle.Gen.theta_law`, `ConwayThrackle.Gen.no_four_cycle`, `ConwayThrackle.Gen.parity_laws` |
 | Theorem 4 | `ConwayThrackle.Gen.jmir_condK`, `ConwayThrackle.Gen.jmir_pat` |
@@ -66,3 +92,9 @@ fixed tables of constant size.
 | Theorem 14 | `ConwayThrackle.Gen.EightHub.omg_transversal`, `ConwayThrackle.Gen.EightHub.omg_tvOdd`, `ConwayThrackle.Gen.EightHub.omg_bet_otherSide` |
 | Proposition 15 | `ConwayThrackle.Gen.EightHub.N3H`, `ConwayThrackle.Gen.EightHub.n3h_blockTable`, `ConwayThrackle.Gen.EightHub.n3h_flip`, `ConwayThrackle.Gen.EightHub.n3h_place`, `ConwayThrackle.Gen.EightHub.n3h_chain`, `ConwayThrackle.Gen.EightHub.n3h_transversal_fail`, `ConwayThrackle.Gen.EightHub.n3h_hubMix_fail`, `ConwayThrackle.Gen.EightHub.n3h_not_condK2`, `ConwayThrackle.Gen.EightHub.n3h_tvOdd` |
 | Proposition 16 | `ConwayThrackle.Gen.EightHub.hubMixed_succ`, `ConwayThrackle.Gen.EightHub.hubMixed_pred`, `ConwayThrackle.Gen.EightHub.meetsLeg_hubIn`, `ConwayThrackle.Gen.EightHub.meetsLeg_hubOut`, `ConwayThrackle.Gen.EightHub.hubMixed_succ_last`, `ConwayThrackle.Gen.EightHub.hubMixed_succ_first`, `ConwayThrackle.Gen.EightHub.hubMixed_pred_last`, `ConwayThrackle.Gen.EightHub.hubMixed_pred_first` |
+| Theorem 17 | `ConwayThrackle.Gen.EightHub.swapPat`, `ConwayThrackle.Gen.EightHub.condK_swapPat`, `ConwayThrackle.Gen.EightHub.block_swapPat`, `ConwayThrackle.Gen.EightHub.noSwitchA_of_rho0`, `ConwayThrackle.Gen.EightHub.noSwA3`, `ConwayThrackle.Gen.EightHub.nb3_NoSw3_iff_noSwA3`, `ConwayThrackle.Gen.EightHub.noSwDiag`, `ConwayThrackle.Gen.EightHub.noBlockDiag`, `ConwayThrackle.Gen.EightHub.noSwDiag_iff_blockTable`, `ConwayThrackle.Gen.EightHub.noK_diag_iff`, `ConwayThrackle.Gen.EightHub.eightQuestion_diag`, `ConwayThrackle.Gen.EightHub.condK_diag_splits` |
+| Theorem 18 | `ConwayThrackle.Gen.turn_law_pos`, `ConwayThrackle.Gen.turn_law_neg`, `ConwayThrackle.Gen.EightHub.eight_constWord_turn_signs` |
+| Theorem 19 | `ConwayThrackle.Gen.EightHub.cupLegs`, `ConwayThrackle.Gen.EightHub.cupRhs`, `ConwayThrackle.Gen.EightHub.cupLegs_rhs`, `ConwayThrackle.Gen.EightHub.cupCount_parity_all`, `ConwayThrackle.Gen.EightHub.cupCount_odd_ten`, `ConwayThrackle.Gen.EightHub.cutRank`, `ConwayThrackle.Gen.EightHub.cup_rank_parity`, `ConwayThrackle.Gen.EightHub.cupLegs_cut_free` |
+| Theorem 20 | `ConwayThrackle.Gen.EightHub.cutPot`, `ConwayThrackle.Gen.EightHub.rank_shift`, `ConwayThrackle.Gen.EightHub.cutRes_cut_free`, `ConwayThrackle.Gen.EightHub.cutPot_closed`, `ConwayThrackle.Gen.EightHub.hubRank_parity_swap`, `ConwayThrackle.Gen.EightHub.hubRank_even_swap` |
+| Proposition 21 | `ConwayThrackle.RankParity.TenSigns.sgn_P10_or_neg`, `ConwayThrackle.Gen.EightHub.p10_dist_two`, `ConwayThrackle.Gen.EightHub.column_p10_no_carrier`, `ConwayThrackle.Gen.EightHub.columnS`, `ConwayThrackle.Gen.EightHub.columnOB`, `ConwayThrackle.Gen.EightHub.columnB_no_carrier`, `ConwayThrackle.Gen.EightHub.tablePos`, `ConwayThrackle.Gen.EightHub.checkPos`, `ConwayThrackle.Gen.EightHub.checkO`, `ConwayThrackle.Gen.EightHub.tableCut_no_carrier` |
+| Proposition 22 | `ConwayThrackle.Gen.vtxPot`, `ConwayThrackle.Gen.vtxPot_eq`, `ConwayThrackle.Gen.EightHub.hubSame_eq`, `ConwayThrackle.Gen.EightHub.hubSame_block`, `ConwayThrackle.Gen.EightHub.omg_Pi` |

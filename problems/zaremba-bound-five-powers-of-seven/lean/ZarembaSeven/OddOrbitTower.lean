@@ -31,7 +31,7 @@ of the tower are level-independent and the orbit law needs only the denominators
   a finite tower system; it is an implication towards `OddTower`, not a premise of any theorem
   here.
 
-Decide sites: none (no `decide`, `native_decide`, `interval_cases` or `fin_cases`). -/
+Decide sites: none (no `decide`, `interval_cases` or `fin_cases`). -/
 
 /-- A shaped list: letters from one to five, a body that begins with a letter from two to four or
 with a one and a letter from one to three, and an end of the shape `EndA` or `EndB`. -/

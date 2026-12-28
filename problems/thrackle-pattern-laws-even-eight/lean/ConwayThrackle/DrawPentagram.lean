@@ -9,7 +9,7 @@ The cycle `C₅` drawn with straight segments as a pentagram: the vertex `k` at 
 the convex pentagon `q₀ = (0, 4)`, `q₁ = (4, 1)`, `q₂ = (2, -3)`, `q₃ = (-2, -3)`, `q₄ = (-4, 1)`,
 the edge `s(k, k + 1)` the segment from the vertex `k` to the vertex `k + 1`. Two segments with a
 common end meet only there; the five pairs of independent segments cross once, at interior
-parameters, with independent velocities (each meeting point solved exactly). `pentaThrackle` is this
+parameters, with independent velocities (each meeting point found exactly). `pentaThrackle` is this
 thrackle; `NoTriple` holds on five vertices (`noTriple_of_card_le_five`), so `O6cyc` gives (K) for
 its pattern and `rankParity_drawing` applies (`pentagram_witness`).
 -/

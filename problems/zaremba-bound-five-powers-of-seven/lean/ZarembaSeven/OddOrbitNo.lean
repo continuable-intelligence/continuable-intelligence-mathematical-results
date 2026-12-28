@@ -20,7 +20,7 @@ A classical `z`-fold `F_z(w)` of a word of `q` has the denominator `z q ^ 2` and
 * `oddOrb_chain_witness`: the hypotheses of the chain are satisfiable (`z = 1`,
   `Q t = 7 ^ (2 ^ t)`), so the refutation is not vacuous.
 
-Decide sites: none (no `decide`, `native_decide`, `interval_cases` or `fin_cases`). -/
+Decide sites: none (no `decide`, `interval_cases` or `fin_cases`). -/
 
 /-- A classical fold with letters at most five (`1 ≤ z ≤ 6`) landing on a power of seven
 is the doubling: `z = 1` and the exponent is even. -/

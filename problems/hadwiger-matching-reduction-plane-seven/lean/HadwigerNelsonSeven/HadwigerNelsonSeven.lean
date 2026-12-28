@@ -50,3 +50,5 @@ import HadwigerNelsonSeven.ListCertCompact
 import HadwigerNelsonSeven.ListCertCore
 import HadwigerNelsonSeven.ListCertCircle
 import HadwigerNelsonSeven.CircleChordParity
+import HadwigerNelsonSeven.CircleTwoCertificate
+import HadwigerNelsonSeven.CirclePairCore

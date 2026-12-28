@@ -19,7 +19,7 @@ open Mat
 * `even_gap_law` (class variables): at a side name every divisor `d` of `s P` divides
   `s (X 0 P)` iff it divides `s (Y 0 P)`; mirror at `Q`.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
+Decide sites: none (no `decide`, no `interval_cases`). -/
 
 /-- (Gap class, one row) In an odd row of coprime cofactors with the square-law data
 `L₁ f₂ = k q`, `L₂ f₁ = k p`, a common divisor `r` of `p` and `L₁` is exactly a divisor of `p`

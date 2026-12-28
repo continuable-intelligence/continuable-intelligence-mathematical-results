@@ -15,7 +15,7 @@ open Mat
 * `pure_half_odd_demand`: in the odd production `* = F(P, x, Q)` of a pure name, `s_P = 1` forces
   `s_Q ∈ {2, 3, 6}` and `s_Q = 1` forces `s_P ∈ {2, 3, 6}`.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`); the case split is the
+Decide sites: none (no `decide`, no `interval_cases`); the case split is the
 fixed disjunction `RowShape` (thirteen branches, independent of the level), each closed by
 `omega` on the height bound. -/
 

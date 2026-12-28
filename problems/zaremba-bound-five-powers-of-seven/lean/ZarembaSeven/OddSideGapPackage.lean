@@ -25,7 +25,7 @@ the period law at these levels are consequences of the fold denominators.
   (`ε A' = ε B' = 1`, `ε A = ε B = -1`) and one connector `x U = 1`. So the residues of the
   ends modulo `4` and `9` at two levels of the same production do not exclude the gap row.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`); the two fixed
+Decide sites: none (no `decide`, no `interval_cases`); the two fixed
 packages are checked by `norm_num` on their numerals. -/
 
 /-- The end window of a word: `q ≤ 6 b` and `7 b ≤ 6 q`. -/

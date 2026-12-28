@@ -14,7 +14,7 @@ open Mat
   exactly the connectors and signs of the two packages of `gap_package_two_levels`: the end
   residues modulo `4` and `3` force them and admit the gap row at every level parity.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
+Decide sites: none (no `decide`, no `interval_cases`). -/
 
 /-- `7 ^ n` is `1` modulo `6`. -/
 theorem pow_seven_mod_six (n : ℕ) : ∃ k : ℤ, (7 : ℤ) ^ n = 6 * k + 1 := by

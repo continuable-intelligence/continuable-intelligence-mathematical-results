@@ -20,7 +20,7 @@ namespace ZarembaSeven
 * `odd_core_set`: in the odd production `* = F(P, x, Q)` of a pure name with `s_P, s_Q ≥ 2`,
   `{s_P, s_Q}` is `{2, 3}` or `{3, 4}`.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). The case splits are the
+Decide sites: none (no `decide`, no `interval_cases`). The case splits are the
 fixed disjunction `RowShape` (thirteen branches, independent of the level), each closed by `omega`
 on the height bounds, and the split of an exponent into its first values and a tail bounded by
 monotonicity. -/

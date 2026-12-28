@@ -19,7 +19,7 @@ open Mat
 * `DSThreeFree`, `sideK_of_dsThreeFree`: if no solution of `DSThree` has a gap at
   `r ∈ {2, 3}`, SideK holds at every side name.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
+Decide sites: none (no `decide`, no `interval_cases`). -/
 
 /-- The end windows and the three-adic law (TA3) of the numerators `b`, `c` of the two odd halves
 (cofactors `f`, `L`) of a name with cofactor `p`, at the level `R`. -/

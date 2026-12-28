@@ -222,7 +222,7 @@ end Holes
 
 /-- In hole form: for every `M` a list of `m ≥ max M 5` elements carrying hole data over `ZMod 2`
 with symmetric `T` whose position graph has connected matching number below `m / 100`. A proposition
-stated here, neither an axiom nor a hypothesis of `Statement`. -/
+stated here, not assumed in `Statement`. -/
 def HoleSparseFamily : Prop :=
   ∀ M : ℕ, ∃ m : ℕ, max M 5 ≤ m ∧
     ∃ (X V Ω : Type) (_ : AddCommGroup X) (_ : Module (ZMod 2) X) (_ : AddCommGroup V)

@@ -23,7 +23,7 @@ level, and the levels are reindexed by `t ↦ k + t`.
 The subject of both implications is a finite tower system in its base-one form; they are
 implications towards the statement `OddTower`, not premises of any theorem here.
 
-Decide sites: none (no `decide`, `native_decide`, `interval_cases` or `fin_cases`). -/
+Decide sites: none (no `decide`, `interval_cases` or `fin_cases`). -/
 
 /-- From the base `R 0 = 1` the level `k` of a tower is `7 ^ (2 ^ k - 1)`. -/
 theorem oddOrb_sysY_levels_one (R : ℕ → ℤ) (h0 : R 0 = 1) (hs : ∀ t, R (t + 1) = 7 * R t ^ 2)

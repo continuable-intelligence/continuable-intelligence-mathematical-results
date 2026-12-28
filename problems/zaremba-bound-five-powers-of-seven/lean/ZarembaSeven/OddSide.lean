@@ -29,7 +29,7 @@ again at `P` (and at `Q`) the triple `(s P, s (X 1 P), s (Y 1 P))` must be pairw
   from the odd row of the parent; the prime `2` of `k = 6` is the residue that
   `odd_side_step` leaves.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`); the fixed row of
+Decide sites: none (no `decide`, no `interval_cases`); the fixed row of
 `odd_row_side_gap` is checked by `norm_num` on its numerals. -/
 
 /-- Two integers, not both zero, with no common natural prime factor are coprime. -/

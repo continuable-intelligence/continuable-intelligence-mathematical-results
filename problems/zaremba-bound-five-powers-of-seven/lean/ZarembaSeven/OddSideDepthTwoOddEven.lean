@@ -24,7 +24,7 @@ open Mat
   with `(s P, s (X 1 P), s (Y 1 P)) = (2, 2, 12)` and `s (Y 1 (X 1 P))` even, through
   `odd_demand_defect` and `two_adic_child`.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). `omega` acts on
+Decide sites: none (no `decide`, no `interval_cases`). `omega` acts on
 single integers bounded by constants derived from the windows (`w b ≤ 5`, `M ≤ 4`, the quotient
 `k ≤ 4` of `M k = 9`). -/
 

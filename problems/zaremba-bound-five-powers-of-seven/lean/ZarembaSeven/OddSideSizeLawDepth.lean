@@ -18,14 +18,15 @@ open Mat
   forward end of the name at the level `2 n + β` gives the same window of the forward end of the
   X-half at the level `n` (the Y-halves are `y_half_a_window`).
 
-* `HalfData`, `halfOf`, `DigitA`, `DigitB`, `N1Block`: `N1Block` = `N0Block` + the digit laws
+* `HalfData`, `halfOf`, `DigitA`, `DigitB`, `N1Block`: the block `N1Block` = `N0Block` + the digit
+laws
   of the productions of `X0A`, `Y0A`, `Y1A`, `A`, `A'` + the determinants of `A`, `A'` + the
   window of the forward end of `A`; `digitA_of_sys`, `digitB_of_sys`, `n1Block_of_sys`: `N1Block`
   is necessary in every system carrying the 3-block of C_C.
 * `not_digitA_blkA`, `not_n1Block_blkA`: the solution `n0Block_sat` of `N0Block` meets no digit law,
   so `N1Block` is strictly stronger than `N0Block`.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
+Decide sites: none (no `decide`, no `interval_cases`). -/
 
 /-- (Digit law, unit) At every level `n ≥ 1` the lower left entry of every word is prime to
 `7`: `q = s 7 ^ n` and `q d - a b = ε` give `a (-b ε) ≡ 1` modulo `7`. -/
@@ -248,7 +249,8 @@ theorem n1Block_of_sys {ι : Type*} (N₀ : ℕ) (s ε : ι → ℤ) (x : ℕ �
     rw [hP] at hw
     exact hw
 
-/-- (`N1Block` is strictly stronger than `N0Block`) The uniform solution `blkA` of
+/-- (Construction side: `N1Block` is strictly stronger than `N0Block`) The uniform solution `blkA`
+of
 `N0Block` (`n0Block_sat`) meets no digit law DigitA, for any half cofactors and signs: its
 digit at the place `n` of the level `2 n` is `0`. -/
 theorem not_digitA_blkA (N : ℕ) (d : HalfData) (f : ℕ → ℕ → ℤ) : ¬ DigitA N 3 d blkA f := by

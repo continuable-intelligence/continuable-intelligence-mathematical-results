@@ -27,7 +27,7 @@ open Mat
   level is the end window of `A'` at the level `4` (`4802 > 6 · 327`), a window of
   `a (H₂) / R = 10 / 49`; the window of `A` holds.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`); the fixed matrices
+Decide sites: none (no `decide`, no `interval_cases`); the fixed matrices
 are checked by `norm_num` on their numerals. -/
 
 /-- (the ends at an even level) At a name `P` with `(s P, s (X 1 P), s (Y 1 P)) = (2, 2, 12)`

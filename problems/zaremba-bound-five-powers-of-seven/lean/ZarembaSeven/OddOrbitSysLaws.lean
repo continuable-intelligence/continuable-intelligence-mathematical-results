@@ -32,7 +32,7 @@ Use: an invariant that refutes such systems runs on the cofactor sets closed und
 the names separated by (S), and a construction of such a system chooses its cofactors and names
 inside (W) and (S).
 
-Decide sites: none (no `decide`, `native_decide`, `interval_cases` or `fin_cases`). -/
+Decide sites: none (no `decide`, `interval_cases` or `fin_cases`). -/
 
 /-- A link of a set closed under `X` stays a link along every iterate of `X`. -/
 theorem oddOrb_sys_link_iter {ι : Type*} (X : ι → ι) (Λ : Set (ι × ι × ℤ × ℤ))

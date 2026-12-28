@@ -17,7 +17,7 @@ open Mat
   (`gap_link_depth`, `γ = 1`, `π = [0]`) and `4 ∣ s (X 0 B)`; the gcd-closed triple at `B` gives
   `4 ∣ s (Y 0 B)`; the even height window at `B` (`13 s (X 0 B) s (Y 0 B) ≤ 42 · 4`) fails.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
+Decide sites: none (no `decide`, no `interval_cases`). -/
 
 /-- (construction) In a lettered binary carried system no name `U` carries the gap row
 `(s U, s (X 1 U), s (Y 1 U)) = (1, 2, 3)`, `(s (X 1 (X 1 U)), s (Y 1 (X 1 U))) = (2, 12)`,

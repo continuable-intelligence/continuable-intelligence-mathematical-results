@@ -4,6 +4,18 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Five expanded studies
+
+The [previous snapshot](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/b812c16d68f9b6c5d3fe2bb81fe4b2dcaa0fe3a6) preserves the earlier papers and formalizations. These revisions retain all previous Lean modules and add 450. The catalogue count is unchanged.
+
+- [Rota’s basis conjecture](problems/binary-rota-basis-ranks-four-five/) now includes constructions with two free rows and a separate analysis of order six. The general rank-five reduction remains conditional.
+- [Hadwiger’s conjecture and plane colouring](problems/hadwiger-matching-reduction-plane-seven/) now includes connected matching bounds through dimension 17 and additional criteria for colourings of the plane. We made the dimension restrictions and the distinction between arbitrarily large orders and every sufficiently large order explicit.
+- [Thrackle patterns](problems/thrackle-pattern-laws-even-eight/) now includes parity and rank laws for even figure-eights. We distinguish the conjecture from the statements proved in Lean and give the updated bounds for drawings with their sources.
+- [Powers of seven](problems/zaremba-bound-five-powers-of-seven/) now characterizes odd folds with connectors from two to five. Theorem 24 rules out the hypotheses of the earlier Theorem 16. That implication gives no construction for the general conjecture.
+- [The three-dimensional Lieb–Thirring sum](problems/lieb-thirring-sum-three/) now covers cube wells and both directions of the duality. The strict oscillator deficit requires positive energy. The historical conjecture is due to Lieb and Thirring. The linked survey is by Schimmer.
+
+We thank [Daniel Ari Friedman](https://github.com/docxology) for pointing out omissions in the summaries, formalization notes and literature references.
+
 ### Statements and hypotheses
 
 We corrected the error bound for Witsenhausen's three-level strategy to add the contributions of overlapping events. We separated connected and disconnected graphs in the tree-cover argument. In the Toeplitz study we restored the sign condition on the perturbation estimate, the exceptional cases for the decay exponent and the two cases of the projection argument.

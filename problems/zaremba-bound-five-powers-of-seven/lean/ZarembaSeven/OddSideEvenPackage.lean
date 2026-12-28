@@ -27,7 +27,7 @@ forced, and the forced data are realized at two consecutive levels.
 * `depth_one_package_two_levels`: the odd package of `gap_package_two_levels` and the even package
   together, at `n = 1` and `n = 2`.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). The case analysis of
+Decide sites: none (no `decide`, no `interval_cases`). The case analysis of
 `even_gap_forced` is by laws: the branch `3 ∣ s (Y 0 Q)` (closed by the parity law) and the sign
 pairs `(ε (X 0 Q), ε Q)` (closed modulo `3`); the fixed packages are checked by `norm_num` on their
 numerals. -/

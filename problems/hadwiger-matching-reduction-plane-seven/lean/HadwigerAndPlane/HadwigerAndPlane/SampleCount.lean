@@ -129,7 +129,7 @@ end Count
 
 /-- In count form: for every `M` there are `m ≥ max M 5` and hole data over `ZMod 2` with symmetric
 `T` and a finite set `Ω` such that the first moment of touching families of `⌈m / 100⌉` disjoint
-position pairs is below `|Ω| ^ m`. A proposition stated here, neither an axiom nor a hypothesis of
+position pairs is below `|Ω| ^ m`. A proposition stated here, not assumed in
 `Statement`. -/
 def HoleCountFamily : Prop :=
   ∀ M : ℕ, ∃ m : ℕ, max M 5 ≤ m ∧

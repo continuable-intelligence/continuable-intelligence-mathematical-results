@@ -17,7 +17,7 @@ open Mat
 * `pathShift`, `tree_ends_path` (TR^d): `a (W (pathLevel π j) V) / (s V 7 ^ pathLevel π j)` equals
   `a (W j (D_π V)) / (s (D_π V) 7 ^ j)` plus the explicit shift `pathShift π V j`, for every path.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
+Decide sites: none (no `decide`, no `interval_cases`). -/
 
 /-- (LP at the gap row) At a name `U` with `(s U, s (X 1 U), s (Y 1 U)) = (1, 2, 3)` the member
 `(Y γ (X 1 U), Y γ (Y 1 U))` of the link set carries `(c₂, c₁) = (7 - 6 x 1 U, 6)`, `c₁` prime to

@@ -3,7 +3,7 @@ import CurveIndex.Jump
 /-!
 # From the Euclidean plane `ℝ² = EuclideanSpace ℝ (Fin 2)` to `ℂ`
 
-The consumer (No. 160) draws arcs in `EuclideanSpace ℝ (Fin 2)` and states transversality as
+The consumer draws arcs in `EuclideanSpace ℝ (Fin 2)` and states transversality as
 `LinearIndependent ℝ ![v, w]`. This file moves both to the language of `ind_jump`:
 
 * `toC : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] ℂ`, `x ↦ x 0 + x 1 · i` (`toC_apply`);

@@ -19,7 +19,7 @@ The statement `OddTower` asks for infinitely many odd exponents `c` with
 * `oddOrb_tower_base`: the first two members of the tower at `c₀ = 1` (`7`, `7 ^ 3`), fixed
   instances.
 
-Decide sites: none (no `decide`, `native_decide`, `interval_cases` or `fin_cases`). -/
+Decide sites: none (no `decide`, `interval_cases` or `fin_cases`). -/
 
 /-- The levels of the one tower: `R 0 = 7 ^ c₀` and `R (t + 1) = 7 R t ^ 2` give
 `R t = 7 ^ (2 ^ t (c₀ + 1) - 1)`. -/

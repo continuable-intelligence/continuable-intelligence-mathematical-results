@@ -28,7 +28,7 @@ box of the heights is used.
 * `link_closure_zero`: the X0-parents of a link `(A, B, n, s_A s_B)` with coprime `s_A`, `s_B`
   lie in `RowShape (s A) (s B)` (`link_parent_row` composed with `demand_table_zero`).
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
+Decide sites: none (no `decide`, no `interval_cases`). -/
 
 /-- The square law of a `Row` with `m = p q`: `t f₁ f₂ = k ^ 2` with `1 ≤ k ≤ 3`, and the linked
 halves satisfy `L₁ f₂ = k q`, `L₂ f₁ = k p`. -/

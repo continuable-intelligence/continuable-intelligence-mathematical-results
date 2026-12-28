@@ -25,7 +25,7 @@ open Mat
 * `depth_three_sign` (T3): `3 ∣ s (X γ U) + ε (Y γ U) s (Y γ U)` at `U = Y 0 A'`.
 * `depth_three_rows_forced`: at the gap half the rows at `(X 0 A', Y 0 A')` are of the forms above.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). The class laws split
+Decide sites: none (no `decide`, no `interval_cases`). The class laws split
 only by laws (`3 ∣ d` or not; the divisor `t ∣ 9` of the link law prime to `3` or not) and close
 each class by `nlinarith` on the height windows, constants. -/
 

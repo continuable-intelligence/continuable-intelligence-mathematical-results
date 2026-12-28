@@ -26,7 +26,7 @@ open Mat
   `*` with `X 0 * = Y 0 * = X 1 * = *`.
 
 Decide sites: one `interval_cases β` on `β < 2` in `carried_levels_bits_seven` (a fixed domain of
-two values, independent of the level; no `decide`, no `native_decide`). -/
+two values, independent of the level; no `decide`). -/
 
 /-- (G) A common divisor of the cofactors of a fold and of its left half divides the cofactor of
 its right half. -/

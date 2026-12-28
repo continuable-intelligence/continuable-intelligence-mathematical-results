@@ -45,7 +45,7 @@ theorem alphaMinus_rep_plane {d : ℝ} (hd0 : 0 ≤ d) (hd : d ≤ 1 / 40) (x : 
   · simp [unitVec]
     linarith
 
-/-- The cosine and sine of `H (α f)` and `α f` in closed form (the representation solved). -/
+/-- The cosine and sine of `H (α f)` and `α f` in closed form (the explicit representation). -/
 theorem transportH_alphaMinus_cos_sin {d : ℝ} (hd0 : 0 ≤ d) (hd : d ≤ 1 / 40) (f : ℝ) :
     ∃ k : ℝ, 1 / 2 < k ∧
       cos (alphaMinus d f) = (cos f + d) / 2 + k * sin f ∧

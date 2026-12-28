@@ -18,7 +18,7 @@ open Mat
   `(s P, s (X 1 P), s (Y 1 P)) = (2, 2, 12)` and `s (Y 1 (X 1 P))` odd, through
   `odd_demand_defect`.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). The last step is
+Decide sites: none (no `decide`, no `interval_cases`). The last step is
 `omega` on the one integer `w b` with `1 ≤ w b ≤ 8`, odd and prime to `3` (a bound derived from
 the odd window, a constant). -/
 

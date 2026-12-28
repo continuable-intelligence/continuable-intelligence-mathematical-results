@@ -23,7 +23,7 @@ open Mat
 * `row_square_law_scaled`: a `Row m p q f₁ L₁ f₂ L₂` with `m u = p q` and `L₁ L₂ = t m` has
   `t u f₁ f₂ = j ^ 2`, `L₁ f₂ u = j q`, `L₂ f₁ u = j p` with `j ≥ 1`, and `169 f₁ f₂ t ≤ 1764 u`.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`); the case split
+Decide sites: none (no `decide`, no `interval_cases`); the case split
 `r = 5 ∨ r = 6` in `rough_core` is derived by `omega` from the law bound `r ≤ 6`. -/
 
 /-- The arithmetic of one side of a demand row with a prime `r ≥ 5` carried down two levels. -/

@@ -22,11 +22,12 @@ open Mat
 * `even_demand_at`: at a name with the side condition the even productions of the odd halves form
   a `Row` with `m = s (X 1 U) * s (Y 1 U)` (the proof of `pure_odd_demand` with the side
   condition in place of `s U = 1`).
-* `side_child_dvd`: at a name satisfying the side condition both odd halves have
+* `side_child_dvd` (the cofactor bound from the side condition): at a name with the side condition
+both odd halves have
   cofactors dividing `48 k` for the `k ≤ 3` of the even square law; so every prime of them is
   `2` or `3` and every cofactor is at most `144`.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`); the fixed row of
+Decide sites: none (no `decide`, no `interval_cases`); the fixed row of
 `odd_row_side_gap_two` is checked by `norm_num` on its numerals. -/
 
 /-- The cofactor law of a fold at `2`: if both halves have determinant `± 1` and cofactors
@@ -198,7 +199,8 @@ theorem dvd_of_dvd_signed {p e k : ℤ} (he : e = 1 ∨ e = -1) (h : p ∣ 48 * 
     rw [e1] at h
     exact (dvd_neg).1 h
 
-/-- At a name `U` satisfying the side condition both odd halves have cofactors
+/-- (the cofactor bound from the side condition) At a name `U` with the side condition both odd
+halves have cofactors
 dividing `48 k`, where `1 ≤ k ≤ 3` is the `k` of the even square law (`row_square_law` of
 `even_demand_at`): the period law gives `s P ∣ 48 s_U ε s (Y 0 P)`, the square law gives
 `s (Y 0 P) s (X 0 Q) = k s Q`, and `s P` is prime to `s U` and to `s Q`; mirror at `Q`. -/

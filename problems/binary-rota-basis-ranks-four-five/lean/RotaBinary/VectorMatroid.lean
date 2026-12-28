@@ -4,7 +4,7 @@ import RotaBinary.Statement
 # The binary vector matroid of a labelling
 
 For a labelling `φ : α → Fin m → ZMod 2`, the sets on which `φ` is linearly independent are the
-independent sets of a matroid on `α` (ground set `univ`). The augmentation axiom is the exchange
+independent sets of a matroid on `α` (ground set `univ`). The augmentation property is the exchange
 property of linear independence: if no element of `J \ I` keeps `I` independent, every label of `J`
 lies in the span of the labels of `I`, and comparing the ranks of the two spans gives
 `J.encard ≤ I.encard`.

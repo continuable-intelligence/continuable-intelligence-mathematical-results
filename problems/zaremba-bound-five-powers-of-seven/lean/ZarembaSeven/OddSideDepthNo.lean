@@ -12,10 +12,11 @@ namespace ZarembaSeven
   `(1, 1)` at `A'`, `A`, `B'`, `B`; odd halves `(3, 3)` at `A`, `B`; every field closed
   by `norm_num` on numerals.
 * `not_dsFree`: `¬ DSFree`. The approach "`SideK` through the arithmetic system `DepthOne`
-  alone" fails, but `SideK` is not refuted (`DepthOne` is a necessary system of a side
+  alone" is refuted in the kernel; `SideK` itself is not refuted (`DepthOne` is a necessary system
+  of a side
   name, not a realization of one).
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`; one fixed
+Decide sites: none (no `decide`, no `interval_cases`; one fixed
 instance, not evidence about any family). -/
 
 /-- An odd left half makes the two-adic law vacuous. -/

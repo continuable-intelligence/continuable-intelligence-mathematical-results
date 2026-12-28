@@ -21,7 +21,7 @@ open Mat
   the forward fraction `a V (m) / (s V 7 ^ m)` is the fraction of the descendant at the bottom
   plus one ratio term `ρ / (s 7 ^ m)` per depth (DigitA divided by `s X s V 7 ^ m`).
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
+Decide sites: none (no `decide`, no `interval_cases`). -/
 
 /-- (SIZE) At every production the cofactors of the two halves and of the name obey
 `13 s X s Y ≤ 42 7 ^ β s U`: the q-entry of the junction, the end windows of the halves and the
@@ -152,7 +152,8 @@ theorem ratio_of_rhoSet_finite {ι : Type*} (s ε : ι → ℤ) (X Y : ℕ → �
   · have : (s (Y 1 U) : ℚ) ≤ ((max 1 ⌈M⌉ : ℤ) : ℚ) * s (X 1 U) := by linarith
     exact_mod_cast this
 
-/-- (Ratio law ⇔ cofactor bound) For `s star = 1`, the ratio of the odd halves takes finitely many
+/-- (The ratio law ⇔ the cofactor bound) In a system with `s star = 1`, the ratio of the odd halves
+takes finitely many
 values on the odd reach if and only if the cofactors are bounded on the odd reach. -/
 theorem rhoSet_finite_iff {ι : Type*} (N₀ : ℕ) (s ε : ι → ℤ) (x : ℕ → ι → ℤ)
     (X Y : ℕ → ι → ι) (W : ℕ → ι → Mat) (star : ι)

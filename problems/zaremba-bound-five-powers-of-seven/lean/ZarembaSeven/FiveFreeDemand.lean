@@ -25,7 +25,7 @@ Let `* = F(P, x, Q)` be the odd production of a pure name of a lettered binary c
   `IsCoprime s_P s_Q`; the mirror at `Q`.
 * `five_free_demand`: the case `r = 5`.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
+Decide sites: none (no `decide`, no `interval_cases`). -/
 
 /-- A prime `r ≥ 5` divides no divisor of `k ^ 2` when `1 ≤ k ≤ 3`. -/
 theorem not_dvd_of_dvd_sq_le_three {r f k : ℤ} (hr : Prime r) (hr5 : 5 ≤ r) (hk1 : 1 ≤ k)

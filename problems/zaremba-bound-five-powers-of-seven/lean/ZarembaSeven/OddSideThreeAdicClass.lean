@@ -23,7 +23,7 @@ production, so every assignment of residues meeting those laws meets (TA3); the 
 approaches "residues of one production" adds nothing beyond the end laws and is closed by this
 lemma.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
+Decide sites: none (no `decide`, no `interval_cases`). -/
 
 /-- (In `ZMod 3`) The residue of (TA3) from the end laws and the determinant residues. -/
 theorem ta3_zmod (aF bF aX bX aY bY t u w eX eY G : ZMod 3)

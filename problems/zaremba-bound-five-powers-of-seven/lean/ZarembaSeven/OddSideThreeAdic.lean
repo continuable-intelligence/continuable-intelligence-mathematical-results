@@ -20,7 +20,7 @@ open Mat
 * `numerator_residue`: at a name whose cofactor is divisible by `3`, `3 ∣ a b + ε` for the
   lower left and upper right entries of its matrix at every level (the determinant).
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
+Decide sites: none (no `decide`, no `interval_cases`). -/
 
 /-- (TA3-id, the convolution identity) The denominator of a fold of two matrices of the level
 `R` whose cofactors share the factor `r ^ (e + 1)`. -/

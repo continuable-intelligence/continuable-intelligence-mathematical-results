@@ -17,7 +17,7 @@ open Mat
   `X`-descendants `(xDesc X π A, xDesc X π B)`, by induction on the path `π`.
 * `link_path_cofactor`: the cofactor laws of the link at every depth.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
+Decide sites: none (no `decide`, no `interval_cases`). -/
 
 /-- The descendant of `V` through the `X` halves along the bit path `π` (first bit at the top). -/
 def xDesc {ι : Type*} (X : ℕ → ι → ι) : List ℕ → ι → ι

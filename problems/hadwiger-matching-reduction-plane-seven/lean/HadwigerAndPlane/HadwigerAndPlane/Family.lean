@@ -11,7 +11,7 @@ at most two and few colours below their chromatic number that is claimed with Le
 `exists_counterexamples` of `lean/ComparatorChallenges/HadwigerCounterexample.lean`). The
 definitions here are written here (the clique minor is `HasCliqueMinor` of `Statement`);
 the claim is credited, its Lean is not built, imported or run, and `CounterexampleFamily` is a
-proposition stated here, neither an axiom nor a hypothesis of `Statement`.
+proposition stated here, not assumed in `Statement`.
 
 `not_hadwigerFromSeven_of_family` proves `CounterexampleFamily → ¬ HadwigerFromSeven` from the
 definitions and mathlib alone: at `M = 14` the graph has `m ≥ 14` vertices and chromatic number

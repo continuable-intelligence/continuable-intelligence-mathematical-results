@@ -23,7 +23,7 @@ With the five forms of the odd grandchildren (`depth_two_odd_forced`,
 `depth_two_odd_even_forced`) every law of the odd-level package is a window condition on one
 residue `a (Y 1 A')` and its inverse, as at the even level.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
+Decide sites: none (no `decide`, no `interval_cases`). -/
 
 /-- (the ends at an odd level) At a name `P` with `(s (X 1 P), s (Y 1 P)) = (2, 12)` of a
 binary carried system, at every level `j ≥ N₀` with `R = 7 ^ j`:

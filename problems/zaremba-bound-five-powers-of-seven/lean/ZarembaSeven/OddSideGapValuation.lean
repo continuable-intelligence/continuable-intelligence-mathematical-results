@@ -27,7 +27,7 @@ open Mat
 * `cross_kappa_depth` (K×): at every name the linked pair `(Y γ P, Y γ Q)` has, along every common
   `X`-path, children with equal `κ` in absolute value (no side condition).
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
+Decide sites: none (no `decide`, no `interval_cases`). -/
 
 /-- (CL) At a side name `U` (`s P s Q` prime to `s U`, `P = X 1 U`, `Q = Y 1 U`) the pair
 `(Y γ P, Y γ Q)` is linked with `c₁ = s P s Q` prime to `c₂ 7 ^ N₀`: along every common

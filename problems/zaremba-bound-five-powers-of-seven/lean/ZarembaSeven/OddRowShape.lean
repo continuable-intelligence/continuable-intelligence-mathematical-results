@@ -20,7 +20,7 @@ At a prime not dividing `k` this gives `a₁ = a₂ = c = 0`, `l₁ = w`, `l₂ 
 (`odd_row_local_shape_of_not_dvd`). The layer law (`odd_row_child_dvd`): the children
 of an odd row divide `k` times the cofactor of the partner production, `2 ≤ k ≤ 22`.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
+Decide sites: none (no `decide`, no `interval_cases`). -/
 
 /-- A gcd-closed triple at a prime `r`: the minimum of the valuations of two entries is at most the
 valuation of the third. -/

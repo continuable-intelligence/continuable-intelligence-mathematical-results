@@ -16,7 +16,7 @@ halves (the side condition `IsCoprime (s (X 1 U) * s (Y 1 U)) (s U)`, met at a p
 (`2 ≤ k ≤ 22`), the local law at every prime and the child law of `odd_row_child_dvd`: one odd
 layer of the skeleton multiplies a cofactor by at most `22` times the partner cofactor.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`). -/
+Decide sites: none (no `decide`, no `interval_cases`). -/
 
 theorem odd_demand_at {ι : Type*} (N₀ : ℕ) (s ε : ι → ℤ) (x : ℕ → ι → ℤ)
     (X Y : ℕ → ι → ι) (Λ : Set (ι × ι × ℤ × ℤ)) (W : ℕ → ι → Mat) (U : ι)

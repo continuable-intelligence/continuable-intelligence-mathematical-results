@@ -18,7 +18,7 @@ open Mat
   child triple `(2, 1, 3)` is side-coprime while `(12, 8, 4)` is not: the row calculus with the
   defect law does not restore the side condition two layers down.
 
-Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`); the fixed data of
+Decide sites: none (no `decide`, no `interval_cases`); the fixed data of
 `defect_gap_depth_two` are checked by `norm_num` on their numerals. -/
 
 /-- (Odd row with the gcd defect) At every name `U` the odd productions of `X 1 U` and `Y 1 U`
