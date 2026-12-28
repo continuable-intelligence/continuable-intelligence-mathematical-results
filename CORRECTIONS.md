@@ -4,6 +4,14 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Earlier results and editions of the sources
+
+The [Golomb ruler study](problems/golomb-ruler-distribution/) gives Lean proofs for a fixed triple. Bado obtained earlier bounds, and Cintioli proved the uniform version before our publication. The [Kuramoto study](problems/kuramoto-four-cluster-saddle/) now distinguishes the algebraic saddle calculation from Huang’s null-basin theorem and cites the sharp connectivity results of Huang and O’Keeffe.
+
+Our [paper on harmonic cubics in dimensions three and four](problems/harmonic-cubic-chebyshev-four/) appeared on 4 December, before the [separate ternary case](problems/harmonic-cubic-chebyshev-ratio/) on 11 December. The latter now cites Zixuan He’s parallel work of 10 December. Both notes discuss Del Gobbo’s subsequent claim for dimension ten and specify what remains unverified.
+
+The [unitary dilation question](problems/unitary-evolution-dilations/) is Problem 7.4 in version 4 of Dahya’s paper. Versions 5 and 6 omit it. We thank Daniel Ari Friedman (@docxology) for the references and proposed corrections. These updates leave the Lean statements and proofs unchanged.
+
 ### Complete coverings by congruence classes
 
 The [congruence study](problems/coprime-density-bound/) now credits Schroeder and Majchrzak and distinguishes the earlier complete-covering result from the construction in Theorem 3. A new corollary proves in Lean that eight distinct prime factors of the common period are necessary and sufficient for a complete covering with the bound below one. We thank Daniel Ari Friedman (@docxology) for pointing us to Majchrzak’s paper.

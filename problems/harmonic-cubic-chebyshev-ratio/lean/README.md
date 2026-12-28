@@ -57,11 +57,18 @@ Some further facts used in the text:
   Sections 2 and 4 of Chen, Qi and Virga (after Gaeta and Virga, cited, not read), quoted in the remark on the literature.
 
 ### Reading of the source
-* That the ratio `R` is not considered in Chen, Qi and Virga, and that our search found no proof of the equality, in the remark on
-  the literature.
+* We read Chen, Qi and Virga as treating the normal form and its boundary without studying the ratio `R`.
+
+### Publication history
+
+The [companion note](../../harmonic-cubic-chebyshev-four/) of 4 December 2026 already proved both cases, including the Lawson orbit in dimension four. This standalone treatment of dimension three was published on 11 December 2026.
+
+Zixuan He's parallel work [The global Chebyshev optimum for harmonic ternary cubics](https://api.datacite.org/dois/10.5281/zenodo.25039178) is dated 10 December 2026. Its DataCite abstract (DOI 10.5281/zenodo.25039178) states the same minimum $`35/9`$ and the same orbit of $`x_1x_2x_3`$ for surface probability measure. Zenodo removed the version record on 18 December 2026. These dates document the publication history without establishing priority.
 
 ### Scope
-* The rest of Problem 11.2 of Tkachev (whether `κ_n` is attained by a Hsiang cubic for every `n`, and if so by the one maximizing
-  `tr K`) is the next question.
-* The question of Remark 6.6 of Tkachev, whether the Chebyshev form is extremal among all cubic forms in four variables, is a
-  further question.
+
+Tkachev's [Problem 11.2](https://arxiv.org/abs/2610.13532v1) also asks whether a Hsiang cubic attains $`\kappa_n`$ in every dimension. Daniele Del Gobbo's [unrefereed, GPT-assisted preprint](https://doi.org/10.5281/zenodo.25476676) (21 December 2026, DOI 10.5281/zenodo.25476676) postdates both notes. Theorems 2 and 3 report the same minima and equality cases in dimensions three and four. Theorems 4 and 5 give a harmonic cubic $`U`$ in dimension ten and claim $`\kappa_{10}\le R(U)=560/81<70/9=R(H)`$ for every nontrivial Hsiang cubic $`H`$ there. This would rule out universal attainment while leaving the exact minimum in dimension ten undetermined.
+
+The exclusion of non-polar Hsiang cubics in dimension ten relies on [Tkachev, arXiv:1009.5409v2, Table 1](https://arxiv.org/abs/1009.5409v2), outside Lean (Del Gobbo, Table 1, p. 19). We have not independently verified this proof or rebuilt the external Lean, FLINT and Arb material.
+
+For normalized Hsiang cubics in fixed dimension, minimizing $`R`$ within that class amounts to maximizing $`\mathrm{tr}\,K`$ by Tkachev's (6.6). Remark 6.6 asks a separate question. Does every nonzero cubic form $`p`$ on $`\mathbb R^4`$ satisfy $`\lVert p\rVert_\infty^2/\lVert p\rVert_B^2\ge1/10`$, where the denominator uses the Bombieri norm?
