@@ -4,7 +4,19 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Certificates for the qubit depolarizing channel
+
+The [revised study](problems/depolarizing-threshold-bracket/) gives unrestricted tests at six and seven uses, a certificate through twelve uses and a sharp one- and two-use criterion alongside a fixed half-erasure channel. The finite-use tests leave the capacity threshold open. The [previous version](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/799253dc6cf05362b1425cb11434c78d2b7e05ef/problems/depolarizing-threshold-bracket) preserves the earlier statements. The new version retains every earlier Lean result.
+
+We added the dated December references for the capacity estimates and the separate finite-use thresholds, including the version of Goel’s preprint cited in the comparison. Thanks to [Daniel Ari Friedman](https://github.com/docxology) for his chronology and source corrections in [#86](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/86) and [#123](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/123), and for pointing out the ambiguity in the scope of the corrections log in [#261](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/issues/261) and [#262](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/262).
+
+### Lean build configuration
+
+We removed two obsolete G₁ paths and collected the build settings for large proofs in [one place](.github/workflows/lean.yml). The verification plan checks the listed project paths and module names. Thanks to [Daniel Ari Friedman](https://github.com/docxology) for [#83](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/issues/83) and the cleanup proposed in [#107](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/107).
+
 ### Five expanded studies
+
+[Revision 799253d](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/commit/799253dc6cf05362b1425cb11434c78d2b7e05ef) updated five papers, five guides and their Lean projects.
 
 The [previous snapshot](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/b812c16d68f9b6c5d3fe2bb81fe4b2dcaa0fe3a6) preserves the earlier papers and formalizations. These revisions retain all previous Lean modules and add 450. The catalogue count is unchanged.
 
@@ -17,6 +29,8 @@ The [previous snapshot](https://github.com/continuable-intelligence/continuable-
 We thank [Daniel Ari Friedman](https://github.com/docxology) for pointing out omissions in the summaries, formalization notes and literature references.
 
 ### Statements and hypotheses
+
+[Revision b812c16](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/commit/b812c16d68f9b6c5d3fe2bb81fe4b2dcaa0fe3a6) corrected explanatory text in two papers, on Rota’s conjecture and mutually unbiased bases, and in their two guides plus the Toeplitz guide. The other 399 PDF changes concerned metadata. The Lean statements and proof sources stayed unchanged.
 
 We corrected the error bound for Witsenhausen's three-level strategy to add the contributions of overlapping events. We separated connected and disconnected graphs in the tree-cover argument. In the Toeplitz study we restored the sign condition on the perturbation estimate, the exceptional cases for the decay exponent and the two cases of the projection argument.
 
@@ -38,7 +52,7 @@ All 202 guides now describe Lean verification and link to the accompanying Lean 
 
 The first 45 guides also described checks of the archived packages prepared for the [first batch of 45 records](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/dc2042a72892bfa7567084dca72cba2077774a04). At that time we rebuilt the extracted projects with pinned dependencies and checked their axiom dependencies. These records apply to the versions checked at the time. Readers can [rebuild the current projects](README.md#verify-a-result) and compare their formal statements with the papers.
 
-This update changes the guides and documentation only. The research papers, Lean statements and proof sources are unchanged.
+The [guide update a6b1f8c](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/commit/a6b1f8cfe97bb707b97c97eb2218d51ff49586b2) changed the 202 guides and repository documentation. That revision left the research papers and Lean sources unchanged.
 
 ### Contributor updates
 

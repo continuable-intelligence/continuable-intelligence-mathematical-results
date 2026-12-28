@@ -1,0 +1,156 @@
+import DepolarizingThreshold.DecomposableEdgeDualFirstTermsSix
+
+/-! Monomial expansion of the block terms 9, 2, 7, 14 of the first family of the six-site dual pair
+in `y`.
+
+Each lemma is one polynomial identity of degree six closed by `ring`. -/
+
+set_option autoImplicit false
+
+namespace DepolarizingThreshold
+
+/-- The monomials of block term 9 of the first family. -/
+theorem edgeDualFirst_term_9 (y : Fin 5 → ℝ) :
+    nodeBlockTerm edgeDualFirstBlock9 0 5 1 y =
+      46041713876423687134914063936000000 * siteMonomial y 0 0 0 5 1
+      + 55675161151898898184910085772800000 * siteMonomial y 0 0 1 4 1
+      + 33080863045326290463679658726400000 * siteMonomial y 0 0 2 3 1
+      + 11040912837287527407157345305600000 * siteMonomial y 0 0 3 2 1
+      + 2148011954029760744727969753600000 * siteMonomial y 0 0 4 1 1
+      + 197392635592771987315273605120000 * siteMonomial y 0 0 5 0 1
+      + 55675161151898898184910085772800000 * siteMonomial y 0 1 0 4 1
+      + 79366793236512208630540827955200000 * siteMonomial y 0 1 1 3 1
+      + 43372803494157718352546251238400000 * siteMonomial y 0 1 2 2 1
+      + 8972016985078668649219938969600000 * siteMonomial y 0 1 3 1 1
+      + 514375432853793849762323904000000 * siteMonomial y 0 1 4 0 1
+      + 33080863045326290463679658726400000 * siteMonomial y 0 2 0 3 1
+      + 43372803494157718352546251238400000 * siteMonomial y 0 2 1 2 1
+      + 17740441849331695921467327590400000 * siteMonomial y 0 2 2 1 1
+      + 1853598442025073081783129984000000 * siteMonomial y 0 2 3 0 1
+      + 11040912837287527407157345305600000 * siteMonomial y 0 3 0 2 1
+      + 8972016985078668649219938969600000 * siteMonomial y 0 3 1 1 1
+      + 1853598442025073081783129984000000 * siteMonomial y 0 3 2 0 1
+      + 2148011954029760744727969753600000 * siteMonomial y 0 4 0 1 1
+      + 514375432853793849762323904000000 * siteMonomial y 0 4 1 0 1
+      + 197392635592771987315273605120000 * siteMonomial y 0 5 0 0 1
+      + 19841698309128052157635206988800000 * siteMonomial y 1 0 0 4 1
+      + 28915202329438478901697500825600000 * siteMonomial y 1 0 1 3 1
+      + 13458025477618002973829908454400000 * siteMonomial y 1 0 2 2 1
+      + 2057501731415175399049295616000000 * siteMonomial y 1 0 3 1 1
+      + 23504605839449878385226470400000 * siteMonomial y 1 0 4 0 1
+      + 28915202329438478901697500825600000 * siteMonomial y 1 1 0 3 1
+      + 35480883698663391842934655180800000 * siteMonomial y 1 1 1 2 1
+      + 11121590652150438490698779904000000 * siteMonomial y 1 1 2 1 1
+      + 589150690788437826222087936000000 * siteMonomial y 1 1 3 0 1
+      + 13458025477618002973829908454400000 * siteMonomial y 1 2 0 2 1
+      + 11121590652150438490698779904000000 * siteMonomial y 1 2 1 1 1
+      + 1799481042561587965797329049600000 * siteMonomial y 1 2 2 0 1
+      + 2057501731415175399049295616000000 * siteMonomial y 1 3 0 1 1
+      + 589150690788437826222087936000000 * siteMonomial y 1 3 1 0 1
+      + 23504605839449878385226470400000 * siteMonomial y 1 4 0 0 1
+      + 5913480616443898640489109196800000 * siteMonomial y 2 0 0 3 1
+      + 5560795326075219245349389952000000 * siteMonomial y 2 0 1 2 1
+      + 883726036182656739333131904000000 * siteMonomial y 2 0 2 1 1
+      - 126096480266144303594141107200000 * siteMonomial y 2 0 3 0 1
+      + 5560795326075219245349389952000000 * siteMonomial y 2 1 0 2 1
+      + 3598962085123175931594658099200000 * siteMonomial y 2 1 1 1 1
+      + 289003260123295612365725568000000 * siteMonomial y 2 1 2 0 1
+      + 883726036182656739333131904000000 * siteMonomial y 2 2 0 1 1
+      + 289003260123295612365725568000000 * siteMonomial y 2 2 1 0 1
+      - 126096480266144303594141107200000 * siteMonomial y 2 3 0 0 1
+      + 599827014187195988599109683200000 * siteMonomial y 3 0 0 2 1
+      + 192668840082197074910483712000000 * siteMonomial y 3 0 1 1 1
+      - 40671714155943641612302080000000 * siteMonomial y 3 0 2 0 1
+      + 192668840082197074910483712000000 * siteMonomial y 3 1 0 1 1
+      + 81033613873373796901556428800000 * siteMonomial y 3 1 1 0 1
+      - 40671714155943641612302080000000 * siteMonomial y 3 2 0 0 1
+      + 20258403468343449225389107200000 * siteMonomial y 4 0 0 1 1
+      + 10258467149112623344605888000000 * siteMonomial y 4 0 1 0 1
+      + 10258467149112623344605888000000 * siteMonomial y 4 1 0 0 1
+      + 3240195712836321873772523520000 * siteMonomial y 5 0 0 0 1 := by
+  simp only [nodeBlockTerm, siteMonomial, edgeDualFirstBlock9, Fin.sum_univ_succ,
+    Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ,
+    add_zero]
+  push_cast
+  ring
+
+/-- The monomials of block term 2 of the first family. -/
+theorem edgeDualFirst_term_2 (y : Fin 5 → ℝ) :
+    nodeBlockTerm edgeDualFirstBlock2 0 2 4 y =
+      495108351478826591013289818777600000 * siteMonomial y 0 0 0 2 4
+      + 194412297764581176393371107814400000 * siteMonomial y 0 0 1 1 4
+      + 18600316124178399436581286740480000 * siteMonomial y 0 0 2 0 4
+      + 194412297764581176393371107814400000 * siteMonomial y 0 1 0 1 4
+      + 70105141821002707600056273392640000 * siteMonomial y 0 1 1 0 4
+      + 18600316124178399436581286740480000 * siteMonomial y 0 2 0 0 4
+      + 70105141821002707600056273392640000 * siteMonomial y 1 0 0 1 4
+      + 10457870708644904111314932080640000 * siteMonomial y 1 0 1 0 4
+      + 10457870708644904111314932080640000 * siteMonomial y 1 1 0 0 4
+      + 15161065588412906040464222292480000 * siteMonomial y 2 0 0 0 4 := by
+  simp only [nodeBlockTerm, siteMonomial, edgeDualFirstBlock2, Fin.sum_univ_succ,
+    Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ,
+    add_zero]
+  push_cast
+  ring
+
+/-- The monomials of block term 7 of the first family. -/
+theorem edgeDualFirst_term_7 (y : Fin 5 → ℝ) :
+    nodeBlockTerm edgeDualFirstBlock7 1 2 2 y =
+      -2592044045593778235764424729600000 * siteMonomial y 0 1 1 2 2
+      - 868542658015378829431268044800000 * siteMonomial y 0 1 2 1 2
+      + 443284812169894721015085772800000 * siteMonomial y 0 1 3 0 2
+      - 868542658015378829431268044800000 * siteMonomial y 0 2 1 1 2
+      - 145515827619526133583431239680000 * siteMonomial y 0 2 2 0 2
+      + 443284812169894721015085772800000 * siteMonomial y 0 3 1 0 2
+      + 2592044045593778235764424729600000 * siteMonomial y 1 0 0 3 2
+      + 868542658015378829431268044800000 * siteMonomial y 1 0 1 2 2
+      - 443284812169894721015085772800000 * siteMonomial y 1 0 2 1 2
+      + 868542658015378829431268044800000 * siteMonomial y 1 1 0 2 2
+      + 148536021461266146897782323200000 * siteMonomial y 1 1 2 0 2
+      - 443284812169894721015085772800000 * siteMonomial y 1 2 0 1 2
+      + 148536021461266146897782323200000 * siteMonomial y 1 2 1 0 2
+      + 145515827619526133583431239680000 * siteMonomial y 2 0 0 2 2
+      - 148536021461266146897782323200000 * siteMonomial y 2 0 1 1 2
+      - 148536021461266146897782323200000 * siteMonomial y 2 1 0 1 2
+      - 75809492792550295972331397120000 * siteMonomial y 2 1 1 0 2
+      + 75809492792550295972331397120000 * siteMonomial y 3 0 0 1 2 := by
+  simp only [nodeBlockTerm, siteMonomial, edgeDualFirstBlock7, Fin.sum_univ_succ,
+    Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ,
+    add_zero]
+  push_cast
+  ring
+
+/-- The monomials of block term 14 of the first family. -/
+theorem edgeDualFirst_term_14 (y : Fin 5 → ℝ) :
+    nodeBlockTerm edgeDualFirstBlock14 2 2 0 y =
+      1310634001183795223962613760000 * siteMonomial y 0 2 2 2 0 - 1992070826508546715134320640000 *
+      siteMonomial y 0 2 3 1 0 + 344565467986962488552755200000 * siteMonomial y 0 2 4 0 0
+      - 1992070826508546715134320640000 * siteMonomial y 0 3 2 1 0
+      + 1513906809641552492394577920000 * siteMonomial y 0 3 3 0 0
+      + 344565467986962488552755200000 * siteMonomial y 0 4 2 0 0
+      - 2621268002367590447925227520000 * siteMonomial y 1 1 1 3 0
+      + 3984141653017093430268641280000 * siteMonomial y 1 1 2 2 0
+      - 689130935973924977105510400000 * siteMonomial y 1 1 3 1 0
+      + 3984141653017093430268641280000 * siteMonomial y 1 2 1 2 0
+      - 1513906809641552492394577920000 * siteMonomial y 1 2 2 1 0
+      - 523716018551682306183659520000 * siteMonomial y 1 2 3 0 0 - 689130935973924977105510400000 *
+      siteMonomial y 1 3 1 1 0 - 523716018551682306183659520000 * siteMonomial y 1 3 2 0 0
+      + 1310634001183795223962613760000 * siteMonomial y 2 0 0 4 0
+      - 1992070826508546715134320640000 * siteMonomial y 2 0 1 3 0
+      + 344565467986962488552755200000 * siteMonomial y 2 0 2 2 0
+      - 1992070826508546715134320640000 * siteMonomial y 2 1 0 3 0
+      - 1513906809641552492394577920000 * siteMonomial y 2 1 1 2 0
+      + 1047432037103364612367319040000 * siteMonomial y 2 1 2 1 0
+      + 344565467986962488552755200000 * siteMonomial y 2 2 0 2 0
+      + 1047432037103364612367319040000 * siteMonomial y 2 2 1 1 0 + 90586489854964144621455360000 *
+      siteMonomial y 2 2 2 0 0 + 1513906809641552492394577920000 * siteMonomial y 3 0 0 3 0
+      - 523716018551682306183659520000 * siteMonomial y 3 0 1 2 0 - 523716018551682306183659520000 *
+      siteMonomial y 3 1 0 2 0 - 181172979709928289242910720000 * siteMonomial y 3 1 1 1 0
+      + 90586489854964144621455360000 * siteMonomial y 4 0 0 2 0 := by
+  simp only [nodeBlockTerm, siteMonomial, edgeDualFirstBlock14, Fin.sum_univ_succ,
+    Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ,
+    add_zero]
+  push_cast
+  ring
+
+end DepolarizingThreshold

@@ -53,8 +53,26 @@ Approval to run a check is separate from approval to merge.
 The current [workflow](.github/workflows/lean.yml) runs on GitHub-hosted
 runners. It requests read access to repository contents and Actions metadata.
 Checkout does not persist credentials. It schedules at most five build
-groups in parallel, with a 300-minute limit per group or 355 minutes for
-the group containing ExactGapFamilyTwo. Manual full runs are reserved for
+groups in parallel, with a 300-minute limit per group. Groups that include
+ExactGapFamilyTwo or DepolarizingThreshold have a 355-minute limit. Manual full runs are reserved for
 cases that require rebuilding all projects. The required check on `main` is
 **Lean verification**. Review changes to the workflow itself before relying
 on a result from that revision.
+
+## Publishing a revision
+
+1. Submit changes through a pull request. Include the publication log entry
+   for new records and a corrections entry for revised records. Keep the
+   original publication date and distinguish later revisions. Never use a
+   commit directive that skips verification.
+2. Check the proposed tree and the required **Lean verification** result
+   against the current base. Inspect the plan for changed and reused projects.
+   If the tree changes during integration, check that revision on `main` before
+   presenting it as verified.
+3. When tagging a release, use the verified commit on `main`. Link the tag,
+   the exact revision and its successful run from the release notes. Link
+   the corresponding tag or successful run from the publication history
+   when recording a subsequent update. Keep earlier cancellations and
+   failed attempts in the history.
+4. Publish the website from the same verified revision. Check that the
+   catalogue, public archive, notes and downloadable projects agree.

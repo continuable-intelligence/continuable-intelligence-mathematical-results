@@ -180,10 +180,61 @@ jobs:
                   except (subprocess.SubprocessError, KeyError, ValueError, TypeError):
                       print("Could not recover further groups. Unverified projects remain in the plan.")
 
+          # One entry per Lake root, including both copies of ExactUnbalanceEight.
+          # Reserve swap once per group. Where possible, wait for cache cleanup
+          # before measuring the disk space available for the largest certificates.
+          DEFAULT_TIMEOUT = 300
+
+          def heavy(*modules, swap="before-cache", minutes=DEFAULT_TIMEOUT, threads=2, final_threads=None):
+              if swap not in ("before-cache", "after-cache"):
+                  raise ValueError(f"Unknown swap policy: {swap}")
+              return {"swap": swap, "minutes": minutes, "modules": modules,
+                      "threads": threads, "final_threads": final_threads or threads}
+
+          heavy_projects = {
+              "problems/depolarizing-threshold-bracket/lean": heavy(
+                  "DepolarizingThreshold.ErasureThreeSlots",
+                  "DepolarizingThreshold.ErasureFiveClosures",
+                  "DepolarizingThreshold.ThreeUsesDecomposable",
+                  swap="after-cache", minutes=355, threads=1, final_threads=2,
+              ),
+              "problems/circulant-copositive-six-parrilo/lean": heavy(),
+              "problems/exact-query-unbalance-seven/lean": heavy("ExactUnbalanceSeven.Base25"),
+              "problems/exact-query-unbalance-eight/lean": heavy("ExactUnbalanceEight.Base32"),
+              "problems/exact-query-all-gaps/lean/ExactUnbalanceEight": heavy("ExactUnbalanceEight.Base32"),
+              "problems/binary-rota-basis-ranks-four-five/lean": heavy("RotaBinary.MixedPatternCases"),
+              "problems/borcea-one-variance-degree-four/lean": heavy(
+                  "BorceaDegreeFour.CertL", "BorceaDegreeFour.CertU",
+              ),
+              # Cones2 alone peaked at 11.5 GiB in a standalone build.
+              "problems/g1-stability-and-zames-falb/lean/G1Window": heavy(
+                  *(f"G1AbsExact.Family.Cones{i}" for i in range(6)),
+              ),
+              # Build prerequisites first, then BaseH3 alone. BaseH4 checks certificates by row.
+              "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo": heavy(
+                  *(f"ExactGapFamilyTwo.{name}" for name in (
+                      "BasePackG5", "BaseH3", "BaseESD03", "BaseAC4", "BaseAC5", "BaseESD15",
+                      "BaseGS6", "BaseESD16", "BaseESD17", "BaseESD27", "BaseESD28", "ColLamW27",
+                  )),
+                  swap="after-cache", minutes=355, threads=1,
+              ),
+          }
+
           by_pins = defaultdict(list)
           current = dict(inventory("HEAD"))
           if not current:
               raise ValueError("No Lean projects found")
+          # Check the current tree before filtering out verified projects. Historical
+          # inventories may legitimately use older paths.
+          for name, policy in heavy_projects.items():
+              project = Path(name)
+              if project not in current or project.as_posix() != name:
+                  raise ValueError(f"Unknown heavy Lake root: {name}")
+              files = dict(current[project])
+              for module in policy["modules"]:
+                  if Path(*module.split(".")).with_suffix(".lean") not in files:
+                      raise ValueError(f"Missing scheduled module {module} in {name}")
+
           for project, inputs in current.items():
               toolchain = (project / "lean-toolchain").read_text().strip()
               manifest = json.loads((project / "lake-manifest.json").read_text())
@@ -212,7 +263,13 @@ jobs:
                   groups[index].append(project)
                   weights[index] += weight
               for group in groups:
-                  matrix.append({"group": len(matrix) + 1, "projects": group})
+                  policies = {p: heavy_projects[p] for p in group if p in heavy_projects}
+                  matrix.append({
+                      "group": len(matrix) + 1, "projects": group,
+                      "timeout": max((p["minutes"] for p in policies.values()), default=DEFAULT_TIMEOUT),
+                      "reserve_swap": any(p["swap"] == "before-cache" for p in policies.values()),
+                      "policies": policies,
+                  })
 
           selected = sum(len(entry["projects"]) for entry in matrix)
           print(f"Building {selected} of {len(current)} Lake projects; "
@@ -237,7 +294,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.count != '0'
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ contains(matrix.projects, 'problems/exact-query-all-gaps/lean/ExactGapFamilyTwo') && 355 || 300 }}
+    timeout-minutes: ${{ matrix.timeout }}
     strategy:
       fail-fast: false
       max-parallel: 5
@@ -249,16 +306,7 @@ jobs:
       - name: Reserve disk for the toolchain and Mathlib
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
       - name: Reserve swap for memory-intensive proof projects
-        if: >-
-          contains(matrix.projects, 'problems/circulant-copositive-six-parrilo/lean') ||
-          contains(matrix.projects, 'problems/exact-query-unbalance-seven/lean') ||
-          contains(matrix.projects, 'problems/exact-query-unbalance-eight/lean') ||
-          contains(matrix.projects, 'problems/exact-query-all-gaps/lean/ExactUnbalanceEight') ||
-          contains(matrix.projects, 'problems/binary-rota-basis-ranks-four-five/lean') ||
-          contains(matrix.projects, 'problems/borcea-one-variance-degree-four/lean') ||
-          contains(matrix.projects, 'problems/g1-stability-and-zames-falb/lean/G1Window') ||
-          contains(matrix.projects, 'problems/g1-absolute-stability-exact/lean') ||
-          contains(matrix.projects, 'problems/g1-window-hierarchy-reaches-margin/lean')
+        if: matrix.reserve_swap
         run: |
           # ArcMaster peaked at 23.4 GiB and BorceaDegreeFour.CertL at 26.4 GiB in standalone builds.
           swap_file="$RUNNER_TEMP/lean-build.swap"
@@ -281,34 +329,18 @@ jobs:
         shell: python
         env:
           PROJECTS: ${{ toJSON(matrix.projects) }}
+          POLICIES: ${{ toJSON(matrix.policies) }}
         run: |
           from pathlib import Path
           import json
           import os
           import subprocess
 
-          projects = [Path(name).resolve() for name in json.loads(os.environ["PROJECTS"])]
-          first = projects[0]
+          projects = json.loads(os.environ["PROJECTS"])
+          policies = json.loads(os.environ["POLICIES"])
+          first = Path(projects[0]).resolve()
           manifest = json.loads((first / "lake-manifest.json").read_text())
           packages = first / manifest["packagesDir"]
-          # Certificate modules too large to elaborate side by side on a hosted runner
-          # (G1AbsExact.Family.Cones2 alone peaked at 11.5 GiB in a standalone build).
-          largest_modules = {
-              "exact-query-unbalance-seven": ["ExactUnbalanceSeven.Base25"],
-              "exact-query-unbalance-eight": ["ExactUnbalanceEight.Base32"],
-              "ExactUnbalanceEight": ["ExactUnbalanceEight.Base32"],
-              "G1Window": [f"G1AbsExact.Family.Cones{i}" for i in range(6)],
-              # Independent large certificates must not run concurrently. Build prerequisites first.
-              # Build BaseH3 on its own. BaseH4 now checks smaller certificates by row.
-              "ExactGapFamilyTwo": [f"ExactGapFamilyTwo.{name}" for name in (
-                  "BasePackG5", "BaseH3", "BaseESD03", "BaseAC4", "BaseAC5", "BaseESD15",
-                  "BaseGS6", "BaseESD16", "BaseESD17", "BaseESD27", "BaseESD28", "ColLamW27",
-              )],
-              "binary-rota-basis-ranks-four-five": ["RotaBinary.MixedPatternCases"],
-              "borcea-one-variance-degree-four": ["BorceaDegreeFour.CertL", "BorceaDegreeFour.CertU"],
-              "g1-absolute-stability-exact": ["G1AbsExact.Family.Cones0", "G1AbsExact.Family.Cones1", "G1AbsExact.Family.Cones2", "G1AbsExact.Family.Cones3", "G1AbsExact.Family.Cones4", "G1AbsExact.Family.Cones5"],
-              "g1-window-hierarchy-reaches-margin": ["G1AbsExact.Family.Cones0", "G1AbsExact.Family.Cones1", "G1AbsExact.Family.Cones2", "G1AbsExact.Family.Cones3", "G1AbsExact.Family.Cones4", "G1AbsExact.Family.Cones5"],
-          }
 
           def lake(project, *args, env=None):
               subprocess.run(["lake", *args], cwd=project, env=env, check=True)
@@ -317,8 +349,10 @@ jobs:
               lake(first, "exe", "cache", "get")
               lake(first, "exe", "cache", "clean!")
 
-          for project in projects:
-              key = project.parent.name if project.name == "lean" else project.name
+          swap_reserved = any(p["swap"] == "before-cache" for p in policies.values())
+          for name in projects:
+              policy = policies.get(name, {})
+              project = Path(name).resolve()
               print(f"::group::{project.relative_to(Path.cwd())}", flush=True)
               if project != first:
                   lock = json.loads((project / "lake-manifest.json").read_text())
@@ -326,8 +360,7 @@ jobs:
                   local_packages.parent.mkdir(parents=True, exist_ok=True)
                   local_packages.symlink_to(packages, target_is_directory=True)
               build_env = None
-              heavy = largest_modules.get(key, [])
-              if key == "ExactGapFamilyTwo":
+              if policy.get("swap") == "after-cache" and not swap_reserved:
                   # BaseH3 peaked at 14.3 GB in the local replay. Allocate swap after
                   # caching Mathlib and leave at least 4 GiB for outputs and logs.
                   subprocess.run(["bash", "-e", "-c", """
@@ -346,12 +379,14 @@ jobs:
                       free -h
                       df -h "$RUNNER_TEMP"
                   """], check=True)
-              if heavy:
-                  build_env = dict(os.environ, LEAN_NUM_THREADS="1" if key == "ExactGapFamilyTwo" else "2")
+                  swap_reserved = True
+              if policy.get("modules"):
+                  build_env = dict(os.environ, LEAN_NUM_THREADS=str(policy["threads"]))
                   # Build the largest modules one at a time before the other independent cases.
-                  for module in heavy:
+                  for module in policy["modules"]:
                       print(f"Building {module}", flush=True)
                       lake(project, "build", f"+{module}", env=build_env)
+                  build_env = dict(os.environ, LEAN_NUM_THREADS=str(policy["final_threads"]))
               lake(project, "build", env=build_env)
               print("::endgroup::", flush=True)
 

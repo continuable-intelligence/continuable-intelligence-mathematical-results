@@ -37,7 +37,7 @@ On 21 December we published 13 records and withdrew all 13 later that day. Of th
 
 [The first 45 records](PUBLICATION_HISTORY.md) entered this repository on 2 December. The earlier date of 27 November refers to local checks on the archived packages. The history links each batch to the original commits. These historical batches predate our first tagged snapshot, [catalogue-v1.0.0](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/releases/tag/catalogue-v1.0.0).
 
-On 27 December we [expanded five existing records](CORRECTIONS.md#five-expanded-studies). The catalogue still contains 202 records.
+On 27 December we [expanded five existing records](CORRECTIONS.md#five-expanded-studies). [Revision 799253d](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/commit/799253dc6cf05362b1425cb11434c78d2b7e05ef) passed [Lean verification](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/actions/runs/52205633604). The catalogue still contains 202 records.
 
 ## Catalogue
 
@@ -344,7 +344,7 @@ Each entry describes what the investigation established. Open any result for the
 - **[From PPT maps to trace-preserving PPT maps in dimension four](problems/ppt-squared-four-cptp-bridge/)**\
   Every PPT map on $`M_4(\mathbb C)`$ factors through a trace-preserving PPT map in the same dimension, even for a singular marginal. The PPT squared question for pairs of arbitrary PPT maps is therefore equivalent to its channel formulation.
 - **[Limits of zero-capacity certificates for the qubit depolarizing channel](problems/depolarizing-threshold-bracket/)**\
-  The kappa and Bloch conditions derived from the symmetrized Schwarz test each require noise $`p\ge 3(2-\sqrt2)/8`$. For $`p<1/4`$, no positive trace-preserving map can recover the depolarizing channel from its complementary channel.
+  The symmetrized Schwarz test holds for all inputs through seven uses at $`47/200\le p\le3/4`$ and through twelve at $`10/41\le p\le3/4`$. At $`p=47/200`$, the test passes for six and seven uses even though the specified decomposable certificates fail. With a fixed half-erasure channel, a cubic determines the transition for one and two uses.
 - **[Finite reductions for exact quantum queries at even Hamming-weight gaps](problems/exact-query-all-gaps/)**\
   For every even gap $`d\ge4`$, the conjectured upper bound for distinguishing the two accepted Hamming weights of $`\mathrm{EXACT}^n_{k,k+d}`$ from all other weights reduces to finitely many promise problems on at most $`d^2/2`$ signs. A closed formula controls the recursion beyond that size.
 - **[Arithmetic obstructions to four mutually unbiased bases in dimensions six and ten](problems/mub-ten-six-parity-classes/)**\
