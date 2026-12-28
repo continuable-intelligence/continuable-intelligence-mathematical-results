@@ -14,7 +14,7 @@ $`\sigma`$ the sum of the entries of $`A`$, and $`H=(8\sigma^4)^q`$. Here $`\rho
 
 **Theorem 1.** (i) There are integers $`c_2\ne0`$, $`c_1`$, $`c_0`$ with $`c_2e^2+c_1e+c_0=0`$ and $`|c_i|\le2H^2`$. (ii) If $`a\in\mathbb Z`$, $`b\ge1`$ and $`|a/b-e|\lt 1/(3b^2H^2)`$, then $`a/b=e`$.
 
-For a standard pair $`(u,v)`$ of a rational $`p/q`$, with $`B_1=\mathcal A(u)`$, $`B_2=\mathcal A(v)`$, $`q=|u|+|v|`$ and $`q_1=|u|`$, the number $`e`$ is the left endpoint of the plateau $`\mathfrak r^{-1}(p/q)`$ (Morris and Sidorov, Theorem 2.3(ii)). The theorem is stated on wider data: the pair need not be standard, and $`q,q_1`$ are not tied to word lengths. The bound $`1/(3b^2H^2)`$ is explicit in $`b`$, $`q`$ and the entries of $`A`$.
+For a standard pair $`(u,v)`$ of a rational $`p/q`$, with $`B_1=\mathcal A(u)`$, $`B_2=\mathcal A(v)`$, $`q=|u|+|v|`$ and $`q_1=|u|`$, the number $`e`$ is the left endpoint of the plateau $`\mathfrak r^{-1}(p/q)`$ (Morris and Sidorov, Theorem 2.3(ii)). [Morris and Sidorov, p. 8, after Theorem 2.3](https://arxiv.org/abs/1107.3506v3) already observed that for rational $`A_0,A_1`$ in their setting, both endpoints have algebraic degree one or two. In the quadratic case they lie in the same quadratic field. For the left endpoint formula, Theorem 1(i) gives the explicit coefficient bound $`2H^2`$ and part (ii) gives the separation $`1/(3b^2H^2)`$ from a distinct rational $`a/b`$. Under our integer matrix hypotheses the pair need not be standard and $`q,q_1`$ need not be word lengths.
 
 ## How the proof works
 

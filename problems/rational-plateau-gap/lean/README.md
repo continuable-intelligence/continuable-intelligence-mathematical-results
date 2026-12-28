@@ -42,4 +42,6 @@ Cited from the literature (not checked in Lean):
 
 * the closed formula `rho(B1 P)^q / rho(A)^{q1}` of the left endpoint of `r^{-1}(p/q)` for a standard pair (Theorem 2.3(ii) of arXiv:1107.3506; that `leftEndpoint` equals it, with `rho(B1 P) = tr(B1 P)`, is Lemma 3 of the note), Theorem 2.3(iii), and the length bound of Corollary 6.6 of arXiv:1107.3506.
 
-The data are wider than the source's: `B1, B2, q, q1` are not tied to a standard pair. The next question on the formula is the right endpoint `rho(A)^{q2} / rho(P B2)^q`.
+* the observation by [Morris and Sidorov, p. 8, after Theorem 2.3](https://arxiv.org/abs/1107.3506v3) that rational base matrices in their setting give plateau endpoints of degree one or two over the rationals, in the same field in the quadratic case.
+
+For the left endpoint formula, we prove the coefficient bound `2H^2` and the gap `1/(3b^2 H^2)` under the stated integer matrix assumptions, without requiring a standard pair or matching word lengths. The next question on the formula is the right endpoint `rho(A)^{q2} / rho(P B2)^q`.

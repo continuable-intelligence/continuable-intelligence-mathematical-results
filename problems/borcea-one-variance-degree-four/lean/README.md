@@ -92,7 +92,7 @@ none is cited in the note.
   `p = 1` (Section 4, attributed there to Borcea) with the circular deviation `σ_circ` defined there,
   and Theorem 6.1 (Borcea: for real zeros the disk `D(z_l, σ_2(F)/√(n - 1))` contains a critical
   point).
-* Zhang, arXiv:2610.02035v1: Conjecture 1.1 (zero-by-zero form, `p = 1` the strongest member), the
+* Zhang, [arXiv:2610.02035v1](https://arxiv.org/abs/2610.02035v1): Conjecture 1.1 (zero-by-zero form, `p = 1` the strongest member), the
   list of known cases, and Theorem 1.2 (the case `p = 2`, with a Lean formalization of the author;
   that project was not built or imported here).
 * (P1) S. Schubr, "Borcea's mean-deviation conjecture for quartic polynomials and for polynomials
@@ -111,12 +111,17 @@ none is cited in the note.
   separately audited Lean declarations). Its statement files were read as text; the project was not
   built or imported here.
 * (P3) J. Li, "A computer-assisted proof of Borcea's first-variance conjecture", Zenodo,
-  doi:10.5281/zenodo.25252842, 15 December 2026 (abstract read): the bound `σ_1` in every degree
+  [S17, 15 December 2026](https://doi.org/10.5281/zenodo.25252843) (abstract read): the bound `σ_1` in every degree
   `n ≥ 2`, with a Lean development of the same theorem, and by the monotonicity of power means the
   bound `σ_p` for every `p ≥ 1`; not built or imported here.
-* (P4) https://github.com/zhangteng2000/borcea-p1-variance, commit 9bc8380496bd of 15 December
-  2026: verification code of a computer-assisted proof of the bound `σ_1` in every degree (README
-  read; the article was not located; not run here).
+* (P4) Teng Zhang, "Borcea's variance conjecture for complex polynomials",
+  [hexagon:2612.04066v1](https://hexagonmath.org/2612.04066v1), manuscript dated 15 December 2026,
+  version 1 posted 18 December 2026. Theorem 1.4 gives a critical point within `σ_1(F)` of each
+  zero of a complex polynomial of degree `n ≥ 2`. The same critical point works for every
+  `1 ≤ r ≤ ∞`. Proposition 1.5 and Section 3.2 give the stronger pairing bound of P1 for
+  quartics. We read the abstract, these statements and the README of the
+  [verification code](https://github.com/zhangteng2000/borcea-p1-variance) at commit
+  `9bc8380496bd` of 15 December 2026. We did not run or import that code.
 * (P5) L. Eriksson, https://github.com/lluiseriksson/borcea-l1-variance-conjecture, commit
   2d560c118d68 of 10 December 2026: a claimed elementary proof of `h(P, P') ≤ σ_1(P)` for every
   real-rooted polynomial of degree `n ≥ 2` (Theorem 3), and as Theorem 4 a "Complete All-n Resolution
@@ -125,21 +130,22 @@ none is cited in the note.
   of 26 November to 1 December 2026, the latest e144fa87f5e5 of 1 December 2026 (README read): every
   zero lies within `σ_p`, the least `p`-th mean distance of the zeros from a common centre, of a
   critical point for `n ≥ 2`, `p ≥ 17/10` (Theorem 1), for `n ≥ 300`, `p ≥ 1` (Theorem 2) and for at
-  most three distinct zeros, `n ≥ 2`, `p ≥ 1` (Theorem 3), each with a public Lean theorem; and "The
-  two results leave open the general case in degrees 4 through 299 for 1 ≤ p < 17/10." The project
-  was not built or imported here.
+  most three distinct zeros, `n ≥ 2`, `p ≥ 1` (Theorem 3), each with a public Lean theorem. The general
+  range `4 ≤ n ≤ 299` and `1 ≤ p < 17/10` lies outside the first two results. The project was not
+  built or imported here.
 * (P7) T. Newton, "Quartic mean-deviation bounds: a strict centroid spectral theorem and certified
-  complex regions", Zenodo, doi:10.5281/zenodo.23640516, 25 October 2026 (abstract read, in its
-  OpenAlex record): an earlier partial work on Borcea's mean-deviation conjecture for quartic
+  complex regions", Zenodo, [25 October 2026](https://doi.org/10.5281/zenodo.23640517)
+  (abstract read): an earlier partial work on Borcea's mean-deviation conjecture for quartic
   polynomials; for quartics whose distinguished zero equals the centroid of the zeros, the least
   critical-point modulus is at most a constant multiple of the four-point circular deviation; bounds
   on the normalized real-coefficient and repeated-root loci, and exact rational certificates for
-  specified open complex regions; the abstract states that the full quartic conjecture remains open.
-* This is an independent proof of the quartic bound. Schubr (P1) gives a stronger
-  bound in degree four. P2 and P3 report the mean-deviation bound in every degree.
+  specified open complex regions. This work predates the quartic results of Schubr and Zhang.
+* This is an independent proof of the quartic bound. P1 and P4 give the stronger circular-deviation
+  bound in degree four. P2, P3 and P4 report the mean-deviation bound in every degree `n ≥ 2`.
 
 ### Argued in the note
-* The paragraph "Overlap with the cited claims" of Section 1: Theorem A of P2 and the theorem of P3,
+* The paragraph "Overlap with the cited claims" of Section 1: Theorem A of P2, the theorem of P3
+  and Theorem 1.4 of P4,
   at degree four and at an extreme zero of a real-rooted polynomial, contain `Statement` and
   `StatementRealExtreme`, and with `σ_1(F) ≤ σ_p(F)` the statement of `main_all_p`; for quartics the
   sentence of P1 on every `p ∈ [1, ∞)` gives the statement of `main_all_p`; Theorem 3 of P5 contains

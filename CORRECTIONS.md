@@ -4,6 +4,20 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Earlier results and the scope of seven papers
+
+Our [quartic proof](problems/borcea-one-variance-degree-four/) now cites Teng Zhang’s all-degree mean-deviation theorem and his stronger comparison in degree four. Both PDFs identify the 11 December edition of Schubr’s paper.
+
+In the [plateau endpoint paper](problems/rational-plateau-gap/), Morris and Sidorov already observed that rational base matrices in their setting give endpoints of degree one or two. We give explicit coefficient and separation bounds for the left endpoint formula under integer matrix hypotheses that allow nonstandard pairs.
+
+The [Pauli rotation paper](problems/pauli-layer-t-count/) credits Kasra Masoudi for the case of one operator per layer. Our theorem allows several operators in a layer and gives exact T-depth under an additional size condition.
+
+The [multiplier paper](problems/zames-falb-discrete-no-multiplier/) distinguishes the numerical bounds 1.86 in the preprint and 1.8408 in the journal article. At slope bound 2 the multiplier test fails. A [separate proof](problems/g1-stability-and-zames-falb/) establishes stability of the same scalar loop with a static nonlinearity vanishing at zero.
+
+The [matrix mortality paper](problems/pair-mortality-rational-parameters/) now distinguishes the undecidability theorem of Quartz and coauthors for families of 5,799 integer matrices of size two from the questions for pairs. The [trace-preserving reduction](problems/ppt-squared-four-cptp-bridge/) and [cyclic sign theorem](problems/cyclic-sign-ppt-squared-four/) distinguish the higher-dimensional counterexamples from the questions in dimension four.
+
+We thank Daniel Ari Friedman (@docxology) for locating sources and proposing corrections. The Lean statements and proofs in all seven packages are unchanged.
+
 ### Formulations and companion results
 
 The catalogue now identifies where we formulated a question, selected a case or gave a precise statement of a result. We clarified the same distinctions in the individual records.

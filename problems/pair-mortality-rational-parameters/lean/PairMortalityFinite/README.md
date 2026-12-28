@@ -59,13 +59,19 @@ the hypotheses can be met, and nothing more is claimed for them.
   sentence "the general complexity of Mortality(2) and Pair-Mortality(n), n < 27, remains unknown": O. Bournez and
   M. Branicky, *On matrix mortality in low dimensions*, Problem 14 of V. D. Blondel, E. D. Sontag, M. Vidyasagar and
   J. C. Willems (eds.), *Open Problems in Mathematical Systems and Control Theory*, Springer 1999, Section 1.1
-  (author copy).
+  (author copy). This quotation, also in `PairMortalityThree/Statement.lean`, records the 1999 status.
 * Theorem 4 (MortQ(2, 2) is decidable) and the sentence after its proof "We do not know whether MortQ (2, 3) is
   decidable": O. Bournez and M. Branicky, *On the mortality problem for matrices of low dimensions*, Theory Comput.
   Syst. 35 (2002) (author copy).
 * Lemma 6 and its proof (for a row `L`, a column `C` and a set `X` of matrices, `0 ∈ (X ∪ {CL})⁺` if and only if
   `L Y C = 0` for some `Y ∈ X*`, through `L (X ∪ {CL})* C = (L X* C)⁺`) and Section 5.1 (the decidability of
-  `M₃(2)` and of `R₂(2)` is open): J. Cassaigne, V. Halava, T. Harju and F. Nicolas, arXiv:1404.0644v3.
+  `M₃(2)` and of `R₂(2)` was listed as open in 2014): J. Cassaigne, V. Halava, T. Harju and F. Nicolas, arXiv:1404.0644v3.
+* T. Quartz, I. O. Shevchenko, H. De Sterck and J. Liu,
+  [Theorem 1.1 and Corollary 1.2](https://arxiv.org/abs/2611.06562v1) (4 November 2026).
+  Mortality is undecidable for families of exactly 5,799 distinct `2 × 2` integer matrices.
+  This resolves `Mortality(2)`, the general problem `M₂` in Section 5.1 of Cassaigne et al.
+  The result does not decide `M₃(2)` (mortality for rational `3 × 3` pairs), `R₂(2)` (a zero in the
+  upper-right corner for `2 × 2` pairs) or mortality for our structured family `{pairA ρ, pairB H}`.
 * Section 3: Lemma 3.1 (rank-one conversion, for a finite `G ⊆ GL₂(ℚ)`) and the paragraph before it; Section 5.1 with
   (5.1) and Lemma 5.2 (the sets `V = {a/b : p ∤ b}` and `E = P¹(ℚ) \ V`; every matrix of their fixed finite family keeps
   `E` in `E`) and the proofs of Theorems 5.2 and 5.3 in Appendix C: T. Quartz, I. O. Shevchenko, H. De Sterck and

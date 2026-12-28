@@ -21,7 +21,10 @@ definitions and the statements are in `PauliLayers/Statement.lean`.
 
 ## Formal scope
 
-No source read asks this question; the formulation is ours. `Statement` gives the exact
+We formulate the linking condition for layers that may contain several operators. For one
+operator per layer, Corollary 2 follows from Masoudi's Lemma 4.2 and Theorem 4.3 for any number
+of qubits and all signs, including the cyclic-power consequence explained below.
+`Statement` gives the exact
 T-count of a product of Pauli rotations written in linked layers (in the written or in the reversed
 order), and the exact T-depth if there are more rotations than fit into one layer less.
 `StatementCriterion` gives, for an arbitrary word of `N ≥ 1` rotations, the exact condition under which the
@@ -56,6 +59,13 @@ the proved half of Lemma 8(b) of arXiv:2608.22801v1 with the known lower bound.
   Lemmas 7 and 8 and Sections VII and IX of Kam et al.; Lemma 2.4, Proposition 2.2 and Theorem 4.2 of
   Kliuchnikov; the stabilizer-nullity bound of Jiang and Wang (Theorems 7 and 11); the exact T-counts of CCZ
   layers of Mazumder.
+* Kasra Masoudi, [*The Channel Representation and Non-Clifford Resources*](https://summit.sfu.ca/item/40971),
+  Simon Fraser University M.Sc. thesis, Summer 2026. Summit item 40971 reports the publication date
+  10 August 2026. The [PDF](https://summit.sfu.ca/_flysystem/fedora/2026-11/etd24540.pdf) was last modified
+  on 6 November 2026. Lemma 4.2 and Theorem 4.3 (pp. 81–84) give the denominator exponent and T-count
+  for nonidentity Pauli operators with consecutive anticommutation, allowing a final Clifford and a global phase.
+  Theorem 4.6 treats one commuting independent layer. Section 5.1.2 gives the usual lower bound on T-depth
+  from T-count.
 * Gottesman, arXiv:quant-ph/9807006v1, Section 3: "R, P, and CNOT, applied to arbitrary qubits or pairs of qubits,
   generate the full Clifford group C", with R the Hadamard matrix, P = diag(1, i) and C the normalizer of the Pauli
   group; the note does not use it.
@@ -64,8 +74,16 @@ the proved half of Lemma 8(b) of arXiv:2608.22801v1 with the known lower bound.
 * The readings in the remark on sources: that `R(P)` of Gosset et al. is `e^{iπ/8} exp(-iπ P/8)`; that
   Corollary 2 for `n = 1` is the induction in the proof of their Theorem 1, since for one qubit neighbours that
   differ anticommute; that Theorem 4 is the iteration of the proved half of Lemma 8 of Kam et al. with the
-  known lower bound; that Theorem 1(a) for one layer is Lemma 2.4 of Kliuchnikov; and that no statement of Theorem 1
-  for `n ≥ 2` and at least two nonempty layers was found in the sources read (search of 24 November 2026).
+  known lower bound; that Theorem 1(a) for one layer is Lemma 2.4 of Kliuchnikov.
+* Masoudi's rotation differs from ours by a global phase. The sign rule on pp. 27–28 replaces `R(−P)`
+  by `R(P) exp(iπP/4)`. Moving this Clifford factor to the right fixes `P` and conjugates all later axes
+  together. This preserves nonidentity and adjacent anticommutation even at the join.
+  For `tCount_periodic`, concatenate `m` copies before removing signs. The hypothesis on `l ++ l`
+  checks each transition, including the last-to-first transition. For `m ≥ 1` and a nonempty chain,
+  Theorem 4.3 now gives `m * l.length`. The empty word and the zeroth power give the identity.
+* For general linked layers, we establish the T-count `N`. The construction in `r` layers matches
+  the known depth lower bound when `r ≥ 1` and `N > n(r - 1)`. Theorem 1 makes no claim
+  about the exact depth outside that condition.
 * In the same remark: Gottesman leaves global phases implicit in his Section 3.
 
 ### Scope

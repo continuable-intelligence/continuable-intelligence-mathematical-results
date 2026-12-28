@@ -2,6 +2,8 @@
 
 The [PPT squared question for pairs](https://arxiv.org/abs/1807.01266v2) asks whether the composition of two completely positive, completely copositive maps must break entanglement. Our formulation asks whether requiring both maps to preserve the trace changes the universal assertion for pairs on complex $`4\times4`$ matrices.
 
+The unrestricted conjecture fails in higher dimensions. [OpenAI’s preprint of 27 September 2026](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Entanglement-with-zero-distillable-secret-key-in-local-dimension-ten-September-27-2026/paper.pdf) gives two PPT maps on $`M_{10}`$, with no trace condition, whose composition is not entanglement breaking (Theorem 1.2). A separate example is a trace-preserving PPT channel on $`M_{21}`$ whose square is not entanglement breaking (Theorem 1.3). Correia reports single-channel counterexamples in [dimension 14 (11 December 2026, Theorem 1.1)](https://doi.org/10.5281/zenodo.25091375) and [dimension 10 (12 December 2026, Theorem 1)](https://doi.org/10.5281/zenodo.25113569). Four remains the first open complex dimension in these sources. See also [Correia and Faisal, p. 2](https://arxiv.org/abs/2612.27195v1).
+
 ## Our contribution
 
 We prove that the two formulations are equivalent in dimension four. Every PPT map factors as $`\Phi'\circ\mathrm{Ad}_M`$, where $`\Phi'`$ is a trace-preserving PPT map and $`\mathrm{Ad}_M(X)=MXM^*`$. Even when the matrix representing the trace functional is singular, an explicit correction on its kernel keeps the dimension fixed. Applying this construction twice converts any counterexample into a pair of channels on the same space.
@@ -29,7 +31,7 @@ The proposition is exact: $`\Phi'`$ and $`M`$ are given by a closed formula from
 
 The hypotheses of both sides can be met and neither side is automatic. With $`R(X)=\frac14\mathop{\mathrm{tr}}\nolimits(X)\,1`$ and $`\tau(X)=\mathop{\mathrm{tr}}\nolimits(X)\,1`$, the map $`R`$ is PPT and trace preserving and $`R\circ R`$ is entanglement breaking; $`\tau`$ is PPT and not trace preserving, so (G) quantifies over more pairs than (T); the identity is trace preserving and not PPT, and $`\mathrm{id}\circ\mathrm{id}`$ is not entanglement breaking.
 
-The theorem lets either form serve as the target at $`d_1=d_2=d_3=4`$. It concerns pairs of maps; the single map composed with itself, Conjecture I.1 of Christandl, Müller-Hermes and Wolf, is a further question.
+The theorem concerns pairs on $`M_4`$. It leaves both their common answer and the separate question about the square of a single PPT map on $`M_4`$ open (Christandl, Müller-Hermes and Wolf, Conjectures IV.1 and I.1).
 
 ## How the proof works
 
