@@ -33,41 +33,13 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Find the last verified commit
-        id: base
-        if: github.event.inputs.scope != 'all'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BRANCH: ${{ github.base_ref || github.event.repository.default_branch }}
-        run: |
-          # A PR's successful check may refer to a synthetic merge. Only trust verified branch tips.
-          candidates="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow lean.yml --branch "$BRANCH" \
-            --status success --limit 100 --json headSha,event \
-            --jq '.[] | select(.event == "push" or .event == "workflow_dispatch") | .headSha')"
-          base=""
-          history=""
-          for sha in $candidates; do
-            if git merge-base --is-ancestor "$sha" HEAD; then
-              if [[ -z "$base" ]]; then
-                base=$sha
-              else
-                history="$history $sha"
-              fi
-            fi
-          done
-          if [[ -z "$base" ]]; then
-            echo "::error::No verified ancestor found. Check the run history or explicitly request scope=all."
-            exit 1
-          fi
-          echo "sha=$base" >> "$GITHUB_OUTPUT"
-          echo "history=$history" >> "$GITHUB_OUTPUT"
-          echo "last verified ancestor on $BRANCH: $base"
+      - name: Check receipt rules
+        run: python3 -I -B scripts/test_lean_receipts.py
       - name: Group packages with identical pinned dependencies
         id: projects
         shell: python
         env:
-          BASE: ${{ steps.base.outputs.sha }}
-          HISTORY: ${{ steps.base.outputs.history }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
           SCOPE: ${{ github.event.inputs.scope || 'changed' }}
           PREVIOUS_PUSH: ${{ github.event_name == 'push' && github.ref_name == github.event.repository.default_branch && github.event.before || '' }}
           GH_TOKEN: ${{ github.token }}
@@ -76,127 +48,15 @@ jobs:
           from pathlib import Path
           import json
           import os
-          import re
           import subprocess
 
-          def inventory(ref):
-              # Read file modes and blob IDs at each revision, independent of the checkout path.
-              tree = subprocess.check_output(["git", "ls-tree", "-rz", ref, "--", "problems"])
-              bundles = defaultdict(dict)
-              for row in tree.split(b"\0"):
-                  if not row:
-                      continue
-                  meta, path = row.split(b"\t", 1)
-                  parts = Path(os.fsdecode(path)).parts
-                  if len(parts) < 3:
-                      continue
-                  bundle = Path(*parts[:2]) / "lean"
-                  files = bundles[bundle]
-                  if parts[2] == "lean":
-                      files[Path(*parts[3:])] = meta
-              for bundle, files in sorted(bundles.items()):
-                  # One Lake root directly in lean/, or one root per child of lean/.
-                  roots = {p.parent for p in files if p.name in ("lakefile.lean", "lakefile.toml")}
-                  if not roots or any(len(p.parts) > 1 for p in roots) or (Path(".") in roots and len(roots) > 1):
-                      raise ValueError(f"Missing or ambiguous Lake layout in {bundle}")
-                  if Path(".") not in roots:
-                      for path in files:
-                          if path != Path("README.md") and Path(path.parts[0]) not in roots:
-                              raise ValueError(f"Unassigned file in {bundle}: {path}")
-                  for root in sorted(roots):
-                      project = bundle / root
-                      inputs = {p.relative_to(root): meta for p, meta in files.items() if p.is_relative_to(root)}
-                      inputs.pop(Path("README.md"), None)
-                      if not {Path("lean-toolchain"), Path("lake-manifest.json")} <= inputs.keys():
-                          raise ValueError(f"Missing lock file or toolchain in {project}")
-                      yield project, tuple(sorted(inputs.items()))
+          import runpy
+          receipts = runpy.run_path("scripts/lean_receipts.py")
+          inventory = receipts["inventory"]
+          current = dict(inventory("HEAD"))
+          verified = receipts["resolve"](current)
 
-          def finished_projects(base, parent):
-              # A timeout can cancel a run after other groups have finished.
-              # Only successful build jobs from the same attempt count.
-              def api(path):
-                  cmd = ["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/{path}"]
-                  try:
-                      return subprocess.check_output(cmd, text=True, stderr=subprocess.PIPE, timeout=30)
-                  except subprocess.CalledProcessError as exc:
-                      if not path.endswith("/logs") or "--allow-escape-sequences" not in exc.stderr:
-                          raise
-                      # Capture the raw log in a pipe, never send control characters to a terminal.
-                      return subprocess.check_output(cmd + ["--allow-escape-sequences"], text=True, timeout=30)
-              history = set(subprocess.check_output(
-                  ["git", "rev-list", "--first-parent", f"{base}..{parent}"], text=True).splitlines())
-              runs = json.loads(api("workflows/lean.yml/runs?event=push&per_page=100"))["workflow_runs"]
-              for run in runs:
-                  sha = run["head_sha"]
-                  if (sha not in history or run["head_branch"] != os.environ["GITHUB_REF_NAME"]
-                          or run["event"] != "push" or run["status"] != "completed"
-                          or run["conclusion"] not in ("failure", "cancelled")):
-                      continue
-                  jobs = json.loads(api(f"runs/{run['id']}/attempts/{run['run_attempt']}/jobs?per_page=100"))["jobs"]
-                  good = {}
-                  for job in jobs:
-                      if (job["conclusion"] != "success" or job["head_sha"] != sha
-                              or job["run_id"] != run["id"] or job["run_attempt"] != run["run_attempt"]):
-                          continue
-                      if job["name"] == "Discover proof projects" or any(
-                          step["name"] == "Build each project from its own sources and configuration"
-                          and step["conclusion"] == "success" for step in job["steps"]
-                      ):
-                          good[job["name"]] = job["id"]
-                  if "Discover proof projects" not in good:
-                      continue
-                  log = api(f"jobs/{good['Discover proof projects']}/logs")
-                  groups = re.findall(r"^\S+Z group (\d+): (problems/[^\r\n]+)", log, re.M)
-                  done = {}
-                  for number, paths in groups:
-                      job = good.get(f"Build proof projects (group {number})")
-                      if job:
-                          for path in paths.split(", "):
-                              done[Path(path)] = job
-                  if done:
-                      yield sha, done
-
-          base = os.environ.get("BASE", "")
-          verified = {}
-          if os.environ.get("SCOPE") != "all":
-              if not base:
-                  raise ValueError("No verified ancestor for incremental build")
-              verified = {inputs: project for project, inputs in inventory(base)}
-              print(f"Comparing complete Lake projects against {base}")
-              # A withdrawn project can return in a combined package at a new path.
-              # Require an exact match of every build input at a successful ancestor.
-              for sha in os.environ.get("HISTORY", "").split():
-                  for project, inputs in inventory(sha):
-                      verified.setdefault(inputs, f"{project} at {sha}")
-              parent = os.environ.get("PREVIOUS_PUSH", "")
-              if (parent and parent != base and re.fullmatch("[a-f0-9]{40}", parent)
-                      and subprocess.run(["git", "merge-base", "--is-ancestor", parent, "HEAD"]).returncode == 0):
-                  try:
-                      for sha, done in finished_projects(base, parent):
-                          for project, inputs in inventory(sha):
-                              if project in done:
-                                  print(f"Verified at {sha} in job {done[project]}: {project}")
-                                  verified[inputs] = project
-                  except (subprocess.SubprocessError, KeyError, ValueError, TypeError):
-                      print("Could not recover further groups. Unverified projects remain in the plan.")
-
-              # Begin PR build lookup
-              try:
-                  evidence = json.loads(subprocess.check_output(
-                      ["python3", "-I", "-B", "scripts/lean_receipts.py"], text=True, timeout=180))
-                  current_inputs = dict(inventory("HEAD"))
-                  for sha, run, attempt, jobs in evidence:
-                      for project, inputs in inventory(sha):
-                          job = jobs.get(str(project))
-                          if job and inputs == current_inputs.get(project) and inputs not in verified:
-                              print(f"Built at {sha} in run {run}, attempt {attempt}, job {job}: {project}")
-                              verified[inputs] = project
-              except (subprocess.SubprocessError, KeyError, ValueError, TypeError):
-                  print("Incomplete pull request history. Keep projects without evidence in the build.")
-              # End PR build lookup
-          # One entry per Lake root, including both copies of ExactUnbalanceEight.
-          # Reserve swap once per group. Where possible, wait for cache cleanup
-          # before measuring the disk space available for the largest certificates.
+          # Reserve swap once per group. Delay it until after cache cleanup where possible.
           DEFAULT_TIMEOUT = 300
 
           def heavy(*modules, swap="before-cache", minutes=DEFAULT_TIMEOUT, threads=2, final_threads=None):
@@ -235,7 +95,6 @@ jobs:
           }
 
           by_pins = defaultdict(list)
-          current = dict(inventory("HEAD"))
           if not current:
               raise ValueError("No Lean projects found")
           # Check the current tree before filtering out verified projects. Historical
@@ -262,8 +121,7 @@ jobs:
               if any(dep["type"] != "git" for dep in dependencies):
                   signature += (str(project),)
               elif inputs in verified:
-                  if verified[inputs] != project:
-                      print(f"{project}: identical to verified {verified[inputs]}")
+                  print(f"Reuse {project} from {verified[inputs]}")
                   continue
               weight = sum(f.stat().st_size for f in project.rglob("*.lean"))
               by_pins[signature].append((weight, str(project)))

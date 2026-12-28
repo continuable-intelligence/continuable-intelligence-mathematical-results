@@ -1,3 +1,5 @@
 # Workflow definitions supply the required Lean verification check.
 /.github/workflows/ @continuable-intelligence
 /.github/CODEOWNERS @continuable-intelligence
+/scripts/lean* @continuable-intelligence
+/.github/lean-baseline @continuable-intelligence
