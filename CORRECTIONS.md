@@ -4,6 +4,10 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Mathlib revisions
+
+All 210 Lake projects now request Mathlib at the full commit recorded in their manifests. Previously 25 projects requested the release tag in the package declaration. Resolving dependencies from the declaration now selects the same commit directly. The resolved dependency versions and the mathematical proofs are unchanged. Thanks to Daniel Ari Friedman for [PR #114](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/114).
+
 ### Building libraries by name
 
 Ten auxiliary libraries in nine Lake projects now select their modules explicitly. Previously a request for one of these libraries by name looked for a missing root file. The default targets already reached all 97 modules through imports. The fix leaves those targets and the proofs unchanged.
