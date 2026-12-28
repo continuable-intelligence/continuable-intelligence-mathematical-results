@@ -4,6 +4,10 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Complete coverings by congruence classes
+
+The [congruence study](problems/coprime-density-bound/) now credits Schroeder and Majchrzak and distinguishes the earlier complete-covering result from the construction in Theorem 3. A new corollary proves in Lean that eight distinct prime factors of the common period are necessary and sufficient for a complete covering with the bound below one. We thank Daniel Ari Friedman (@docxology) for pointing us to Majchrzak’s paper.
+
 ### Questions, sources and earlier results
 
 The revised question descriptions cite the relevant papers directly and identify formulations introduced here. The [author index](https://sotaresearch.org/invitation.html) now explains its coverage. Six records add missing credits, including the question of Zhang and Ge about dimension and the problem of Bournez and Branicky on matrix mortality.
