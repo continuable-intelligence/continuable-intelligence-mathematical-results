@@ -126,7 +126,7 @@ label x ∈ S is odd when x₂ = ζ.
 | Proposition 19 | Steps inside one fibre are trivial or inversions; the rotation through two fibres | [`eq_or_inv_of_fibre_step`](lean/CayleyPGroupTimesTwo/CrossFibre.lean#L89), [`exchangeValue_of_two_fibres`](lean/CayleyPGroupTimesTwo/CrossFibre.lean#L123) |
 | Proposition 20 | Three certificate forms excluded | [`not_coboundary_of_connected`](lean/CayleyPGroupTimesTwo/SchreierCoboundary.lean#L96), [`not_dist_of_switch_mem`](lean/CayleyPGroupTimesTwo/SchreierSwitch.lean#L116), [`lf_passes_void`](lean/CayleyPGroupTimesTwo/SchreierLoopFreeWindow.lean#L149) |
 
-All declarations depend only on the axioms propext, Classical.choice and Quot.sound. Argued outside Lean: the identification
+The intended axiom bound for all declarations allows only `propext`, `Classical.choice` and `Quot.sound`. Argued outside Lean: the identification
 of the quoted question with `Statement` (the reading in `Statement.lean`), the worked example's hand computation, and the
 next statements of the note's last section. Credits (read sources, no third-party code is copied or adapted): D. W. Morris,
 talk slides, UCLA, February 2015 (the question); E. Ghaderpour and D. W. Morris, [arXiv:1111.6216](https://arxiv.org/abs/1111.6216) (Theorem 1.2, (2.4), Lemma

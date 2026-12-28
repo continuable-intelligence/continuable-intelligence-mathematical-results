@@ -33,8 +33,8 @@ Proof: Lemma 3 (`sieve`) and a Bertrand prime (`exists_sieve_prime`, `length_lt`
 `primeCounting_le_quarter`); the shape of a large disjoint pair (`lower_half`, `top_short`, `residue_r1`);
 the divided-difference exclusion (`dd_gap`) and the residue theorem for every polynomial range
 (`band_exclusion`); then `large_form`, `disjoint_bound` and `main`, and `local_or_bound`, `small_bound` and
-`localization`. Satisfiability witness: `comparable_nonempty` (the pair `[1, 1], [1, 1]`). No axioms beyond
-`propext`, `Classical.choice` and `Quot.sound` are used.
+`localization`. Satisfiability witness: `comparable_nonempty` (the pair `[1, 1], [1, 1]`). The proofs are intended to use no axioms beyond
+`propext`, `Classical.choice` and `Quot.sound`.
 
 | Note | Lean declarations |
 | --- | --- |

@@ -17,7 +17,7 @@ point is `HarmonicIntervalTwo.lean`; the definitions and the statement are in
 
 `solutions G` is the set of pairs `(a, b)` with `1 ≤ a ≤ b`, `gcd (2 a - 1) (2 b + 1) ≤ G` and
 `1/a + ... + 1/b + 1/k = 2` for some `k ≥ 1`. `Statement`: for every `G` the set `solutions G` is finite
-(`HarmonicIntervalTwo.main`, axioms `propext`, `Classical.choice`, `Quot.sound`).
+(`HarmonicIntervalTwo.main`). The intended axiom bound allows only `propext`, `Classical.choice` and `Quot.sound`.
 
 The question in the sources is the sentence of Erdős and Graham (1980, p. 34), "we can not
 even show that Σ_{a,b} + 1/n is an integer only a finite number of times", and its formal version

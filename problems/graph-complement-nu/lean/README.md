@@ -48,8 +48,8 @@ natural numbers are written without subtraction; `inequality_forms` gives the re
 2. `StatementTwo`: `n ≤ ν(G) + ν(Gᶜ) + 1 + min (l(G)) (l(Gᶜ))`.
 3. `StatementWeak`: `2 n ≤ 3 (ν(G) + ν(Gᶜ)) + 2`.
 
-The only hypothesis is the one of the first statement; `class_witness` shows that it can be satisfied. All
-declarations depend on the axioms `propext`, `Classical.choice`, `Quot.sound` at most.
+The only hypothesis is the one of the first statement; `class_witness` shows that it can be satisfied. The intended axiom bound for all declarations allows only
+`propext`, `Classical.choice` and `Quot.sound`.
 
 | Note | Lean declarations |
 | --- | --- |

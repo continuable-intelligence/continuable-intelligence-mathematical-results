@@ -27,8 +27,8 @@ with `c, C > 0`. `Regular f`: `SameOrder` of `∫ t in 1..x, f t / t` and `f`. `
 `#{k ∈ A | 1 ≤ k ≤ x}` and `rep A b ⌊x⌋₊` are of the order of `f x` and `f x ^ h / x`.
 `Statement`: for every `h ≥ 3` there is a continuous `f` with `InRange h f` and `Regular f` such that
 `¬ Prescribes A b f` for every `b : Fin h → ℕ` with `0 < b i` for every `i` and every `A : Set ℕ`.
-The proof of `PrescribedRates.main` uses the explicit witness `PrescribedRates.fOf h`. No axioms beyond `propext`,
-`Classical.choice` and `Quot.sound` are used.
+The proof of `PrescribedRates.main` uses the explicit witness `PrescribedRates.fOf h`. The proofs are intended to use no axioms beyond `propext`,
+`Classical.choice` and `Quot.sound`.
 
 | Note | Lean declarations |
 | --- | --- |

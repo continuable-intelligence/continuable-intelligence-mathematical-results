@@ -22,7 +22,7 @@ The entry point is `ZarembaTen.lean`; the definitions and the statements are in
 
 `quotients a q`: the partial quotients of `a / q` for `0 ≤ a < q`, by the Euclidean algorithm. `IsZaremba A q`: some `a < q`, coprime to `q`, has partial
 quotients at most `A`. `Statement`: `10 ^ n` for `n ≥ 1`; `StatementDouble`: `2 * 10 ^ n`; both with the constant five. The base words are in
-`Certificates.lean`; they are checked by the multiplication of matrices. No axioms beyond `propext`, `Classical.choice` and `Quot.sound` are used.
+`Certificates.lean`; they are checked by the multiplication of matrices. The proofs are intended to use no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 
 | Note | Lean declarations |
 | --- | --- |

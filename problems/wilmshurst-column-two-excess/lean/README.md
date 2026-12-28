@@ -61,7 +61,7 @@ Definitions used in the text:
 | --- | --- |
 | `q`, `p_ε`, lines, `θ_j`, `a_j` | `WilmshurstColumnTwo.qPoly`, `WilmshurstColumnTwo.pPoly`, `WilmshurstColumnTwo.rot`, `WilmshurstColumnTwo.dir`, `WilmshurstColumnTwo.ang`, `WilmshurstColumnTwo.lineA`, `WilmshurstColumnTwo.lineB`, `WilmshurstColumnTwo.linePoly`, `WilmshurstColumnTwo.lineRoots`, `WilmshurstColumnTwo.zeroFinset` |
 
-Axioms of `WilmshurstColumnTwo.main`: `propext`, `Classical.choice`, `Quot.sound`.
+The intended axiom bound for `WilmshurstColumnTwo.main` allows only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Outside the Lean project
 

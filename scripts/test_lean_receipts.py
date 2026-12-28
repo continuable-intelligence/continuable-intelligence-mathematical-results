@@ -101,7 +101,7 @@ class Selection(unittest.TestCase):
 
     def plan(self, known, old, new, jobs):
         stub = dict(git=lambda *args: PIN, history=lambda current, anchor: known,
-                    candidates=lambda f: [dict(id=100, run_attempt=1, head_sha=SOURCE)],
+                    candidates=lambda f, **kw: [dict(id=100, run_attempt=1, head_sha=SOURCE)],
                     inventory=lambda ref: [(BASE, old if ref == api.RELEASE else new)],
                     successful_groups=lambda run, fetch: jobs)
         with patch.dict(os.environ, SCOPE="changed", BASE=api.RELEASE, PREVIOUS_PUSH=""):
@@ -132,6 +132,88 @@ class Selection(unittest.TestCase):
 
     def test_matching_job(self):
         self.assertIn("job 2", self.plan({1: "job 9"}, 2, 3, {PROJECT: 2})[3])
+
+
+class Queues(unittest.TestCase):
+    def setUp(self):
+        self.project = Path(PROJECT)
+        self.inputs = [(Path("A.lean"), b"100644 blob 123")]
+        self.run = dict(id=101, run_attempt=2, status="in_progress", head_sha=SOURCE,
+                        event="push", path=api.WORKFLOW, head_branch="main",
+                        head_repository=dict(full_name="example/repo"))
+        self.env = dict(GITHUB_EVENT_NAME="push", GITHUB_REF="refs/heads/main",
+                        GITHUB_SHA=CHECKOUT, QUEUED_PROJECT=PROJECT,
+                        QUEUE_KEY="queue", WAITING="true")
+
+    def test_protocol_migration(self):
+        import hashlib
+        digest = hashlib.sha256(b"reviewed").hexdigest()
+        for policy, table, anchor, accepted in [
+                ("reviewed", PIN, api.REVIEWED_INDEX, True),
+                ("new", PIN, api.REVIEWED_INDEX, False),
+                ("reviewed", SOURCE, api.REVIEWED_INDEX, False),
+                ("reviewed", PIN, SOURCE, False)]:
+            def git(*args):
+                if args[0] == "show":
+                    return digest
+                return table if args[-1].startswith("HEAD:") else PIN
+            with patch.dict(api.reviewed_policy.__globals__, git=git, protocol=lambda ref: policy):
+                self.assertEqual(api.reviewed_policy(anchor), accepted)
+
+    def test_queued_inputs(self):
+        with patch.dict(api.queue_key.__globals__, protocol=lambda ref: "reviewed"):
+            key = api.queue_key(self.project, self.inputs)
+            self.assertNotEqual(key, api.queue_key(self.project / "other", self.inputs))
+            self.assertNotEqual(key, api.queue_key(self.project, [(Path("A.lean"), b"100644 blob 456")]))
+        with patch.dict(api.queue_key.__globals__, protocol=lambda ref: "changed"):
+            self.assertNotEqual(key, api.queue_key(self.project, self.inputs))
+
+    def test_active_push_is_not_a_receipt(self):
+        def fetch(route):
+            return dict(workflow_runs=[self.run])
+        with patch.dict(os.environ, GITHUB_REPOSITORY="example/repo", GITHUB_RUN_ID="199"):
+            with patch.dict(api.candidates.__globals__, ancestor=lambda _: True, protocol=lambda _: "same"):
+                self.assertEqual(list(api.candidates(fetch)), [])
+                self.assertEqual(list(api.candidates(fetch, include_active=True)), [self.run])
+                self.run["event"] = "pull_request"
+                self.assertEqual(list(api.candidates(fetch, include_active=True)), [])
+
+    def test_overlap_defers_only_identical_queued_project(self):
+        def run(current, earlier, queues):
+            waiting = set()
+            stub = dict(git=lambda *args: PIN, history=lambda *args: {1: "historical"},
+                        candidates=lambda *a, **k: [self.run],
+                        inventory=lambda ref: [(self.project, earlier if ref == SOURCE else current)],
+                        successful_groups=lambda *a: {})
+            with patch.dict(os.environ, SCOPE="changed", BASE=api.RELEASE, PREVIOUS_PUSH=api.RELEASE):
+                with patch.dict(api.resolve.__globals__, **stub):
+                    done = api.resolve({self.project: current, Path("other"): 1},
+                                       queues=queues, waiting=waiting)
+                    return done, waiting
+        self.assertEqual(run(2, 2, {PROJECT: "queue"}), ({1: "historical"}, {PROJECT}))
+        for earlier, queues in [(3, {PROJECT: "queue"}), (2, {})]:
+            with self.assertRaisesRegex(ValueError, "unchanged"):
+                run(2, earlier, queues)
+
+    def test_recheck(self):
+        def check(passed, same=True):
+            def inventory(ref):
+                return [(self.project, 1 if ref == "HEAD" or same else 2)]
+            stub = dict(inventory=inventory, candidates=lambda *a, **k: [self.run],
+                        queue_key=lambda *a: "queue", git=lambda *a: CHECKOUT,
+                        successful_groups=lambda *a: {PROJECT: 42} if passed else {})
+            with patch.dict(api.check_queue.__globals__, **stub):
+                return api.check_queue(self.env)
+        self.assertTrue(check(True))
+        for passed, same in [(False, True), (True, False)]:
+            with self.assertRaisesRegex(ValueError, "missing a build receipt"):
+                check(passed, same)
+        self.env["WAITING"] = "false"
+        self.assertFalse(check(False))
+        self.env["QUEUE_KEY"] = "wrong"
+        with self.assertRaisesRegex(ValueError, "Unexpected queued"):
+            check(True)
+
 
 
 if __name__ == "__main__":

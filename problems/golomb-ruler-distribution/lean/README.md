@@ -24,8 +24,8 @@ The entry point is `GolombRuler.lean`; the definitions and the statements are in
 values in the nonnegative reals and are jointly measurable. `IsGolomb γ A`: every positive integer is a difference of two elements of
 `A` at most `γ` times. `mark A i`: the `i`-th element, counted from `0`, so the element `a_ℓ` of the note is `mark A i` with `ℓ = i + 1`.
 `StatementGap` and `StatementDistribution`: the two theorems; each fixes the triple, `γ` and `b` before choosing `C`.
-The positional statement also fixes `δ` at this stage. Both estimates apply without a minimum size threshold. No axioms
-beyond `propext`, `Classical.choice` and `Quot.sound` are used.
+The positional statement also fixes `δ` at this stage. Both estimates apply without a minimum size threshold. The proofs are intended to use no axioms
+beyond `propext`, `Classical.choice` and `Quot.sound`.
 
 | Note | Lean declarations |
 | --- | --- |

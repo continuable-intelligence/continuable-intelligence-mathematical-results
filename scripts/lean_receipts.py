@@ -135,6 +135,8 @@ def inventory(ref):
 RELEASE = "bcea06da6e70fce0b7b64dacc5a9d82edaa927d7"
 TABLE = "scripts/lean-builds.tsv"
 ANCHOR = ".github/lean-baseline"
+POLICY = ".github/lean-policy"
+REVIEWED_INDEX = "f0360f1fd94c5a7ab0d5706f5acbeb27df16228a"
 
 
 def fingerprint(inputs):
@@ -147,8 +149,22 @@ def fingerprint(inputs):
 def protocol(ref):
     # Include executable modes, paths, additions and deletions. The table and
     # this reader are under scripts/. Treat a changed checker conservatively.
-    return git("ls-tree", "-r", ref, "--", WORKFLOW, TABLE,
-               "scripts/lean_receipts.py", "scripts/test_lean_receipts.py")
+    return git("ls-tree", "-r", ref, "--", WORKFLOW, "scripts", ANCHOR)
+
+
+def reviewed_policy(anchor):
+    # Carry only the original index across an explicitly reviewed policy change.
+    # Subsequent build jobs still require the exact workflow and scripts.
+    if anchor != REVIEWED_INDEX:
+        return False
+    if git("rev-parse", f"{anchor}:{TABLE}") != git("rev-parse", f"HEAD:{TABLE}"):
+        return False
+    return hashlib.sha256(protocol("HEAD").encode()).hexdigest() == git("show", f"HEAD:{POLICY}")
+
+
+def queue_key(project, inputs):
+    parts = [str(project), fingerprint(inputs), protocol("HEAD")]
+    return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
 
 
 def ancestor(ref):
@@ -161,7 +177,7 @@ def history(current, anchor):
         raise ValueError("Missing reviewed build index revision")
     if git("show", "-s", "--format=%P", anchor) != RELEASE:
         raise ValueError("Unexpected parent for the historical index")
-    if protocol(anchor) != protocol("HEAD"):
+    if protocol(anchor) != protocol("HEAD") and not reviewed_policy(anchor):
         return {}
     release = dict(inventory(RELEASE))
     sources, workflows = {}, {}
@@ -189,7 +205,7 @@ def history(current, anchor):
     return {k: verified[k] for k in set(current.values()) if k in verified}
 
 
-def candidates(fetch):
+def candidates(fetch, include_active=False):
     # Only local revisions in this repository can supply post-migration jobs.
     # A workflow_dispatch on the review branch can certify a new protocol.
     index = 1
@@ -197,11 +213,14 @@ def candidates(fetch):
         page = fetch(f"actions/workflows/lean.yml/runs?per_page=100&page={index}")
         for run in page["workflow_runs"]:
             ref = run["head_sha"]
+            completed = (run["status"] == "completed"
+                         and run["conclusion"] in ("success", "failure", "cancelled"))
+            active = (include_active and run["event"] == "push" and run.get("head_branch") == "main"
+                      and run["status"] in ("queued", "in_progress"))
             if (not re.fullmatch("[0-9a-f]{40}", ref)
                     or run["path"] != WORKFLOW
                     or run["event"] not in ("push", "pull_request", "workflow_dispatch")
-                    or run["status"] != "completed"
-                    or run["conclusion"] not in ("success", "failure", "cancelled")
+                    or not (completed or active)
                     or run["id"] == int(os.environ.get("GITHUB_RUN_ID", "0"))
                     or (run["event"] != "pull_request" and
                         (run.get("head_repository") or {}).get("full_name") != os.environ["GITHUB_REPOSITORY"])
@@ -213,7 +232,7 @@ def candidates(fetch):
         index += 1
 
 
-def resolve(current, fetch=api):
+def resolve(current, fetch=api, queues=None, waiting=None):
     if os.environ.get("SCOPE") == "all":
         return {}
     anchor = git("show", f"HEAD:{ANCHOR}")
@@ -230,11 +249,17 @@ def resolve(current, fetch=api):
 
     # No entire ancestor tree is evidence. Even on a red or cancelled run we
     # admit only groups with positive evidence for every listed project.
-    for run in candidates(fetch):
+    for run in candidates(fetch, include_active=bool(queues)):
         ref = run["head_sha"]
         sources = dict(inventory(ref))
         if missing.isdisjoint(sources.values()):
             continue
+        if queues and run["status"] != "completed":
+            # An active run only permits a later receipt check. It proves nothing.
+            for name in queues:
+                project = Path(name)
+                if current[project] in missing and sources.get(project) == current[project]:
+                    waiting.add(name)
         try:
             done = successful_groups(run, fetch)
         except (subprocess.SubprocessError, KeyError, ValueError, TypeError):
@@ -261,7 +286,35 @@ def resolve(current, fetch=api):
             parents = git("show", "-s", "--format=%P", "HEAD").split()
             if len(parents) == 2 and parents[0] == base:
                 older.update(dict(inventory(parents[1])).values())
-        uncovered = sorted(str(p) for p, key in current.items() if key in missing and key in older)
+        uncovered = sorted(str(p) for p, key in current.items()
+                           if key in missing and key in older and str(p) not in (waiting or set()))
         if uncovered:
             raise ValueError("Missing job evidence for unchanged projects: " + ", ".join(uncovered))
     return verified
+
+
+def check_queue(env, fetch=api):
+    project = Path(env["QUEUED_PROJECT"])
+    inputs = dict(inventory("HEAD"))[project]
+    if (env["GITHUB_EVENT_NAME"] != "push" or env["GITHUB_REF"] != "refs/heads/main"
+            or env["GITHUB_SHA"] != git("rev-parse", "HEAD")
+            or queue_key(project, inputs) != env["QUEUE_KEY"]):
+        raise ValueError("Unexpected queued project or checkout")
+    for run in candidates(fetch, include_active=True):
+        sources = dict(inventory(run["head_sha"]))
+        if inputs not in sources.values():
+            continue
+        for name, job in successful_groups(run, fetch).items():
+            if sources.get(Path(name)) == inputs:
+                print(f"Reuse {project} from run {run['id']}, attempt {run['run_attempt']}, job {job}")
+                return True
+    if env["WAITING"] != "false":
+        raise ValueError("Still missing a build receipt. Check the earlier run and retry discovery.")
+    print(f"No matching completed job for {project}. Build this revision.")
+    return False
+
+
+if __name__ == "__main__":
+    if check_queue(os.environ):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+            print("reuse=true", file=output)

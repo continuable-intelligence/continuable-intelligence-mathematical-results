@@ -63,9 +63,9 @@ that for every real `ε` with `0 < ε < ε₀` the zero set of `εT_n + q + conj
 | `lem:gather` | `ColumnTwoPencil.eventually_exists_subset`, `ColumnTwoPencil.persist_inter`, `ColumnTwoPencil.ncard_bands`, `ColumnTwoPencil.tendsto_pow_nhdsGT`, `ColumnTwoPencil.eventually_of_pow`, `ColumnTwoPencil.exists_Ioo_of_eventually` |
 | `prop:checks` | `ColumnTwoPencil.natDegree_Tn`, `ColumnTwoPencil.natDegree_qY`, `ColumnTwoPencil.natDegree_member`, `ColumnTwoPencil.natDegree_member_eps_zero`, `ColumnTwoPencil.zeroSet_eps_zero_infinite`, `ColumnTwoPencil.count_values`, `ColumnTwoPencil.count_le_sq`, `ColumnTwoPencil.count_le_lll`, `ColumnTwoPencil.count_le_lrz`, `ColumnTwoPencil.main_telescope`, `ColumnTwoPencil.statement_hyp_witness`, `ColumnTwoPencil.explicit_telescope`, `ColumnTwoPencil.explicit_inner_witness` |
 
-Axioms of `ColumnTwoPencil.main`, `ColumnTwoPencil.main_explicit`, `ColumnTwoPencil.eventually_count`,
-`ColumnTwoPencil.card_farIdx`, `ColumnTwoPencil.asym_persist`, `ColumnTwoPencil.near_piece`: `propext`,
-`Classical.choice`, `Quot.sound`.
+The intended axiom bound for `ColumnTwoPencil.main`, `ColumnTwoPencil.main_explicit`, `ColumnTwoPencil.eventually_count`,
+`ColumnTwoPencil.card_farIdx`, `ColumnTwoPencil.asym_persist` and `ColumnTwoPencil.near_piece` allows only `propext`,
+`Classical.choice` and `Quot.sound`.
 
 The module `Objects` also states, for every pencil `εT + q` with `deg T = n ≥ 3` and `deg q = 2`, the candidate
 bound of at most `3n + 2` zeros for all small complex `ε ≠ 0` with a finite zero set (`RegimeCap`);

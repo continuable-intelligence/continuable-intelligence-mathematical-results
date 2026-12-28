@@ -33,8 +33,8 @@ libraries are built:
 `WittePGroupHamiltonian.Statement`: for every prime `p`, every finite group `P` with `IsPGroup p P` (every element has
 order a power of `p`) and `3 ≤ |P|`, and every `S ⊆ P` such that the Cayley graph
 `SimpleGraph.mulCayley S` is connected, the graph has a Hamiltonian cycle (a closed walk
-`c` with `c.IsHamiltonianCycle`). `WittePGroupHamiltonian.main` proves it (axioms among
-`propext`, `Classical.choice`, `Quot.sound`).
+`c` with `c.IsHamiltonianCycle`). `WittePGroupHamiltonian.main` proves it. The intended axiom bound allows only
+`propext`, `Classical.choice` and `Quot.sound`.
 
 The sentence formalized is Proposition 3.1 of Ghaderpour and Morris, "(3.1)
 Proposition (Witte [14]). If |G| is a power of some prime p, then every connected Cayley graph on G

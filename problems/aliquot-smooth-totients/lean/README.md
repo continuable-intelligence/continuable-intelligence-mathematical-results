@@ -24,7 +24,7 @@ The entry point is `AliquotSmooth.lean`; the definitions and the statement are i
 set `𝒜_η` of the note, the values `Nat.totient M` with `0 < M` and every prime factor of `M` at most
 `(Nat.totient M) ^ η`. `Statement`: for every `κ > 0` there are `η > 0` and `N₀` with
 `#{n ∈ range N | aliquot n ∈ smoothTotients η} ≤ κ N` for all `N ≥ N₀`; the count includes
-`n = 0`. No axioms beyond `propext`, `Classical.choice` and `Quot.sound` are used.
+`n = 0`. The proofs are intended to use no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 
 | Note | Lean declarations |
 | --- | --- |

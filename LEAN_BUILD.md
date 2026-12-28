@@ -6,6 +6,31 @@ The catalogue contains 210 Lake projects in 202 records. Each project treats emi
 
 This inventory counts directives in the checked-in source tree. A directive can affect several lines or none. Its presence alone does not tell us whether Lean would issue a warning or how much work a proof actually used.
 
+## Lean source and axiom checks
+
+Every plan runs the source fixtures and scans all tracked Lean files under `problems/`, including projects whose builds can be reused. The scan checks for `sorry`, `admit`, `axiom`, `native_decide`, `ofReduceBool`, `unsafe`, `extern` and `implemented_by`. It recognizes nested comments, strings, characters and interpolation in the syntax used by this catalogue. The lexical policy complements the compiled declaration checks.
+
+Each selected project has its tracked inputs hashed before the build. After the build the checker compares the input hashes and imports the compiled modules corresponding to the project's Lean sources. It applies `Lean.collectAxioms` to each project declaration, including definitions, private declarations and theorems. A missing module, unexpected axiom, missing theorem or incomplete transcript fails the check. The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. The transcript lists the dependencies of each declaration. An `AXIOM-RECEIPT` records the project, input and checker digests, Lean version, run, declaration counts and transcript digest.
+
+From the repository root, set `project` to the relative path of one Lake project and run the following commands in a clean checkout with its pinned dependencies available.
+
+```bash
+set -e
+key=$(python3 -I -B scripts/check_lean_axioms.py "$project")
+(cd "$project" && lake build)
+python3 -I -B scripts/check_lean_axioms.py "$project" --after-build "$key"
+```
+
+The optional `--replay MODULE` argument to the last command also runs stock `leanchecker` on one named module without submodules. A separate job on pull requests that modify the workflow or scripts exercises this option on a synthetic fixture. This replay uses Lean's own kernel. It provides no independent implementation of the kernel.
+
+A reused build retains its original evidence. A passing source scan alone establishes no axiom profile. Where a guide or README gives a three-axiom bound, treat it as the stated target unless a corresponding declaration check is available for those inputs. An ordinary successful build alone does not establish that bound.
+
+## Overlapping pushes
+
+Each push to main can discover projects while an earlier build runs. Ordinary groups are listed first. Each selected project with special resource settings and Git dependencies has a separate queue, keyed by its path, complete tracked build inputs and verification rules. Changed inputs get a separate queue. GitHub records the job state and the plan logs its queue. The queue preserves active and pending work up to GitHub’s queue limit. Runner availability still affects start times.
+
+Before setup, a queued job checks again for a successful build of its exact inputs. A match logs the original run, attempt and job. The waiting job skips setup and compilation. Neither a pending run nor a skipped compilation serves as a receipt. If discovery deferred to an active run and the receipt is still unavailable, the job fails. Inspect the earlier run and retry discovery. The overall Lean check requires every selected group, including any certificate needed by that revision. Pull requests and manual runs retain per-ref scheduling.
+
 ## Heartbeats and job timeouts
 
 All 977 explicit `maxHeartbeats` settings in 134 source files give a positive limit and use `in` to restrict it to one command. The [module index](#module-index) lists every such file. Of those settings, 892 reach at least 1,000,000 across 98 files in 26 projects.
@@ -743,9 +768,9 @@ Expand a project to see its modules. Each link goes to the first heartbeat setti
 
 The [workflow](.github/workflows/lean.yml) pins the setup action by commit. Each project specifies its Lean toolchain and locks its dependencies in `lake-manifest.json`. The build relies on the GitHub runner, the setup action, the Lean toolchain and the dependency sources. It also trusts the precompiled files supplied by [Mathlib’s build cache](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Cache/SECURITY.md).
 
-The two cache switches on `lean-action` disable that action’s automatic caching. Our build step separately runs `lake exe cache get` in the first project of each group. Projects in the group share a toolchain and resolved dependencies, so they use the same dependency directory. The next command, `lake exe cache clean!`, removes the local archives. The unpacked `.olean` files remain available to Lean.
+Both cache switches on `lean-action` disable that action’s automatic caching. For each selected group, the [verifier](scripts/verified_mathlib_cache.py) invokes the pinned Mathlib executable’s [download-only mode](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Cache/Main.lean#L273-L279) in the first project with `get- --cache-from=master`. It uses a new temporary directory and checks the complete file list and each archive’s SHA-256 against the [committed manifest](scripts/mathlib-cache.sha256). Missing, extra, linked or altered files stop the group before unpacking. Successful groups unpack the verified files, discard the temporary archives and share the dependency directory among projects with matching resolved inputs. CI logs the toolchain, Mathlib revision, manifest digest and verifier digest.
 
-The [cache keys](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Cache/Hashing.lean#L95-L151) identify build inputs. The workflow does not compare downloaded archives with a separately pinned list of digests or independently recheck the declarations imported from those files.
+Mathlib’s [cache keys](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Cache/Hashing.lean#L95-L151) identify build inputs. Our 8,690 SHA-256 pins identify the archive bytes in a previously retained snapshot for Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` and Lean 4.33.1. We trust that initial snapshot. Matching its bytes provides continuity with that edition, without an upstream signature or independent proof of its contents. Earlier build records retain their original assurance. A change in compression alone can change an archive digest. Review any replacement snapshot separately from the download that failed, including its source and toolchain, and update the pins and verifier together.
 
 To compile the required Mathlib modules locally, start in a fresh checkout of the revision you want to check, with no existing build outputs or shared dependency directory. From the chosen Lake project, keep the committed manifest and replace **both** cache and build commands in the [example](README.md#verify-a-result) with this command.
 
@@ -762,5 +787,7 @@ The [historical index](scripts/lean-builds.tsv) records the successful build job
 Each row gives the project path, input digest, source revision, original build path, Git blob ID of the workflow, checked-out commit, run, attempt and job. To inspect a job, open `https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/actions/runs/RUN/job/JOB` using the two numbers in the row. GitHub retains logs for a limited time.
 
 The comparison uses tracked paths relative to the Lake root, file modes, object types and Git object IDs. Only the root `README.md` of each Lake project is excluded. The reader checks these entries directly and records a SHA-256 digest of their sorted JSON representation. The earlier build of `LundbergFamilyCap` was in a separate record. The copy of `ExactUnbalanceEight` inside the combined gaps study matches the standalone project.
+
+The [policy digest](.github/lean-policy) binds acceptance of the historical index to a reviewed workflow and scripts. It is the SHA-256 digest of the UTF-8 output of `git ls-tree -r HEAD -- .github/workflows/lean.yml scripts .github/lean-baseline` without the final newline. The indexed files and index revision remain fixed. Reuse of jobs beyond that index requires matching verification rules. New checks apply to new builds. Historical entries retain their original scope.
 
 The index records a build under the workflow shown in each row. It does not certify identical runner environments, independently verified dependency binaries, an axiom inventory or agreement between the written and formal statements. Daniel Ari Friedman suggested tracing every reused build to its job.

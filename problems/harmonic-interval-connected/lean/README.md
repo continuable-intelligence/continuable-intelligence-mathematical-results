@@ -28,8 +28,8 @@ Proof: Lemma S (`sieve`), a Bertrand prime (`exists_sieve_prime`, mathlib
 `Nat.exists_prime_lt_and_le_two_mul`), the bound on the largest element (`connected_bound`, `ends_lt_bound`,
 with the constant `bound k`), and inclusion in a finite set of tuples with bounded ends (`connected_finite`).
 `length_lt` is the length bound for arbitrary tuples with an integral sum. Satisfiability witnesses:
-`two_nonempty`, `connected_nonempty` (the pair `[1, 1], [1, 1]`). No axioms beyond `propext`,
-`Classical.choice` and `Quot.sound` are used.
+`two_nonempty`, `connected_nonempty` (the pair `[1, 1], [1, 1]`). The proofs are intended to use no axioms beyond `propext`,
+`Classical.choice` and `Quot.sound`.
 
 | Note | Lean declarations |
 | --- | --- |

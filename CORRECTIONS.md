@@ -4,6 +4,10 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 28 December 2026
 
+### Lean verification and dependency checks
+
+The guides and formalization notes clarify the intended axiom bound. New builds report the transitive axiom dependencies of project declarations. The workflow now checks the downloaded Mathlib archives against pinned hashes before unpacking. Previously checked projects retain their original build records. The theorem statements and proofs are unchanged.
+
 ### Path cover references
 
 The two path cover records now link directly to the paper by Hoang, Suzuki and Yagita where they distinguish the cited results from the Lean proofs.

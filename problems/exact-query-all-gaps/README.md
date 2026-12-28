@@ -54,7 +54,7 @@ The exact rational data of the starting subroutines, of the bases behind Theorem
 
 ## Formal verification
 
-Lean proves every numbered statement of the note; the [formalization notes](lean/README.md) match each of them to its declarations. The three projects use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+Lean proves every numbered statement of the note; the [formalization notes](lean/README.md) match each of them to its declarations. The intended axiom bound for all three projects allows only `propext`, `Classical.choice` and `Quot.sound`.
 
 **Shared Lean code.** Theorem 3 uses the full [gap-eight project](../exact-query-unbalance-eight/). All 25 Lean source files are included unchanged, so `ExactUnbalanceEight.main` is the same proof in both records. The finite reductions for even gaps of at least four are proved separately here.
 

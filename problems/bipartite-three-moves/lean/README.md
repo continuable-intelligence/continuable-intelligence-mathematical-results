@@ -45,8 +45,8 @@ walk of length at most three.
    expression: no type ties it to an evaluation of the Boolean.
 
 Hypotheses other than the subjects of the statements do not occur; `Sanity.main_witness`, `Sanity.greatest_witness`,
-`Sanity.decision_witness` are models. All declarations depend on the axioms `propext`, `Classical.choice`, `Quot.sound`
-at most.
+`Sanity.decision_witness` are models. The intended axiom bound for all declarations allows only
+`propext`, `Classical.choice` and `Quot.sound`.
 
 | Note | Lean declarations |
 | --- | --- |

@@ -23,7 +23,7 @@ The entry point is `HarmonicRegion.lean`; the definitions and the statements are
 `solutions` is the set of pairs `(a, b)` with `1 ≤ a ≤ b` and `1/a + ... + 1/b + 1/k = 1` for some `k ≥ 1`.
 `Statement`: every solution is `(2,2)`, `(2,3)` or `(3,6)`, or `log b > 10 ^ 1000`. `Converse`: the three pairs are solutions.
 Two certificates are evaluated by the kernel (`decide +kernel`): the values for `a = 3, ..., 37` (`lastBelow_certificate`)
-and the continued fraction of `sinh 1 / 6` (`cert_holds`). No axioms beyond `propext`, `Classical.choice` and `Quot.sound` are used.
+and the continued fraction of `sinh 1 / 6` (`cert_holds`). The proofs are intended to use no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 
 | Note | Lean declarations |
 | --- | --- |

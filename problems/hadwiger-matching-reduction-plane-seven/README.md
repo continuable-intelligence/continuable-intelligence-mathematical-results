@@ -223,7 +223,7 @@ disjoint edges any two of which are joined by an edge, `h(G)` the Hadwiger numbe
 
 ## Formal verification
 
-The two Lake projects under `lean/` prove the declarations in the table using `propext`, `Classical.choice` and `Quot.sound`. Some steps evaluate finite objects with `decide`. Theorem 7 is conditional on raw supersaturation. The single-scale deduction, the remark after Theorem 10 and the three cases of Theorem 19(c) specified below are composed on paper.
+The two Lake projects under `lean/` prove the declarations in the table. The intended axiom bound for both projects allows only `propext`, `Classical.choice` and `Quot.sound`. Some steps evaluate finite objects with `decide`. Theorem 7 is conditional on raw supersaturation. The single-scale deduction, the remark after Theorem 10 and the three cases of Theorem 19(c) specified below are composed on paper.
 
 | Statement | What it says | Lean declaration |
 |---|---|---|
