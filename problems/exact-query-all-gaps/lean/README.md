@@ -1,4 +1,4 @@
-# The exact quantum query complexity of EXACT^n_{k,l} for every gap: the Lean projects
+# Toward the exact quantum query complexity of EXACT at every gap
 
 Three Lake projects, each built on its own with Lean 4 (`leanprover/lean4:v4.33.1`, pinned in `lean-toolchain`) and Mathlib
 (pinned in `lake-manifest.json`). The numbering below is that of the note.

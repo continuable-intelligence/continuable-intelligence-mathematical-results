@@ -1,4 +1,4 @@
-# Two memory states suffice for Eve when Adam's filler bound is public
+# Two memory states suffice for Eve in a class of three-priority games with a public filler bound
 
 This Lean project accompanies the note "Two memory states suffice for Eve when Adam's filler bound is public" by
 SOTA PROJECT.

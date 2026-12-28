@@ -4,6 +4,16 @@ We record changes to published results and their documentation here. [Browse the
 
 ## 27 December 2026
 
+### Titles for citation
+
+Use the linked catalogue title when citing a result. The [citation title index](TITLES.md) lists the corresponding record heading and the title stored in the PDF wherever the wording differs. We thank Daniel Ari Friedman (@docxology) for identifying the discrepancies.
+
+The [quadratic column](problems/wilmshurst-column-two-excess/) construction requires n ≥ 3 with n ≡ 2 (mod 4). For [Cayley graphs](problems/hamiltonian-cayley-p-times-two/) the commutator subgroup has order at most p² and exponent dividing p. This includes the trivial subgroup. The [EXACT study](problems/exact-query-all-gaps/) gives finite reductions at even gaps d ≥ 4.
+
+The limit in the [two-paving theorem](problems/triangular-two-paving-limit/) is a limit of suprema over matrices of each order. [Strictness in Parrilo’s hierarchy](problems/copositive-hierarchy-strictness/) holds for n ≥ 5. The [harmonic interval theorem](problems/harmonic-interval-value-two/) assumes a fixed bound on the gcd. The [two-state memory bound](problems/bcmp-k14-public-bound/) concerns a specified class of three-priority games.
+
+We restored the exponents in the PDF metadata for the [family of denominators built from 2 and 7](problems/zaremba-two-seven-family/). The printed pages and the Lean sources are unchanged.
+
 ### Finite certificates and the scope of eight studies
 
 An [anonymous note on Zenodo](https://doi.org/10.5281/zenodo.23509172) gives rational certificates for nine instances of the exact quantum query problem. Five have weight gap [four](problems/exact-query-unbalance-four/), three have gap [five](problems/exact-query-unbalance-five/) and one has gap [six](problems/exact-query-unbalance-six/). We checked feasibility of all nine upper-bound certificates with exact rational arithmetic. The note also reports numerical experiments. None of its nine rational certificates covers gap [seven](problems/exact-query-unbalance-seven/) or [eight](problems/exact-query-unbalance-eight/). Our five theorems cover every admissible input size for their respective gaps.

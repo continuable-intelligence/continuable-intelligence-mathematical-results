@@ -1,4 +1,4 @@
-# Parrilo's hierarchy over the copositive cone is strict at every step
+# Parrilo’s copositive hierarchy is strict at every step for n ≥ 5
 
 We prove that every inclusion $`\mathcal K_n^{(r)}\subseteq\mathcal K_n^{(r+1)}`$ of Parrilo's sum-of-squares hierarchy over the copositive cone is strict for all $`n\ge5`$ and $`r\ge0`$, and that the entry level of the scaled Horn matrix takes every positive integer value, which answers the questions of Shen and Zhong and of Gulati, Nechita and Park exactly as they posed them. Shen and Zhong write that "whether *every* consecutive inclusion is strict, equivalently whether the entry-level function $`\iota(D):=\min\{r: DHD\in\mathcal K_5^{(r)}\}`$ attains every positive integer, is open" [Source paper, Remark 8.2](https://arxiv.org/abs/2608.27743v1), and Gulati, Nechita and Park ask "For $`n\ge5`$, is the inclusion $`\mathcal K_n^{(r)}\subseteq\mathcal K_n^{(r+1)}`$ strict for every $`r\ge1`$?" [Source paper, Question 8.21](https://arxiv.org/abs/2509.15201v4); Britz and Laurent repeat the question.
 

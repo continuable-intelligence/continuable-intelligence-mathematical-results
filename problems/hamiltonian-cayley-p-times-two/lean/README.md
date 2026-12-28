@@ -1,4 +1,4 @@
-# Hamiltonian cycles in Cayley graphs on P × Z₂ for odd p-groups: the Lean project
+# Hamiltonian cycles in Cayley graphs on P × Z₂ for odd p-groups with |P′| ≤ p² and exp(P′) dividing p
 
 ## Build
 

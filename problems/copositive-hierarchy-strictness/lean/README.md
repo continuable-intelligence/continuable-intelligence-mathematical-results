@@ -1,4 +1,4 @@
-# Parrilo's hierarchy over the copositive cone is strict at every step
+# Parrilo’s copositive hierarchy is strict at every step for n ≥ 5
 
 This Lean project accompanies the note "Parrilo's hierarchy over the copositive cone is strict at
 every step" by SOTA PROJECT. The questions are from J. Shen and H. Zhong,
