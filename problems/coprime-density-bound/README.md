@@ -2,7 +2,7 @@
 
 For distinct moduli, seven is the largest number of distinct prime factors of the common period that guarantees the inclusion–exclusion bound for every choice of residues. Eight primes already suffice for a complete covering of the integers with the bound strictly below one.
 
-Harrington, Klein, Lowrance and Trifonov proved the bound for moduli built from $`2,3,5`$ and asked when the restriction can be weakened in [Theorem 1.9 and Problem 4](https://arxiv.org/abs/2605.18644v1). [M. Schroeder, Proposition 3.7](https://doi.org/10.5281/zenodo.22874487) gave a counterexample with 75 moduli. [F. Majchrzak](https://doi.org/10.5281/zenodo.24408596) gave a negative answer even for complete coverings in revision 2 dated 20 November 2026, published on 21 November 2026. His ``1–3 give complete coverings with the sum tending to minus infinity, a separate 210-modulus example and a construction on ten primes. His `4 proves sufficiency when the graph joining coprime moduli is chordal.
+Harrington, Klein, Lowrance and Trifonov proved the bound for moduli built from $`2,3,5`$ and asked when the restriction can be weakened in [Theorem 1.9 and Problem 4](https://arxiv.org/abs/2605.18644v1). [M. Schroeder, Proposition 3.7](https://doi.org/10.5281/zenodo.22874487) gave a counterexample with 75 moduli. [F. Majchrzak](https://doi.org/10.5281/zenodo.24408596) gave a negative answer even for complete coverings in revision 2 dated 20 November 2026, published on 21 November 2026. His Sections 1–3 give complete coverings with the sum tending to minus infinity, a separate 210-modulus example and a construction on ten primes. His Section 4 proves sufficiency when the graph joining coprime moduli is chordal.
 
 ## Result
 

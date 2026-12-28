@@ -10,7 +10,7 @@ via `tetrablock-parrott-four-by-four`. Rational evaluation at the row triple use
 value and first derivatives at zero (`polyEval_rowParrottTriple`). Schwarz-Pick along the slices
 `λ ↦ (uλ, vλ, uvλ²)` and the axis `λ ↦ (0, 0, λ)` ([MR], Proposition 2.1) bounds the derivatives
 in the ball of `ℓ¹₂ ⊕∞ ℂ` (`derivative_bounds`). The witness row map is contractive on that ball
-(`norm_rowMap_witness_le`). The block estimate `norm_blkOp_le` for `[[c, M], [0, c]]` finishes the proof.
+(`norm_rowMap_witness_le`). Apply `norm_blkOp_le` to `[[c, M], [0, c]]` to conclude.
 -/
 
 set_option autoImplicit false

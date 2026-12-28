@@ -25,7 +25,7 @@ A1, A2, A3 ∈ Mn such that the commuting tuple (T1, T2, T3) where Tj = [[0, Aj]
 j = 1, 2, 3, has E as a spectral set but not as a complete spectral set. Consequently, rational
 dilation fails on the tetrablock."
 
-The operator definitions follow `tetrablock-parrott-four-by-four` and `pentablock-rational-dilation`.
+Operator definitions follow `tetrablock-parrott-four-by-four` and `pentablock-rational-dilation`.
 -/
 
 set_option autoImplicit false

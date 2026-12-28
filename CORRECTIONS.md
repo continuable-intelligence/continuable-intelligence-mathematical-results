@@ -2,6 +2,16 @@
 
 We record changes to published results and their documentation here. [Browse the catalogue](README.md#catalogue) · [Report an issue](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/issues)
 
+## 28 December 2026
+
+### Foguel–Hankel estimates
+
+In the [Foguel–Hankel paper](problems/foguel-hankel-car-bound/foguel-hankel-car-bound.pdf#page=6) we now derive a sharper estimate from [Éric Ricard’s thesis, pp. 70–72](https://www.imj-prg.fr/theses/pdf/eric_ricard.pdf#page=70). With our normalization, his weighted matrix estimate gives $`B`$. We explain the extension to contractive families and the resulting similarity bound $`B+\sqrt{1+B^2}`$. This argument appears in a separate remark. The existing Lean theorem still proves $`2B+\sqrt{1+4B^2}`$. We have updated the guide and the list of further questions. We thank Daniel Ari Friedman for pointing us to Ricard’s earlier estimate.
+
+### References and verification
+
+We restored the section numbers for Majchrzak’s constructions in the [covering problem](problems/coprime-density-bound/) and linked the cited versions of Cintioli and Majchrzak in the catalogue. The new [link checks](CONTRIBUTING.md#checking-references) address Daniel Ari Friedman’s [proposal](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/126). The [Lean build plan](CONTRIBUTING.md#reading-a-build-plan) can now reuse completed groups after a revision to a pull request. We shortened six source comments in the [tridisc project](problems/tridisc-tetrablock-least-size-three/) to comply with the line length limit.
+
 ## 27 December 2026
 
 ### Mathlib revisions

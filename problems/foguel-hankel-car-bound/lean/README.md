@@ -24,9 +24,9 @@ Pisier’s question about the sharpness of Bourgain’s estimate concerns all po
 This project gives quantitative estimates for one class. For the infinite CAR family the similarity
 criterion is known. [Badea and Beckermann, §107.5, Example 6](https://arxiv.org/abs/1302.0546v1)
 give finiteness of `B` as the criterion. C. Badea (Zbl 1014.47006) credits
-[É. Ricard (2002)](https://doi.org/10.1006/jfan.2001.3899) with the full answer to the similarity question.
+[É. Ricard, *On a Question of Davidson and Paulsen*, J. Funct. Anal. 192 (2002), 283–294](https://doi.org/10.1006/jfan.2001.3899) with the full answer to the similarity question.
 [Chalmoukis and Stylogiannis, Theorem 4.1](https://arxiv.org/abs/2005.01660v2) state Ricard’s related scalar
-Hankel multiplier theorem. These are secondary citations. See also Clouâtre, [arXiv:1302.6170](https://arxiv.org/abs/1302.6170), Theorem 6.1,
+Hankel multiplier theorem. See also Clouâtre, [arXiv:1302.6170](https://arxiv.org/abs/1302.6170), Theorem 6.1,
 and Badea, [arXiv:math/0501154](https://arxiv.org/abs/math/0501154), Section 6. Earlier sufficient conditions appear in Badea and Paulsen,
 [arXiv:math/0501150](https://arxiv.org/abs/math/0501150), and Badea, [arXiv:math/0102160](https://arxiv.org/abs/math/0102160), Corollary 5.6.
 
@@ -47,6 +47,15 @@ Paulsen’s Theorem 3.1 starts at `k = 1` and equals `B² − |α₀|²`.
 by four times the truncated energy. In `exists_gamma`, `G[i,0] = 0` and `G[i,j+1] = W[i,j]`
 for indices in range. The norm bound `2B` on `G` yields the similarity bound in `upper`
 under `Fits L α`. The weighted operator norm and the cost of similarity are different quantities.
+
+On 28 December 2026 we checked [Ricard’s thesis, §3.1.2, pp. 70–72](https://www.imj-prg.fr/theses/pdf/eric_ricard.pdf#page=70).
+Proposition 3.1.3 gives `√(2B₂)` with the CAR anticommutator `2δᵢⱼI`. Dividing those generators
+by `√2` gives the normalization in `IsCAR` on the active indices and the bound `√B₂ = B`.
+The remark on p. 72 mentions `max(ℓ²)` but its scalar inequality lacks the square inside the sum.
+The [comparison in the record](../README.md#formal-verification) derives `‖W‖ ≤ B` under `IsRow`
+from Ricard’s proof. In particular it also covers families extended by zero outside a finite set.
+With `Fits L α` this gives `B + √(1 + B²)` by the argument of `similar_of_gamma`.
+These stronger estimates are outside the Lean project.
 
 `Idx L` are the indices below `L : ℕ∞`, `Seq L H` is `ℓ²` of them with values in `H`, `Pair L H` the
 Hilbert sum of two copies. `IsFoguelHankel C α R` says that `R = [[S^*, Y], [0, S]]` with
@@ -102,13 +111,13 @@ says:
 ### Comparing the arguments
 * The lower-bound proof in Davidson and Paulsen includes the zeroth coefficient through the
   terms `k² |α_{k−1}|²` for `k ≥ 1`. Lemma 12(c) of the note scales their dyadic coefficients by `√3/2`.
-* The relationship to the operators of Remark 4.12 is explained on p. 6 of the note.
+* The relationship to the operators of Remark 4.12 is explained in Section 5 of the note.
 
 ### Scope
 * Polynomial boundedness of `R` for finite `A`, and the relation of `A` to the polynomial bound, are the next
   question.
 * Polynomially bounded matrices outside this class (Pisier's sentence) are the next question.
-* The sharpness of the constants `2`, `1/2`, `8`, `√3/4` is a further question.
+* Are the lower factors `1/2` and `√3/4` in Theorem 1(b) and (d) sharp?
 * Finite length with `α_{L-1} ≠ 0` is the next case.
 * The lower bound of Davidson and Paulsen without the factor `1/2` (the next display on p. 161 and their Remark 3.6):
   the argument of the note uses only the constant `1/2`, and the stronger form is the next question (Section 1).

@@ -63,6 +63,27 @@ cases that require rebuilding all projects. The required check on `main` is
 **Lean verification**. Review changes to the workflow itself before relying
 on a result from that revision.
 
+### Reading a build plan
+
+When a pull request is updated, the plan can recover completed groups from
+earlier revisions on the same branch in this repository. This also works for
+a two-parent merge whose tree matches the head of the pull request. The
+[receipt reader](scripts/lean_receipts.py) checks the base, the checked-out
+tree, the build rules and the projects listed by each successful job. Each
+recovered project has a run, attempt and job number in the plan log. Changes
+to the inputs or missing evidence leave the project in the build plan unless
+another verified revision already covers it. A full run always rebuilds all
+projects.
+
+### Checking references
+
+Run `python3 -I -B .github/scripts/check_links.py` from the repository root to
+check relative links, heading and line references, and arXiv and DOI syntax
+in the README files and the corrections log. The [weekly check](.github/workflows/links.yml)
+also looks up identifiers in DataCite and Crossref. For arXiv it checks the
+registration of the paper and the syntax of any version suffix. Read the cited
+version to check that it supports the mathematical claim.
+
 ## Publishing a revision
 
 1. Submit changes through a pull request. Include the publication log entry
